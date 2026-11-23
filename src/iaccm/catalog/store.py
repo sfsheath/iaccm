@@ -38,7 +38,11 @@ class CatalogStore:
         tmp = self.path.with_name(self.path.name + ".tmp")
         with tmp.open("w", encoding="utf-8") as fh:
             for r in records:
-                fh.write(r.model_dump_json() + "\n")
+                # omit empty optional fields, so existing records serialize exactly as before
+                skip = {
+                    f for f in ("description_by_page", "extracted_by") if not getattr(r, f)
+                } or None
+                fh.write(r.model_dump_json(exclude=skip) + "\n")
             fh.flush()
             os.fsync(fh.fileno())
         tmp.replace(self.path)  # atomic on the same filesystem

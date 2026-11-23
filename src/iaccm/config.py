@@ -62,6 +62,11 @@ class ModelSettings(BaseSettings):
     base_url: str = ""  # OpenAI-compatible endpoint; blank → per-provider default (see `endpoint`)
     name: str = "claude-opus-4-8"
     api_key: str = ""
+    # Reasoning ("thinking") mode for OpenAI-compatible open models that have one (Qwen3.5/3.6).
+    # Off by default for provider=vllm/featherless: the thinking trace can contain braces that
+    # break the prompted-JSON parse, and the extraction is constrained reading, not open
+    # reasoning (and on a capped hosted window the trace eats the output budget).
+    thinking: bool = False
 
     @property
     def endpoint(self) -> str:
@@ -70,8 +75,40 @@ class ModelSettings(BaseSettings):
         defaults = {
             "featherless": "https://api.featherless.ai/v1",
             "ollama": "http://localhost:11434/v1",
+            "vllm": "http://localhost:8000/v1",
         }
         return self.base_url or defaults.get(self.provider.lower(), "http://localhost:11434/v1")
+
+
+class HpcSettings(BaseSettings):
+    """The optional NYU HPC (Torch) ingest backend — see docs/hpc.md. Only ``iaccm hpc …`` reads
+    these; nothing else in the app touches them. Hosts are ``~/.ssh/config`` aliases, so the PIN /
+    ControlMaster setup lives in ssh, not here."""
+
+    model_config = SettingsConfigDict(
+        env_prefix="IACCM_HPC_", env_file=".env", extra="ignore", protected_namespaces=()
+    )
+
+    host: str = "torch"  # login-node alias: code sync, sbatch, squeue
+    dtn_host: str = "torch-dtn"  # data-transfer-node alias: corpus sync + model downloads
+    account: str = ""  # Slurm account, e.g. torch_pr_1465_general (required to submit)
+    remote_root: str = ""  # blank → ${SCRATCH:-/scratch/$USER}/iaccm on the cluster
+    # Default HPC ingest model. Qwen3.5-122B-A10B read Hayes LRC far cleaner than Qwen3.6-27B
+    # (70 vs 183 records against Claude's 32; far fewer unknown parts). BF16 needs 2 GPUs.
+    model: str = "Qwen/Qwen3.5-122B-A10B"
+    gres: str = "gpu:2"
+    constraint: str = "b200"  # Torch GPU feature tag (sinfo %f): b200 (2×180 GB) or h200
+    partition: str = ""
+    # Submit to Torch's preemption partitions: yes | no | auto (on for b200, which only its
+    # stakeholders get outside preemption). Preempted jobs requeue and resume.
+    preempt: str = "auto"
+    time: str = "08:00:00"
+    mem: str = "128G"
+    cpus: int = 8
+    workers: int = 8  # concurrent model calls per job (vLLM batches them on the GPU)
+    max_model_len: int = 32768
+    vllm_image: str = "docker://vllm/vllm-openai:latest"
+    vllm_args: str = ""  # extra `vllm serve` args, e.g. "--quantization fp8"
 
 
 class Settings(BaseSettings):
@@ -83,7 +120,12 @@ class Settings(BaseSettings):
     corpus_dir: Path = Path("corpus")  # user's own PDFs — git-ignored (copyright firewall)
     bundle_dir: Path = Path("bundle")  # shareable derived facts (the catalog) — committed
     index_dir: Path = Path("index")  # local-only derived artifacts (vectors, caches) — git-ignored
+    eval_dir: Path = Path("eval")  # regression cases (cases/*.yaml) + sherd-photo fixtures
+    log_dir: Path = Path("index/logs")  # rotating log files — under git-ignored index/
+    log_level: str = "INFO"  # console + file level (DEBUG|INFO|WARNING|ERROR); UI trace stays INFO
+    log_to_file: bool = True  # write index/logs/iaccm.log in addition to the console
     model: ModelSettings = Field(default_factory=ModelSettings)
+    hpc: HpcSettings = Field(default_factory=HpcSettings)
 
     def _resolve(self, p: Path) -> Path:
         p = Path(p)
@@ -100,6 +142,14 @@ class Settings(BaseSettings):
     @property
     def index_path(self) -> Path:
         return self._resolve(self.index_dir)
+
+    @property
+    def eval_path(self) -> Path:
+        return self._resolve(self.eval_dir)
+
+    @property
+    def log_path(self) -> Path:
+        return self._resolve(self.log_dir)
 
 
 @lru_cache

@@ -18,7 +18,7 @@ import base64
 import hashlib
 import os
 import time
-from collections.abc import Iterable, Iterator
+from collections.abc import Callable, Iterable, Iterator
 from pathlib import Path
 from typing import Any
 
@@ -28,10 +28,14 @@ from ..catalog.archetypes import ARCHETYPES
 from ..catalog.models import FormRecord, PartType, SourcePointer
 from ..catalog.vessel_class import normalize_vessel_class
 from ..config import get_settings
+from ..log import get_logger
 from ..model import ModelClient, get_model_client
 from ..model.base import json_schema_instruction, parse_json_response
 from .profiles import SourceProfile, build_prompt
+from .source_rules import get_rules
 from .windows import ClassWindow, class_windows
+
+log = get_logger("iaccm.ingest")
 
 # --- locator + extraction schema (what the model returns per page) -------------------------
 
@@ -118,6 +122,9 @@ def render_page(pdf_path: Path, page_pdf: int, dpi: int = 200) -> Path:
     return out
 
 
+_CROP_PAD = 0.035  # margin added to every side of a bbox crop, as a fraction of the page
+
+
 def render_region(
     pdf_path: Path, page_pdf: int, bbox: list[float] | None, dpi: int = 200
 ) -> Path:
@@ -130,7 +137,13 @@ def render_region(
         if bbox is None:
             return render_page(pdf_path, page_pdf, dpi=dpi)
         r = page.rect
-        x0, y0, x1, y1 = bbox
+        # Pad the box: model-located boxes are rough and a box that starts a few percent low cuts
+        # the RIM off a profile — the most diagnostic part. A little neighbouring drawing in the
+        # crop is far cheaper than a missing rim.
+        x0, y0, x1, y1 = (
+            max(0.0, bbox[0] - _CROP_PAD), max(0.0, bbox[1] - _CROP_PAD),
+            min(1.0, bbox[2] + _CROP_PAD), min(1.0, bbox[3] + _CROP_PAD),
+        )
         clip = fitz.Rect(
             r.x0 + x0 * r.width, r.y0 + y0 * r.height,
             r.x0 + x1 * r.width, r.y0 + y1 * r.height,
@@ -205,22 +218,31 @@ def _to_record(
     page_pdf: int,
     cs: str,
     ware_override: str | None = None,
+    extracted_by: str | None = None,
+    id_with_ware: bool = True,
+    default_ware: str | None = None,
+    rules: Callable[[FormRecord], FormRecord] | None = None,
 ) -> FormRecord:
     """Map one model-extracted form to a stored ``FormRecord`` (shared by live + batch paths).
 
     ``ware_override`` forces the ware (and hence the id prefix) for books whose ware is a section
     that never appears on the page and repeats across sections (e.g. Hayes: ARS Form 8 vs Late
     Roman C Form 8) — the caller supplies it per page-range segment via ``--ware``."""
-    ware = (ware_override or "").strip() or ef.ware.strip() or short_title
+    ware = (ware_override or "").strip() or ef.ware.strip() or default_ware or short_title
     ident = ef.form_id.strip()
-    full_id = ident if ident.startswith(ware) else f"{ware} {ident}".strip()
+    if not id_with_ware:
+        full_id = ident
+    else:
+        full_id = ident if ident.startswith(ware) else f"{ware} {ident}".strip()
     bbox = [ef.bbox.x0, ef.bbox.y0, ef.bbox.x1, ef.bbox.y1] if ef.bbox else None
-    return FormRecord(
+    rec = FormRecord(
         id=full_id,
         ware=ware,
         vessel_class=normalize_vessel_class(ef.vessel_class),  # printed term → canonical English
         part_types=_to_part_types(ef.part_types),
         description=ef.description.strip(),
+        # keyed by page so a multi-page entry accumulates its pieces in order (FormRecord.union)
+        description_by_page={page_pdf: ef.description.strip()} if ef.description.strip() else {},
         origin=(ef.origin.strip() or None) if ef.origin else None,
         contents=(ef.contents.strip() or None) if ef.contents else None,
         date_start=ef.date_start,
@@ -237,11 +259,18 @@ def _to_record(
             item_label=ef.item_label,
             bbox=bbox,
         ),
+        extracted_by=[extracted_by] if extracted_by else [],
     )
+    return rules(rec) if rules else rec
 
 
 def _window_record(
-    ef: ExtractedForm, profile: SourceProfile, source_file: str, w: ClassWindow, cs: str
+    ef: ExtractedForm,
+    profile: SourceProfile,
+    source_file: str,
+    w: ClassWindow,
+    cs: str,
+    extracted_by: str | None = None,
 ) -> FormRecord:
     """Map one class-window form to a ``FormRecord``, pointing the citation at the page that
     actually carries the drawing (resolved from ``bbox_image_index`` over the window's page list),
@@ -252,7 +281,9 @@ def _window_record(
     else:
         page_pdf = w.pages_pdf[0]
     printed = page_pdf - profile.page_offset
-    return _to_record(ef, profile.short_title, source_file, printed, page_pdf, cs)
+    return _to_record(
+        ef, profile.short_title, source_file, printed, page_pdf, cs, extracted_by=extracted_by
+    )
 
 
 # A unit of extraction (a page, or a class window), tagged with a printed page and a resume key
@@ -297,9 +328,15 @@ def extract_forms(
     dpi: int | None = None,
     skip_page_pdfs: set[int] | None = None,
     ware_override: str | None = None,
+    workers: int = 1,
 ) -> Iterator[PageResult]:
     """Read each requested printed page and yield ``(printed_page, page_pdf, records)`` as soon as
     that page is done — so the caller can checkpoint immediately (resilient to dropped connections).
+
+    ``workers > 1`` runs that many model calls concurrently (for a batching server such as vLLM, or
+    to speed up a live Claude run). Rendering stays on this thread (PyMuPDF is not thread-safe) and
+    results are yielded here as they complete — completion order, not page order — so the caller
+    remains the single writer of the catalog and the resume sidecar.
 
     ``profile.page_offset`` converts a printed page to its 1-based PDF page (DICOCER: +2). Pages
     whose resolved PDF page is in ``skip_page_pdfs`` are not rendered or sent — that is how a re-run
@@ -315,44 +352,123 @@ def extract_forms(
     skip = skip_page_pdfs or set()
     cs = checksum(pdf_path)
 
+    tag = client.tag
+    units: Iterator[_Unit]
     if profile.layout == "class-window":
         # One multi-image call per class; ``skip`` and the yielded key are class numbers, not pages.
-        for w in class_windows(pdf_path, profile, list(printed_pages)):
-            if w.key in skip:
-                print(f"  class {w.key}: already done — skipping")
-                continue
-            imgs = [render_page(pdf_path, p, dpi=dpi) for p in w.pages_pdf]
-            try:
-                page_forms = client.parse(
-                    build_prompt(profile, w.header_printed), PageForms, images=imgs
-                )
-            except Exception as e:  # one bad class must not abort the run (breadth)
-                print(f"  ! class {w.key} (pp.pdf {w.pages_pdf}) failed: {type(e).__name__}: {e}")
-                continue
-            recs = [_window_record(ef, profile, pdf_path.name, w, cs) for ef in page_forms.forms]
-            yield w.header_printed, w.key, recs
+        units = _window_units(pdf_path, profile, list(printed_pages), skip, dpi, cs, tag)
+    else:
+        units = _page_units(pdf_path, profile, printed_pages, skip, dpi, cs, tag, ware_override)
+
+    def run(u: _Unit) -> PageResult | None:
+        try:
+            page_forms = client.parse(u.prompt, PageForms, images=u.images)
+        except Exception as e:  # one bad page/class must not abort the run (breadth)
+            log.warning("%s extraction failed: %s: %s", u.label, type(e).__name__, e)
+            return None
+        return u.printed, u.key, [u.to_record(ef) for ef in page_forms.forms]
+
+    if workers <= 1:
+        for u in units:
+            res = run(u)
+            if res is not None:
+                yield res
         return
 
+    from concurrent.futures import FIRST_COMPLETED, Future, ThreadPoolExecutor, wait
+
+    with ThreadPoolExecutor(max_workers=workers) as pool:
+        pending: set[Future[PageResult | None]] = set()
+        for u in units:  # render on this thread; keep at most 2×workers calls in flight
+            pending.add(pool.submit(run, u))
+            if len(pending) >= 2 * workers:
+                done, pending = wait(pending, return_when=FIRST_COMPLETED)
+                yield from (r for f in done if (r := f.result()) is not None)
+        while pending:
+            done, pending = wait(pending, return_when=FIRST_COMPLETED)
+            yield from (r for f in done if (r := f.result()) is not None)
+
+
+class _Unit:
+    """One model call's worth of work: prompt + rendered images, its resume key, and how to map an
+    extracted form to a stored record."""
+
+    def __init__(
+        self,
+        label: str,
+        printed: int,
+        key: int,
+        prompt: str,
+        images: list[Path],
+        to_record: Callable[[ExtractedForm], FormRecord],
+    ) -> None:
+        self.label, self.printed, self.key = label, printed, key
+        self.prompt, self.images, self.to_record = prompt, images, to_record
+
+
+def _window_units(
+    pdf_path: Path,
+    profile: SourceProfile,
+    printed_pages: list[int],
+    skip: set[int],
+    dpi: int,
+    cs: str,
+    tag: str,
+) -> Iterator[_Unit]:
+    for w in class_windows(pdf_path, profile, printed_pages):
+        if w.key in skip:
+            log.info("class %s: already done — skipping", w.key)
+            continue
+        imgs = [render_page(pdf_path, p, dpi=dpi) for p in w.pages_pdf]
+
+        def rec(ef: ExtractedForm, w: ClassWindow = w) -> FormRecord:
+            return _window_record(ef, profile, pdf_path.name, w, cs, extracted_by=tag)
+
+        yield _Unit(
+            f"class {w.key} (pp.pdf {w.pages_pdf})",
+            w.header_printed, w.key, build_prompt(profile, w.header_printed), imgs, rec,
+        )
+
+
+def _page_images(
+    pdf_path: Path, profile: SourceProfile, page_pdf: int, dpi: int
+) -> list[Path]:
+    """This page, then (when the profile asks for it) the previous page as context only."""
+    imgs = [render_page(pdf_path, page_pdf, dpi=dpi)]
+    if profile.prev_page_context and page_pdf > 1:
+        imgs.append(render_page(pdf_path, page_pdf - 1, dpi=dpi))
+    return imgs
+
+
+def _page_units(
+    pdf_path: Path,
+    profile: SourceProfile,
+    printed_pages: Iterable[int],
+    skip: set[int],
+    dpi: int,
+    cs: str,
+    tag: str,
+    ware_override: str | None,
+) -> Iterator[_Unit]:
     for printed in printed_pages:
         page_pdf = printed + profile.page_offset
         if page_pdf in skip:
-            print(f"  page {printed} (pdf {page_pdf}): already done — skipping")
+            log.info("page %s (pdf %s): already done — skipping", printed, page_pdf)
             continue
-        img = render_page(pdf_path, page_pdf, dpi=dpi)
-        try:
-            page_forms = client.parse(
-                build_prompt(profile, printed, ware=ware_override), PageForms, images=[img]
+        imgs = _page_images(pdf_path, profile, page_pdf, dpi)
+
+        def rec(ef: ExtractedForm, printed: int = printed, page_pdf: int = page_pdf) -> FormRecord:
+            return _to_record(
+                ef, profile.short_title, pdf_path.name, printed, page_pdf, cs, ware_override,
+                extracted_by=tag, id_with_ware=profile.id_with_ware,
+                default_ware=profile.default_ware, rules=get_rules(profile.rules),
             )
-        except Exception as e:  # one bad page must not abort the run (breadth)
-            print(f"  ! page {printed} (pdf {page_pdf}) extraction failed: {type(e).__name__}: {e}")
-            continue
-        recs = [
-            _to_record(
-                ef, profile.short_title, pdf_path.name, printed, page_pdf, cs, ware_override
-            )
-            for ef in page_forms.forms
-        ]
-        yield printed, page_pdf, recs
+
+        yield _Unit(
+            f"page {printed} (pdf {page_pdf})",
+            printed, page_pdf,
+            build_prompt(profile, printed, ware=ware_override, with_prev=len(imgs) > 1), imgs, rec,
+        )
 
 
 def extract_forms_batch(
@@ -413,20 +529,27 @@ def extract_forms_batch(
         page_by_id: dict[str, tuple[int, int]] = {}
         for printed in chunk:
             page_pdf = printed + profile.page_offset
-            img = render_page(pdf_path, page_pdf, dpi=dpi)
-            img_b64 = base64.standard_b64encode(img.read_bytes()).decode()
+            imgs = _page_images(pdf_path, profile, page_pdf, dpi)
             cid = f"p{printed}"
             page_by_id[cid] = (printed, page_pdf)
-            content = [
+            content: list[dict[str, Any]] = [
                 {
                     "type": "image",
-                    "source": {"type": "base64", "media_type": "image/png", "data": img_b64},
-                },
+                    "source": {
+                        "type": "base64", "media_type": "image/png",
+                        "data": base64.standard_b64encode(im.read_bytes()).decode(),
+                    },
+                }
+                for im in imgs
+            ]
+            content.append(
                 {
                     "type": "text",
-                    "text": build_prompt(profile, printed, ware=ware_override) + json_instr,
-                },
-            ]
+                    "text": build_prompt(
+                        profile, printed, ware=ware_override, with_prev=len(imgs) > 1
+                    ) + json_instr,
+                }
+            )
             requests.append(
                 {
                     "custom_id": cid,
@@ -438,12 +561,12 @@ def extract_forms_batch(
                     },
                 }
             )
-        print(
-            f"chunk {ci + 1}/{nchunks}: submitting {len(requests)} page(s) "
-            f"(pp. {chunk[0]}–{chunk[-1]}; ≈50% pricing)…"
+        log.info(
+            "chunk %d/%d: submitting %d page(s) (pp. %s–%s; ≈50%% pricing)…",
+            ci + 1, nchunks, len(requests), chunk[0], chunk[-1],
         )
         batch = sdk.messages.batches.create(requests=requests)  # type: ignore[arg-type]
-        print(f"  batch {batch.id} submitted; polling every {poll_seconds}s…")
+        log.info("batch %s submitted; polling every %ss…", batch.id, poll_seconds)
         while sdk.messages.batches.retrieve(batch.id).processing_status != "ended":
             time.sleep(poll_seconds)
         for result in sdk.messages.batches.results(batch.id):
@@ -458,14 +581,18 @@ def extract_forms_batch(
                 errored += 1
                 continue
             recs = [
-                _to_record(ef, short_title, pdf_path.name, printed, page_pdf, cs, ware_override)
+                _to_record(
+                    ef, short_title, pdf_path.name, printed, page_pdf, cs, ware_override,
+                    extracted_by=client.tag, id_with_ware=profile.id_with_ware,
+                    default_ware=profile.default_ware, rules=get_rules(profile.rules),
+                )
                 for ef in page_forms.forms
             ]
             yield printed, page_pdf, recs
-        print(f"  chunk {ci + 1} done")
+        log.info("chunk %d done", ci + 1)
 
     if errored:
-        print(f"  ! {errored} page request(s) errored or unparsable (will retry on next run)")
+        log.warning("%d page request(s) errored or unparsable (will retry on next run)", errored)
 
 
 # The Batch API rejects any request over 256 MB. A class-window request carries a whole multi-page
@@ -556,12 +683,12 @@ def _extract_windows_batch(
                 }
             )
         mb = chunk_bytes // (1024 * 1024)
-        print(
-            f"chunk {ci + 1}/{nchunks}: submitting {len(requests)} class(es) "
-            f"(Class {chunk[0].key}–{chunk[-1].key}; ~{mb} MB; ≈50% pricing)…"
+        log.info(
+            "chunk %d/%d: submitting %d class(es) (Class %s–%s; ~%d MB; ≈50%% pricing)…",
+            ci + 1, nchunks, len(requests), chunk[0].key, chunk[-1].key, mb,
         )
         batch = sdk.messages.batches.create(requests=requests)  # type: ignore[arg-type]
-        print(f"  batch {batch.id} submitted; polling every {poll_seconds}s…")
+        log.info("batch %s submitted; polling every %ss…", batch.id, poll_seconds)
         while sdk.messages.batches.retrieve(batch.id).processing_status != "ended":
             time.sleep(poll_seconds)
         for result in sdk.messages.batches.results(batch.id):
@@ -577,9 +704,12 @@ def _extract_windows_batch(
             except Exception:
                 errored += 1
                 continue
-            recs = [_window_record(ef, profile, pdf_path.name, win, cs) for ef in page_forms.forms]
+            recs = [
+                _window_record(ef, profile, pdf_path.name, win, cs, extracted_by=client.tag)
+                for ef in page_forms.forms
+            ]
             yield win.header_printed, win.key, recs
-        print(f"  chunk {ci + 1} done")
+        log.info("chunk %d done", ci + 1)
 
     if errored:
-        print(f"  ! {errored} class request(s) errored or unparsable (will retry on next run)")
+        log.warning("%d class request(s) errored or unparsable (will retry on next run)", errored)

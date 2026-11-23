@@ -1,40 +1,51 @@
 """Regression cases. Each YAML in eval/cases/ encodes a real identification the system must
-reproduce. Structural checks run now; the live end-to-end assertion is xfail until the pipeline
-is implemented.
+reproduce (see ``iaccm.evals`` for the case format and the pass bar).
+
+* Static checks run on every ``pytest``: free, no model.
+* The live check is marked ``live`` and deselected by default — run ``pytest -m live`` (or
+  ``iaccm eval``). It spends three model calls per case and skips when a fixture photo or the API
+  key is absent.
 """
 
 from __future__ import annotations
 
+import os
 from pathlib import Path
 
 import pytest
-import yaml
 
-CASES_DIR = Path(__file__).parent / "cases"
-CASE_FILES = sorted(CASES_DIR.glob("*.yaml"))
+from iaccm import evals
 
-
-def _load(path: Path) -> dict:
-    return yaml.safe_load(path.read_text(encoding="utf-8"))
+CASE_FILES = sorted(evals.cases_dir().glob("*.yaml"))
+_ids = [p.stem for p in CASE_FILES]
 
 
-@pytest.mark.parametrize("case_file", CASE_FILES, ids=lambda p: p.stem)
+@pytest.mark.parametrize("case_file", CASE_FILES, ids=_ids)
 def test_case_is_well_formed(case_file: Path) -> None:
-    case = _load(case_file)
-    for key in ("id", "images", "intake", "expected", "must_include_candidates"):
-        assert key in case, f"{case_file.name} missing '{key}'"
-    assert case["expected"].get("form_id"), "expected.form_id required"
-    # The expected answer must itself be one of the candidates that retrieval must surface.
-    assert case["expected"]["form_id"] in case["must_include_candidates"]
+    case = evals.load_case(case_file)  # schema + "expected is a candidate" validated on load
+    assert case.id == case_file.stem, "case id must match its file name"
+    assert case.images, "a case needs at least one fixture image"
+    assert case.intake.strip(), "a case needs intake notes"
 
 
-@pytest.mark.xfail(reason="end-to-end ID needs a live model + fixture images", strict=False)
-@pytest.mark.parametrize("case_file", CASE_FILES, ids=lambda p: p.stem)
-def test_case_resolves_end_to_end(case_file: Path) -> None:
-    case = _load(case_file)
-    from iaccm.agent.identify import Identifier  # noqa: F401
+@pytest.mark.parametrize("case_file", CASE_FILES, ids=_ids)
+def test_case_static_checks(case_file: Path) -> None:
+    """Named forms exist in the catalogue; retrieval for the observed parts surfaces them all."""
+    assert evals.check_static(evals.load_case(case_file)) == []
 
-    pytest.skip(
-        "wire Identifier().step(case['intake'], images=…) and assert the in-family conclusion is "
-        f"{case['expected']['form_id']!r}"
-    )
+
+@pytest.mark.live
+@pytest.mark.parametrize("case_file", CASE_FILES, ids=_ids)
+def test_case_resolves_live(case_file: Path) -> None:
+    from iaccm.config import get_settings
+
+    case = evals.load_case(case_file)
+    missing = case.missing_images()
+    if missing:
+        pytest.skip(f"fixture photo missing: {missing[0]}")
+    m = get_settings().model
+    if m.provider == "anthropic" and not (m.api_key or os.environ.get("ANTHROPIC_API_KEY")):
+        pytest.skip("no model API key configured")
+    out = evals.run_live(case)
+    evals.record(out)
+    assert out.passed, f"{out.reasons}; top: {out.top}"

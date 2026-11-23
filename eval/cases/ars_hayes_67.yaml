@@ -1,0 +1,38 @@
+# STUB — not yet a complete case. Every line marked "FILL IN" needs your input; the rest is
+# already set from what is on disk and in the catalogue.
+#
+# FILL IN: one or two sentences on where this identification comes from (the find / museum, who
+# identified it, and what went wrong when the tool tried it). Real identifications only.
+id: ars_hayes_67
+
+images:
+  - ars_hayes_67/01_plate.jpg   # FILL IN: short description of what this view shows
+  # FILL IN (optional): add more views if you have them (profile, rim detail, floor stamps)
+
+# FILL IN: confirm or rewrite. This is the text you typed in the workbench for this sherd; it should
+# read as what an archaeologist knows BEFORE the identification — do not name the form or "Hayes".
+intake: >
+  Plate. Pretty big. Wide rim rises in convex profile to thickened rim. Orange slip, somewhat
+  bright. Orange fabric with a few tiny light inclusions. Profile is visible in the image.
+
+# Observed part(s): bounds the model-free retrieval check. The photo shows rim, wall and floor.
+parts: [rim, wall, base]
+
+expected:
+  form_id: "African Red Slip Ware Form 67"   # exact catalogue id (Hayes 1972) — verified to exist
+  family: "African Red Slip Ware"            # FILL IN: confirm (catalogue ware of the expected form)
+
+# Forms retrieval must surface for the model to choose among (rule 2). The expected form is
+# required here. FILL IN: add the forms a specialist would want compared against 67 — the real
+# lookalikes. Suggested from the tool's own ranking; delete any that are not genuine rivals:
+must_include_candidates:
+  - "African Red Slip Ware Form 67"
+  # - "African Red Slip Ware Form 59"
+  # - "African Red Slip Ware Form 61"
+  # - "African Red Slip Ware Form 65"
+  # - "African Red Slip Ware Form 68"
+
+# FILL IN: what a wrong answer looks like, and the feature that settles it (e.g. which rim trait
+# separates 67 from 59 and 61). Free text; delete if you have nothing to add.
+notes: > # not actually used by the evaluator, but useful for human readers
+  Avoid H59.

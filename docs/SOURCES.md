@@ -255,3 +255,18 @@ African Red Slip Ware vessel forms 13–210 · (ARS decoration/stamps 211–302 
 Tripolitanian Red Slip ~303–309 · African lamps 310–315 (optional) · Çandarlı 316–322 ·
 Late Roman C 323–370 · Cypriot Red Slip 371–386 · Egyptian Red Slip A/B/C 387–399 ·
 Gaulish T.S. grise 400–404 · Other Late Roman wares 405–420.
+
+### Keay 1984 — `Keay_1984_Late Roman amphorae in the Western Mediterranean.pdf`  **[ingest source: `keay-1984`; pages are PDF pages (two-page spreads), offset 0]**
+
+Late Roman amphorae of the western Mediterranean, Types I–XCII with variants (cite as "Keay XXV B";
+"Keay 25B" in Arabic). Triage category → `amphorae.md`. Dossier: `docs/sources/keay-1984.md`.
+
+- Overview plates (whole vessels, all types) → PDF pp. 55–63
+- Typology text + figures, Type I onward → PDF pp. 64–213 (e.g. Type I → 63–65; Type XXV → 114–119)
+- Summary table (type → date → origin) → PDF pp. 214–217
+- Part II (economy, distribution tables, catalogue, photos) → PDF pp. 219–563 — not ingested
+
+```bash
+iaccm hpc run keay-1984 --section Pilot      # stage 2
+iaccm hpc run keay-1984 --section Typology   # stage 3
+```

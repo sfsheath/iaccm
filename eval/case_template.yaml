@@ -1,0 +1,51 @@
+# TEMPLATE for a regression case. To add one:
+#   1. Copy this file to eval/cases/<case_id>.yaml   (files outside eval/cases/ are not run)
+#   2. Put the sherd photo(s) in eval/fixtures/<case_id>/
+#   3. Replace every <...> placeholder, then check it:  uv run iaccm eval --static
+#   4. Run it for real (three model calls):             uv run iaccm eval <case_id>
+#
+# Cases record REAL identifications only — never invent one.
+#
+# <Where this identification comes from: the find or museum, who identified it, the date, and what
+#  the tool got wrong when it tried — the reason this case exists.>
+
+# Must equal the file name without ".yaml".
+id: <case_id>
+
+# INPUT — sent to the model. Paths are relative to eval/fixtures/. Your own photos or drawings of
+# the sherd only; never a crop from a published plate. The trailing comments are for human readers.
+images:
+  - <case_id>/01_<view>.jpg   # <what this view shows>
+  # - <case_id>/02_<view>.jpg
+
+# INPUT — sent to the model. What the archaeologist knows BEFORE the identification: shape, part,
+# fabric, slip, decoration, findspot. Do not name the form, the typology, or its author.
+intake: >
+  <notes as you would type them in the workbench>
+
+# FREE CHECK — the diagnostic part(s) actually visible on the sherd. Used to confirm, without a
+# model, that retrieval for these parts returns every form listed under must_include_candidates.
+# Allowed: rim, base, foot, wall, handle, knob, lid, spout, toe, complete.
+parts: [<part>, <part>]
+
+# ANSWER KEY — never shown to the model.
+expected:
+  form_id: "<exact catalogue id of the correct form>"   # must match a record id character for character
+  family: "<ware family>"                               # for human readers; not scored
+  # top_n: 3    # pass bar: the expected form must rank within the first N (default 3)
+
+# ANSWER KEY — forms retrieval must surface so the model can compare them (rule 2: breadth before
+# depth). The expected form is required; add its genuine lookalikes, as exact catalogue ids.
+must_include_candidates:
+  - "<the expected form_id again>"
+  - "<a real rival form>"
+
+# ANSWER KEY (optional) — forms that must never be the tool's CONCLUSION. They may still be ranked.
+# Delete if not needed.
+# must_not_conclude:
+#   - "<catalogue id>"
+
+# HUMAN-ONLY — not read by the evaluator. What a wrong answer looks like, and the feature that
+# settles it.
+notes: >
+  <free text>

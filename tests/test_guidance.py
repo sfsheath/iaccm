@@ -42,8 +42,9 @@ def test_category_key_loads_only_after_triage() -> None:
             if schema is TriageResult:
                 triage_prompts.append(prompt)
                 return TriageResult(category="fine ware", observed_parts=["rim"])
-            rank_prompts.append(prompt)
-            return RankResult()
+            if schema is RankResult:  # (the drawing-shortlist call is not under test here)
+                rank_prompts.append(prompt)
+            return schema()
 
         def generate(self, *a, **k):  # type: ignore[no-untyped-def]
             return ""

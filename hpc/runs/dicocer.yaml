@@ -1,0 +1,5 @@
+# DICOCER (Lattara 6) — printed pages (profile offset +2).
+# Range taken from the existing catalog's printed pages for this book (16–189); check before relying on it.
+source: dicocer
+pdf: Lattara_6_Dicocer_dictionnaire_des_ceram.pdf
+pages: "16-189"

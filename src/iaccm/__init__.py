@@ -1,4 +1,4 @@
-"""IACCM — Identification of Archaeological Ceramics in the Central Mediterranean.
+"""IACCM — Identifying Archaeological Ceramics in the Central Mediterranean.
 
 A local-first, open-source multimodal tool that identifies ceramic sherd photos against
 user-supplied typology PDFs, in dialog with the user. See docs/method.md for the cascade

@@ -39,6 +39,19 @@ class SourceProfile(BaseModel):
     # MULTILINE — anchor with ^ so a running-text mention ("see Class 27") is not mistaken for a
     # header. Required when layout == "class-window".
     window_header: str | None = None
+    # forms-per-page only: also attach the PREVIOUS page as a context-only image, so a
+    # continuation page (no "FORM N" header — e.g. a form's numbered specimen list running over)
+    # can be read as part of the entry it continues. Pages are still extracted independently, so
+    # concurrency and resume are unchanged; the cost is one extra image per call.
+    prev_page_context: bool = False
+    # Whether the stored id is "<ware> <form_id>" (default) or just the form_id. Off when the ware
+    # is decided per TYPE from evidence that only some pages carry (Keay: origin stated on text and
+    # table pages, not on figures) — a ware in the id would split one type into several records.
+    id_with_ware: bool = True
+    # Ware for a form whose page states none (and no --ware override applies).
+    default_ware: str | None = None
+    # Deterministic clean-up applied to every extracted record (ingest/source_rules.py: RULES).
+    rules: str | None = None
 
 
 def _archetype_menu() -> str:
@@ -173,7 +186,61 @@ printed equivalences (Lamboglia, Salomonson, Waagé, Ostia, Atlante…) in `cros
 null. Emit one record per FORM (often several per page).
 - On a FIGURE plate, per labelled drawing: emit a record with `bbox` tight around THAT drawing and \
 the part_types / archetype_ids you can read from its profile; `description` may be empty.
+- SUB-TYPES: some forms are divided into lettered types or variants under one FORM header \
+("Type A", "Type B", "variant C"…). Emit each as its own record with the letter attached to the \
+form number, no space ("Form 3C") — the way specialists cite it ("Hayes 3C") and the way the \
+figure plate labels it. Never emit a bare "Type C" without its form number.
+- SPECIMENS ARE NEVER FORMS: the numbers in a form's example list ("11.", "12. Athens…", \
+"13–17") are catalogue numbers of individual pieces, even when each has its own short description \
+or drawing. A record needs a printed "FORM N" header (or a lettered sub-type of one, as above); \
+a bare number with a findspot or museum is a specimen — fold it into its form's description and \
+dates, never into a new form_id. A page that OPENS with such numbered items (no header above \
+them) is continuing the last form/type of the previous page: emit no records for those items.
+- STAMPED DECORATION: the stamp/motif catalogue (numbered stamp types or motifs, e.g. a cross, \
+a peacock, a hare) uses its own numbering, separate from the forms. Emit each as \
+form_id "Stamp N" (the printed number, e.g. "Stamp 70"), vessel_class "stamp", plus the motif in \
+`description`. Never call a stamp "Form N": stamp and form numbers overlap and would collide.
 - A page that is neither (front matter, maps, photo plates) has no forms — return none."""
+
+
+_KEAY_BODY = """This is a two-page SPREAD (scanned, two printed pages side by side) from \
+Keay 1984, the typology of Late Roman amphorae in the western Mediterranean. Its OCR text layer is \
+poor — read everything from the image. A spread is one or more of:
+(a) OVERVIEW PLATES: whole-vessel drawings, each labelled "TYPE XXV.B", "TYPE XXIIIBis" etc.;
+(b) TYPE TEXT: a "TYPE N" heading (Roman numeral), "Variant A", "Variant B"… sub-headings, and \
+sections (Rim, Foot, Fabric, Epigraphy, Origin and content, Dating Evidence);
+(c) TYPE FIGURES: headed "TYPE XXVA" (numeral + variant letter fused), with NUMBERED drawings \
+and a caption listing find codes ("1. B/2/9; 2. T/1/239; …  FIG. 77");
+(d) the closing SUMMARY TABLE (type → date → origin).
+- form_id: "Keay " + the Roman numeral of the TYPE, then a space and the variant letter if there \
+is one: "Keay XXV B" — whether the page prints "TYPE XXVA", "TYPE XXV.B" or a "Variant B" heading \
+under TYPE XXV. A type without variants is just "Keay XXV". Keep extra markers as printed after \
+the letter: "Keay XXV Z.3", "Keay XXIII bis". Use this EXACT spelling on every kind of page so the \
+text, the figures, the overview plates and the summary table merge into one record per variant.
+- SPECIMENS ARE NEVER FORMS: the numbered drawings (1, 2, 3 …) and the find codes in a figure \
+caption (T/1/239, E/P/58, R/5/1804 …) are individual excavated pieces. Never emit a record per \
+numbered drawing; each drawing belongs to the TYPE/variant heading above it on the figure.
+- ware: a DICOCER ware code, exactly as written here. Default "A-AFR" (African) — UNLESS this \
+page directly states a non-African origin for the type (text "Origin and content", or the summary \
+table's origin column). Then: Baetica → "A-BET"; Lusitania → "A-LUS"; Tarraconensis → "A-TAR"; \
+Gaul → "A-GAUL"; Italy (incl. Sicily, Calabria) → "A-ITI"; East Mediterranean (Aegean, Asia \
+Minor, Cyprus, Levant, Egypt) → "A-ORI"; any other stated non-African origin → "A-ROM". An \
+origin given as "Not known" or uncertain, or no origin on this page (e.g. a figure), keeps \
+"A-AFR". The region itself still goes in `origin`. Never let the ware change the form_id.
+- vessel_class: "amphora".
+- origin / contents: from "Origin and content" (production province/region; olive oil, wine, \
+fish products…), or the summary table's origin column.
+- date_start / date_end: from "Dating Evidence" or the summary table, in years (centuries → \
+e.g. "fourth to middle fifth century AD" = 300–450).
+- cross_refs: EVERY equivalence the text names in other typologies (Dressel, Beltrán, Almagro, \
+Ostia, Africana, Lamboglia, Panella, Manacorda, Riley, Peacock & Williams…).
+- part_types: on a figure, the parts the drawings show (most are rims: rim, plus handle / neck / \
+toe when drawn); on an overview plate, every part shown AND `complete`.
+- bbox: on a TYPE FIGURE, the FIRST numbered drawing under that variant's heading (usually a rim — \
+the part a sherd will be matched to); on an overview plate, the whole vessel; on a text page or \
+the summary table, null. item_label: that drawing's printed number. figure_label: e.g. "Fig. 77".
+- A spread with no TYPE heading, figure or table row (introduction, site plans, distribution \
+tables, maps, bibliography) has no forms — return none."""
 
 
 PROFILES: dict[str, SourceProfile] = {
@@ -214,6 +281,19 @@ PROFILES: dict[str, SourceProfile] = {
         dpi=200,
         layout="forms-per-page",  # many "FORM N" per page; ware supplied per section via --ware
         prompt_body=_HAYES_BODY,
+        prev_page_context=True,  # specimen lists run over pages with no FORM header
+    ),
+    "keay-1984": SourceProfile(
+        slug="keay-1984",
+        short_title="Keay 1984 Late Roman Amphorae",
+        page_offset=0,  # scanned two-page spreads; pass 1-based PDF page numbers (like Ettlinger)
+        dpi=200,
+        layout="forms-per-page",  # a spread may carry several types/variants, text or figures
+        prompt_body=_KEAY_BODY,
+        prev_page_context=True,  # a variant's text and figures run across spreads
+        id_with_ware=False,  # ware is per type (origin), stated on text/table pages only
+        default_ware="A-AFR",  # DICOCER code, as the rest of the catalogue uses
+        rules="keay",  # canonical "Keay I A" ids; ware computed from origin (source_rules.py)
     ),
 }
 
@@ -226,7 +306,17 @@ def get_profile(slug: str) -> SourceProfile:
         raise KeyError(f"unknown source profile {slug!r}; known: {known}") from None
 
 
-def build_prompt(profile: SourceProfile, printed_page: int, ware: str | None = None) -> str:
+PREV_PAGE_NOTE = """
+CONTEXT IMAGE: the SECOND attached image is the PREVIOUS page, for context only. Use it to see \
+which form/type heading the top of THIS page continues (a page that opens mid-entry belongs to the \
+last heading on the previous page). Extract NOTHING from the previous page, and give every \
+`bbox` relative to the FIRST image (this page).
+"""
+
+
+def build_prompt(
+    profile: SourceProfile, printed_page: int, ware: str | None = None, with_prev: bool = False
+) -> str:
     """Compose the full extraction prompt: shared base + profile layout body + page context.
 
     ``ware`` (from ``iaccm ingest --ware``) is for section-organized books whose ware never appears
@@ -243,6 +333,8 @@ def build_prompt(profile: SourceProfile, printed_page: int, ware: str | None = N
             f"\nWARE (authoritative for this page range): every form on this page belongs to "
             f'"{ware}". Use it as the `ware` for all of them; ignore the page\'s running header.\n'
         )
+    if with_prev:
+        prompt += PREV_PAGE_NOTE
     return prompt
 
 

@@ -1,11 +1,11 @@
-# IACCM — Identifying of Archaeological Ceramics in the Central Mediterranean
+# IACCM — Identifying Archaeological Ceramics in the Central Mediterranean
 
 An open-source, local-first tool for identifying photographs or profile drawings of ceramic sherds — especially
 small diagnostic fragments (rims, bases, handles, lids) — against **published typologies the
 user supplies as PDFs**. A multimodal LLM works the identification *in dialog*: it takes your
 opening notes and photos, retrieves candidate forms from a pre-built index, opens only the
 relevant plate pages from your own PDF, asks targeted questions when a diagnostic is ambiguous,
-and proposes a ranked identification with citations.
+and proposes a ranked identification with citations. IACCM is being developed by members of the Tharros Archaeological Research Project and is very much an experiment at this stage.
 
 ## Why it is built this way
 
@@ -21,22 +21,23 @@ See `docs/method.md` (the cascade) and `docs/copyright.md` (the firewall around 
 ## Architecture
 
 ```
-photo + notes ─▶ triage ─▶ retrieve candidates ─▶ open local plate pages ─▶
-                 (part/ware)  (structured + vector    (render from YOUR pdf)
-                              + archetype funnel)
-            ─▶ compare (VLM) ─▶ ask user a discriminator ─▶ rank + cite ─▶ record
+photo + notes ─▶ triage ─▶ retrieve candidates ─▶ shortlist drawings ─▶ open local plate pages ─▶
+                 (part/ware)  (structured + vector    (text-only read of     (render from YOUR pdf)
+                              + archetype funnel)     full candidate set)
+            ─▶ compare (VLM) ─▶ ask user a discriminator ─▶ rank + cite
 ```
 
 | Concern | Module |
 |---|---|
 | Settings / paths / model provider | `src/iaccm/config.py` |
-| Model access (OpenAI-compatible) | `src/iaccm/model/` |
+| Model access (Anthropic default; any OpenAI-compatible endpoint) | `src/iaccm/model/` |
 | PDF → records | `src/iaccm/ingest/` |
 | Form catalog + ~20 profile archetypes | `src/iaccm/catalog/` |
 | Candidate retrieval (breadth-enforcing) | `src/iaccm/retrieve/` |
-| Dialog agent (LangGraph, human-in-the-loop) | `src/iaccm/agent/` |
+| Dialog agent (triage → shortlist → rank cascade, human-in-the-loop) | `src/iaccm/agent/` |
 | UI (Gradio workbench) | `src/iaccm/ui/` |
 | CLI | `src/iaccm/cli.py` |
+| Optional: ingest on the NYU HPC with an open model (`iaccm hpc …`, see `docs/hpc.md`) | `src/iaccm/hpc.py`, `hpc/` |
 
 ## Distribution model
 

@@ -41,3 +41,7 @@ models/
 .env
 .env.*
 !.env.example
+
+# scratch and local tool state: never commit
+tmp/
+.gradio/

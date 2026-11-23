@@ -6,13 +6,28 @@ from pathlib import Path
 
 import typer
 
-app = typer.Typer(help="Identification of Archaeological Ceramics in the Central Mediterranean")
+app = typer.Typer(help="Identifying Archaeological Ceramics in the Central Mediterranean")
+
+
+@app.callback()
+def _main(
+    log_level: str = typer.Option(
+        None, "--log-level", help="Console/file log level: DEBUG|INFO|WARNING|ERROR (default .env)."
+    ),
+    verbose: bool = typer.Option(False, "--verbose", "-v", help="Shorthand for --log-level DEBUG."),
+) -> None:
+    """Configure logging once for every command (console + rotating file under index/logs/)."""
+    from .log import setup_logging
+
+    setup_logging("DEBUG" if verbose else log_level)
+
 
 # Shared model-provider overrides (keys live in .env per provider, e.g. ANTHROPIC_API_KEY /
 # FEATHERLESS_API_KEY). Reused across commands so provider choice is a per-run CLI flag.
 _PROVIDER_OPT = typer.Option(
     None, "--provider",
-    help="Model provider for this run: anthropic | featherless | ollama | openai (default .env).",
+    help="Model provider for this run: anthropic | featherless | ollama | vllm | openai "
+    "(default .env).",
 )
 _MODEL_OPT = typer.Option(None, "--model", help="Model name override for this run.")
 
@@ -57,6 +72,10 @@ def ingest(
     ),
     provider: str | None = _PROVIDER_OPT,
     model: str | None = _MODEL_OPT,
+    workers: int = typer.Option(
+        1, "--workers", min=1,
+        help="Concurrent model calls on the live path (e.g. 8 against a vLLM server). Default 1.",
+    ),
 ) -> None:
     """Read a page range of a typology PDF into the catalog (one record per form).
 
@@ -115,7 +134,7 @@ def ingest(
         if batch
         else extract_forms(
             pdf, profile, printed_pages=printed, dpi=dpi, skip_page_pdfs=done,
-            ware_override=ware, client=client,
+            ware_override=ware, client=client, workers=workers,
         )
     )
     for printed_page, page_pdf, recs in gen:
@@ -128,10 +147,29 @@ def ingest(
 
 
 @app.command()
+def survey(
+    pdf: Path = typer.Argument(..., help="The typology PDF (normally under corpus/)."),
+    pattern: str = typer.Option(
+        None, "--pattern", help=r"Regex for type headers to locate, e.g. '^TYPE [IVXL]+[A-Z]?$'."
+    ),
+    dpi: int = typer.Option(16, "--dpi", help="Thumbnail resolution for the contact sheets."),
+) -> None:
+    """First look at a new typology PDF: contact sheets, text-layer stats, header hits.
+
+    Stage 0 of docs/adding-a-typology.md. Writes to the git-ignored index/survey/<pdf-stem>/."""
+    from .config import get_settings
+    from .ingest.survey import summary, survey_pdf
+
+    out = get_settings().index_path / "survey" / pdf.stem
+    typer.echo(summary(survey_pdf(pdf, out, pattern=pattern, dpi=dpi)))
+
+
+@app.command()
 def show(
     form_id: str,
     pdf: Path = typer.Option(None, help="Override source PDF (else resolved by checksum)."),
     dpi: int = 200,
+    open_: bool = typer.Option(False, "--open", help="Open the rendered image in the OS viewer."),
 ) -> None:
     """Render a form's profile crop (or whole page) from its locator — proves the pointer."""
     from .catalog.store import CatalogStore
@@ -153,6 +191,8 @@ def show(
     kind = "crop" if src.bbox else "whole page"
     where = f"{src.figure_label or ''} {src.item_label or ''}".strip()
     typer.echo(f"{form_id}: rendered {kind} ({where or 'page ' + str(src.page_pdf)}) → {out}")
+    if open_:
+        typer.launch(str(out))
 
 
 @app.command(name="forget-source")
@@ -178,6 +218,34 @@ def forget_source(
         return
     store.save(keep)
     typer.echo(f"wrote {len(keep)} record(s) → {store.path}")
+
+
+@app.command(name="merge-catalog")
+def merge_catalog(
+    files: list[Path] = typer.Argument(..., help="catalog.jsonl file(s) to fold into the bundle."),
+    dry_run: bool = typer.Option(False, "--dry-run", help="Report counts without writing."),
+) -> None:
+    """Fold other catalog.jsonl files (e.g. an HPC run's output) into bundle/catalog.jsonl.
+
+    Same-id records are field-unioned (``CatalogStore.merge``), exactly as ingest checkpoints do, so
+    merging is idempotent and never drops a drawing pointer. Do not run while an ingest is writing
+    the catalog."""
+    from .catalog.store import CatalogStore
+
+    incoming = []
+    for f in files:
+        recs = list(CatalogStore(f))
+        typer.echo(f"{f}: {len(recs)} record(s)")
+        incoming.extend(recs)
+    store = CatalogStore()
+    have = {r.id for r in store}
+    new = len({r.id for r in incoming} - have)
+    typer.echo(f"{len(incoming)} incoming; {new} new id(s); the rest union into existing records.")
+    if dry_run or not incoming:
+        typer.echo("nothing written." if not incoming else "dry run — nothing written.")
+        return
+    total = store.merge(incoming)
+    typer.echo(f"catalog holds {total} → {store.path}")
 
 
 @app.command(name="normalize-catalog")
@@ -268,6 +336,79 @@ def identify(
         notes, images=list(image) if image else None, show_all=show_all
     )
     typer.echo(result.model_dump_json(indent=2))
+
+
+@app.command(name="eval")
+def eval_cases(
+    case_ids: list[str] = typer.Argument(None, help="Case ids to run (default: every case)."),
+    static_only: bool = typer.Option(
+        False, "--static", help="Only the free checks (catalogue ids + retrieval); no model calls."
+    ),
+    provider: str | None = _PROVIDER_OPT,
+    model: str | None = _MODEL_OPT,
+) -> None:
+    """Run the regression cases in eval/cases/ and score them against their expected forms.
+
+    Each case first gets the free static checks; then, unless --static, one real identification
+    turn (three model calls). A case passes when the expected form ranks within its top-N bar and
+    the turn did not conclude on a different form. Exits 1 if anything fails.
+    """
+    from . import evals
+    from .model import get_model_client
+
+    try:
+        cases = evals.load_cases(list(case_ids) if case_ids else None)
+    except KeyError as e:
+        typer.echo(str(e.args[0]))
+        raise typer.Exit(2) from None
+    client = None
+    if not static_only:
+        client = get_model_client(provider=provider, model=model)
+    n_pass = n_fail = n_skip = 0
+    for case in cases:
+        problems = evals.check_static(case)
+        if problems:
+            n_fail += 1
+            typer.echo(f"FAIL  {case.id}  (static)")
+            for p in problems:
+                typer.echo(f"        {p}")
+            continue
+        if static_only:
+            n_pass += 1
+            note = "" if case.parts else "  (no `parts:` — retrieval not checked)"
+            typer.echo(f"ok    {case.id}  (static){note}")
+            continue
+        missing = case.missing_images()
+        if missing:
+            n_skip += 1
+            typer.echo(f"SKIP  {case.id}  fixture photo missing: {missing[0]}")
+            continue
+        typer.echo(f"...   {case.id}  running (3 model calls)")
+        out = evals.run_live(case, client)
+        evals.record(out)
+        n_pass, n_fail = n_pass + out.passed, n_fail + (not out.passed)
+        rank = f"rank {out.rank}" if out.rank else "not ranked"
+        typer.echo(
+            f"{'PASS' if out.passed else 'FAIL'}  {case.id}  expected {out.expected!r}: {rank} "
+            f"(bar: top {out.top_n})  [{out.model}, {out.seconds}s]"
+        )
+        for r in out.reasons:
+            typer.echo(f"        {r}")
+        for i, (fid, score) in enumerate(out.top, 1):
+            mark = "→" if fid == out.expected else " "
+            typer.echo(f"      {mark} {i}. {fid}  ({score:.2f})")
+        if out.conclusion:
+            typer.echo(f"        conclusion: {out.conclusion}  ({out.confidence})")
+        elif out.question:
+            typer.echo(f"        asked: {out.question}")
+    typer.echo(f"\n{n_pass} passed, {n_fail} failed, {n_skip} skipped")
+    if n_fail:
+        raise typer.Exit(1)
+
+
+from .hpc import app as _hpc_app  # noqa: E402  (registered after the core commands)
+
+app.add_typer(_hpc_app, name="hpc")
 
 
 if __name__ == "__main__":

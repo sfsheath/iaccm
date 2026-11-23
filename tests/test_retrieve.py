@@ -62,3 +62,61 @@ def test_part_breadth_holds_after_boost(tmp_path) -> None:
     # Every RIM form across ALL wares (incl. the amphora) survives the boosted ordering.
     assert r.verify_breadth(rims, PartType.RIM)
     assert {c.form.id for c in rims} == {"ARS 8", "ARS 9A", "AMPH X"}
+
+
+def _tied(tmp_path) -> Retriever:
+    """Many forms tied on every boost; catalogue order puts one ware's long run first."""
+    forms = [
+        FormRecord(id=f"TS {i}", ware="Italian terra sigillata", vessel_class="plate",
+                   part_types=[PartType.RIM], description="plate with simple rounded lip")
+        for i in range(30)
+    ] + [
+        FormRecord(id="ARS 67", ware="African Red Slip Ware", vessel_class="bowl",
+                   part_types=[PartType.RIM],
+                   description="large bowl, flaring rim, convex upper face, thickened lip"),
+        FormRecord(id="ARS 61", ware="African Red Slip Ware", vessel_class="dish",
+                   part_types=[PartType.RIM], description="flat-based dish, plain rim"),
+    ]
+    store = CatalogStore(tmp_path / "tied.jsonl")
+    store.save(forms)
+    return Retriever(store)
+
+
+def test_ties_break_on_the_archaeologists_words_not_catalogue_order(tmp_path) -> None:
+    r = _tied(tmp_path)
+    ids = [c.form.id for c in r.candidates_for_part(
+        PartType.RIM, query_text="Wide rim, convex profile to thickened rim.")]
+    assert ids[0] == "ARS 67"  # shares 'convex'/'thickened' with the description
+    assert len(ids) == 32  # ordering only — nothing dropped (rule 2)
+
+
+def test_ties_interleave_across_wares(tmp_path) -> None:
+    r = _tied(tmp_path)
+    ids = [c.form.id for c in r.candidates_for_part(PartType.RIM)]
+    # No query text: within the single band, wares alternate instead of 30 TS forms first.
+    assert {ids[0][:3], ids[1][:3]} == {"TS ", "ARS"}
+    assert len(ids) == 32
+
+
+def test_keay_references_share_one_canonical_form() -> None:
+    from iaccm.retrieve.search import _norm
+
+    same = ["Keay XXVB", "Keay XXV.B", "Keay XXV B", "Keay 25B", "Keay 25 B", "Keay 1984 type XXVB"]
+    assert {_norm(s) for s in same} == {"keay 25b"}
+    assert _norm("Keay LXII.A") == "keay 62a"
+    assert _norm("Keay XXVI") == "keay 26"  # longest valid numeral wins; variant I is 'XXV.I'
+    assert _norm("Keay XXV.I") == "keay 25i"
+    assert _norm("Keay 1984") == "keay 1984"  # the book, not a type
+    for prose in ("Keay in his study", "Keay is clear", "Keay types"):
+        assert _norm(prose) == prose.lower()  # untouched
+    assert _norm("Hayes 59") == "hayes 59"
+
+
+def test_keay_boost_matches_across_spellings(tmp_path) -> None:
+    store = CatalogStore(tmp_path / "k.jsonl")
+    store.save([
+        FormRecord(id="Peacock Class 34", ware="Roman amphora", vessel_class="amphora",
+                   part_types=[PartType.RIM], cross_refs=["Keay XXV.B"]),
+    ])
+    _, xrefs = Retriever(store).boost_terms("this rim looks like Keay 25B to me")
+    assert xrefs == ["Keay XXV.B"]

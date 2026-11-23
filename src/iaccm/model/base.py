@@ -70,6 +70,14 @@ class ModelClient(ABC):
 
     model_name: str
 
+    @property
+    def tag(self) -> str:
+        """Provenance tag ``provider:model`` recorded on every extracted record (``extracted_by``),
+        so records read by different backends stay distinguishable after a merge."""
+        settings = getattr(self, "settings", None)
+        provider = settings.model.provider if settings is not None else type(self).__name__
+        return f"{provider}:{self.model_name}"
+
     @abstractmethod
     def generate(
         self,

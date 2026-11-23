@@ -69,3 +69,34 @@ def test_store_merge_unions_not_replaces(tmp_path) -> None:
     assert r.source and r.source.bbox is not None           # and the drawing attached
     store.merge([_figure()])         # idempotent re-ingest
     assert len(list(store)) == 1
+
+
+def test_ware_from_a_stated_origin_beats_a_defaulted_ware() -> None:
+    """Keay: a figure page defaults to A-AFR; the table page states Baetica (A-BET)."""
+    fig = FormRecord(id="Keay XXIII", ware="A-AFR", vessel_class="amphora",
+                     part_types=[PartType.RIM])
+    table = FormRecord(id="Keay XXIII", ware="A-BET", vessel_class="amphora",
+                       origin="Baetica", part_types=[PartType.RIM])
+    assert fig.union(table).ware == "A-BET"
+    assert table.union(fig).ware == "A-BET"
+    same = FormRecord(id="X", ware="A", vessel_class="amphora", origin="o")
+    other = FormRecord(id="X", ware="B", vessel_class="amphora", origin="p")
+    assert same.union(other).ware == "A"  # both stated: first
+
+
+def test_keay_ids_carry_no_ware_and_default_to_north_african() -> None:
+    from iaccm.ingest.pdf import ExtractedForm, _to_record
+    from iaccm.ingest.profiles import PROFILES
+
+    p = PROFILES["keay-1984"]
+
+    def rec(ware: str) -> FormRecord:
+        ef = ExtractedForm(ware=ware, form_id="Keay XXV B", vessel_class="amphora")
+        return _to_record(ef, p.short_title, "k.pdf", 115, 115, "cs",
+                          id_with_ware=p.id_with_ware, default_ware=p.default_ware)
+
+    assert rec("").id == rec("A-BET").id == "Keay XXV B"  # pages merge by id
+    assert rec("").ware == "A-AFR"
+    # other books unchanged: the ware still prefixes the id
+    ef = ExtractedForm(ware="Late Roman C Ware", form_id="Form 3C", vessel_class="bowl")
+    assert _to_record(ef, "Hayes", "h.pdf", 1, 1, "cs").id == "Late Roman C Ware Form 3C"

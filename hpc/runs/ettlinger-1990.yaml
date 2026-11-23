@@ -1,0 +1,5 @@
+# Ettlinger et al. 1990, Conspectus — scanned two-page spreads, PDF pages (offset 0).
+# Range taken from the pages recorded by the earlier local ingest (31–98); check before relying on it.
+source: ettlinger-1990
+pdf: ettlinger-conspectus.pdf
+pages: "31-98"

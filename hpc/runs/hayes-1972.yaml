@@ -1,0 +1,14 @@
+# Hayes 1972, Late Roman Pottery — ingested per ware section (the ware is never printed on the page).
+# Ranges are PDF pages (profile offset 0), as in ingest_hayes.sh. ARS decoration/stamp pages
+# (printed 211-302) are excluded on purpose.
+source: hayes-1972
+pdf: "Hayes_1972_Late Roman Pottery.pdf"
+sections:
+  - {name: African Red Slip Ware,         pages: "39-236",  ware: African Red Slip Ware}
+  - {name: Tripolitanian Red Slip Ware,   pages: "329-335", ware: Tripolitanian Red Slip Ware}
+  - {name: Çandarlı Ware,                 pages: "342-348", ware: Çandarlı Ware}
+  - {name: Late Roman C Ware,             pages: "349-396", ware: Late Roman C Ware}
+  - {name: Cypriot Red Slip Ware,         pages: "397-412", ware: Cypriot Red Slip Ware}
+  - {name: Egyptian Red Slip Ware,        pages: "413-425", ware: Egyptian Red Slip Ware}
+  - {name: Gaulish Terra Sigillata Grise, pages: "426-430", ware: Gaulish Terra Sigillata Grise}
+  - {name: Other Late Roman Wares,        pages: "431-446", ware: Other Late Roman Wares}

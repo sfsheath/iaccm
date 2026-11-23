@@ -1,7 +1,7 @@
 [project]
 name = "iaccm"
 version = "0.0.1"
-description = "Identification of Archaeological Ceramics in the Central Mediterranean — an LLM-in-the-loop tool for identifying ceramic sherds against user-provided published typologies."
+description = "Identifying Archaeological Ceramics in the Central Mediterranean — an LLM-in-the-loop tool for identifying ceramic sherds against user-provided published typologies."
 readme = "README.md"
 requires-python = ">=3.13"
 license = { text = "MIT" }
@@ -50,8 +50,9 @@ ignore = ["B008"]  # Typer requires Option()/Argument() calls in parameter defau
 testpaths = ["tests", "eval"]
 # Live, paid tests (marker `ingest`) are DESELECTED by default so a plain `pytest` never spends on
 # the API — even when a key is present in the environment. Run them explicitly with `-m ingest`.
-addopts = "-ra -m 'not ingest'"
+addopts = "-ra -m 'not ingest and not live'"
 markers = [
+    "live: live identification eval over eval/cases (two model calls per case). Run with -m live.",
     "ingest: live ingest-quality checks; opt-in (needs the source PDF + a model call). Run with -m ingest.",
 ]
 

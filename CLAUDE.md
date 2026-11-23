@@ -1,6 +1,6 @@
 # IACCM — repo guide for agentic coding
 
-**Identification of Archaeological Ceramics in the Central Mediterranean.** A local-first,
+**Identifying Archaeological Ceramics in the Central Mediterranean.** A local-first,
 open-source, multimodal tool that identifies ceramic sherd photos against user-supplied typology
 PDFs, working the identification in dialog with the user.
 
@@ -9,6 +9,9 @@ PDFs, working the identification in dialog with the user.
 - `docs/method.md` — the identification **cascade** and output format. The *product logic* the
   agent implements; keep code behavior aligned with it.
 - `docs/copyright.md` — the **firewall** around source PDFs. Non-negotiable.
+- `docs/adding-a-typology.md` — the **five-stage process** for a new typology (survey in chat →
+  encode → pilot → full run → eval) and the patterns/traps learned so far. Each book's decisions live
+  in its dossier, `docs/sources/<slug>.md`; read it before touching that book's profile.
 - `docs/SOURCES.md` — the typology page index (DICOCER form → printed page). Ingest turns this
   kind of mapping into the structured catalog.
 - `docs/typologies/*.md` — per-category diagnostic keys. **Generic, timeless process only** — no
@@ -22,11 +25,12 @@ PDFs, working the identification in dialog with the user.
 | Settings / paths / model provider | `src/iaccm/config.py` | pydantic-settings, reads `.env`, paths relative to a configurable root |
 | Model access | `src/iaccm/model/` | `base.py` ABC + `anthropic_client.py` (default) / `openai_client.py` (Featherless, Ollama, any OpenAI-compatible); prompted-JSON structured output |
 | PDF → records | `src/iaccm/ingest/` | PyMuPDF render, OCR fallback, structured extraction |
-| Form catalog + archetypes | `src/iaccm/catalog/` | one record per published form; ~20 profile archetypes |
+| Form catalog + archetypes | `src/iaccm/catalog/` | one record per published form; profile archetypes |
 | Candidate retrieval | `src/iaccm/retrieve/` | structured filter + vector + archetype funnel |
-| Dialog/agent | `src/iaccm/agent/identify.py` | two-call cascade (triage → part-bounded rank); category keys via `guidance.py`; human-in-the-loop in the UI |
+| Dialog/agent | `src/iaccm/agent/identify.py` | cascade of up to three model calls per turn: triage → text-only drawing shortlist (`_pick_drawings`; skipped when the shown candidates fit the drawing cap, falls back to ware-stratified order on failure) → part-bounded rank against the drawings. Triage can end the turn early (empty read, or a "which part is it?" question). Category keys via `guidance.py`; human-in-the-loop in the UI |
 | UI | `src/iaccm/ui/app.py` | Gradio workbench |
-| CLI | `src/iaccm/cli.py` | `iaccm ingest`, `iaccm ui`, `iaccm id` |
+| CLI | `src/iaccm/cli.py` | `iaccm survey`, `iaccm ingest`, `iaccm ui`, `iaccm id`, `iaccm merge-catalog` |
+| Optional HPC ingest | `src/iaccm/hpc.py`, `hpc/` | `iaccm hpc …`: Torch GPU jobs run the live ingest path against vLLM (`--provider vllm`); run specs in `hpc/runs/*.yaml`; see `docs/hpc.md`. Claude stays the default |
 
 ## Hard rules
 
@@ -56,19 +60,18 @@ PDFs, working the identification in dialog with the user.
 
 ```bash
 uv pip install -e ".[dev]"
-pytest                 # unit + eval regression
+pytest                 # unit + eval static checks (free: case format, catalogue ids, retrieval)
+iaccm eval             # live eval: one real identification per eval/cases/*.yaml (up to 3 model calls each)
+iaccm eval --static    # the free checks only; `pytest -m live` is the pytest form of the live eval
 iaccm ingest corpus/<file>.pdf
 iaccm ui
 ```
 
-The bar for "it works": index/prompt/model changes still pass `eval/cases/dn9_11_lid.yaml`.
+The bar for "it works": index/prompt/model changes still pass `iaccm eval` (case format and pass
+bar: `src/iaccm/evals.py`).
 
-## Suggested first moves (for whoever picks this up)
+## Status
 
-1. Implement `config.py` + the `model/` provider seam and prove a round-trip (Anthropic default; Featherless/Ollama via `--provider`).
-2. `ingest`: render DICOCER pages, extract per-form records for the Claire wares (no text-only
-   pruning — render and read). Populate `catalog`.
-3. Author the 20 archetype silhouettes in `catalog/archetypes.py` (original SVGs).
-4. `retrieve`: enumerate the full lid candidate set; wire the archetype funnel.
-5. `agent/identify.py`: the two-call cascade (triage → part-bounded rank) with a human-in-the-loop step.
-6. Make `eval/cases/dn9_11_lid.yaml` pass end to end.
+The scaffold moves (config/provider seam, ingest, catalog + archetypes, breadth-enforcing
+retrieval, the triage → shortlist → rank cascade) are built. Open item: add the founding-bug
+regression case `eval/cases/dn9_11_lid.yaml` (CLAIR-C Dn9.11 lid) and make it pass `iaccm eval`.

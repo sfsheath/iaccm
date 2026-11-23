@@ -67,7 +67,12 @@ dialogue narrows. The detailed ware discriminators live in the loaded key, never
    let a single ware be dropped on a weak signal. (This is the founding-bug guardrail.)
 4. **Retrieve candidates** from the index (structured filter + vector + archetype funnel) and
    open *only* the relevant plate pages from the user's own PDF.
-5. **Compare** the photo against the retrieved candidate plates. Identify the one feature that
+5. **Compare** the photo against the retrieved candidate plates. Only some drawings can be viewed
+   at once, so first read the photo against the *descriptions* of the full candidate set and view
+   the drawings of every form that reading leaves plausible — including close lookalikes of the
+   working hypothesis, which is a guess to be tested, not defended. A form judged only from its
+   description has not been compared. (In code: a text-only shortlist call picks which drawings
+   to render; the full candidate text still goes to the comparison.) Identify the one feature that
    separates the leaders.
 6. **Ask the human** for that discriminator rather than guessing (e.g. everted/raised rim vs.
    plain rounded edge; presence of sooting; rim diameter).

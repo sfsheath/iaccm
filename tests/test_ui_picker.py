@@ -28,6 +28,12 @@ def test_anthropic_only_with_key(monkeypatch) -> None:
     assert not any("Anthropic" in lbl for lbl in _labels(monkeypatch, FEATHERLESS_API_KEY="fk"))
 
 
+def test_claude_is_the_default_when_both_keys_present(monkeypatch) -> None:
+    labels = _labels(monkeypatch, ANTHROPIC_API_KEY="sk", FEATHERLESS_API_KEY="fk")
+    assert labels[0].startswith("Anthropic")
+    assert any("Featherless" in lbl for lbl in labels[1:])
+
+
 def test_no_providers_is_empty(monkeypatch) -> None:
     assert _labels(monkeypatch) == []  # nothing configured, Ollama down → empty (UI has a fallback)
 

@@ -46,3 +46,24 @@ def test_class_window_requires_header_regex(slug: str, profile: SourceProfile) -
     # It must match a real header line and NOT a running-text reference (the false-positive risk).
     assert rx.search("CLASS 4 (Dressel 1B)")
     assert not rx.search("as discussed for Class 27 above")
+
+
+def test_prev_page_context_note_only_when_attached() -> None:
+    hayes = PROFILES["hayes-1972"]
+    assert hayes.prev_page_context
+    assert "CONTEXT IMAGE" in build_prompt(hayes, 333, with_prev=True)
+    assert "CONTEXT IMAGE" not in build_prompt(hayes, 333)
+
+
+def test_page_images_attach_previous_page_for_context(monkeypatch) -> None:
+    from pathlib import Path
+
+    from iaccm.ingest import pdf
+
+    monkeypatch.setattr(pdf, "render_page", lambda _p, n, dpi=200: Path(f"/r/{n}.png"))
+    hayes = PROFILES["hayes-1972"]
+    assert pdf._page_images(Path("x.pdf"), hayes, 359, 200) == [
+        Path("/r/359.png"), Path("/r/358.png"),  # this page first: bbox stays relative to it
+    ]
+    assert pdf._page_images(Path("x.pdf"), hayes, 1, 200) == [Path("/r/1.png")]
+    assert pdf._page_images(Path("x.pdf"), PROFILES["dicocer"], 50, 200) == [Path("/r/50.png")]

@@ -15,6 +15,9 @@ intake: >
   reddish-to-buff fabric with traces of a thin slip and a small disc/roundel on the surface.
   Diagnostic part is the toe.
 
+# Observed part(s): bounds the model-free retrieval check (the intake names the toe).
+parts: [toe]
+
 expected:
   form_id: "Amphore africaine Africaine I"   # = Africana I "piccolo" (xref "Africano piccolo")
   family: "Amphore africaine"

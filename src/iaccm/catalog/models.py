@@ -3,9 +3,20 @@ copyrighted plate content ever lives in these records (see docs/copyright.md).""
 
 from __future__ import annotations
 
+import re
 from enum import StrEnum
 
 from pydantic import BaseModel, Field
+
+# A trailing sub-form/variant marker after the form number: "Form 8A" → "Form 8", "Form 12.1" →
+# "Form 12". A sub-form's drawing IS a drawing of the parent form, so a form and its sub-forms share
+# this base id and render as one family (see resolve_drawing_form).
+_VARIANT_SUFFIX = re.compile(r"(?<=\d)(\.\d+|[A-Za-z]+)+$")
+
+
+def form_base_id(form_id: str) -> str:
+    """Strip a trailing variant marker so a form and its sub-forms share a base id."""
+    return _VARIANT_SUFFIX.sub("", form_id)
 
 
 class PartType(StrEnum):
@@ -39,6 +50,24 @@ class SourcePointer(BaseModel):
     item_label: str | None = None  # item number within the plate, e.g. "11"
     bbox: list[float] | None = None  # normalized [x0, y0, x1, y1] on the page; None → whole page
 
+    def cite(self) -> str:
+        """One compact, paste-friendly provenance line for a shown page/drawing, so a wrong page is
+        diagnosable from the log alone: ``file · printed p.N · pdf p.M · whole page|cropped`` (the
+        figure label is included when present; missing fields are omitted)."""
+        parts: list[str] = []
+        if self.source_file:
+            parts.append(self.source_file)
+        parts.append(f"printed p.{self.page_printed}")
+        if self.page_pdf is not None:
+            parts.append(f"pdf p.{self.page_pdf}")
+        if self.figure_label:
+            parts.append(self.figure_label)
+        parts.append("cropped" if self.bbox else "whole page")
+        return " · ".join(parts)
+
+
+_LEGACY_PAGE = 0  # description_by_page key for text whose page of origin was never recorded
+
 
 class FormRecord(BaseModel):
     """One published typology form."""
@@ -48,6 +77,10 @@ class FormRecord(BaseModel):
     vessel_class: str  # canonical English shape, e.g. "lid", "bowl/dish" (see catalog.vessel_class)
     part_types: list[PartType] = Field(default_factory=list)
     description: str = ""  # our own paraphrase of the diagnostic attributes
+    # The paraphrase contributed by each PDF page of a multi-page entry (page_pdf → text). When
+    # present, ``description`` is these joined in page order — so the opening definition on an
+    # entry's first page is never displaced by a longer continuation page (see ``union``).
+    description_by_page: dict[int, str] = Field(default_factory=dict)
     attributes: dict[str, str] = Field(default_factory=dict)  # {"rim": "everted/raised", ...}
     origin: str | None = None  # production origin/region, e.g. "Baetica" (amphora discriminator)
     contents: str | None = None  # transported product, e.g. "wine" / "oil" (amphora discriminator)
@@ -56,6 +89,15 @@ class FormRecord(BaseModel):
     archetype_ids: list[str] = Field(default_factory=list)
     cross_refs: list[str] = Field(default_factory=list)  # printed equivalences, e.g. ["Hayes 50B"]
     source: SourcePointer | None = None
+    # Provenance: the backend(s) that read this record, as "provider:model" (e.g.
+    # "anthropic:claude-opus-4-8", "vllm:Qwen/Qwen3.6-27B"). Union-merged; empty on legacy records.
+    extracted_by: list[str] = Field(default_factory=list)
+
+    @property
+    def base_id(self) -> str:
+        """This form's id with any sub-form/variant suffix stripped, so a parent form and its
+        sub-forms (e.g. 'Form 8' and 'Form 8A'/'8B') share one family key."""
+        return form_base_id(self.id)
 
     def union(self, other: FormRecord) -> FormRecord:
         """Combine two records that share an ``id`` into one, without either clobbering the other.
@@ -74,6 +116,29 @@ class FormRecord(BaseModel):
             out.extend(x for x in b if x not in out)
             return out
 
+        def pages(r: FormRecord) -> dict[int, str]:
+            """A record's per-page description pieces. A legacy record (ingested before pieces
+            were tracked) has ONE piece whose page is unknown — its source pointer names the
+            figure page, not where the text came from — so it is filed under ``_LEGACY_PAGE`` and
+            never overwritten by a page's fresh piece."""
+            if r.description_by_page:
+                return dict(r.description_by_page)
+            return {_LEGACY_PAGE: r.description} if r.description.strip() else {}
+
+        # Descriptions ACCUMULATE across the pages of an entry, in page order: the first page
+        # carries the form's defining sentence (shape, rim), later pages its variants/decoration.
+        # Keeping only the longer one dropped the definition. Same page twice → the newer replaces
+        # (so re-ingesting a page refreshes its piece instead of growing the text). A legacy piece
+        # goes LAST and is kept: re-ingesting only some pages of an entry must never lose text.
+        by_page: dict[int, str] = {}
+        if self.description_by_page or other.description_by_page:
+            merged = {**pages(self), **pages(other)}
+            order = sorted(merged, key=lambda k: (k == _LEGACY_PAGE, k))
+            by_page = {k: merged[k].strip() for k in order if merged[k].strip()}
+        description = (
+            " ".join(by_page.values()) if by_page else richer(self.description, other.description)
+        )
+
         parts: list[PartType] = list(self.part_types)
         parts.extend(p for p in other.part_types if p not in parts)
         parts = [p for p in parts if p != PartType.UNKNOWN] or parts
@@ -83,9 +148,10 @@ class FormRecord(BaseModel):
             source = other.source
         return self.model_copy(
             update={
-                "ware": self.ware or other.ware,
+                "ware": _merged_ware(self, other),
                 "vessel_class": self.vessel_class or other.vessel_class,
-                "description": richer(self.description, other.description),
+                "description": description,
+                "description_by_page": by_page,
                 "attributes": {**other.attributes, **self.attributes},
                 "origin": self.origin if self.origin is not None else other.origin,
                 "contents": self.contents if self.contents is not None else other.contents,
@@ -95,8 +161,41 @@ class FormRecord(BaseModel):
                 "cross_refs": ulist(self.cross_refs, other.cross_refs),
                 "part_types": parts,
                 "source": source,
+                "extracted_by": ulist(self.extracted_by, other.extracted_by),
             }
         )
+
+
+def _merged_ware(a: FormRecord, b: FormRecord) -> str:
+    """Ware for a merged record. Where ids carry the ware (most books) the two always agree. Where
+    they do not (``SourceProfile.id_with_ware=False``: Keay), a page that STATED an origin decided
+    the ware from evidence, while a page without one fell back to the book's default — so the
+    record that carries an origin wins; otherwise the first non-empty ware is kept."""
+    if a.ware and b.ware and a.ware != b.ware and b.origin and not a.origin:
+        return b.ware
+    return a.ware or b.ware
+
+
+def resolve_drawing_form(form: FormRecord, pool: list[FormRecord]) -> FormRecord | None:
+    """The record whose figure should be rendered to represent ``form``: ``form`` itself when it
+    carries a localized drawing (a ``bbox``), else a sibling sub-form/variant in the same family
+    (same ware + ``base_id``) that does — because a sub-form's drawing IS a drawing of the parent
+    form (Hayes draws 'Form 8' as its sub-forms 8A/8B). Returns ``None`` only when nothing in the
+    family has any renderable source. ``pool`` is the catalogue to search (pass it materialized)."""
+    if form.source and form.source.bbox:
+        return form
+    base = form.base_id
+    sibs = sorted(
+        (
+            f for f in pool
+            if f.id != form.id and f.ware == form.ware and f.base_id == base
+            and f.source and f.source.bbox
+        ),
+        key=lambda f: f.id,
+    )
+    if sibs:
+        return sibs[0]
+    return form if (form.source and form.source.page_pdf is not None) else None
 
 
 class Candidate(BaseModel):
