@@ -246,3 +246,28 @@ def test_atlante_ids_keep_the_fields_citation() -> None:
                                           page_pdf=45))
     out = apply_source_rules("atlante-ii-1985", [rec])[0]
     assert (out.id, out.ware, out.source and out.source.page_printed) == ("ESA Hayes 42", "ESA", 33)
+
+
+def test_plate_pairs_read_caption_and_drawing_together(monkeypatch) -> None:
+    """Atlante plates: a caption page is read with its facing drawing page in one call; the
+    drawing page gets no call of its own; records point at the drawing page (the boxes are on
+    it)."""
+    from pathlib import Path
+
+    from iaccm.ingest import pdf
+    from iaccm.ingest.pdf import ExtractedForm
+    from iaccm.ingest.profiles import is_plate_caption
+
+    atl = PROFILES["atlante-ii-1985"]
+    assert is_plate_caption(atl, 417) is True and is_plate_caption(atl, 418) is False
+    assert is_plate_caption(atl, 300) is None
+    monkeypatch.setattr(pdf, "render_page", lambda _p, n, dpi=200: Path(f"/r/{n}.png"))
+    monkeypatch.setattr(pdf, "_page_count", lambda _p: 736)
+    units = list(pdf._page_units(Path("a.pdf"), atl, [427, 428, 44], set(), 200, "cs", "t", None))
+    assert [u.key for u in units] == [427, 44]
+    assert units[0].images == [Path("/r/427.png"), Path("/r/428.png")]
+    assert "SECOND image" in units[0].prompt and "PLATE" in units[0].prompt
+    rec = units[0].to_record(ExtractedForm(ware="ESA", form_id="Forma 42", vessel_class="coppa"))
+    assert rec.source is not None and rec.source.page_pdf == 428
+    assert (rec.id, rec.ware) == ("ESA Hayes 42", "ESA")
+    assert "SECOND image" not in units[1].prompt  # a text page: the ordinary prompt

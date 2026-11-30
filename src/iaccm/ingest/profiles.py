@@ -22,6 +22,17 @@ from ..catalog.models import PartType
 from ..config import get_settings
 
 
+class PlatePairs(BaseModel):
+    """Plates printed as a caption page (numbered list: drawing → form) facing a drawing page. Each
+    caption page in ``first``..``last`` (PDF pages) is read together with the next page, in one
+    call; the drawing pages get no call of their own. Boxes are on the drawing page, which becomes
+    the record's page."""
+
+    first: int  # PDF page of the first caption page
+    last: int  # last PDF page of the plates
+    prompt: str  # replaces the profile's `prompt` on plate pairs
+
+
 class SourceProfile(BaseModel):
     slug: str  # selector, e.g. "dicocer" | "sciallano-1994"
     short_title: str  # stored on every SourcePointer.short_title
@@ -62,6 +73,8 @@ class SourceProfile(BaseModel):
     # Descriptive, from profile.yaml: what kind of source it is (monograph, dictionary, …),
     # the PDF's file name inside the source folder, and the folder itself.
     kind: str | None = None
+    # forms-per-page only: plates printed as caption page + facing drawing page (PlatePairs)
+    plates: PlatePairs | None = None
     pdf: str | None = None
     dir: Path | None = None
 
@@ -165,6 +178,30 @@ give every `bbox` relative to the FIRST image (this page).
 """
 
 
+PLATE_PAIR_NOTE = """
+TWO IMAGES: the FIRST is the plate's CAPTION page (a numbered list: drawing number → form, a \
+"Prototipo" mark for the type specimen, the source and the text page); the SECOND is the facing \
+DRAWING page, whose drawings carry those numbers. Read the forms from the caption and find each \
+drawing on the second image by its number. Give every `bbox` relative to the SECOND image (the \
+drawing page), tight around that one drawing.
+"""
+
+
+def is_plate_caption(profile: SourceProfile, page_pdf: int) -> bool | None:
+    """True: a caption page (read with the next page); False: a drawing page (no call of its own);
+    None: not in the plates."""
+    pl = profile.plates
+    if pl is None or not pl.first <= page_pdf <= pl.last:
+        return None
+    return (page_pdf - pl.first) % 2 == 0
+
+
+def build_plate_prompt(profile: SourceProfile, printed_page: int, ware: str | None = None) -> str:
+    assert profile.plates is not None
+    plate_profile = profile.model_copy(update={"prompt_body": profile.plates.prompt.rstrip()})
+    return build_prompt(plate_profile, printed_page, ware=ware) + PLATE_PAIR_NOTE
+
+
 def build_prompt(
     profile: SourceProfile,
     printed_page: int,
@@ -195,4 +232,7 @@ def build_prompt(
     return prompt
 
 
-__all__ = ["SourceProfile", "PROFILES", "get_profile", "load_profiles", "build_prompt"]
+__all__ = [
+    "SourceProfile", "PlatePairs", "PROFILES", "get_profile", "load_profiles", "build_prompt",
+    "build_plate_prompt", "is_plate_caption",
+]

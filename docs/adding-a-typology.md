@@ -163,6 +163,9 @@ Anything that should become a Pattern above.
     (Peacock & Williams). See `src/iaccm/ingest/windows.py`.
   A truly new page topology justifies a new `layout` value and its render branch in
   `ingest/pdf.py`; nothing else does.
+- **`plates:`** (forms-per-page) — plates printed as a caption page (drawing number → form)
+  facing a drawing page: `first` / `last` PDF pages and a `prompt`. Each caption page is read with
+  the next page in one call; boxes are on the drawing page (Atlante II).
 - **`rules.py`** — loaded by `src/iaccm/ingest/source_rules.py`. Defines `record(rec) -> rec`
   (per record, during ingest and at fetch) and optionally `group(recs) -> recs` (whole source,
   after records sharing an id are merged). Shared helpers (`amphora_ware_from_origin`) are

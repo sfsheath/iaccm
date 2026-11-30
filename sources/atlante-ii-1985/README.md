@@ -1,6 +1,6 @@
 # Atlante delle forme ceramiche II (1985) — source dossier
 
-Status: **encoded (2026-11-30); text pages ready to run on Torch; plates not yet** · slug
+Status: **encoded (2026-11-30); text pages running on Torch; plates ready** · slug
 `atlante-ii-1985` · kind atlas · PDF in this folder (git-ignored)
 
 *Atlante delle forme ceramiche II. Ceramica fine romana nel bacino mediterraneo (tardo ellenismo
@@ -43,7 +43,7 @@ DICOCER cites for ARS, which we do not have.)
 - Ids: the citation each field uses, keeping the author where that is simple (table above).
   Wares: the abbreviations (ESA, ESB, Çandarlı, Cypriot Sigillata, Pontic Sigillata, TSH, TSNI,
   Thin-walled, TSI).
-- Text pages first (no code change); the plates afterwards, with a caption+drawing layout.
+- Text pages first; the plates as a second section, read as caption + drawing pairs.
 
 ## Encoding
 
@@ -56,12 +56,14 @@ DICOCER cites for ARS, which we do not have.)
   items on 134 plates, 274 prototypes, each with its form and text page). For the review.
 - `run.yaml`: one section, `Text`, 238 pages (the nine form catalogues).
 
-## Plates (next)
+## Plates
 
-The drawings are on plates, a caption page facing a drawing page. Locating each drawing needs a
-layout that reads the pair together (caption → form ids; drawing page → boxes) and records the
-box on the drawing page. `evidence/plates.yaml` already gives, for every drawing, its plate,
-number, form and drawing page; only the box needs the model.
+The drawings are on plates, a caption page facing a drawing page. The profile's `plates:` block
+(code: `PlatePairs` in `ingest/profiles.py`) reads each caption page (PDF 417, 419 … 733) with
+the next page in one call: the forms come from the caption, the boxes from the drawing page, and
+the record points at the drawing page. One record per distinct form, boxed on its "Prototipo"
+drawing. `run.yaml` section `Plates` (159 calls). `evidence/plates.yaml` lists every drawing's
+plate, number, form and text page, to check the run against.
 
 ## Runs
 

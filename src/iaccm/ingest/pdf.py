@@ -32,7 +32,7 @@ from ..config import get_settings
 from ..log import get_logger
 from ..model import ModelClient, get_model_client
 from ..model.base import json_schema_instruction, parse_json_response
-from .profiles import SourceProfile, build_prompt
+from .profiles import SourceProfile, build_plate_prompt, build_prompt, is_plate_caption
 from .source_rules import get_rules
 from .windows import ClassWindow, class_windows
 
@@ -504,6 +504,12 @@ def _page_units(
         if page_pdf in skip:
             log.info("page %s (pdf %s): already done — skipping", printed, page_pdf)
             continue
+        caption = is_plate_caption(profile, page_pdf)
+        if caption is False:
+            continue  # a drawing page: read with its caption page
+        if caption:
+            yield _plate_unit(pdf_path, profile, printed, page_pdf, dpi, cs, tag, ware_override)
+            continue
         imgs = _page_images(pdf_path, profile, page_pdf, dpi)
 
         def rec(ef: ExtractedForm, printed: int = printed, page_pdf: int = page_pdf) -> FormRecord:
@@ -518,6 +524,34 @@ def _page_units(
             printed, page_pdf,
             _page_prompt(pdf_path, profile, printed, page_pdf, ware_override), imgs, rec,
         )
+
+
+def _plate_unit(
+    pdf_path: Path,
+    profile: SourceProfile,
+    printed: int,
+    page_pdf: int,
+    dpi: int,
+    cs: str,
+    tag: str,
+    ware_override: str | None,
+) -> _Unit:
+    """A plate: caption page + facing drawing page in one call; records point at the drawing page
+    (the boxes are on it). The resume key stays the caption page."""
+    drawing = page_pdf + 1
+    imgs = [render_page(pdf_path, page_pdf, dpi=dpi), render_page(pdf_path, drawing, dpi=dpi)]
+
+    def rec(ef: ExtractedForm) -> FormRecord:
+        return _to_record(
+            ef, profile.short_title, pdf_path.name, drawing - profile.page_offset, drawing, cs,
+            ware_override, extracted_by=tag, id_with_ware=profile.id_with_ware,
+            default_ware=profile.default_ware, rules=get_rules(profile.slug),
+        )
+
+    return _Unit(
+        f"plate pdf {page_pdf}+{drawing}", printed, page_pdf,
+        build_plate_prompt(profile, printed, ware=ware_override), imgs, rec,
+    )
 
 
 def extract_forms_batch(
@@ -557,6 +591,8 @@ def extract_forms_batch(
     cs = checksum(pdf_path)
     json_instr = json_schema_instruction(PageForms)
 
+    if profile.plates is not None:
+        raise NotImplementedError("plate pairs are not supported by the Batch API path yet")
     if profile.layout == "class-window":
         windows = [
             w for w in class_windows(pdf_path, profile, list(printed_pages)) if w.key not in skip

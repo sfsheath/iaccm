@@ -2,9 +2,12 @@
 # 0). One section = one GPU job (one model load); the ware is set in rules.py from the page.
 # Excluded on purpose: introductions, abbreviations, potters' stamps (TSH printed 118-141), the
 # thin-walled decoration catalogue (printed 313-342), production centres, bibliographies, and the
-# plates (PDF 416-736: caption + drawing pairs, a separate layout — see README.md).
+# plates' front page and errata.
 #   ESA 25-60 · ESB 65-82 · Çandarlı 85-90 · Cypriot Sigillata 93-103 · Pontic 105-108 ·
 #   TSH 153-185 · TSNI 203-240 · Thin-walled 253-322 · TSI 388-409   (238 pages)
+# Plates: PDF 417-734, 159 caption + drawing pairs read together (profile `plates:`), one call
+# per plate; the photographs, tables and maps at the end yield nothing.
 source: atlante-ii-1985
 sections:
   - {name: Text, pages: "25-60,65-82,85-90,93-103,105-108,153-185,203-240,253-322,388-409"}
+  - {name: Plates, pages: "417-734"}

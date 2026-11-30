@@ -19,3 +19,14 @@ prompt: |
   - cross_refs: the printed equivalences in other typologies (Antiochia forma 128 u, Samaria forma 22, Dragendorff 15/17, Goudineau 1, Conspectus/Haltern, Magdalensberg, Marabini, Mayet, Loeschcke…), as printed.
   - figure_label: the prototype's plate reference, e.g. "Tav. V, 15" (the first one if several).
   - vessel_class: the shape word(s) from the italic label (piatto, coppa, scodella, bicchiere, olla…), as printed in Italian.
+plates:  # caption page + facing drawing page, read together (PDF 417-734; Tav. I = 417/418)
+  first: 417
+  last: 734
+  prompt: |
+    This is a PLATE (Tavola) of the Atlante delle forme ceramiche II (1985), printed as two pages: a CAPTION page with a numbered list ("1. Forma 42. Prototipo. (Antioch IV.1, tav. V, 446k). Pag. 33.") and the facing DRAWING page, whose profile drawings carry the same numbers.
+    - Emit ONE record per distinct form on the plate (several drawings may illustrate the same form: emit it once).
+    - ware: from the caption page's running head: SIGILLATA ORIENTALE A → "ESA"; SIGILLATA ORIENTALE B → "ESB"; CERAMICA DI ÇANDARLI → "Çandarlı"; SIGILLATA CIPRIOTA → "Cypriot Sigillata"; SIGILLATA PONTICA → "Pontic Sigillata"; TERRA SIGILLATA ISPANICA → "TSH"; TERRA SIGILLATA NORD-ITALICA → "TSNI"; CERAMICA A PARETI SOTTILI → "Thin-walled"; TERRA SIGILLATA ITALICA → "TSI". If the head names two wares, use the one each caption item belongs to.
+    - form_id: the form EXACTLY as in the caption ("Forma 42", "Forma 40C", "Forma P 37", "Forma H 1", "Tipo 1/23", "Forma XIII", "Forma 1 D"). THE TYPEFACE USES OLD-STYLE NUMERALS: 1 can look like I, 0 like o, 8 or 5 like S, 9 like g — read the shapes carefully.
+    - bbox: on the DRAWING page, tight around the drawing marked "Prototipo" for that form (else its first drawing). item_label: that drawing's number. figure_label: the plate, e.g. "Tav. VI".
+    - part_types and archetype_ids from the drawing; description may be one short line about the profile, in your own words; dates and cross_refs null (they are in the text pages).
+    - Do NOT emit decoration motifs, stamps, photographs, maps, tables, or items that are not a form.
