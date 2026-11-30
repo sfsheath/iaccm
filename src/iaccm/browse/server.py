@@ -6,6 +6,7 @@ to anything else, the server serves facts and citations only and ``/crop`` answe
 
 from __future__ import annotations
 
+import io
 import re
 import threading
 import webbrowser
@@ -26,6 +27,8 @@ log = get_logger(__name__)
 
 LOOPBACK = frozenset({"127.0.0.1", "localhost", "::1"})
 CROP_DPI = 150
+THUMB_DPI = 100  # rendered, then downsampled into THUMB_PX (sharper than rendering small)
+THUMB_PX = (160, 128)  # 2x the displayed size, for high-density screens
 
 
 @dataclass
@@ -98,6 +101,7 @@ class BrowserApp:
         self._sig: tuple[tuple[str, float], ...] = ()
         self._lock = threading.Lock()
         self._render_lock = threading.Lock()
+        self._thumbs: dict[str, bytes] = {}  # record id → PNG, in memory only, per index
 
     def _signature(self) -> tuple[tuple[str, float], ...]:
         s = get_settings()
@@ -112,6 +116,7 @@ class BrowserApp:
             if self._ix is None or sig != self._sig:
                 load_profiles.cache_clear()
                 self._ix = BrowseIndex.load()
+                self._thumbs.clear()
                 self._sig = sig
                 log.info("browse: indexed %d records", len(self._ix.records))
             return self._ix
@@ -150,11 +155,12 @@ class BrowserApp:
             s = ix.sources.get(arg("s"))
             if s is None:
                 return html(pages.not_found(f"No source {arg('s')!r}."), 404)
-            return html(pages.source_page(ix, s, self.pdf_here(ix).get(s.slug, False)))
+            here = self.pdf_here(ix).get(s.slug, False)
+            return html(pages.source_page(ix, s, here, thumbs=self.crops_enabled and here))
         if path == "/ware":
             if arg("w") not in ix.wares:
                 return html(pages.not_found(f"No ware {arg('w')!r}."), 404)
-            return html(pages.ware_page(ix, arg("w")))
+            return html(pages.ware_page(ix, arg("w"), thumbs=self.crops_enabled))
         if path == "/record":
             r = ix.by_id.get(arg("id"))
             if r is None:
@@ -163,14 +169,16 @@ class BrowserApp:
         if path == "/search":
             q = query_from(params)
             res = None if q.is_empty() else ix.search(q)
-            return html(pages.search_page(ix, q, res))
+            return html(pages.search_page(ix, q, res, thumbs=self.crops_enabled))
         if path == "/crop":
-            return self.crop(ix, arg("id"), whole_page=bool(arg("page")))
+            return self.crop(ix, arg("id"), whole_page=bool(arg("page")), thumb=bool(arg("thumb")))
         if path == "/favicon.ico":
             return Response(204, b"", "image/x-icon")
         return html(pages.not_found(path), 404)
 
-    def crop(self, ix: BrowseIndex, rec_id: str, whole_page: bool) -> Response:
+    def crop(
+        self, ix: BrowseIndex, rec_id: str, whole_page: bool = False, thumb: bool = False
+    ) -> Response:
         if not self.crops_enabled:
             return Response(403, b"drawings are served on loopback only", "text/plain")
         r = ix.by_id.get(rec_id)
@@ -180,12 +188,30 @@ class BrowserApp:
         src = d.form.source
         pdf = self.pdfs.find(src)
         assert pdf is not None and src.page_pdf is not None
+        nocache = {"Cache-Control": "no-store, private"}
+        if thumb:
+            if not src.bbox:  # no located drawing: a whole page is no use as a thumbnail
+                return Response(404, b"no drawing located", "text/plain")
+            if rec_id not in self._thumbs:
+                self._thumbs[rec_id] = self._thumbnail(pdf, src.page_pdf, src.bbox)
+            return Response(200, self._thumbs[rec_id], "image/png", nocache)
         bbox = None if whole_page else src.bbox
         with self._render_lock:  # PyMuPDF rendering, one at a time
             png = pdfmod.render_region(pdf, src.page_pdf, bbox, dpi=CROP_DPI)
-        return Response(
-            200, png.read_bytes(), "image/png", {"Cache-Control": "no-store, private"}
-        )
+            data = png.read_bytes()
+        return Response(200, data, "image/png", nocache)
+
+    def _thumbnail(self, pdf: Path, page_pdf: int, bbox: list[float]) -> bytes:
+        from PIL import Image
+
+        with self._render_lock:
+            png = pdfmod.render_region(pdf, page_pdf, bbox, dpi=THUMB_DPI)
+            img = Image.open(png)
+            img.load()
+        img.thumbnail(THUMB_PX)
+        buf = io.BytesIO()
+        img.save(buf, "PNG", optimize=True)
+        return buf.getvalue()
 
 
 def _handler(app: BrowserApp) -> type[BaseHTTPRequestHandler]:

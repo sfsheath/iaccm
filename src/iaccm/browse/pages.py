@@ -64,7 +64,9 @@ table{border-collapse:collapse;width:100%;margin:.4rem 0}
 th,td{text-align:left;padding:.25rem .5rem;border-bottom:1px solid #e8e6e1;vertical-align:top}
 th{font-size:.8rem;text-transform:uppercase;letter-spacing:.03em;color:#666}
 tr.fam td{background:#f1eee8;font-weight:600;font-size:.9rem}
-tr.var td:first-child{padding-left:1.6rem}
+tr.var td.id{padding-left:1.6rem}
+td.th{width:84px;padding:.15rem .3rem}
+td.th img{max-width:80px;max-height:64px;display:block;background:#fff}
 .muted{color:#777}.small{font-size:.85rem}.ed{color:#b5560f}
 .num{text-align:right;font-variant-numeric:tabular-nums}
 dl.facts{display:grid;grid-template-columns:9rem 1fr;gap:.25rem .8rem;margin:0}
@@ -166,14 +168,25 @@ def home(ix: BrowseIndex, pdf_here: Mapping[str, bool], crops: bool) -> str:
 # --- record tables ---------------------------------------------------------------------------
 
 
-def _row(r: FormRecord, ix: BrowseIndex, show_source: bool, cls: str = "") -> str:
+def _thumb(r: FormRecord) -> str:
+    """A small drawing, from the local ``/crop`` endpoint; removed if the form has none here."""
+    href = esc(url("/record", id=r.id))
+    src = esc(url("/crop", id=r.id, thumb=1))
+    return (f"<td class=th><a href='{href}'><img src='{src}' alt='' loading=lazy "
+            "onerror='this.remove()'></a></td>")
+
+
+def _row(
+    r: FormRecord, ix: BrowseIndex, show_source: bool, cls: str = "", thumbs: bool = False
+) -> str:
     parts = ", ".join(p.value for p in r.part_types if p != PartType.UNKNOWN)
     src = f"<td class=small>{esc(ix.sources[ix.slug_of(r)].title)}</td>" if show_source else ""
     flags = ""
     if r.source and r.source.bbox:
         flags += '<span class=badge title="drawing located on the page">drawn</span>'
     return (
-        f"<tr class='{cls}'><td>{rec_link(r)}</td>{src}<td>{esc(r.vessel_class or '—')}</td>"
+        f"<tr class='{cls}'>{_thumb(r) if thumbs else ''}<td class=id>{rec_link(r)}</td>{src}"
+        f"<td>{esc(r.vessel_class or '—')}</td>"
         f"<td class=small>{esc(parts or '—')}</td><td>{esc(_dates(r))}</td>"
         f"<td class=small>{esc(r.origin or '')}</td><td class=small>{esc(_cite(r))}</td>"
         f"<td>{flags}</td></tr>"
@@ -181,33 +194,38 @@ def _row(r: FormRecord, ix: BrowseIndex, show_source: bool, cls: str = "") -> st
 
 
 def records_table(
-    ix: BrowseIndex, recs: list[FormRecord], show_source: bool = False, group: bool = True
+    ix: BrowseIndex,
+    recs: list[FormRecord],
+    show_source: bool = False,
+    group: bool = True,
+    thumbs: bool = False,
 ) -> str:
     head = (
-        "<tr><th>Record</th>" + ("<th>Source</th>" if show_source else "")
+        "<tr>" + ("<th></th>" if thumbs else "") + "<th>Record</th>"
+        + ("<th>Source</th>" if show_source else "")
         + "<th>Shape</th><th>Parts</th><th>Date</th><th>Origin</th><th>Cited</th><th></th></tr>"
     )
     rows: list[str] = []
-    cols = 8 if show_source else 7
+    cols = (8 if show_source else 7) + thumbs
     if group:
         for key, members in ix.families(recs):
             if len(members) == 1:
-                rows.append(_row(members[0], ix, show_source))
+                rows.append(_row(members[0], ix, show_source, thumbs=thumbs))
                 continue
             rows.append(
                 f"<tr class=fam><td colspan={cols}>{esc(key)} "
                 f"<span class='muted small'>({len(members)} records)</span></td></tr>"
             )
-            rows += [_row(r, ix, show_source, "var") for r in members]
+            rows += [_row(r, ix, show_source, "var", thumbs) for r in members]
     else:
-        rows = [_row(r, ix, show_source) for r in recs]
+        rows = [_row(r, ix, show_source, thumbs=thumbs) for r in recs]
     return f"<table>{head}{''.join(rows)}</table>"
 
 
 # --- source / ware ---------------------------------------------------------------------------
 
 
-def source_page(ix: BrowseIndex, s: SourceInfo, pdf_here: bool) -> str:
+def source_page(ix: BrowseIndex, s: SourceInfo, pdf_here: bool, thumbs: bool = False) -> str:
     st = _source_stats(s)
     by = collections.Counter(b for r in s.records for b in (r.extracted_by or ["(not recorded)"]))
     cf = s.corrections
@@ -246,11 +264,11 @@ def source_page(ix: BrowseIndex, s: SourceInfo, pdf_here: bool) -> str:
             + "</p>")
     for i, (w, recs) in enumerate(wares.items()):
         out.append(f"<h2 id=w{i}>{ware_link(w)} <span class='muted small'>({len(recs)})</span>"
-                   f"</h2>{records_table(ix, recs)}")
+                   f"</h2>{records_table(ix, recs, thumbs=thumbs)}")
     return layout(s.title, "".join(out))
 
 
-def ware_page(ix: BrowseIndex, ware: str) -> str:
+def ware_page(ix: BrowseIndex, ware: str, thumbs: bool = False) -> str:
     recs = ix.wares.get(ware, [])
     out = [f"<h1>{esc(ware)}</h1><p>{len(recs)} records.</p>"]
     by_src: dict[str, list[FormRecord]] = {}
@@ -258,7 +276,7 @@ def ware_page(ix: BrowseIndex, ware: str) -> str:
         by_src.setdefault(ix.slug_of(r), []).append(r)
     for slug, rs in by_src.items():
         out.append(f"<h2>{source_link(ix.sources[slug])} <span class='muted small'>"
-                   f"({len(rs)})</span></h2>{records_table(ix, rs)}")
+                   f"({len(rs)})</span></h2>{records_table(ix, rs, thumbs=thumbs)}")
     return layout(ware, "".join(out))
 
 
@@ -398,7 +416,9 @@ def _year(v: int | None) -> str:
     return "" if v is None else str(v)
 
 
-def search_page(ix: BrowseIndex, q: Query, results: list[FormRecord] | None) -> str:
+def search_page(
+    ix: BrowseIndex, q: Query, results: list[FormRecord] | None, thumbs: bool = False
+) -> str:
     form = (
         "<form class=search action=/search>"
         f"<label>Text or reference<input name=q value='{esc(q.q)}'></label>"
@@ -423,7 +443,7 @@ def search_page(ix: BrowseIndex, q: Query, results: list[FormRecord] | None) -> 
         body += (f"<p>{len(results)} record(s). <span class='small muted'>A date filter keeps "
                  "records whose range overlaps it.</span></p>")
         if results:
-            body += records_table(ix, results, show_source=True, group=False)
+            body += records_table(ix, results, show_source=True, group=False, thumbs=thumbs)
     return layout("Search", body, q=q.q)
 
 

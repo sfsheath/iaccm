@@ -141,3 +141,14 @@ def test_server_pages_and_firewall(root) -> None:
     assert local.handle("/crop", {"id": ["Keay XXV B"]}).status == 404  # no PDF here
     assert local.handle("/record", {"id": ["nope"]}).status == 404
     load_profiles.cache_clear()
+
+
+def test_thumbnails_only_on_loopback(root) -> None:
+    from iaccm.ingest.profiles import load_profiles
+
+    load_profiles.cache_clear()
+    local, remote = BrowserApp(crops_enabled=True), BrowserApp(crops_enabled=False)
+    assert "thumb=1" in local.handle("/ware", {"w": ["A-AFR"]}).body.decode()
+    assert "thumb=1" not in remote.handle("/ware", {"w": ["A-AFR"]}).body.decode()
+    assert remote.handle("/crop", {"id": ["Keay XXV B"], "thumb": ["1"]}).status == 403
+    load_profiles.cache_clear()
