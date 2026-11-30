@@ -21,8 +21,11 @@ open:
     date or calls it uncertain: Forms 121, 122A/B, 126, 131-133, 155, 156, 159, 160, 185, 192,
     195; Form 161 has only a terminus ante quem (79). Variant and combined headings (2/3B, 4 var.,
     14/17, 27/31, 50A/B, 70 var., 91 var., 103A/B, 104 var., 104A/B) have no date of their own."
-  - "Dates already in the African Red Slip Ware records were not re-checked against the text,
-    except Form 45C (corrected below). A full check is the next review step."
+  - "Dates already in the African Red Slip Ware records were checked against Hayes's date
+    statements (2026-11-30); 11 corrected below (45C and the block at the end). Forms with no
+    statement of their own (e.g. 12, 19, 21, 22, 25, 28, 29, 35, 63, 65, 77-79, 88, 110, 124,
+    125, 135, 136, 139, 142, 144, 147, 151-153, 157, 170, 183-184, 191, 193, 198, 199) keep the
+    extracted date unverified."
   - "Tripolitanian Red Slip Ware: Hayes gives no dates in the form entries sampled (PDF 333 is
     plates, Figs. 61-62); check the section's introduction for ware-level dating."
   - "African Red Slip Ware stamps and decoration (printed pp. 211-302) were excluded from the
@@ -87,7 +90,7 @@ corrections:
   - {id: African Red Slip Ware Form 23, fill: {date_start: 100, date_end: 230}, source: "Hayes 1972, p.48 (PDF 74)", note: "Type A early-mid second century; Type B mid second-early third century (range of both)."}
   - {id: African Red Slip Ware Form 24, fill: {date_start: 175, date_end: 230}, source: "Hayes 1972, p.49 (PDF 75)", note: "probably late second or early third century."}
   - {id: African Red Slip Ware Form 33, fill: {date_start: 200, date_end: 250}, source: "Hayes 1972, p.56 (PDF 82)", note: "Suggested date: c. 200-250+."}
-  - {id: African Red Slip Ware Form 38, fill: {date_start: 200, date_end: 250}, source: "Hayes 1972, p.57 (PDF 83)", note: "a date in the first half of the third century (or possibly slightly later)."}
+  - {id: African Red Slip Ware Form 38, fill: {date_start: 200, date_end: 250}, source: "Hayes 1972, p.59 (PDF 85)", note: "a date in the first half of the third century (or possibly slightly later)."}
   - {id: African Red Slip Ware Form 41, fill: {date_start: 225, date_end: 250}, source: "Hayes 1972, p.60 (PDF 86)", note: "Suggested date: c. 225-250."}
   - {id: African Red Slip Ware Form 49, fill: {date_start: 230, date_end: 300}, source: "Hayes 1972, p.69 (PDF 95)", note: "c. 230/40-300 (with variants continuing later)."}
   - {id: African Red Slip Ware Form 51, fill: {date_start: 300, date_end: 400}, source: "Hayes 1972, p.75 (PDF 101)", note: "Type A - early fourth century; Type B - fourth century (possibly later than A)."}
@@ -139,3 +142,16 @@ corrections:
   - {id: African Red Slip Ware Form 196A, fill: {date_start: 150, date_end: 250}, source: "Hayes 1972, p.209 (PDF 235)", note: "Form 196: probably mid second-mid third century."}
   - {id: African Red Slip Ware Form 196B, fill: {date_start: 150, date_end: 250}, source: "Hayes 1972, p.209 (PDF 235)", note: "Form 196: probably mid second-mid third century."}
   - {id: African Red Slip Ware Form 45C, set: {date_start: 300, date_end: 350}, source: "Hayes 1972, p.65 (PDF 91)", note: "the extracted date (250-320) is that of Types A-B; Hayes: Types A and B c. 230/40-320; Type C - early-mid fourth century."}
+
+  # --- 2026-11-30: dates already in the ARS records, checked against Hayes's date statements
+  # (OCR of the text pages); these disagreed by more than ~25 years or took a neighbour's date.
+  - {id: African Red Slip Ware Form 3B, set: {date_start: 75, date_end: 150}, source: "Hayes 1972, p.25 (PDF 51)", note: "the extracted end (130) is short of Hayes's; Hayes: Type B - c. 75-150."}
+  - {id: African Red Slip Ware Form 8B, set: {date_start: 150, date_end: 200}, source: "Hayes 1972, p.35 (PDF 61)", note: "the extracted range (100-200) is wider than Hayes's; Hayes: Type B - second half of second century."}
+  - {id: African Red Slip Ware Form 9A, set: {date_start: 100, date_end: 160}, source: "Hayes 1972, p.37 (PDF 63)", note: "the extracted start (80) is earlier than Hayes's; Hayes: Type A - c. 100-160+."}
+  - {id: African Red Slip Ware Form 44, set: {date_start: 220, date_end: 300}, source: "Hayes 1972, p.62 (PDF 88)", note: "the extracted range (200-250) ends too early; Hayes: c. 220/40 to late third century (or slightly later)."}
+  - {id: African Red Slip Ware Form 53A, set: {date_start: 350, date_end: 430}, source: "Hayes 1972, p.82 (PDF 108)", note: "the extracted end (400) is short of Hayes's; Hayes: Type A - c. 350-430+."}
+  - {id: African Red Slip Ware Form 59A, set: {date_start: 320, date_end: 400}, source: "Hayes 1972, p.100 (PDF 126)", note: "the extracted date (290-375) is Form 58's; Hayes: Type A: c. 320-380/400."}
+  - {id: African Red Slip Ware Form 59B, set: {date_start: 320, date_end: 420}, source: "Hayes 1972, p.100 (PDF 126)", note: "the extracted date (290-375) is Form 58's; Hayes: Type B: c. 320-420."}
+  - {id: African Red Slip Ware Form 62A, set: {date_start: 350, date_end: 425}, source: "Hayes 1972, p.109 (PDF 135)", note: "the extracted date (325-420) is close to Form 61A's; Hayes: both types would seem to have a similar date-range; c. 350-425."}
+  - {id: African Red Slip Ware Form 62B, set: {date_start: 350, date_end: 425}, source: "Hayes 1972, p.109 (PDF 135)", note: "the extracted date (400-450) is Form 61B's; Hayes: both types would seem to have a similar date-range; c. 350-425."}
+  - {id: African Red Slip Ware Form 67, set: {date_start: 360, date_end: 470}, source: "Hayes 1972, p.116 (PDF 142)", note: "the extracted start (300) is earlier than Hayes's; Hayes: Suggested dates: c. 360-470."}

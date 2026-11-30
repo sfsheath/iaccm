@@ -71,3 +71,23 @@ def test_compound_order_converges(variants: list[str], expected: str) -> None:
 def test_idempotent(raw: str) -> None:
     once = nz(raw)
     assert nz(once) == once, f"not idempotent: {raw!r} → {once!r} → {nz(once)!r}"
+
+
+def test_dicocer_class_words_are_english() -> None:
+    """Every class word DICOCER prints has an English form; Greek shape names transliterated."""
+    from iaccm.catalog.vessel_class import DICOCER
+
+    assert nz("oenochoé") == "oinochoe"
+    assert nz("urne à deux anses") == "two-handled jar"
+    assert nz("bouchon d’amphore") == "amphora stopper"  # curly apostrophe
+    assert all(not any(c in v for c in "éèêàçôû") for v in DICOCER.values())
+
+
+def test_german_alternatives_merge() -> None:
+    assert nz("platte oder teller/platter or plate") == "plate/platter"
+    assert nz("kelch/chalice/calice") == "chalice"
+
+
+def test_canonical_values_with_capitals_are_idempotent() -> None:
+    for raw in ("coupe type b", "couvercle en Y"):
+        assert nz(nz(raw)) == nz(raw)

@@ -119,6 +119,9 @@ Informal log: add a row after each run. Times are wall clock from `iaccm hpc run
 | 2026-11-23 | Hayes / LRC | 48 | Qwen3.5-122B-A10B | 2×B200 (gb004) | ~8 min | ~14 min | ~3 min | ~16 | 1 image/page; weights read at ~330 MB/s (19 s per 6 GB shard) |
 | 2026-11-23 | Keay / Pilot | 16 spreads | Qwen3.5-122B-A10B | 2×B200 | ~1 min | ~11 min | ~1–2 min | — | 2 images/page (previous-page context) |
 | 2026-11-23 | Keay / Typology | 163 spreads | Qwen3.5-122B-A10B | 2×B200 (gb004) | ~9 min (Resources) | ~2 min | ~5 min | ~33 | 2 images/page; 16 min submit→done; fast load probably because gb004 still had the weights in its OS file cache from earlier runs |
+| 2026-11-30 | Hayes / ARS (redo) | 198 | Qwen3.5-122B-A10B | 2×B200 (gb003) | ~12 min | ~28 min | ~5 min | ~40 | 3 images/page (previous + next); slow load: 40–60 s per shard |
+| 2026-11-30 | DICOCER / African wares | 23 | Qwen3.5-122B-A10B | 2×B200 | ~10 min | ~25 min | ~2 min | — | 1 image/page; p.196 failed on bbox format (fixed, redone later) |
+| 2026-11-30 | DICOCER / Remaining | 477 | Qwen3.5-122B-A10B | 2×B200 | ~6 min | ~4 min | ~24 min | ~20 | 2 images/page (next-page context); 34 min submit→done; ran alongside the 1-page redo |
 
 Rules of thumb so far (2×B200, Qwen3.5-122B-A10B):
 - **Load** dominates small runs: ~11–14 min on a node that has not seen the weights, ~2–3 min on

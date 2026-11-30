@@ -69,7 +69,7 @@ Dicocer.
 types (CLAIR-A 5 → Hayes 5A–C), 2 to nothing in the catalogue (CLAIR-D 12 → Hayes 120, which the
 Hayes ingest lacks; AF-CUI 19/194). Three entries cite a Hayes form with another number than
 their own id (CLAIR-D 12 → 120, CLAIR-D 59 → 58B, CLAIR-D 67 → 64): recorded as printed.
-Dates: of 126 pairs, 35 differ by more than 25 years at the start or 50 at the end — DICOCER
+Dates: of 124 pairs, 33 differ by more than 25 years at the start or 50 at the end — DICOCER
 (1993) often follows later work (Atlante 1981, Tortorella), so a difference is not by itself an
 error in either; to be reviewed.
 
@@ -83,4 +83,4 @@ error in either; to be reviewed.
   (oenochoé, pyxis, cratérisque, plémochoé, alabastre); add them to its vocabulary.
 - The class word is kept as the model read it (canonicalized to English downstream); the printed
   word is in `evidence/entries.yaml` for a check.
-- Review the 35 date differences with Hayes.
+- Review the 33 date differences with Hayes.

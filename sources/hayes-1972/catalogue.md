@@ -7,7 +7,7 @@ _Generated 2026-11-30 by `iaccm report hayes-1972` from `bundle/catalog.jsonl`. 
 - **Source file**: `Hayes_1972_Late Roman Pottery.pdf`
 - **Records**: 466
 - **Extracted by**: `anthropic:claude-opus-4-8` (466)
-- **Corrected after review**: 86 records, 86 field changes; reviewed by Claude (chat review, 2026-11-30), for Sebastian Heath
+- **Corrected after review**: 96 records, 96 field changes; reviewed by Claude (chat review, 2026-11-30), for Sebastian Heath
 - **Wares**: African Red Slip Ware (271), Late Roman C Ware (108), Egyptian Red Slip Ware (38), Cypriot Red Slip Ware (31), Tripolitanian Red Slip Ware (13), Çandarlı Ware (5)
 - **Dated**: 338 of 466 (73%)
 - **Drawing located**: 322 of 466 (69%)
@@ -21,7 +21,7 @@ Extraction: claude-opus-4-8 via the Batch API (2026-11-29/30; a one-off — Clau
 
 - Composite ids not yet checked on the page: African Red Slip Ware Form 91B/C, 103A/B, 104A/B (same pattern as the checked ones, so kept).
 - African Red Slip Ware dates: every form's date statement was read from the text (OCR of the page images, 2026-11-30) and missing dates filled below. Still undated, because Hayes gives no date or calls it uncertain: Forms 121, 122A/B, 126, 131-133, 155, 156, 159, 160, 185, 192, 195; Form 161 has only a terminus ante quem (79). Variant and combined headings (2/3B, 4 var., 14/17, 27/31, 50A/B, 70 var., 91 var., 103A/B, 104 var., 104A/B) have no date of their own.
-- Dates already in the African Red Slip Ware records were not re-checked against the text, except Form 45C (corrected below). A full check is the next review step.
+- Dates already in the African Red Slip Ware records were checked against Hayes's date statements (2026-11-30); 11 corrected below (45C and the block at the end). Forms with no statement of their own (e.g. 12, 19, 21, 22, 25, 28, 29, 35, 63, 65, 77-79, 88, 110, 124, 125, 135, 136, 139, 142, 144, 147, 151-153, 157, 170, 183-184, 191, 193, 198, 199) keep the extracted date unverified.
 - Tripolitanian Red Slip Ware: Hayes gives no dates in the form entries sampled (PDF 333 is plates, Figs. 61-62); check the section's introduction for ware-level dating.
 - African Red Slip Ware stamps and decoration (printed pp. 211-302) were excluded from the ingest on purpose: there are no ARS stamp records.
 - Gaulish Terra Sigillata Grise and Other Late Roman Wares: Hayes defines no numbered forms (illustrated examples only, Figs. 89-91), so they have no records (owner's decision, 2026-11-30).
@@ -87,9 +87,9 @@ _Extracted by anthropic:claude-opus-4-8_
 
 - date_start: — → 60; date_end: — → 90 — Suggested dates: Type A - c. A.D. 60-90. [Hayes 1972, p.25 (PDF 51)]
 
-### African Red Slip Ware Form 3B
+### African Red Slip Ware Form 3B ✎
 
-**Ware** African Red Slip Ware · **Origin** Tunisia · **Date** AD 70–130 · **Shape** dish (rim, wall, foot)
+**Ware** African Red Slip Ware · **Origin** Tunisia · **Date** AD 75–150 · **Shape** dish (rim, wall, foot)
 
 **Cited** p. 20 (PDF 46) · FIG. 2 no. 22 · drawing located
 
@@ -98,6 +98,10 @@ Flaring bowl with hooked rim and low foot. Shallow dish with curved floor and sm
 **Cross-references** Lamboglia 4/36; Antioch 847; Salomonson A1; Dragendorff 36; Lamboglia 4/36A; Drag. 36; Lamboglia (1958) 267
 
 _Extracted by anthropic:claude-opus-4-8_
+
+**Corrections**
+
+- date_start: 70 → 75; date_end: 130 → 150 — the extracted end (130) is short of Hayes's; Hayes: Type B - c. 75-150. [Hayes 1972, p.25 (PDF 51)]
 
 ### African Red Slip Ware Form 3C
 
@@ -301,9 +305,9 @@ _Extracted by anthropic:claude-opus-4-8_
 
 - date_start: — → 80; date_end: — → 160 — Type A c. 80/90-160+. [Hayes 1972, p.35 (PDF 61)]
 
-### African Red Slip Ware Form 8B
+### African Red Slip Ware Form 8B ✎
 
-**Ware** African Red Slip Ware · **Origin** — · **Date** AD 100–200 · **Shape** bowl (rim, wall, foot)
+**Ware** African Red Slip Ware · **Origin** — · **Date** AD 150–200 · **Shape** bowl (rim, wall, foot)
 
 **Cited** p. 32 (PDF 58) · FORM 8 no. 32 · drawing located
 
@@ -313,9 +317,13 @@ Deeper bowl with steep curving wall and low foot; thickened rim, little or no ro
 
 _Extracted by anthropic:claude-opus-4-8_
 
-### African Red Slip Ware Form 9A
+**Corrections**
 
-**Ware** African Red Slip Ware · **Origin** — · **Date** AD 80–175 · **Shape** bowl (rim, wall, foot)
+- date_start: 100 → 150 — the extracted range (100-200) is wider than Hayes's; Hayes: Type B - second half of second century. [Hayes 1972, p.35 (PDF 61)]
+
+### African Red Slip Ware Form 9A ✎
+
+**Ware** African Red Slip Ware · **Origin** — · **Date** AD 100–160 · **Shape** bowl (rim, wall, foot)
 
 **Cited** p. 32 (PDF 58) · FORM 9 no. 1 · drawing located
 
@@ -324,6 +332,10 @@ Open bowl with grooved rim zone and low foot; plain to lightly decorated wall. B
 **Cross-references** Lamboglia 2; Antioch 897
 
 _Extracted by anthropic:claude-opus-4-8_
+
+**Corrections**
+
+- date_start: 80 → 100; date_end: 175 → 160 — the extracted start (80) is earlier than Hayes's; Hayes: Type A - c. 100-160+. [Hayes 1972, p.37 (PDF 63)]
 
 ### African Red Slip Ware Form 9B
 
@@ -983,9 +995,9 @@ Small deep bowl with straight flaring wall, flat floor and a broad flat rim; thi
 
 _Extracted by anthropic:claude-opus-4-8_
 
-### African Red Slip Ware Form 44
+### African Red Slip Ware Form 44 ✎
 
-**Ware** African Red Slip Ware · **Origin** Tunisia · **Date** AD 200–250 · **Shape** small bowl (rim, wall, foot)
+**Ware** African Red Slip Ware · **Origin** Tunisia · **Date** AD 220–300 · **Shape** small bowl (rim, wall, foot)
 
 **Cited** p. 58 (PDF 84) · FIG. 10 no. 2 · drawing located
 
@@ -994,6 +1006,10 @@ Bowl with curving wall rising to a rim, set on a ring foot. Small hemispherical 
 **Cross-references** Lamboglia 35; Antioch 848; Salomonson C5; Salomonson C10
 
 _Extracted by anthropic:claude-opus-4-8_
+
+**Corrections**
+
+- date_start: 200 → 220; date_end: 250 → 300 — the extracted range (200-250) ends too early; Hayes: c. 220/40 to late third century (or slightly later). [Hayes 1972, p.62 (PDF 88)]
 
 ### African Red Slip Ware Form 45A
 
@@ -1235,9 +1251,9 @@ _Extracted by anthropic:claude-opus-4-8_
 
 - date_start: — → 350; date_end: — → 430 — Type A c. 350-430+; Type B c. 370-430. [Hayes 1972, p.82 (PDF 108)]
 
-### African Red Slip Ware Form 53A
+### African Red Slip Ware Form 53A ✎
 
-**Ware** African Red Slip Ware · **Origin** — · **Date** AD 350–400 · **Shape** bowl (rim, wall, base)
+**Ware** African Red Slip Ware · **Origin** — · **Date** AD 350–430 · **Shape** bowl (rim, wall, base)
 
 **Cited** p. 74 (PDF 100) · Fig. 13 no. 14, 16 · drawing located
 
@@ -1246,6 +1262,10 @@ Bowl with incurving wall and grooved upper zone, plain rim (Type A). Bowl with c
 **Cross-references** Salomonson form a (1969); Hayes Forms 39-41; Hayes Form 56; Hayes Form 52B; Hayes Form 39; Salomonson 1969
 
 _Extracted by anthropic:claude-opus-4-8_
+
+**Corrections**
+
+- date_end: 400 → 430 — the extracted end (400) is short of Hayes's; Hayes: Type A - c. 350-430+. [Hayes 1972, p.82 (PDF 108)]
 
 ### African Red Slip Ware Form 53B ✎
 
@@ -1385,9 +1405,9 @@ _Extracted by anthropic:claude-opus-4-8_
 
 - date_start: — → 320; date_end: — → 420 — Type A c. 320-380/400; Type B c. 320-420 (range of both). [Hayes 1972, p.100 (PDF 126)]
 
-### African Red Slip Ware Form 59A
+### African Red Slip Ware Form 59A ✎
 
-**Ware** African Red Slip Ware · **Origin** — · **Date** AD 290–375 · **Shape** flat-based dish (base, wall, rim)
+**Ware** African Red Slip Ware · **Origin** — · **Date** AD 320–400 · **Shape** flat-based dish (base, wall, rim)
 
 **Cited** p. 98 (PDF 124) · FIG. 15 no. A · drawing located
 
@@ -1397,9 +1417,13 @@ Variant with vertical gouging on the outer wall, impressed with a blunt tool whi
 
 _Extracted by anthropic:claude-opus-4-8_
 
-### African Red Slip Ware Form 59B
+**Corrections**
 
-**Ware** African Red Slip Ware · **Origin** — · **Date** AD 290–375 · **Shape** flat-based dish (base, wall, rim)
+- date_start: 290 → 320; date_end: 375 → 400 — the extracted date (290-375) is Form 58's; Hayes: Type A: c. 320-380/400. [Hayes 1972, p.100 (PDF 126)]
+
+### African Red Slip Ware Form 59B ✎
+
+**Ware** African Red Slip Ware · **Origin** — · **Date** AD 320–420 · **Shape** flat-based dish (base, wall, rim)
 
 **Cited** p. 98 (PDF 124) · FIG. 15 no. B · drawing located
 
@@ -1408,6 +1432,10 @@ Variant with a plain, ungouged exterior wall. Variant of Form 59 with plain (ung
 **Cross-references** Antioch 817; Lamboglia 51
 
 _Extracted by anthropic:claude-opus-4-8_
+
+**Corrections**
+
+- date_start: 290 → 320; date_end: 375 → 420 — the extracted date (290-375) is Form 58's; Hayes: Type B: c. 320-420. [Hayes 1972, p.100 (PDF 126)]
 
 ### African Red Slip Ware Form 60
 
@@ -1475,9 +1503,9 @@ _Extracted by anthropic:claude-opus-4-8_
 
 - date_start: — → 350; date_end: — → 425 — Suggested dates: c. 350-425. [Hayes 1972, p.109 (PDF 135)]
 
-### African Red Slip Ware Form 62A
+### African Red Slip Ware Form 62A ✎
 
-**Ware** African Red Slip Ware · **Origin** — · **Date** AD 325–420 · **Shape** dish (rim, wall, base)
+**Ware** African Red Slip Ware · **Origin** — · **Date** AD 350–425 · **Shape** dish (rim, wall, base)
 
 **Cited** p. 104 (PDF 130) · FIG. 17 no. A · drawing located
 
@@ -1487,9 +1515,13 @@ Dish with short upturned rim and flat floor; profile shown in group A drawings. 
 
 _Extracted by anthropic:claude-opus-4-8_
 
-### African Red Slip Ware Form 62B
+**Corrections**
 
-**Ware** African Red Slip Ware · **Origin** — · **Date** AD 400–450 · **Shape** dish (rim, wall, base, foot)
+- date_start: 325 → 350; date_end: 420 → 425 — the extracted date (325-420) is close to Form 61A's; Hayes: both types would seem to have a similar date-range; c. 350-425. [Hayes 1972, p.109 (PDF 135)]
+
+### African Red Slip Ware Form 62B ✎
+
+**Ware** African Red Slip Ware · **Origin** — · **Date** AD 350–425 · **Shape** dish (rim, wall, base, foot)
 
 **Cited** p. 110 (PDF 136) · FIG. 18 no. 14 · drawing located
 
@@ -1498,6 +1530,10 @@ Deeper version in fine, generally orange-red ware with thin carefully smoothed s
 **Cross-references** Hayes 50; Salomonson D4b; Form 52; Form 53; Form 50
 
 _Extracted by anthropic:claude-opus-4-8_
+
+**Corrections**
+
+- date_start: 400 → 350; date_end: 450 → 425 — the extracted date (400-450) is Form 61B's; Hayes: both types would seem to have a similar date-range; c. 350-425. [Hayes 1972, p.109 (PDF 135)]
 
 ### African Red Slip Ware Form 63
 
@@ -1551,9 +1587,9 @@ Dish with thickened/hooked rim and flat base; hatched/grooved decoration near ri
 
 _Extracted by anthropic:claude-opus-4-8_
 
-### African Red Slip Ware Form 67
+### African Red Slip Ware Form 67 ✎
 
-**Ware** African Red Slip Ware · **Origin** North Africa · **Date** AD 300–470 · **Shape** large bowl (rim, base, foot, wall)
+**Ware** African Red Slip Ware · **Origin** North Africa · **Date** AD 360–470 · **Shape** large bowl (rim, base, foot, wall)
 
 **Cited** p. 114 (PDF 140) · Fig. 19 no. 1 · drawing located
 
@@ -1562,6 +1598,10 @@ Large bowl with curved, slightly sagging body, flat base and a two-part flaring 
 **Cross-references** Lamboglia 42; Antioch 869-873; Waagé Antioch IV.i 49; Hayes Form 59; Hayes Form 61; Hayes Form 62A; Hayes Form 68; Hayes Form 61B
 
 _Extracted by anthropic:claude-opus-4-8_
+
+**Corrections**
+
+- date_start: 300 → 360 — the extracted start (300) is earlier than Hayes's; Hayes: Suggested dates: c. 360-470. [Hayes 1972, p.116 (PDF 142)]
 
 ### African Red Slip Ware Form 68
 
@@ -4037,7 +4077,7 @@ _Extracted by anthropic:claude-opus-4-8_
 
 ### Egyptian Red Slip Ware Form H
 
-**Ware** Egyptian Red Slip Ware · **Origin** — · **Date** AD 450–525 · **Shape** dishes or plates (rim, wall, foot)
+**Ware** Egyptian Red Slip Ware · **Origin** — · **Date** AD 450–525 · **Shape** dishes/plates (rim, wall, foot)
 
 **Cited** p. 391 (PDF 417) · FIG. 86 no. H · drawing located
 
@@ -4049,7 +4089,7 @@ _Extracted by anthropic:claude-opus-4-8_
 
 ### Egyptian Red Slip Ware Form H-I
 
-**Ware** Egyptian Red Slip Ware · **Origin** — · **Date** AD 450–525 · **Shape** dishes or plates (rim, wall, foot)
+**Ware** Egyptian Red Slip Ware · **Origin** — · **Date** AD 450–525 · **Shape** dishes/plates (rim, wall, foot)
 
 **Cited** p. 390 (PDF 416) · FIG. 85 no. i · drawing located
 
@@ -4073,7 +4113,7 @@ _Extracted by anthropic:claude-opus-4-8_
 
 ### Egyptian Red Slip Ware Form I
 
-**Ware** Egyptian Red Slip Ware · **Origin** — · **Date** AD 450–525 · **Shape** dishes or plates (rim, wall, foot)
+**Ware** Egyptian Red Slip Ware · **Origin** — · **Date** AD 450–525 · **Shape** dishes/plates (rim, wall, foot)
 
 **Cited** p. 391 (PDF 417) · FIG. 86 no. I · drawing located
 
@@ -5661,7 +5701,7 @@ _Extracted by anthropic:claude-opus-4-8_
 
 ### Çandarlı Ware Form 1
 
-**Ware** Çandarlı Ware · **Origin** — · **Date** AD 150–267 · **Shape** bowl or basin (rim, wall, foot)
+**Ware** Çandarlı Ware · **Origin** — · **Date** AD 150–267 · **Shape** bowl/basin (rim, wall, foot)
 
 **Cited** p. 320 (PDF 346) · FIG. 64 no. FORM 1 · drawing located
 

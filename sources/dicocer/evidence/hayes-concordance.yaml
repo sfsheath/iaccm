@@ -26,8 +26,8 @@ rows:
 - {dicocer: CLAIR-A 6c, hayes: Hayes 6C, record: African Red Slip Ware Form 6C, match: form, dicocer_date: [100, 200], hayes_date: [100, 170]}
 - {dicocer: CLAIR-A 7a, hayes: Hayes 7A, record: African Red Slip Ware Form 7A, match: form, dicocer_date: [60, 125], hayes_date: [69, 130]}
 - {dicocer: CLAIR-A 8a, hayes: Hayes 8A, record: African Red Slip Ware Form 8A, match: form, dicocer_date: [75, 160], hayes_date: [80, 160]}
-- {dicocer: CLAIR-A 8b, hayes: Hayes 8B, record: African Red Slip Ware Form 8B, match: form, dicocer_date: [150, 200], hayes_date: [100, 200]}
-- {dicocer: CLAIR-A 9a, hayes: Hayes 9A, record: African Red Slip Ware Form 9A, match: form, dicocer_date: [100, 160], hayes_date: [80, 175]}
+- {dicocer: CLAIR-A 8b, hayes: Hayes 8B, record: African Red Slip Ware Form 8B, match: form, dicocer_date: [150, 200], hayes_date: [150, 200]}
+- {dicocer: CLAIR-A 9a, hayes: Hayes 9A, record: African Red Slip Ware Form 9A, match: form, dicocer_date: [100, 160], hayes_date: [100, 160]}
 - {dicocer: CLAIR-A 9b, hayes: Hayes 9B, record: African Red Slip Ware Form 9B, match: form, dicocer_date: [150, 200], hayes_date: [150, 200]}
 - {dicocer: CLAIR-A 10, hayes: Hayes 10, record: African Red Slip Ware Form 10, match: form, dicocer_date: [75, 225], hayes_date: [100, 200]}
 - {dicocer: CLAIR-A 12, hayes: Hayes 12, record: African Red Slip Ware Form 12, match: form, dicocer_date: [100, 150], hayes_date: [100, 200]}
@@ -61,7 +61,7 @@ rows:
 - {dicocer: CLAIR-C 42.1, hayes: Hayes 42, record: African Red Slip Ware Form 42, match: form, dicocer_date: [220, 250], hayes_date: [200, 250]}
 - {dicocer: CLAIR-C 42.2, hayes: Hayes 42, record: African Red Slip Ware Form 42, match: form, dicocer_date: [220, 250], hayes_date: [200, 250]}
 - {dicocer: CLAIR-C 43, hayes: Hayes 43, record: African Red Slip Ware Form 43, match: form, dicocer_date: [200, 250], hayes_date: [200, 250]}
-- {dicocer: CLAIR-C 44, hayes: Hayes 44, record: African Red Slip Ware Form 44, match: form, dicocer_date: [220, 300], hayes_date: [200, 250]}
+- {dicocer: CLAIR-C 44, hayes: Hayes 44, record: African Red Slip Ware Form 44, match: form, dicocer_date: [220, 300], hayes_date: [220, 300]}
 - {dicocer: CLAIR-C 45A, hayes: Hayes 45A, record: African Red Slip Ware Form 45A, match: form, dicocer_date: [200, 300], hayes_date: [230, 290]}
 - {dicocer: CLAIR-C 48, hayes: Hayes 48, record: [African Red Slip Ware Form 48A, African Red Slip Ware Form 48B], match: types, dicocer_date: [200, 250]}
 - {dicocer: CLAIR-C 49, hayes: Hayes 49, record: African Red Slip Ware Form 49, match: form, dicocer_date: [200, 380], hayes_date: [230, 300]}

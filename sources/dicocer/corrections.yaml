@@ -2,7 +2,22 @@
 # (and on `iaccm hpc fetch`). Each entry: target (id or type), the change, its evidence and reason.
 book: dicocer
 reviewed_by: Claude (chat review, 2026-11-30), for Sebastian Heath
+method: >-
+  Extraction: the seed (amphorae, CLAIR-C) by Claude; every other category by
+  Qwen/Qwen3.5-122B-A10B on NYU Torch (2026-11-30), with the next page as context. Every record
+  was then checked against DICOCER's own text layer (sources/dicocer/textlayer.py →
+  evidence/entries.yaml): rules.py sets each printed entry's id, ware, class word and Chrono.
+  from it, adds the Hayes 1972 form an entry cites, and drops records that are not printed
+  entries (forms read off the categories' introduction charts). 3,809 of the 3,815 entries the
+  Qwen runs covered were found (99.8%).
 open:
+  - "Not extracted (6 printed entries): CL-REC 13 (p.237), CNT-ALP 2b (p.252), CNT-LOC A3
+    (p.275), CNT-LOR U3 (p.300), ETRU-PEINTE Sl1 (p.427), GREC-OR Pl4 (p.444)."
+  - "Printed twice with different dates, so the model's date is kept: CL-MAS 712 (p.221),
+    GREC-OR Am4 (p.436)."
+  - "Descriptions are the model's paraphrase and have not been reviewed."
+  - "33 entries whose dates differ from Hayes 1972 for the form they cite: see
+    evidence/hayes-concordance.yaml and the dossier (README.md)."
   - "Drawing boxes (source.bbox) were located by the model and have not been audited; some cut
     off the drawing (A-AFR 2c was found from the browser)."
 corrections:
