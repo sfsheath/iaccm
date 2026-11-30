@@ -23,7 +23,7 @@ from functools import lru_cache
 from pathlib import Path
 from typing import Any
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, model_validator
 
 from ..catalog.archetypes import ARCHETYPES
 from ..catalog.models import FormRecord, PartType, SourcePointer
@@ -47,6 +47,15 @@ class FormBBox(BaseModel):
     y0: float
     x1: float
     y1: float
+
+    @model_validator(mode="before")
+    @classmethod
+    def _from_list(cls, v: object) -> object:
+        """Accept ``[x0, y0, x1, y1]`` — the shape the prompt shows, and what open models return —
+        as well as the object form (a whole page was lost to this once: DICOCER p.196)."""
+        if isinstance(v, (list, tuple)) and len(v) == 4:
+            return dict(zip(("x0", "y0", "x1", "y1"), v, strict=True))
+        return v
 
 
 class ExtractedForm(BaseModel):

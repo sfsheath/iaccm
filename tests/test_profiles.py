@@ -194,3 +194,16 @@ def test_source_folder_is_a_complete_package(slug: str, profile: SourceProfile) 
     assert (profile.dir / "README.md").exists(), "every source folder has a README.md"
     if rules_path(slug).exists():
         assert get_rules(slug) is not None
+
+
+def test_bbox_accepts_a_list_or_an_object() -> None:
+    """Open models return the bbox as [x0, y0, x1, y1] (the prompt's own shape); a page whose
+    forms all failed validation on this was lost once (DICOCER p.196)."""
+    from iaccm.ingest.pdf import PageForms
+
+    pf = PageForms.model_validate({"forms": [
+        {"ware": "CLAIR-D", "form_id": "106", "vessel_class": "plat", "bbox": [0.1, 0.2, 0.3, 0.4]},
+        {"ware": "CLAIR-D", "form_id": "107", "vessel_class": "plat",
+         "bbox": {"x0": 0.1, "y0": 0.2, "x1": 0.3, "y1": 0.4}},
+    ]})
+    assert pf.forms[0].bbox == pf.forms[1].bbox
