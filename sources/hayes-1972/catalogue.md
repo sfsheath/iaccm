@@ -7,9 +7,9 @@ _Generated 2026-11-30 by `iaccm report hayes-1972` from `bundle/catalog.jsonl`. 
 - **Source file**: `Hayes_1972_Late Roman Pottery.pdf`
 - **Records**: 466
 - **Extracted by**: `anthropic:claude-opus-4-8` (466)
-- **Corrected after review**: 10 records, 10 field changes; reviewed by Claude (chat review, 2026-11-30), for Sebastian Heath
+- **Corrected after review**: 86 records, 86 field changes; reviewed by Claude (chat review, 2026-11-30), for Sebastian Heath
 - **Wares**: African Red Slip Ware (271), Late Roman C Ware (108), Egyptian Red Slip Ware (38), Cypriot Red Slip Ware (31), Tripolitanian Red Slip Ware (13), Çandarlı Ware (5)
-- **Dated**: 263 of 466 (56%)
+- **Dated**: 338 of 466 (73%)
 - **Drawing located**: 322 of 466 (69%)
 - **Cross-references**: 343 of 466 (74%)
 
@@ -20,7 +20,8 @@ Extraction: claude-opus-4-8 via the Batch API (2026-11-29/30; a one-off — Clau
 ## Open items
 
 - Composite ids not yet checked on the page: African Red Slip Ware Form 91B/C, 103A/B, 104A/B (same pattern as the checked ones, so kept).
-- Undated forms not yet read: see the records without a date in this catalogue. The sample suggests about a third have a date on a following page or in a series discussion; the rest are undated in Hayes. Reading the remaining text pages is the next review step.
+- African Red Slip Ware dates: every form's date statement was read from the text (OCR of the page images, 2026-11-30) and missing dates filled below. Still undated, because Hayes gives no date or calls it uncertain: Forms 121, 122A/B, 126, 131-133, 155, 156, 159, 160, 185, 192, 195; Form 161 has only a terminus ante quem (79). Variant and combined headings (2/3B, 4 var., 14/17, 27/31, 50A/B, 70 var., 91 var., 103A/B, 104 var., 104A/B) have no date of their own.
+- Dates already in the African Red Slip Ware records were not re-checked against the text, except Form 45C (corrected below). A full check is the next review step.
 - Tripolitanian Red Slip Ware: Hayes gives no dates in the form entries sampled (PDF 333 is plates, Figs. 61-62); check the section's introduction for ware-level dating.
 - African Red Slip Ware stamps and decoration (printed pp. 211-302) were excluded from the ingest on purpose: there are no ARS stamp records.
 - Gaulish Terra Sigillata Grise and Other Late Roman Wares: Hayes defines no numbered forms (illustrated examples only, Figs. 89-91), so they have no records (owner's decision, 2026-11-30).
@@ -30,9 +31,9 @@ Extraction: claude-opus-4-8 via the Batch API (2026-11-29/30; a one-off — Clau
 
 Corrected fields are listed under each record as `field: old → new — reason [evidence]`.
 
-### African Red Slip Ware Form 1
+### African Red Slip Ware Form 1 ✎
 
-**Ware** African Red Slip Ware · **Origin** — · **Date** — · **Shape** dish (rim, wall, foot, base)
+**Ware** African Red Slip Ware · **Origin** — · **Date** AD 60–80 · **Shape** dish (rim, wall, foot, base)
 
 **Cited** p. 20 (PDF 46) · FIG. 2 no. 1 · drawing located
 
@@ -41,6 +42,10 @@ Dish copying the Italian terra sigillata Dragendorff 18: flat floor, steep strai
 **Cross-references** Dragendorff 18; Hayes Form 5
 
 _Extracted by anthropic:claude-opus-4-8_
+
+**Corrections**
+
+- date_start: — → 60; date_end: — → 80 — Probable date: c. A.D. 60-80. [Hayes 1972, p.19 (PDF 45)]
 
 ### African Red Slip Ware Form 2
 
@@ -66,9 +71,9 @@ Transitional variant between Form 2 and Form 3B; low convex-rim bowl with curved
 
 _Extracted by anthropic:claude-opus-4-8_
 
-### African Red Slip Ware Form 3A
+### African Red Slip Ware Form 3A ✎
 
-**Ware** African Red Slip Ware · **Origin** Tunisia · **Date** — · **Shape** dish (rim, wall, foot)
+**Ware** African Red Slip Ware · **Origin** Tunisia · **Date** AD 60–90 · **Shape** dish (rim, wall, foot)
 
 **Cited** p. 20 (PDF 46) · FIG. 2 no. 2 · drawing located
 
@@ -77,6 +82,10 @@ Conical flaring bowl with thickened rim and low foot. Shallow dish with curved f
 **Cross-references** Lamboglia 4/36; Antioch 847; Salomonson A1; Dragendorff 36; Form 2; Drag. 36
 
 _Extracted by anthropic:claude-opus-4-8_
+
+**Corrections**
+
+- date_start: — → 60; date_end: — → 90 — Suggested dates: Type A - c. A.D. 60-90. [Hayes 1972, p.25 (PDF 51)]
 
 ### African Red Slip Ware Form 3B
 
@@ -102,9 +111,9 @@ Shallow flaring bowl with hooked rim and low foot. As Type B (narrower rim, no g
 
 _Extracted by anthropic:claude-opus-4-8_
 
-### African Red Slip Ware Form 4A
+### African Red Slip Ware Form 4A ✎
 
-**Ware** African Red Slip Ware · **Origin** — · **Date** — · **Shape** dish (rim, wall, base, foot)
+**Ware** African Red Slip Ware · **Origin** — · **Date** AD 75–130 · **Shape** dish (rim, wall, base, foot)
 
 **Cited** p. 20 (PDF 46) · FIG. 2 no. 1 · drawing located
 
@@ -114,9 +123,13 @@ Flaring bowl with hooked rim and low foot. Flaring-walled dish with mouldings at
 
 _Extracted by anthropic:claude-opus-4-8_
 
-### African Red Slip Ware Form 4B
+**Corrections**
 
-**Ware** African Red Slip Ware · **Origin** — · **Date** — · **Shape** dish (rim, wall, base, foot)
+- date_start: — → 75; date_end: — → 130 — Type A - late first to early second century (earliest pieces may be pre-Flavian). [Hayes 1972, p.26 (PDF 52)]
+
+### African Red Slip Ware Form 4B ✎
+
+**Ware** African Red Slip Ware · **Origin** — · **Date** AD 125–175 · **Shape** dish (rim, wall, base, foot)
 
 **Cited** p. 20 (PDF 46) · FIG. 2 no. 14 · drawing located
 
@@ -125,6 +138,10 @@ Flaring dish with thickened rim on low foot. Variant of the flaring dish lacking
 **Cross-references** Lamboglia 5; Salomonson A2; Dragendorff 15/17
 
 _Extracted by anthropic:claude-opus-4-8_
+
+**Corrections**
+
+- date_start: — → 125; date_end: — → 175 — Type B - perhaps mid second century. [Hayes 1972, p.26 (PDF 52)]
 
 ### African Red Slip Ware Form 4 var.
 
@@ -138,9 +155,9 @@ Variant dish with an almost upright wall; rouletting on the internal floor mould
 
 _Extracted by anthropic:claude-opus-4-8_
 
-### African Red Slip Ware Form 5A
+### African Red Slip Ware Form 5A ✎
 
-**Ware** African Red Slip Ware · **Origin** — · **Date** — · **Shape** dish (rim, wall, foot)
+**Ware** African Red Slip Ware · **Origin** — · **Date** AD 60–96 · **Shape** dish (rim, wall, foot)
 
 **Cited** p. 20 (PDF 46) · FIG. 2 no. 1 · drawing located
 
@@ -150,9 +167,13 @@ Flaring dish with hooked rim and low foot; curved wall. Dish with a sloping, sli
 
 _Extracted by anthropic:claude-opus-4-8_
 
-### African Red Slip Ware Form 5B
+**Corrections**
 
-**Ware** African Red Slip Ware · **Origin** — · **Date** — · **Shape** dish (rim, wall, foot, base, handle)
+- date_start: — → 60; date_end: — → 96 — Type A - Flavian or a little earlier. [Hayes 1972, p.29 (PDF 55)]
+
+### African Red Slip Ware Form 5B ✎
+
+**Ware** African Red Slip Ware · **Origin** — · **Date** AD 75–130 · **Shape** dish (rim, wall, foot, base, handle)
 
 **Cited** p. 28 (PDF 54) · FIG. 3 no. 8 · drawing located
 
@@ -162,9 +183,13 @@ Variant of the dish with a rouletted circle on the floor (as Type A) but with th
 
 _Extracted by anthropic:claude-opus-4-8_
 
-### African Red Slip Ware Form 5C
+**Corrections**
 
-**Ware** African Red Slip Ware · **Origin** — · **Date** — · **Shape** dish (rim, wall, foot, base, handle)
+- date_start: — → 75; date_end: — → 130 — Type B - late first to early second century. [Hayes 1972, p.29 (PDF 55)]
+
+### African Red Slip Ware Form 5C ✎
+
+**Ware** African Red Slip Ware · **Origin** — · **Date** AD 125–175 · **Shape** dish (rim, wall, foot, base, handle)
 
 **Cited** p. 28 (PDF 54) · FIG. 3 no. 30 · drawing located
 
@@ -173,6 +198,10 @@ Simplified version lacking the floor rouletting and rim groove; some pieces have
 **Cross-references** Lamboglia 18; Salomonson A 8; Dragendorff 18
 
 _Extracted by anthropic:claude-opus-4-8_
+
+**Corrections**
+
+- date_start: — → 125; date_end: — → 175 — Type C - perhaps mid second century. [Hayes 1972, p.29 (PDF 55)]
 
 ### African Red Slip Ware Form 6A
 
@@ -210,9 +239,9 @@ Flaring dish with low foot. A deeper variant of the small type, comparable to Fo
 
 _Extracted by anthropic:claude-opus-4-8_
 
-### African Red Slip Ware Form 7
+### African Red Slip Ware Form 7 ✎
 
-**Ware** African Red Slip Ware · **Origin** — · **Date** — · **Shape** dish (rim, wall, handle, base, foot)
+**Ware** African Red Slip Ware · **Origin** — · **Date** AD 69–175 · **Shape** dish (rim, wall, handle, base, foot)
 
 **Cited** p. 28 (PDF 54) · FIG. 3 no. 4 · drawing located
 
@@ -220,9 +249,13 @@ Flaring dish with low foot and bands of incised/rouletted decoration on the wall
 
 _Extracted by anthropic:claude-opus-4-8_
 
-### African Red Slip Ware Form 7A
+**Corrections**
 
-**Ware** African Red Slip Ware · **Origin** — · **Date** — · **Shape** bowl (rim, wall, foot)
+- date_start: — → 69; date_end: — → 175 — Type A - Flavian-early second century; Type B - early-mid second century (range of both types). [Hayes 1972, p.33 (PDF 59)]
+
+### African Red Slip Ware Form 7A ✎
+
+**Ware** African Red Slip Ware · **Origin** — · **Date** AD 69–130 · **Shape** bowl (rim, wall, foot)
 
 **Cited** p. 31 (PDF 57)
 
@@ -232,9 +265,13 @@ Bowl with steep wall curving to a sloping floor, thickened/rolled rim and low fo
 
 _Extracted by anthropic:claude-opus-4-8_
 
-### African Red Slip Ware Form 7B
+**Corrections**
 
-**Ware** African Red Slip Ware · **Origin** — · **Date** — · **Shape** bowl (rim, wall, foot)
+- date_start: — → 69; date_end: — → 130 — Type A - Flavian-early second century. [Hayes 1972, p.33 (PDF 59)]
+
+### African Red Slip Ware Form 7B ✎
+
+**Ware** African Red Slip Ware · **Origin** — · **Date** AD 100–175 · **Shape** bowl (rim, wall, foot)
 
 **Cited** p. 31 (PDF 57)
 
@@ -244,9 +281,13 @@ Variant with plain interior, coarser rouletting arranged as on Forms 8-9; rim te
 
 _Extracted by anthropic:claude-opus-4-8_
 
-### African Red Slip Ware Form 8A
+**Corrections**
 
-**Ware** African Red Slip Ware · **Origin** — · **Date** — · **Shape** bowl (rim, wall, foot)
+- date_start: — → 100; date_end: — → 175 — Type B - early-mid second century. [Hayes 1972, p.33 (PDF 59)]
+
+### African Red Slip Ware Form 8A ✎
+
+**Ware** African Red Slip Ware · **Origin** — · **Date** AD 80–160 · **Shape** bowl (rim, wall, foot)
 
 **Cited** p. 32 (PDF 58) · FORM 8 no. 1 · drawing located
 
@@ -255,6 +296,10 @@ Open bowl with moulded rim, rouletted outer wall and low ring foot. Carinated bo
 **Cross-references** Lamboglia 1; Antioch 843; Drag. 29
 
 _Extracted by anthropic:claude-opus-4-8_
+
+**Corrections**
+
+- date_start: — → 80; date_end: — → 160 — Type A c. 80/90-160+. [Hayes 1972, p.35 (PDF 61)]
 
 ### African Red Slip Ware Form 8B
 
@@ -292,9 +337,9 @@ Bowl with grooved outer wall and low foot; plain interior. Variant of the curved
 
 _Extracted by anthropic:claude-opus-4-8_
 
-### African Red Slip Ware Form 10
+### African Red Slip Ware Form 10 ✎
 
-**Ware** African Red Slip Ware · **Origin** — · **Date** — · **Shape** bowl (rim, wall, base, foot)
+**Ware** African Red Slip Ware · **Origin** — · **Date** AD 100–200 · **Shape** bowl (rim, wall, base, foot)
 
 **Cited** p. 36 (PDF 62) · Fig. 5 no. 1,3,4,A,B · drawing located
 
@@ -302,9 +347,13 @@ Rounded bowl profiles with flanged/thickened rims; some with rouletted or incise
 
 _Extracted by anthropic:claude-opus-4-8_
 
-### African Red Slip Ware Form 10A
+**Corrections**
 
-**Ware** African Red Slip Ware · **Origin** — · **Date** — · **Shape** large carinated bowl (rim, wall, base, foot)
+- date_start: — → 100; date_end: — → 200 — Suggested date: second century (Type A presumably early, Type B late). [Hayes 1972, p.38 (PDF 64)]
+
+### African Red Slip Ware Form 10A ✎
+
+**Ware** African Red Slip Ware · **Origin** — · **Date** AD 100–150 · **Shape** large carinated bowl (rim, wall, base, foot)
 
 **Cited** p. 37 (PDF 63)
 
@@ -314,9 +363,13 @@ Big carinated bowl with a steeply sloping wall and a heavy knobbed rim; curved f
 
 _Extracted by anthropic:claude-opus-4-8_
 
-### African Red Slip Ware Form 10B
+**Corrections**
 
-**Ware** African Red Slip Ware · **Origin** — · **Date** — · **Shape** large carinated bowl (rim, wall, base, foot)
+- date_start: — → 100; date_end: — → 150 — second century, Type A presumably early. [Hayes 1972, p.38 (PDF 64)]
+
+### African Red Slip Ware Form 10B ✎
+
+**Ware** African Red Slip Ware · **Origin** — · **Date** AD 150–200 · **Shape** large carinated bowl (rim, wall, base, foot)
 
 **Cited** p. 37 (PDF 63)
 
@@ -325,6 +378,10 @@ As Form 10 but undecorated: large carinated bowl with steep sloping wall and hea
 **Cross-references** Lamboglia 21
 
 _Extracted by anthropic:claude-opus-4-8_
+
+**Corrections**
+
+- date_start: — → 150; date_end: — → 200 — second century, Type B late. [Hayes 1972, p.38 (PDF 64)]
 
 ### African Red Slip Ware Form 11
 
@@ -358,15 +415,19 @@ Shallow bowl/dish with simple rim and flaring wall. Small dish related to Form 6
 
 _Extracted by anthropic:claude-opus-4-8_
 
-### African Red Slip Ware Form 14
+### African Red Slip Ware Form 14 ✎
 
-**Ware** African Red Slip Ware · **Origin** — · **Date** — · **Shape** bowl (rim, wall, foot, base)
+**Ware** African Red Slip Ware · **Origin** — · **Date** AD 125–230 · **Shape** bowl (rim, wall, foot, base)
 
 **Cited** p. 40 (PDF 66) · Fig. 6 no. 1 · drawing located
 
 Rim/wall fragment tending toward shallow type.
 
 _Extracted by anthropic:claude-opus-4-8_
+
+**Corrections**
+
+- date_start: — → 125; date_end: — → 230 — Types A-C: mid second to late second-early third century (range of the types). [Hayes 1972, p.41 (PDF 67)]
 
 ### African Red Slip Ware Form 14/17
 
@@ -378,9 +439,9 @@ Transitional bowl/dish rim, wall and foot.
 
 _Extracted by anthropic:claude-opus-4-8_
 
-### African Red Slip Ware Form 14A
+### African Red Slip Ware Form 14A ✎
 
-**Ware** African Red Slip Ware · **Origin** — · **Date** — · **Shape** bowl (wall, foot, base)
+**Ware** African Red Slip Ware · **Origin** — · **Date** AD 125–175 · **Shape** bowl (wall, foot, base)
 
 **Cited** p. 39 (PDF 65)
 
@@ -390,9 +451,13 @@ Bowl with straight sloping or vertical wall, sloping floor and small low foot, m
 
 _Extracted by anthropic:claude-opus-4-8_
 
-### African Red Slip Ware Form 14B
+**Corrections**
 
-**Ware** African Red Slip Ware · **Origin** — · **Date** — · **Shape** bowl (wall, foot, base)
+- date_start: — → 125; date_end: — → 175 — Type A - mid second century. [Hayes 1972, p.41 (PDF 67)]
+
+### African Red Slip Ware Form 14B ✎
+
+**Ware** African Red Slip Ware · **Origin** — · **Date** AD 160–200 · **Shape** bowl (wall, foot, base)
 
 **Cited** p. 39 (PDF 65)
 
@@ -402,9 +467,13 @@ Undecorated carinated bowl, Type B: more open form with a vertical wall.
 
 _Extracted by anthropic:claude-opus-4-8_
 
-### African Red Slip Ware Form 14C
+**Corrections**
 
-**Ware** African Red Slip Ware · **Origin** — · **Date** — · **Shape** bowl (wall, foot, base)
+- date_start: — → 160; date_end: — → 200 — Type B - second half of second century (c. 160-200+). [Hayes 1972, p.41 (PDF 67)]
+
+### African Red Slip Ware Form 14C ✎
+
+**Ware** African Red Slip Ware · **Origin** — · **Date** AD 175–230 · **Shape** bowl (wall, foot, base)
 
 **Cited** p. 39 (PDF 65)
 
@@ -413,6 +482,10 @@ Undecorated carinated form, Type C: shallow and open with a low inward-sloping w
 **Cross-references** Lamboglia 3a-b; Lamboglia 22a; Hayes Form 18
 
 _Extracted by anthropic:claude-opus-4-8_
+
+**Corrections**
+
+- date_start: — → 175; date_end: — → 230 — Type C - late second-early third century (?). [Hayes 1972, p.41 (PDF 67)]
 
 ### African Red Slip Ware Form 15
 
@@ -438,9 +511,9 @@ Low open bowl with curving wall and small foot. Small dish related to Form 14; l
 
 _Extracted by anthropic:claude-opus-4-8_
 
-### African Red Slip Ware Form 17
+### African Red Slip Ware Form 17 ✎
 
-**Ware** African Red Slip Ware · **Origin** — · **Date** — · **Shape** small bowl (rim, wall, foot)
+**Ware** African Red Slip Ware · **Origin** — · **Date** AD 150–200 · **Shape** small bowl (rim, wall, foot)
 
 **Cited** p. 42 (PDF 68)
 
@@ -450,9 +523,13 @@ Small bowl with curved wall, plain rim and low foot; diameter roughly 10-13 cm; 
 
 _Extracted by anthropic:claude-opus-4-8_
 
-### African Red Slip Ware Form 17A
+**Corrections**
 
-**Ware** African Red Slip Ware · **Origin** — · **Date** — · **Shape** small bowl (rim, wall, foot)
+- date_start: — → 150; date_end: — → 200 — a date around the second half of the second century seems probable. [Hayes 1972, p.43 (PDF 69)]
+
+### African Red Slip Ware Form 17A ✎
+
+**Ware** African Red Slip Ware · **Origin** — · **Date** AD 150–200 · **Shape** small bowl (rim, wall, foot)
 
 **Cited** p. 42 (PDF 68)
 
@@ -461,6 +538,10 @@ Shallow-bodied bowl with small-diameter foot; wall either slightly flaring or sl
 **Cross-references** Lamboglia 8
 
 _Extracted by anthropic:claude-opus-4-8_
+
+**Corrections**
+
+- date_start: — → 150; date_end: — → 200 — Form 17 as a whole: around the second half of the second century. [Hayes 1972, p.43 (PDF 69)]
 
 ### African Red Slip Ware Form 17B
 
@@ -510,9 +591,9 @@ Shallow conical flanged lid with a small knob, broad flat rim and small vertical
 
 _Extracted by anthropic:claude-opus-4-8_
 
-### African Red Slip Ware Form 20A
+### African Red Slip Ware Form 20A ✎
 
-**Ware** African Red Slip Ware · **Origin** — · **Date** — · **Shape** bowl (rim, wall, base)
+**Ware** African Red Slip Ware · **Origin** — · **Date** AD 75–130 · **Shape** bowl (rim, wall, base)
 
 **Cited** p. 47 (PDF 73) · Forms 19 & 20
 
@@ -522,9 +603,13 @@ Type A: a smaller, shallow version with a plain rim; rather poor fabric with thi
 
 _Extracted by anthropic:claude-opus-4-8_
 
-### African Red Slip Ware Form 20B
+**Corrections**
 
-**Ware** African Red Slip Ware · **Origin** — · **Date** — · **Shape** bowl (rim, wall, base)
+- date_start: — → 75; date_end: — → 130 — Form 20: late first-early second century. [Hayes 1972, p.45 (PDF 71)]
+
+### African Red Slip Ware Form 20B ✎
+
+**Ware** African Red Slip Ware · **Origin** — · **Date** AD 75–130 · **Shape** bowl (rim, wall, base)
 
 **Cited** p. 47 (PDF 73) · Forms 21 & 22
 
@@ -533,6 +618,10 @@ Type B: larger and deeper, with a more projecting flange and an internal rim-rol
 **Cross-references** Lamboglia 10A; Ostia 5363
 
 _Extracted by anthropic:claude-opus-4-8_
+
+**Corrections**
+
+- date_start: — → 75; date_end: — → 130 — Form 20: late first-early second century. [Hayes 1972, p.45 (PDF 71)]
 
 ### African Red Slip Ware Form 21
 
@@ -558,9 +647,9 @@ Lid for Form 21, of simple conical shape with a small knob. Some pieces have two
 
 _Extracted by anthropic:claude-opus-4-8_
 
-### African Red Slip Ware Form 23
+### African Red Slip Ware Form 23 ✎
 
-**Ware** African Red Slip Ware · **Origin** — · **Date** — · **Shape** casserole (wall, base)
+**Ware** African Red Slip Ware · **Origin** — · **Date** AD 100–230 · **Shape** casserole (wall, base)
 
 **Cited** p. 45 (PDF 71)
 
@@ -569,6 +658,10 @@ Casserole with an outward-sloping wall and a slightly rounded bottom, divided by
 **Cross-references** Lamboglia 10A-B
 
 _Extracted by anthropic:claude-opus-4-8_
+
+**Corrections**
+
+- date_start: — → 100; date_end: — → 230 — Type A early-mid second century; Type B mid second-early third century (range of both). [Hayes 1972, p.48 (PDF 74)]
 
 ### African Red Slip Ware Form 23A
 
@@ -594,9 +687,9 @@ Casserole with outward-sloping wall and rounded flanged bottom covered with fine
 
 _Extracted by anthropic:claude-opus-4-8_
 
-### African Red Slip Ware Form 24
+### African Red Slip Ware Form 24 ✎
 
-**Ware** African Red Slip Ware · **Origin** — · **Date** — · **Shape** dish (rim, wall, base, foot)
+**Ware** African Red Slip Ware · **Origin** — · **Date** AD 175–230 · **Shape** dish (rim, wall, base, foot)
 
 **Cited** p. 50 (PDF 76) · Fig. 8 no. 1, 3 · drawing located
 
@@ -605,6 +698,10 @@ Plate with a broad floor rising slightly at the edge to a broad flat rim; low fo
 **Cross-references** Salomonson (1968) XXVIII b; Hayes Form 38
 
 _Extracted by anthropic:claude-opus-4-8_
+
+**Corrections**
+
+- date_start: — → 175; date_end: — → 230 — probably late second or early third century. [Hayes 1972, p.49 (PDF 75)]
 
 ### African Red Slip Ware Form 25
 
@@ -746,9 +843,9 @@ Derivative of Form 32 with flat base, flaring wall meeting the floor at an angle
 
 _Extracted by anthropic:claude-opus-4-8_
 
-### African Red Slip Ware Form 33
+### African Red Slip Ware Form 33 ✎
 
-**Ware** African Red Slip Ware · **Origin** — · **Date** — · **Shape** plate (rim, wall, base, foot)
+**Ware** African Red Slip Ware · **Origin** — · **Date** AD 200–250 · **Shape** plate (rim, wall, base, foot)
 
 **Cited** p. 54 (PDF 80) · FIG. 9 no. 1, 2, 5 · drawing located
 
@@ -757,6 +854,10 @@ Shallow flaring dish with thin curving wall and low foot. Plate forming a shallo
 **Cross-references** Lamboglia 41
 
 _Extracted by anthropic:claude-opus-4-8_
+
+**Corrections**
+
+- date_start: — → 200; date_end: — → 250 — Suggested date: c. 200-250+. [Hayes 1972, p.56 (PDF 82)]
 
 ### African Red Slip Ware Form 34
 
@@ -806,15 +907,19 @@ Bowl with convex wall topped by a short concave neck and upright moulded rim; sh
 
 _Extracted by anthropic:claude-opus-4-8_
 
-### African Red Slip Ware Form 38
+### African Red Slip Ware Form 38 ✎
 
-**Ware** African Red Slip Ware · **Origin** — · **Date** — · **Shape** deep bowl (rim, wall)
+**Ware** African Red Slip Ware · **Origin** — · **Date** AD 200–250 · **Shape** deep bowl (rim, wall)
 
 **Cited** p. 57 (PDF 83)
 
 Deep bowl with rounded body slightly incurved below the rim and a broad flat rim; foot as on preceding forms; rim has small mouldings at lip and inner edge with a band of applied motifs between them.
 
 _Extracted by anthropic:claude-opus-4-8_
+
+**Corrections**
+
+- date_start: — → 200; date_end: — → 250 — a date in the first half of the third century (or possibly slightly later). [Hayes 1972, p.57 (PDF 83)]
 
 ### African Red Slip Ware Form 39
 
@@ -840,15 +945,19 @@ Shallow curving dish with slightly incurved rim and flat floor. Shallow bowl aki
 
 _Extracted by anthropic:claude-opus-4-8_
 
-### African Red Slip Ware Form 41
+### African Red Slip Ware Form 41 ✎
 
-**Ware** African Red Slip Ware · **Origin** — · **Date** — · **Shape** large bowl (rim, wall, foot)
+**Ware** African Red Slip Ware · **Origin** — · **Date** AD 225–250 · **Shape** large bowl (rim, wall, foot)
 
 **Cited** p. 59 (PDF 85)
 
 Large bowl with a curved wall, broad flat rim and small foot; rouletting on the rim and floor and appliqué decoration around the interior (venatio imagery such as lion and bull).
 
 _Extracted by anthropic:claude-opus-4-8_
+
+**Corrections**
+
+- date_start: — → 225; date_end: — → 250 — Suggested date: c. 225-250. [Hayes 1972, p.60 (PDF 86)]
 
 ### African Red Slip Ware Form 42
 
@@ -910,9 +1019,9 @@ Large shallow bowl with curving body and broad flat oblique rim; flat base with 
 
 _Extracted by anthropic:claude-opus-4-8_
 
-### African Red Slip Ware Form 45C
+### African Red Slip Ware Form 45C ✎
 
-**Ware** African Red Slip Ware · **Origin** — · **Date** AD 250–320 · **Shape** large bowl (rim, base, foot, wall)
+**Ware** African Red Slip Ware · **Origin** — · **Date** AD 300–350 · **Shape** large bowl (rim, base, foot, wall)
 
 **Cited** p. 64 (PDF 90) · Fig. 11 no. 10 · drawing located
 
@@ -921,6 +1030,10 @@ Large shallow bowl as type B but with the rim drooping at its edge to give a sli
 **Cross-references** Lamboglia 42; Antioch 812; Salomonson C4
 
 _Extracted by anthropic:claude-opus-4-8_
+
+**Corrections**
+
+- date_start: 250 → 300; date_end: 320 → 350 — the extracted date (250-320) is that of Types A-B; Hayes: Types A and B c. 230/40-320; Type C - early-mid fourth century. [Hayes 1972, p.65 (PDF 91)]
 
 ### African Red Slip Ware Form 46
 
@@ -970,9 +1083,9 @@ Shallow flat dish with low flaring wall and simple rim. Variant of Form 48 with 
 
 _Extracted by anthropic:claude-opus-4-8_
 
-### African Red Slip Ware Form 49
+### African Red Slip Ware Form 49 ✎
 
-**Ware** African Red Slip Ware · **Origin** — · **Date** — · **Shape** plate (rim, wall, base)
+**Ware** African Red Slip Ware · **Origin** — · **Date** AD 230–300 · **Shape** plate (rim, wall, base)
 
 **Cited** p. 68 (PDF 94) · FIG. 12 no. 1,6,8 · drawing located
 
@@ -981,6 +1094,10 @@ Plate resembling Form 48 but with a low curved wall terminating in a sharply inc
 **Cross-references** Antioch 838; Salomonson C2; Carandini 9C; Salomonson (1968) 116
 
 _Extracted by anthropic:claude-opus-4-8_
+
+**Corrections**
+
+- date_start: — → 230; date_end: — → 300 — c. 230/40-300 (with variants continuing later). [Hayes 1972, p.69 (PDF 95)]
 
 ### African Red Slip Ware Form 50A
 
@@ -1028,15 +1145,19 @@ Transitional flat dish combining features of Form 50B and Form 64; low flaring w
 
 _Extracted by anthropic:claude-opus-4-8_
 
-### African Red Slip Ware Form 51
+### African Red Slip Ware Form 51 ✎
 
-**Ware** African Red Slip Ware · **Origin** — · **Date** — · **Shape** bowl/dish (rim, wall, base, foot)
+**Ware** African Red Slip Ware · **Origin** — · **Date** AD 300–400 · **Shape** bowl/dish (rim, wall, base, foot)
 
 **Cited** p. 74 (PDF 100) · Fig. 13 no. 1 · drawing located
 
 Broad shallow open form with flat floor, low sloping slightly curved wall and flat rim; small foot under outer floor.
 
 _Extracted by anthropic:claude-opus-4-8_
+
+**Corrections**
+
+- date_start: — → 300; date_end: — → 400 — Type A - early fourth century; Type B - fourth century (possibly later than A). [Hayes 1972, p.75 (PDF 101)]
 
 ### African Red Slip Ware Form 51A
 
@@ -1062,15 +1183,19 @@ Variant with a narrower rim that widens at each end into fretted-edged grip-hand
 
 _Extracted by anthropic:claude-opus-4-8_
 
-### African Red Slip Ware Form 52
+### African Red Slip Ware Form 52 ✎
 
-**Ware** African Red Slip Ware · **Origin** — · **Date** — · **Shape** bowl (rim, wall, base, foot)
+**Ware** African Red Slip Ware · **Origin** — · **Date** AD 280–400 · **Shape** bowl (rim, wall, base, foot)
 
 **Cited** p. 74 (PDF 100) · Fig. 13 no. 4, 19, 1, 22 · drawing located
 
 Deeper bowl with curving/sloping wall and flattened rim, low foot; grooved variants.
 
 _Extracted by anthropic:claude-opus-4-8_
+
+**Corrections**
+
+- date_start: — → 280; date_end: — → 400 — Type A c. 300-350?; Type B c. 280/300 to late fourth century; late variants early fifth. [Hayes 1972, p.78 (PDF 104)]
 
 ### African Red Slip Ware Form 52A
 
@@ -1096,15 +1221,19 @@ As Form 52A but with appliqué decoration on the flat rim, usually three or four
 
 _Extracted by anthropic:claude-opus-4-8_
 
-### African Red Slip Ware Form 53
+### African Red Slip Ware Form 53 ✎
 
-**Ware** African Red Slip Ware · **Origin** — · **Date** — · **Shape** bowl (rim, wall, base)
+**Ware** African Red Slip Ware · **Origin** — · **Date** AD 350–430 · **Shape** bowl (rim, wall, base)
 
 **Cited** p. 78 (PDF 104)
 
 Bowl with curved body and flat base; plain, slightly flaring rim. Profile tends to sag, sometimes with a faint carination.
 
 _Extracted by anthropic:claude-opus-4-8_
+
+**Corrections**
+
+- date_start: — → 350; date_end: — → 430 — Type A c. 350-430+; Type B c. 370-430. [Hayes 1972, p.82 (PDF 108)]
 
 ### African Red Slip Ware Form 53A
 
@@ -1118,9 +1247,9 @@ Bowl with incurving wall and grooved upper zone, plain rim (Type A). Bowl with c
 
 _Extracted by anthropic:claude-opus-4-8_
 
-### African Red Slip Ware Form 53B
+### African Red Slip Ware Form 53B ✎
 
-**Ware** African Red Slip Ware · **Origin** — · **Date** — · **Shape** bowl (rim, wall, base)
+**Ware** African Red Slip Ware · **Origin** — · **Date** AD 370–430 · **Shape** bowl (rim, wall, base)
 
 **Cited** p. 74 (PDF 100) · Fig. 13 no. 17, 18 · drawing located
 
@@ -1130,9 +1259,13 @@ Bowl variant with grooved rim zone and applied/rouletted decoration on the wall 
 
 _Extracted by anthropic:claude-opus-4-8_
 
-### African Red Slip Ware Form 54
+**Corrections**
 
-**Ware** African Red Slip Ware · **Origin** — · **Date** — · **Shape** dish (rim, wall, base, foot)
+- date_start: — → 370; date_end: — → 430 — Type B c. 370-430. [Hayes 1972, p.82 (PDF 108)]
+
+### African Red Slip Ware Form 54 ✎
+
+**Ware** African Red Slip Ware · **Origin** — · **Date** AD 350–400 · **Shape** dish (rim, wall, base, foot)
 
 **Cited** p. 74 (PDF 100) · Fig. 13 no. 4, 1 · drawing located
 
@@ -1141,6 +1274,10 @@ Shallow dish/bowl with sloping wall and simple to slightly thickened rim; low pr
 **Cross-references** Lamboglia 42/48; Salomonson form d
 
 _Extracted by anthropic:claude-opus-4-8_
+
+**Corrections**
+
+- date_start: — → 350; date_end: — → 400 — Probable date: mid-late fourth century. [Hayes 1972, p.83 (PDF 109)]
 
 ### African Red Slip Ware Form 55
 
@@ -1154,9 +1291,9 @@ Shallow dish with sloping wall and grooved rim. Large circular dish, essentially
 
 _Extracted by anthropic:claude-opus-4-8_
 
-### African Red Slip Ware Form 56
+### African Red Slip Ware Form 56 ✎
 
-**Ware** African Red Slip Ware · **Origin** — · **Date** — · **Shape** dish (rim, wall, base, foot)
+**Ware** African Red Slip Ware · **Origin** — · **Date** AD 360–430 · **Shape** dish (rim, wall, base, foot)
 
 **Cited** p. 74 (PDF 100) · Fig. 13 no. 23 · drawing located
 
@@ -1165,6 +1302,10 @@ Dish with flat floor, angular transition to wall and thickened/flattened rim, sm
 **Cross-references** Salomonson 1962; Salomonson 1964; Salomonson 1969
 
 _Extracted by anthropic:claude-opus-4-8_
+
+**Corrections**
+
+- date_start: — → 360; date_end: — → 430 — Suggested date: c. 360-430. [Hayes 1972, p.91 (PDF 117)]
 
 ### African Red Slip Ware Form 57 ✎
 
@@ -1182,9 +1323,9 @@ _Extracted by anthropic:claude-opus-4-8_
 
 - date_start: — → 325; date_end: — → 400 — date printed on the page after the form's header: "Suggested date: c. 325-400 (?)" [Hayes 1972, p.93 (PDF 119)]
 
-### African Red Slip Ware Form 58
+### African Red Slip Ware Form 58 ✎
 
-**Ware** African Red Slip Ware · **Origin** — · **Date** — · **Shape** dish (rim, wall, base)
+**Ware** African Red Slip Ware · **Origin** — · **Date** AD 290–375 · **Shape** dish (rim, wall, base)
 
 **Cited** p. 92 (PDF 118) · Fig. 14 no. 5, 8, 19 var, 9, 11 · drawing located
 
@@ -1192,9 +1333,13 @@ Dish with flaring wall and flat drooping rim; includes a variant with more round
 
 _Extracted by anthropic:claude-opus-4-8_
 
-### African Red Slip Ware Form 58A
+**Corrections**
 
-**Ware** African Red Slip Ware · **Origin** — · **Date** — · **Shape** dish (rim, wall, base, foot)
+- date_start: — → 290; date_end: — → 375 — Types A and B: c. 290/300-375. [Hayes 1972, p.96 (PDF 122)]
+
+### African Red Slip Ware Form 58A ✎
+
+**Ware** African Red Slip Ware · **Origin** — · **Date** AD 290–375 · **Shape** dish (rim, wall, base, foot)
 
 **Cited** p. 92 (PDF 118) · Fig. 14 no. 1 · drawing located
 
@@ -1204,9 +1349,13 @@ Large dish, Type A, with flaring curved wall and flattened drooping rim. Large f
 
 _Extracted by anthropic:claude-opus-4-8_
 
-### African Red Slip Ware Form 58B
+**Corrections**
 
-**Ware** African Red Slip Ware · **Origin** — · **Date** — · **Shape** dish (rim, wall, base)
+- date_start: — → 290; date_end: — → 375 — Types A and B: c. 290/300-375. [Hayes 1972, p.96 (PDF 122)]
+
+### African Red Slip Ware Form 58B ✎
+
+**Ware** African Red Slip Ware · **Origin** — · **Date** AD 290–375 · **Shape** dish (rim, wall, base)
 
 **Cited** p. 92 (PDF 118) · Fig. 14 no. 15 · drawing located
 
@@ -1216,9 +1365,13 @@ Dish, Type B, with flaring curved wall and flattened rim. Variant of the same fl
 
 _Extracted by anthropic:claude-opus-4-8_
 
-### African Red Slip Ware Form 59
+**Corrections**
 
-**Ware** African Red Slip Ware · **Origin** — · **Date** — · **Shape** flat-based dish (base, wall, rim)
+- date_start: — → 290; date_end: — → 375 — Types A and B: c. 290/300-375. [Hayes 1972, p.96 (PDF 122)]
+
+### African Red Slip Ware Form 59 ✎
+
+**Ware** African Red Slip Ware · **Origin** — · **Date** AD 320–420 · **Shape** flat-based dish (base, wall, rim)
 
 **Cited** p. 96 (PDF 122)
 
@@ -1227,6 +1380,10 @@ Large, rather shallow flat-based dish with broad, roughly horizontal rim stepped
 **Cross-references** Lamboglia 51; Antioch 817-8
 
 _Extracted by anthropic:claude-opus-4-8_
+
+**Corrections**
+
+- date_start: — → 320; date_end: — → 420 — Type A c. 320-380/400; Type B c. 320-420 (range of both). [Hayes 1972, p.100 (PDF 126)]
 
 ### African Red Slip Ware Form 59A
 
@@ -1264,9 +1421,9 @@ Shallow dish/plate with flaring wall and simple rim, low base. Large plate with 
 
 _Extracted by anthropic:claude-opus-4-8_
 
-### African Red Slip Ware Form 61
+### African Red Slip Ware Form 61 ✎
 
-**Ware** African Red Slip Ware · **Origin** — · **Date** — · **Shape** dish (rim, wall, base)
+**Ware** African Red Slip Ware · **Origin** — · **Date** AD 325–450 · **Shape** dish (rim, wall, base)
 
 **Cited** p. 105 (PDF 131)
 
@@ -1275,6 +1432,10 @@ Flat-based dish continued from previous page; a deeper, more bowl-like variant h
 **Cross-references** Waagé 1948 shape 831u; Lamboglia 1963; Hayes 58B
 
 _Extracted by anthropic:claude-opus-4-8_
+
+**Corrections**
+
+- date_start: — → 325; date_end: — → 450 — Type A c. 325-400/420; Type B c. 400-450 (range of both). [Hayes 1972, p.107 (PDF 133)]
 
 ### African Red Slip Ware Form 61A
 
@@ -1300,15 +1461,19 @@ Flat-based dish with vertical rim tending to overhang externally (sometimes hook
 
 _Extracted by anthropic:claude-opus-4-8_
 
-### African Red Slip Ware Form 62
+### African Red Slip Ware Form 62 ✎
 
-**Ware** African Red Slip Ware · **Origin** — · **Date** — · **Shape** dish (rim, base, wall)
+**Ware** African Red Slip Ware · **Origin** — · **Date** AD 350–425 · **Shape** dish (rim, base, wall)
 
 **Cited** p. 110 (PDF 136) · FIG. 18 no. 15 · drawing located
 
 Flat-based dish with gently curving low wall rising to a simple rim; shallow profile with incised/gouged marks on floor.
 
 _Extracted by anthropic:claude-opus-4-8_
+
+**Corrections**
+
+- date_start: — → 350; date_end: — → 425 — Suggested dates: c. 350-425. [Hayes 1972, p.109 (PDF 135)]
 
 ### African Red Slip Ware Form 62A
 
@@ -1346,9 +1511,9 @@ Large flat-based dish with a vertical wall that curves inward to meet the base a
 
 _Extracted by anthropic:claude-opus-4-8_
 
-### African Red Slip Ware Form 64
+### African Red Slip Ware Form 64 ✎
 
-**Ware** African Red Slip Ware · **Origin** — · **Date** — · **Shape** flat-based dish (rim, wall, base, foot)
+**Ware** African Red Slip Ware · **Origin** — · **Date** AD 400–450 · **Shape** flat-based dish (rim, wall, base, foot)
 
 **Cited** p. 110 (PDF 136) · FIG. 18 no. 1 · drawing located
 
@@ -1357,6 +1522,10 @@ Flat-based dish similar to Form 63 but with a more flaring wall and no exterior 
 **Cross-references** Lamboglia 9A; Antioch 889
 
 _Extracted by anthropic:claude-opus-4-8_
+
+**Corrections**
+
+- date_start: — → 400; date_end: — → 450 — Suggested dates: early-mid fifth century. [Hayes 1972, p.111 (PDF 137)]
 
 ### African Red Slip Ware Form 65
 
@@ -1406,9 +1575,9 @@ Large bowl similar to Form 67 but differing in rim. Good-quality finely granular
 
 _Extracted by anthropic:claude-opus-4-8_
 
-### African Red Slip Ware Form 69
+### African Red Slip Ware Form 69 ✎
 
-**Ware** African Red Slip Ware · **Origin** — · **Date** — · **Shape** large dish (rim, wall, base)
+**Ware** African Red Slip Ware · **Origin** — · **Date** AD 425–450 · **Shape** large dish (rim, wall, base)
 
 **Cited** p. 118 (PDF 144) · FIG. 20 no. 1 · drawing located
 
@@ -1417,6 +1586,10 @@ Rare derivative of Form 67 with similar body profile but a broad flat rim hooked
 **Cross-references** Form 67; Form 76
 
 _Extracted by anthropic:claude-opus-4-8_
+
+**Corrections**
+
+- date_start: — → 425; date_end: — → 450 — probably dates from around the second quarter of the fifth century. [Hayes 1972, p.119 (PDF 145)]
 
 ### African Red Slip Ware Form 70
 
@@ -1440,9 +1613,9 @@ Variant bowl (example 8) with hooked rim bearing hatched/notched decoration at t
 
 _Extracted by anthropic:claude-opus-4-8_
 
-### African Red Slip Ware Form 71
+### African Red Slip Ware Form 71 ✎
 
-**Ware** African Red Slip Ware · **Origin** — · **Date** — · **Shape** bowl (rim, wall, foot)
+**Ware** African Red Slip Ware · **Origin** — · **Date** AD 375–430 · **Shape** bowl (rim, wall, foot)
 
 **Cited** p. 118 (PDF 144) · FIG. 20 no. 1,2 · drawing located
 
@@ -1451,6 +1624,10 @@ Small bowl with curved wall and hooked/thickened rim; drawn examples 1 and 2. Sm
 **Cross-references** Antioch 867
 
 _Extracted by anthropic:claude-opus-4-8_
+
+**Corrections**
+
+- date_start: — → 375; date_end: — → 430 — Type A c. 375-400/420; Type B early fifth century (range of both). [Hayes 1972, p.120 (PDF 146)]
 
 ### African Red Slip Ware Form 71A
 
@@ -1476,9 +1653,9 @@ Variant of Form 71 with rim showing two flat bands that flank a central convex b
 
 _Extracted by anthropic:claude-opus-4-8_
 
-### African Red Slip Ware Form 72
+### African Red Slip Ware Form 72 ✎
 
-**Ware** African Red Slip Ware · **Origin** — · **Date** — · **Shape** small bowl (rim, wall)
+**Ware** African Red Slip Ware · **Origin** — · **Date** AD 400–430 · **Shape** small bowl (rim, wall)
 
 **Cited** p. 122 (PDF 148) · Fig. 21 no. 4, 6 · drawing located
 
@@ -1487,6 +1664,10 @@ Small bowl similar to Form 71 but with a different rim shape. Thin fine clay wit
 **Cross-references** Hayes 71; Hayes 52
 
 _Extracted by anthropic:claude-opus-4-8_
+
+**Corrections**
+
+- date_start: — → 400; date_end: — → 430 — Suggested date: early fifth century. [Hayes 1972, p.121 (PDF 147)]
 
 ### African Red Slip Ware Form 72A
 
@@ -1512,9 +1693,9 @@ Type B of Form 72: rim bears groups of punched dots with a matching groove on th
 
 _Extracted by anthropic:claude-opus-4-8_
 
-### African Red Slip Ware Form 73
+### African Red Slip Ware Form 73 ✎
 
-**Ware** African Red Slip Ware · **Origin** — · **Date** — · **Shape** small bowl (rim, wall)
+**Ware** African Red Slip Ware · **Origin** — · **Date** AD 420–475 · **Shape** small bowl (rim, wall)
 
 **Cited** p. 122 (PDF 148) · Fig. 21 no. 2 · drawing located
 
@@ -1523,6 +1704,10 @@ Small bowl similar to Form 72 but with a broad horizontal rim and a raised lip t
 **Cross-references** Lamboglia 57; Antioch 866 a-k; Antioch 866
 
 _Extracted by anthropic:claude-opus-4-8_
+
+**Corrections**
+
+- date_start: — → 420; date_end: — → 475 — Suggested dates: c. 420-475. Type B mainly late. [Hayes 1972, p.124 (PDF 150)]
 
 ### African Red Slip Ware Form 73A
 
@@ -1642,15 +1827,19 @@ Deep open bowl with flaring curved wall rising to a plain rim; flat base. Varian
 
 _Extracted by anthropic:claude-opus-4-8_
 
-### African Red Slip Ware Form 81
+### African Red Slip Ware Form 81 ✎
 
-**Ware** African Red Slip Ware · **Origin** — · **Date** — · **Shape** bowl (rim, wall, base)
+**Ware** African Red Slip Ware · **Origin** — · **Date** AD 450–500 · **Shape** bowl (rim, wall, base)
 
 **Cited** p. 126 (PDF 152) · Fig. 22 no. 1,5 · drawing located
 
 Bowl with curving wall and simple rim; interior decorated with bands of stamped/appliqué leaf or feather motifs.
 
 _Extracted by anthropic:claude-opus-4-8_
+
+**Corrections**
+
+- date_start: — → 450; date_end: — → 500 — Probable date: second half of fifth century. [Hayes 1972, p.128 (PDF 154)]
 
 ### African Red Slip Ware Form 81A
 
@@ -1676,9 +1865,9 @@ Deeper version of Form 80 with plain rim and plain flat base; undecorated. Shape
 
 _Extracted by anthropic:claude-opus-4-8_
 
-### African Red Slip Ware Form 82
+### African Red Slip Ware Form 82 ✎
 
-**Ware** African Red Slip Ware · **Origin** — · **Date** — · **Shape** large plate (rim, wall, foot)
+**Ware** African Red Slip Ware · **Origin** — · **Date** AD 430–500 · **Shape** large plate (rim, wall, foot)
 
 **Cited** p. 130 (PDF 156) · FIG. 23 no. 5 · drawing located
 
@@ -1688,9 +1877,13 @@ Large plate with flat or gently sloping floor ending in an upright, more or less
 
 _Extracted by anthropic:claude-opus-4-8_
 
-### African Red Slip Ware Form 82A
+**Corrections**
 
-**Ware** African Red Slip Ware · **Origin** — · **Date** — · **Shape** large plate (rim, foot, wall, base)
+- date_start: — → 430; date_end: — → 500 — Type A c. 430-475; Type B c. 460-500+ (range of both). [Hayes 1972, p.131 (PDF 157)]
+
+### African Red Slip Ware Form 82A ✎
+
+**Ware** African Red Slip Ware · **Origin** — · **Date** AD 430–475 · **Shape** large plate (rim, foot, wall, base)
 
 **Cited** p. 129 (PDF 155)
 
@@ -1700,9 +1893,13 @@ Variant with a flat floor that curves slightly upward toward the edge and a tall
 
 _Extracted by anthropic:claude-opus-4-8_
 
-### African Red Slip Ware Form 82B
+**Corrections**
 
-**Ware** African Red Slip Ware · **Origin** — · **Date** — · **Shape** large plate (rim, foot, wall, base)
+- date_start: — → 430; date_end: — → 475 — Type A c. 430-475. [Hayes 1972, p.131 (PDF 157)]
+
+### African Red Slip Ware Form 82B ✎
+
+**Ware** African Red Slip Ware · **Origin** — · **Date** AD 460–500 · **Shape** large plate (rim, foot, wall, base)
 
 **Cited** p. 129 (PDF 155)
 
@@ -1711,6 +1908,10 @@ Variant with a sloping floor and a lower, less prominent rim; decoration include
 **Cross-references** Antioch 806; Lamboglia 55A
 
 _Extracted by anthropic:claude-opus-4-8_
+
+**Corrections**
+
+- date_start: — → 460; date_end: — → 500 — Type B c. 460-500+. [Hayes 1972, p.131 (PDF 157)]
 
 ### African Red Slip Ware Form 83
 
@@ -1760,9 +1961,9 @@ Bowl rim-and-wall fragment with rouletted decoration. Small bowl with incurved w
 
 _Extracted by anthropic:claude-opus-4-8_
 
-### African Red Slip Ware Form 86
+### African Red Slip Ware Form 86 ✎
 
-**Ware** African Red Slip Ware · **Origin** — · **Date** — · **Shape** dish (rim, wall, foot)
+**Ware** African Red Slip Ware · **Origin** — · **Date** AD 475–530 · **Shape** dish (rim, wall, foot)
 
 **Cited** p. 134 (PDF 160) · FIG. 24 no. 1-2 · drawing located
 
@@ -1772,15 +1973,23 @@ Dish; a coarser version of Form 84 in thicker, granular fabric with a thick semi
 
 _Extracted by anthropic:claude-opus-4-8_
 
-### African Red Slip Ware Form 87
+**Corrections**
 
-**Ware** African Red Slip Ware · **Origin** — · **Date** — · **Shape** dish (rim, wall, base)
+- date_start: — → 475; date_end: — → 530 — late fifth to early sixth century. [Hayes 1972, p.135 (PDF 161)]
+
+### African Red Slip Ware Form 87 ✎
+
+**Ware** African Red Slip Ware · **Origin** — · **Date** AD 450–530 · **Shape** dish (rim, wall, base)
 
 **Cited** p. 134 (PDF 160) · FIG. 24 no. 2-5 · drawing located
 
 Profile drawings of shallow flaring dishes with curving walls and simple rims; some with rouletting/grooves on floor.
 
 _Extracted by anthropic:claude-opus-4-8_
+
+**Corrections**
+
+- date_start: — → 450; date_end: — → 530 — Type A second half of fifth century; Types B-C early sixth century (range). [Hayes 1972, p.136 (PDF 162)]
 
 ### African Red Slip Ware Form 87A
 
@@ -1806,9 +2015,9 @@ Variant with an elongated rim flattened on top, set off from the floor by a slig
 
 _Extracted by anthropic:claude-opus-4-8_
 
-### African Red Slip Ware Form 87C
+### African Red Slip Ware Form 87C ✎
 
-**Ware** African Red Slip Ware · **Origin** — · **Date** — · **Shape** dish (rim, wall, foot)
+**Ware** African Red Slip Ware · **Origin** — · **Date** AD 500–530 · **Shape** dish (rim, wall, foot)
 
 **Cited** p. 135 (PDF 161)
 
@@ -1817,6 +2026,10 @@ Variant with a heavy squarish rim raised above the floor and downturned, with fl
 **Cross-references** Antioch 810a
 
 _Extracted by anthropic:claude-opus-4-8_
+
+**Corrections**
+
+- date_start: — → 500; date_end: — → 530 — Types B-C - early sixth century. [Hayes 1972, p.136 (PDF 162)]
 
 ### African Red Slip Ware Form 88
 
@@ -1830,9 +2043,9 @@ Profile drawing of a shallow dish with thickened rim and shallow curving wall. L
 
 _Extracted by anthropic:claude-opus-4-8_
 
-### African Red Slip Ware Form 89
+### African Red Slip Ware Form 89 ✎
 
-**Ware** African Red Slip Ware · **Origin** — · **Date** — · **Shape** large plate (rim, wall, foot, base)
+**Ware** African Red Slip Ware · **Origin** — · **Date** AD 400–530 · **Shape** large plate (rim, wall, foot, base)
 
 **Cited** p. 136 (PDF 162)
 
@@ -1841,6 +2054,10 @@ Large plate with a nearly flat floor, a heavy knobbed rim, and a tall pedestal f
 **Cross-references** Form 56
 
 _Extracted by anthropic:claude-opus-4-8_
+
+**Corrections**
+
+- date_start: — → 400; date_end: — → 530 — Type A early fifth century; Type B probably mid fifth to early sixth (range). [Hayes 1972, p.139 (PDF 165)]
 
 ### African Red Slip Ware Form 89A
 
@@ -1866,15 +2083,19 @@ Full profile of large flat dish with low foot and rouletted bands; drawn at scal
 
 _Extracted by anthropic:claude-opus-4-8_
 
-### African Red Slip Ware Form 90
+### African Red Slip Ware Form 90 ✎
 
-**Ware** African Red Slip Ware · **Origin** — · **Date** — · **Shape** dish (rim, wall, foot)
+**Ware** African Red Slip Ware · **Origin** — · **Date** AD 475–600 · **Shape** dish (rim, wall, foot)
 
 **Cited** p. 138 (PDF 164) · FIG. 25 no. 1 · drawing located
 
 Dish profile with rolled rim and plain floor.
 
 _Extracted by anthropic:claude-opus-4-8_
+
+**Corrections**
+
+- date_start: — → 475; date_end: — → 600 — Type A late fifth to early sixth; Type B mainly second half of sixth, possibly later (range). [Hayes 1972, p.140 (PDF 166)]
 
 ### African Red Slip Ware Form 90A
 
@@ -2020,9 +2241,9 @@ Rim and foot fragments of the large curving bowl form. Discussion continued from
 
 _Extracted by anthropic:claude-opus-4-8_
 
-### African Red Slip Ware Form 93A
+### African Red Slip Ware Form 93A ✎
 
-**Ware** African Red Slip Ware · **Origin** — · **Date** — · **Shape** bowl (rim, wall, foot, base)
+**Ware** African Red Slip Ware · **Origin** — · **Date** AD 470–500 · **Shape** bowl (rim, wall, foot, base)
 
 **Cited** p. 146 (PDF 172) · FIG. 27 no. 3 · drawing located
 
@@ -2030,9 +2251,13 @@ Large open bowl with curving body and flaring foot; fairly wide flat rim (2 cm o
 
 _Extracted by anthropic:claude-opus-4-8_
 
-### African Red Slip Ware Form 93B
+**Corrections**
 
-**Ware** African Red Slip Ware · **Origin** — · **Date** — · **Shape** bowl (rim, wall, foot, base)
+- date_start: — → 470; date_end: — → 500 — c. 470-540 (Type A mostly fifth century, Type B after 500). [Hayes 1972, p.148 (PDF 174)]
+
+### African Red Slip Ware Form 93B ✎
+
+**Ware** African Red Slip Ware · **Origin** — · **Date** AD 500–540 · **Shape** bowl (rim, wall, foot, base)
 
 **Cited** p. 146 (PDF 172) · FIG. 27 no. 21, 23 · drawing located
 
@@ -2042,15 +2267,23 @@ Variant of the large open bowl with a shorter rolled rim; coarser fabric with th
 
 _Extracted by anthropic:claude-opus-4-8_
 
-### African Red Slip Ware Form 94
+**Corrections**
 
-**Ware** African Red Slip Ware · **Origin** — · **Date** — · **Shape** bowl (rim, wall, foot)
+- date_start: — → 500; date_end: — → 540 — c. 470-540 (Type A mostly fifth century, Type B after 500). [Hayes 1972, p.148 (PDF 174)]
+
+### African Red Slip Ware Form 94 ✎
+
+**Ware** African Red Slip Ware · **Origin** — · **Date** AD 475–530 · **Shape** bowl (rim, wall, foot)
 
 **Cited** p. 146 (PDF 172) · FIG. 27 no. 1 · drawing located
 
 Curving-walled bowl with upturned rim and low foot.
 
 _Extracted by anthropic:claude-opus-4-8_
+
+**Corrections**
+
+- date_start: — → 475; date_end: — → 530 — late fifth to early sixth century (as Form 93). [Hayes 1972, p.148 (PDF 174)]
 
 ### African Red Slip Ware Form 94A
 
@@ -2112,9 +2345,9 @@ Bowl with hooked rim and multiply-grooved curving wall. Bowl like Form 96 but wi
 
 _Extracted by anthropic:claude-opus-4-8_
 
-### African Red Slip Ware Form 98A
+### African Red Slip Ware Form 98A ✎
 
-**Ware** African Red Slip Ware · **Origin** — · **Date** — · **Shape** shallow bowl (rim, wall, foot, base)
+**Ware** African Red Slip Ware · **Origin** — · **Date** AD 500–530 · **Shape** shallow bowl (rim, wall, foot, base)
 
 **Cited** p. 151 (PDF 177)
 
@@ -2124,9 +2357,13 @@ Shallow bowl with broad almost flat floor, low curved wall and short flat rim; m
 
 _Extracted by anthropic:claude-opus-4-8_
 
-### African Red Slip Ware Form 98B
+**Corrections**
 
-**Ware** African Red Slip Ware · **Origin** — · **Date** — · **Shape** shallow bowl (rim, wall, base)
+- date_start: — → 500; date_end: — → 530 — Probable date: early sixth century (for the form). [Hayes 1972, p.152 (PDF 178)]
+
+### African Red Slip Ware Form 98B ✎
+
+**Ware** African Red Slip Ware · **Origin** — · **Date** AD 500–530 · **Shape** shallow bowl (rim, wall, base)
 
 **Cited** p. 151 (PDF 177)
 
@@ -2136,9 +2373,13 @@ Small shallow bowl version with no offset or grooves on the floor and a single s
 
 _Extracted by anthropic:claude-opus-4-8_
 
-### African Red Slip Ware Form 99
+**Corrections**
 
-**Ware** African Red Slip Ware · **Origin** — · **Date** — · **Shape** bowl (rim, wall, base)
+- date_start: — → 500; date_end: — → 530 — Probable date: early sixth century (for the form). [Hayes 1972, p.152 (PDF 178)]
+
+### African Red Slip Ware Form 99 ✎
+
+**Ware** African Red Slip Ware · **Origin** — · **Date** AD 510–620 · **Shape** bowl (rim, wall, base)
 
 **Cited** p. 154 (PDF 180) · Fig. 28 no. 28 · drawing located
 
@@ -2147,6 +2388,10 @@ Shallow bowl profile marked as equivalent to Form 80B (80B/99), curved flaring w
 **Cross-references** Hayes 80B
 
 _Extracted by anthropic:claude-opus-4-8_
+
+**Corrections**
+
+- date_start: — → 510; date_end: — → 620 — Type A c. 510-540; B c. 530-580; C c. 560/580-620 (range). [Hayes 1972, p.155 (PDF 181)]
 
 ### African Red Slip Ware Form 99A
 
@@ -2220,9 +2465,9 @@ Splaying foot fragment with flat base. Small bowl with slightly incurved wall an
 
 _Extracted by anthropic:claude-opus-4-8_
 
-### African Red Slip Ware Form 103A
+### African Red Slip Ware Form 103A ✎
 
-**Ware** African Red Slip Ware · **Origin** — · **Date** — · **Shape** large dish/bowl (rim, wall, foot, base)
+**Ware** African Red Slip Ware · **Origin** — · **Date** AD 500–575 · **Shape** large dish/bowl (rim, wall, foot, base)
 
 **Cited** p. 158 (PDF 184) · FIG. 29 no. 1 · drawing located
 
@@ -2231,6 +2476,10 @@ Large dish/bowl with broad shallow floor, straight sloping wall offset slightly 
 **Cross-references** Antioch 877; Lamboglia 60
 
 _Extracted by anthropic:claude-opus-4-8_
+
+**Corrections**
+
+- date_start: — → 500; date_end: — → 575 — c. 500 to third quarter sixth century (for the form). [Hayes 1972, p.160 (PDF 186)]
 
 ### African Red Slip Ware Form 103A/B
 
@@ -2242,9 +2491,9 @@ Transitional variant combining a hooked rim and thinnish foot (as Type A) with a
 
 _Extracted by anthropic:claude-opus-4-8_
 
-### African Red Slip Ware Form 103B
+### African Red Slip Ware Form 103B ✎
 
-**Ware** African Red Slip Ware · **Origin** — · **Date** — · **Shape** large dish/bowl (rim, wall, foot, base)
+**Ware** African Red Slip Ware · **Origin** — · **Date** AD 500–575 · **Shape** large dish/bowl (rim, wall, foot, base)
 
 **Cited** p. 158 (PDF 184) · FIG. 29 no. 6 · drawing located
 
@@ -2254,15 +2503,23 @@ Variant of Form 103 with a more flaring wall and a heavy rolled rim, set on a lo
 
 _Extracted by anthropic:claude-opus-4-8_
 
-### African Red Slip Ware Form 104
+**Corrections**
 
-**Ware** African Red Slip Ware · **Origin** — · **Date** — · **Shape** dish (rim, wall, foot, base)
+- date_start: — → 500; date_end: — → 575 — c. 500 to third quarter sixth century (for the form). [Hayes 1972, p.160 (PDF 186)]
+
+### African Red Slip Ware Form 104 ✎
+
+**Ware** African Red Slip Ware · **Origin** — · **Date** AD 530–625 · **Shape** dish (rim, wall, foot, base)
 
 **Cited** p. 164 (PDF 190) · FIG. 31 no. 22 · drawing located
 
 Large flat-floored flaring dish with low ring/tapering foot and shallow curving or straight wall rising to a thickened rim; floor often marked by grooves at the transition from floor to wall.
 
 _Extracted by anthropic:claude-opus-4-8_
+
+**Corrections**
+
+- date_start: — → 530; date_end: — → 625 — Type A c. 530-580; B c. 570-600, late variants to 625+; C c. 550-625 (range). [Hayes 1972, p.166 (PDF 192)]
 
 ### African Red Slip Ware Form 104A
 
@@ -2394,9 +2651,9 @@ Deep bowl (uncertain) with rounded body and slightly flaring rim, with an intern
 
 _Extracted by anthropic:claude-opus-4-8_
 
-### African Red Slip Ware Form 111
+### African Red Slip Ware Form 111 ✎
 
-**Ware** African Red Slip Ware · **Origin** — · **Date** — · **Shape** large serving-dish (rim, wall, handle)
+**Ware** African Red Slip Ware · **Origin** — · **Date** AD 575–650 · **Shape** large serving-dish (rim, wall, handle)
 
 **Cited** p. 170 (PDF 196) · FIG. 33 no. 1 · drawing located
 
@@ -2405,6 +2662,10 @@ Vessel with incurved/thickened rim and a rounded knob-like handle or lug at the 
 **Cross-references** Forms 104A and 105
 
 _Extracted by anthropic:claude-opus-4-8_
+
+**Corrections**
+
+- date_start: — → 575; date_end: — → 650 — a date in the late sixth century or the first half of the seventh century. [Hayes 1972, p.173 (PDF 199)]
 
 ### African Red Slip Ware Form 121
 
@@ -2440,9 +2701,9 @@ Variant of the feeder-vase with a more rounded body and vertical sides; flat bas
 
 _Extracted by anthropic:claude-opus-4-8_
 
-### African Red Slip Ware Form 123
+### African Red Slip Ware Form 123 ✎
 
-**Ware** African Red Slip Ware · **Origin** — · **Date** — · **Shape** askos (spout, handle, base, wall)
+**Ware** African Red Slip Ware · **Origin** — · **Date** AD 100–230 · **Shape** askos (spout, handle, base, wall)
 
 **Cited** p. 175 (PDF 201)
 
@@ -2451,6 +2712,10 @@ Askos with elongated, bird-shaped body; a short constricted front spout with a b
 **Cross-references** Lamboglia 15
 
 _Extracted by anthropic:claude-opus-4-8_
+
+**Corrections**
+
+- date_start: — → 100; date_end: — → 230 — early second-early third century; mainly mid-late second century. [Hayes 1972, p.176 (PDF 202)]
 
 ### African Red Slip Ware Form 124
 
@@ -2580,9 +2845,9 @@ Handled vessel with sagging, sometimes carinated body and a short outturned rim;
 
 _Extracted by anthropic:claude-opus-4-8_
 
-### African Red Slip Ware Form 138
+### African Red Slip Ware Form 138 ✎
 
-**Ware** African Red Slip Ware · **Origin** — · **Date** — · **Shape** mug (rim, wall, handle)
+**Ware** African Red Slip Ware · **Origin** — · **Date** AD 100–200 · **Shape** mug (rim, wall, handle)
 
 **Cited** p. 181 (PDF 207)
 
@@ -2591,6 +2856,10 @@ Carinated handled vessel with a collar-like rim slightly set off from the body; 
 **Cross-references** Pallares 26A
 
 _Extracted by anthropic:claude-opus-4-8_
+
+**Corrections**
+
+- date_start: — → 100; date_end: — → 200 — Date second century, or perhaps slightly later. [Hayes 1972, p.181 (PDF 207)]
 
 ### African Red Slip Ware Form 139
 
@@ -2604,9 +2873,9 @@ Slender curved vessel with rim and handle like Form 138; a groove runs along the
 
 _Extracted by anthropic:claude-opus-4-8_
 
-### African Red Slip Ware Form 140A
+### African Red Slip Ware Form 140A ✎
 
-**Ware** African Red Slip Ware · **Origin** — · **Date** — · **Shape** mug (rim, handle, wall, base)
+**Ware** African Red Slip Ware · **Origin** — · **Date** AD 100–175 · **Shape** mug (rim, handle, wall, base)
 
 **Cited** p. 182 (PDF 208)
 
@@ -2616,9 +2885,13 @@ Fairly broad-bellied round form with slight shoulder carrying a collar-like rim;
 
 _Extracted by anthropic:claude-opus-4-8_
 
-### African Red Slip Ware Form 140B
+**Corrections**
 
-**Ware** African Red Slip Ware · **Origin** — · **Date** — · **Shape** mug (rim, handle, wall, base)
+- date_start: — → 100; date_end: — → 175 — Type A - mid second century or earlier. [Hayes 1972, p.183 (PDF 209)]
+
+### African Red Slip Ware Form 140B ✎
+
+**Ware** African Red Slip Ware · **Origin** — · **Date** AD 175–230 · **Shape** mug (rim, handle, wall, base)
 
 **Cited** p. 182 (PDF 208)
 
@@ -2627,6 +2900,10 @@ Taller round-bellied form with high base-moulding and a groove under the edge of
 **Cross-references** Lamboglia 14
 
 _Extracted by anthropic:claude-opus-4-8_
+
+**Corrections**
+
+- date_start: — → 175; date_end: — → 230 — Type B - late second to early third century. [Hayes 1972, p.183 (PDF 209)]
 
 ### African Red Slip Ware Form 142
 
@@ -2640,9 +2917,9 @@ Open bowl with flaring/rounded wall and plain rim on a low foot. Thin-walled ind
 
 _Extracted by anthropic:claude-opus-4-8_
 
-### African Red Slip Ware Form 143
+### African Red Slip Ware Form 143 ✎
 
-**Ware** African Red Slip Ware · **Origin** — · **Date** — · **Shape** beaker with stamped decoration (rim, wall, foot)
+**Ware** African Red Slip Ware · **Origin** — · **Date** AD 69–117 · **Shape** beaker with stamped decoration (rim, wall, foot)
 
 **Cited** p. 183 (PDF 209)
 
@@ -2651,6 +2928,10 @@ Thin-walled conical beaker on a low foot, decorated with two or three rows of sm
 **Cross-references** Pallarés 33
 
 _Extracted by anthropic:claude-opus-4-8_
+
+**Corrections**
+
+- date_start: — → 69; date_end: — → 117 — Probable date: Flavian-Trajanic. [Hayes 1972, p.184 (PDF 210)]
 
 ### African Red Slip Ware Form 144
 
@@ -2832,9 +3113,9 @@ Tall ovoid two-handled closed vessel with narrow neck and flat base. Curving pro
 
 _Extracted by anthropic:claude-opus-4-8_
 
-### African Red Slip Ware Form 162
+### African Red Slip Ware Form 162 ✎
 
-**Ware** African Red Slip Ware · **Origin** — · **Date** — · **Shape** two-handled flagon (rim, handle, wall)
+**Ware** African Red Slip Ware · **Origin** — · **Date** AD 75–130 · **Shape** two-handled flagon (rim, handle, wall)
 
 **Cited** p. 190 (PDF 216)
 
@@ -2843,6 +3124,10 @@ Sagging curved body with a flaring rim; grooved handles like those of Form 161, 
 **Cross-references** Lamboglia 26a
 
 _Extracted by anthropic:claude-opus-4-8_
+
+**Corrections**
+
+- date_start: — → 75; date_end: — → 130 — late first or early second century. [Hayes 1972, p.191 (PDF 217)]
 
 ### African Red Slip Ware Form 163
 
@@ -2868,9 +3153,9 @@ Ovoid body with an offset concave neck and a heavy moulded rim; tall base-mouldi
 
 _Extracted by anthropic:claude-opus-4-8_
 
-### African Red Slip Ware Form 165
+### African Red Slip Ware Form 165 ✎
 
-**Ware** African Red Slip Ware · **Origin** — · **Date** — · **Shape** two-handled flagon (rim, wall, base, handle)
+**Ware** African Red Slip Ware · **Origin** — · **Date** AD 200–300 · **Shape** two-handled flagon (rim, wall, base, handle)
 
 **Cited** p. 191 (PDF 217)
 
@@ -2879,6 +3164,10 @@ Ovoid body with a broad flat base; high bulging neck with a small moulding at th
 **Cross-references** Salomonson 1968 Tabl. II XIV; Hayes Form 172; Hayes Forms 171-179; Hayes Form 45
 
 _Extracted by anthropic:claude-opus-4-8_
+
+**Corrections**
+
+- date_start: — → 200; date_end: — → 300 — Date: presumably third century. [Hayes 1972, p.192 (PDF 218)]
 
 ### African Red Slip Ware Form 170
 
@@ -3030,15 +3319,19 @@ Small flask with a rounded globular body and flattened shoulder, standing on a l
 
 _Extracted by anthropic:claude-opus-4-8_
 
-### African Red Slip Ware Form 180
+### African Red Slip Ware Form 180 ✎
 
-**Ware** African Red Slip Ware · **Origin** — · **Date** — · **Shape** jug with relief decoration (rim, handle, base, wall, complete)
+**Ware** African Red Slip Ware · **Origin** — · **Date** AD 400–430 · **Shape** jug with relief decoration (rim, handle, base, wall, complete)
 
 **Cited** p. 199 (PDF 225)
 
 Slender curving jug with narrow neck and a heavy collar-like rim; handle running from base of rim to shoulder, apparently flat-based. Mould-made relief decoration covers body and neck, body divided into tall narrow panels by vertical ridges with running animals, lozenges and palm-trees.
 
 _Extracted by anthropic:claude-opus-4-8_
+
+**Corrections**
+
+- date_start: — → 400; date_end: — → 430 — Suggested date: early fifth century. [Hayes 1972, p.200 (PDF 226)]
 
 ### African Red Slip Ware Form 181
 
@@ -3172,9 +3465,9 @@ Unslipped lid, like Form 182; low domed top with a couple of encircling grooves 
 
 _Extracted by anthropic:claude-opus-4-8_
 
-### African Red Slip Ware Form 196
+### African Red Slip Ware Form 196 ✎
 
-**Ware** African Red Slip Ware · **Origin** — · **Date** — · **Shape** lid (lid, rim)
+**Ware** African Red Slip Ware · **Origin** — · **Date** AD 150–250 · **Shape** lid (lid, rim)
 
 **Cited** p. 206 (PDF 232) · FIG. 36 no. 1 · drawing located
 
@@ -3182,9 +3475,13 @@ Large shallow conical lid with simple edge.
 
 _Extracted by anthropic:claude-opus-4-8_
 
-### African Red Slip Ware Form 196A
+**Corrections**
 
-**Ware** African Red Slip Ware · **Origin** — · **Date** — · **Shape** large lid (lid, rim, foot)
+- date_start: — → 150; date_end: — → 250 — probably mid second-mid third century. [Hayes 1972, p.209 (PDF 235)]
+
+### African Red Slip Ware Form 196A ✎
+
+**Ware** African Red Slip Ware · **Origin** — · **Date** AD 150–250 · **Shape** large lid (lid, rim, foot)
 
 **Cited** p. 208 (PDF 234)
 
@@ -3194,9 +3491,13 @@ Large, fairly tall conical domed lid with slightly thickened rim, convex outside
 
 _Extracted by anthropic:claude-opus-4-8_
 
-### African Red Slip Ware Form 196B
+**Corrections**
 
-**Ware** African Red Slip Ware · **Origin** — · **Date** — · **Shape** large lid (lid, rim, knob)
+- date_start: — → 150; date_end: — → 250 — Form 196: probably mid second-mid third century. [Hayes 1972, p.209 (PDF 235)]
+
+### African Red Slip Ware Form 196B ✎
+
+**Ware** African Red Slip Ware · **Origin** — · **Date** AD 150–250 · **Shape** large lid (lid, rim, knob)
 
 **Cited** p. 208 (PDF 234)
 
@@ -3205,6 +3506,10 @@ Large, fairly tall conical domed lid with slightly thickened rim, convex outside
 **Cross-references** Hayes 195
 
 _Extracted by anthropic:claude-opus-4-8_
+
+**Corrections**
+
+- date_start: — → 150; date_end: — → 250 — Form 196: probably mid second-mid third century. [Hayes 1972, p.209 (PDF 235)]
 
 ### African Red Slip Ware Form 197
 

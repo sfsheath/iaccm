@@ -71,7 +71,11 @@ def test_page_images_attach_previous_page_for_context(monkeypatch) -> None:
     assert pdf._page_images(Path("x.pdf"), hayes, 527, 200) == [
         Path("/r/527.png"), Path("/r/526.png"),  # last page: no next
     ]
-    assert pdf._page_images(Path("x.pdf"), PROFILES["dicocer"], 50, 200) == [Path("/r/50.png")]
+    sciallano = PROFILES["sciallano-1994"]  # no page context
+    assert pdf._page_images(Path("x.pdf"), sciallano, 50, 200) == [Path("/r/50.png")]
+    assert pdf._page_images(Path("x.pdf"), PROFILES["dicocer"], 50, 200) == [  # next only
+        Path("/r/50.png"), Path("/r/51.png"),
+    ]
     keay = PROFILES["keay-1984"]  # previous only
     assert pdf._page_images(Path("x.pdf"), keay, 60, 200) == [Path("/r/60.png"), Path("/r/59.png")]
 

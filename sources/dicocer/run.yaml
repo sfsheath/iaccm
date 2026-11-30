@@ -1,4 +1,15 @@
 # DICOCER (Lattara 6) — printed pages (profile offset +2).
-# Range taken from the existing catalog's printed pages for this book (16–189); check before relying on it.
+# The seed catalogue (printed 16-189) holds the amphorae and CLAIR-C only. The section below is the
+# African fine and cooking wares that Hayes 1972 also covers, ingested first so they can be mapped
+# to Hayes (each entry prints "Class. ref. Hayes 1972, forme N"). One section = one GPU job (one
+# model load); the ware is read from each page's running header, as for the seed. Category ranges
+# from the SOURCES.md index; entry counts from the text layer:
+#   AF-CUI 87-89 (14, Hayes cooking wares 181-200) · CLAIR-A 170-174 (42) · CLAIR-C 185-189 (38;
+#   re-run so A/C/D are read alike) · CLAIR-D 190-197 (74) · LATE-C 502-503 (13, Hayes Late Roman C)
 source: dicocer
-pages: "16-189"
+sections:
+  - {name: African wares, pages: "87-89,170-174,185-197,502-503"}
+  # Everything else in the catalogue part of the book (entries end at printed 584; 585-601 is the
+  # index by shape, 602- the bibliography). Excludes the seed's amphorae (16-84) and the section
+  # above. 477 pages, one job. 85-86 are A-TAR, which the seed did not reach.
+  - {name: Remaining, pages: "85-86,90-169,175-184,198-501,504-584"}

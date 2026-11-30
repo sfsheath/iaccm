@@ -154,13 +154,14 @@ last heading on the previous page). Extract NOTHING from the previous page, and 
 """
 
 NEXT_PAGE_NOTE = """
-CONTEXT IMAGE: the {ordinal} attached image is the NEXT page, for context only. An entry that \
-starts on THIS page may finish there (its specimen list runs over, and the date, discussion or \
-cross-references follow it). For the forms whose heading is on THIS page, take date_start / \
-date_end and cross_refs from the continuation on the next page when this page does not give \
-them — e.g. a "Suggested date" printed after the specimen list. Do NOT emit any form whose \
-heading is on the next page, take no description or drawing from it, and give every `bbox` \
-relative to the FIRST image (this page).
+CONTEXT IMAGE: the {ordinal} attached image is the NEXT page, for context only. An entry whose \
+heading is on THIS page may finish there: its text continues at the top of the next page, before \
+the next page's first heading (a specimen list runs over; the date, description, discussion or \
+cross-references follow). For the forms whose heading is on THIS page, complete date_start / \
+date_end, cross_refs and the description from that continuation when this page does not give \
+them — e.g. a "Suggested date" or "Chrono." printed after the page break. Do NOT emit any form \
+whose heading is on the next page, take nothing from the next page's own entries or drawings, and \
+give every `bbox` relative to the FIRST image (this page).
 """
 
 
