@@ -36,7 +36,7 @@ This dossier records what is specific to the ingest; it was written at the migra
 
 ## Run
 
-- 2026-11-29/30: re-ingest with claude-opus-4-8 via the Batch API (`ingest_hayes.sh`, staged then
+- 2026-11-29/30: re-ingest with claude-opus-4-8 via the Batch API (a one-off script, `ingest_hayes.sh`, removed after use — in git history; staged then
   swapped in): 466 records. A one-off — Claude is not the default extractor.
 - 2026-11-30: African Red Slip Ware re-run on Torch with Qwen 3.5-122B and next-page context
   (`iaccm hpc run hayes-1972 --section "African Red Slip Ware" --redo`) to recover dates; results

@@ -1,5 +1,5 @@
 # Hayes 1972, Late Roman Pottery — ingested per ware section (the ware is never printed on the page).
-# Ranges are PDF pages (profile offset 0), as in ingest_hayes.sh. ARS decoration/stamp pages
+# Ranges are PDF pages (profile offset 0). ARS decoration/stamp pages
 # (printed 211-302) are excluded on purpose.
 source: hayes-1972
 sections:
