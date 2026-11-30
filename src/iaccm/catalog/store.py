@@ -40,7 +40,8 @@ class CatalogStore:
             for r in records:
                 # omit empty optional fields, so existing records serialize exactly as before
                 skip = {
-                    f for f in ("description_by_page", "extracted_by") if not getattr(r, f)
+                    f for f in ("description_by_page", "extracted_by", "corrections")
+                    if not getattr(r, f)
                 } or None
                 fh.write(r.model_dump_json(exclude=skip) + "\n")
             fh.flush()

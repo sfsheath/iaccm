@@ -522,9 +522,26 @@ def extract_forms_batch(
         return
 
     errored = 0
-    nchunks = (len(pages) + batch_size - 1) // batch_size
-    for ci in range(nchunks):
-        chunk = pages[ci * batch_size : (ci + 1) * batch_size]
+    # Byte-bounded chunks, as for class windows: a page request carries its own scan plus (with
+    # prev_page_context) the previous page's, so 40 full-page scans can exceed the 256 MB limit.
+    page_bytes = {
+        p: sum(im.stat().st_size for im in _page_images(
+            pdf_path, profile, p + profile.page_offset, dpi)) * 4 // 3
+        for p in pages
+    }
+    chunks: list[list[int]] = []
+    cur: list[int] = []
+    cur_bytes = 0
+    for p in pages:
+        if cur and (cur_bytes + page_bytes[p] > MAX_BATCH_B64_BYTES or len(cur) >= batch_size):
+            chunks.append(cur)
+            cur, cur_bytes = [], 0
+        cur.append(p)
+        cur_bytes += page_bytes[p]
+    if cur:
+        chunks.append(cur)
+    nchunks = len(chunks)
+    for ci, chunk in enumerate(chunks):
         requests: list[dict[str, Any]] = []
         page_by_id: dict[str, tuple[int, int]] = {}
         for printed in chunk:

@@ -104,6 +104,35 @@ def test_apply_rules_fixes_existing_records_idempotently(tmp_path, monkeypatch) 
         config.get_settings.cache_clear()
 
 
+def test_hayes_form_ids() -> None:
+    from iaccm.ingest.source_rules import hayes_form_id
+
+    assert hayes_form_id("Late Roman C Ware Form 6.2") == "Late Roman C Ware Form 6"
+    assert hayes_form_id("African Red Slip Ware Form 171.51") == "African Red Slip Ware Form 171"
+    assert hayes_form_id("African Red Slip Ware Form 9A.1") == "African Red Slip Ware Form 9A"
+    assert hayes_form_id("Late Roman C Ware Form 3 Type F") == "Late Roman C Ware Form 3F"
+    for keep in ("African Red Slip Ware Form 14/17", "Late Roman C Ware Stamp 70",
+                 "African Red Slip Ware Form 50A/B", "Late Roman C Ware Form 3D"):
+        assert hayes_form_id(keep) == keep
+
+
+def test_hayes_rule_merges_a_specimen_into_its_form() -> None:
+    from iaccm.catalog.models import FormRecord, SourcePointer
+    from iaccm.ingest.source_rules import apply_book_rules
+
+    def rec(i: str, desc: str, page: int) -> FormRecord:
+        return FormRecord(
+            id=i, ware="Late Roman C Ware", vessel_class="bowl", description=desc,
+            source=SourcePointer(short_title="Hayes 1972 Late Roman Pottery",
+                                 page_printed=page, page_pdf=page),
+        )
+
+    out = apply_book_rules("hayes", [rec("Late Roman C Ware Form 6", "form", 366),
+                                     rec("Late Roman C Ware Form 6.2", "specimen", 367)])
+    assert [r.id for r in out] == ["Late Roman C Ware Form 6"]
+    assert out[0].source is not None and out[0].source.page_printed == 340
+
+
 def test_hayes_rule_records_the_printed_page() -> None:
     from iaccm.catalog.models import FormRecord, SourcePointer
     from iaccm.ingest.source_rules import get_rules

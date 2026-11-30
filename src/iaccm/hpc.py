@@ -745,10 +745,12 @@ ids=$(squeue --me -h -o "%i %j" | awk -v p={shlex.quote(prefix)} 'index($2,p)==1
 def _apply_rules(spec: RunSpec, recs: list[FormRecord]) -> list[FormRecord]:
     """Apply the book's deterministic clean-up (``SourceProfile.rules``) to fetched records and
     merge any that now share an id — so a run made before a rule existed is corrected on fetch."""
+    from .catalog.corrections import apply_corrections
     from .ingest.profiles import get_profile
     from .ingest.source_rules import apply_book_rules
 
-    return apply_book_rules(get_profile(spec.source).rules, recs)
+    profile = get_profile(spec.source)
+    return apply_corrections(profile.slug, apply_book_rules(profile.rules, recs))
 
 
 _ID_PREFIX = re.compile(r"\b(?:form|stamp|type|motif|class)\s+", re.IGNORECASE)

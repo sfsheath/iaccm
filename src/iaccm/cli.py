@@ -200,9 +200,11 @@ def apply_rules(
     source: str = typer.Argument(..., help="Profile slug, e.g. hayes-1972."),
     dry_run: bool = typer.Option(False, "--dry-run", help="Show the changes without writing."),
 ) -> None:
-    """Re-apply a book's deterministic source rules (``SourceProfile.rules``) to the records
-    already in the catalog — so a rule added after an ingest corrects existing records without a
-    re-ingest. Touches only that book's records (matched by short title). Atomic write."""
+    """Re-apply a book's deterministic source rules (``SourceProfile.rules``) and its reviewed
+    corrections (``bundle/corrections/<book>.yaml``) to the records already in the catalog — so a
+    rule or correction added after an ingest fixes existing records without a re-ingest. Touches
+    only that book's records (matched by short title). Atomic write."""
+    from .catalog.corrections import apply_corrections, corrections_path
     from .catalog.store import CatalogStore
     from .ingest.profiles import get_profile
     from .ingest.source_rules import apply_book_rules
@@ -212,14 +214,13 @@ def apply_rules(
     except KeyError as e:
         typer.echo(str(e))
         raise typer.Exit(1) from None
-    if not profile.rules:
-        typer.echo(f"{source} has no source rules — nothing to apply.")
+    if not profile.rules and not corrections_path(profile.slug).exists():
+        typer.echo(f"{source} has no source rules and no corrections file — nothing to apply.")
         return
     store = CatalogStore()
     records = list(store)
     mine = [r for r in records if r.source and r.source.short_title == profile.short_title]
-    others = [r for r in records if not (r.source and r.source.short_title == profile.short_title)]
-    fixed = apply_book_rules(profile.rules, mine)
+    fixed = apply_corrections(profile.slug, apply_book_rules(profile.rules, mine))
 
     before = {r.id: r.model_dump() for r in mine}
     after = {r.id: r.model_dump() for r in fixed}
@@ -256,8 +257,31 @@ def apply_rules(
     if not changed and not renamed:
         typer.echo("already up to date — nothing to write.")
         return
-    store.save(others + fixed)
-    typer.echo(f"wrote {len(others) + len(fixed)} record(s) → {store.path}")
+    # keep every record where it was, so a git diff shows only what changed
+    by_id = {r.id: r for r in fixed}
+    out, emitted = [], set()
+    for r in records:
+        if r.source and r.source.short_title == profile.short_title:
+            if r.id in by_id and r.id not in emitted:
+                out.append(by_id[r.id])
+                emitted.add(r.id)
+        else:
+            out.append(r)
+    out += [r for r in fixed if r.id not in emitted]  # ids new after renames
+    store.save(out)
+    typer.echo(f"wrote {len(out)} record(s) → {store.path}")
+
+
+@app.command()
+def report(
+    source: str = typer.Argument(..., help="Profile slug, e.g. keay-1984."),
+) -> None:
+    """Write the book's corrected catalogue as readable Markdown: docs/catalogue/<source>.md
+    (every record in type order, corrections marked with old value, reason and evidence)."""
+    from .report import write_report
+
+    path = write_report(source)
+    typer.echo(f"wrote {path}")
 
 
 @app.command(name="forget-source")

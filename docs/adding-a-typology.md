@@ -34,6 +34,26 @@ iaccm survey corpus/<file>.pdf --pattern '^TYPE [IVXLC]+[A-Z]?$'
 Bring the contact sheets and 3–4 representative pages (a text page, a plate, a continuation page, the
 start of the catalogue) into the conversation, settle the dossier's §Decisions, then encode.
 
+## Review and corrections (after stage 3)
+
+Extraction runs on an open model on the HPC (no API cost). Its output is then reviewed against
+the book in chat and corrected — never by editing `bundle/catalog.jsonl` by hand:
+
+1. Check the records against the book's own apparatus first (summary tables, concordances), then
+   doubtful cases on the page images. Typical faults: facts read from a neighbouring table row,
+   origins "read" from plates that state none, items from a neighbouring plate merged into a type.
+2. Record each fix in `bundle/corrections/<slug>.yaml` (`catalog/corrections.py`): target a record
+   (`id`) or a type and its variants (`type`); `set` / `fill` (only if empty) / `drop`; always
+   `source` (the evidence: page, table, figure) and `note` (why). List what is still unresolved
+   under `open`. Transcribed evidence (e.g. a summary table) goes in `docs/sources/`.
+3. `iaccm apply-rules <slug>` applies the book's source rules, then the corrections (also done
+   automatically by `iaccm hpc fetch`), so a later re-run is corrected the same way. Each changed
+   record carries one note per correction in `FormRecord.corrections`.
+4. `iaccm report <slug>` writes `docs/catalogue/<slug>.md`: the corrected catalogue for a human,
+   in type order, with every correction and the open items. Regenerate it after any change.
+
+Worked example: Keay 1984 (`bundle/corrections/keay-1984.yaml`, `docs/catalogue/keay-1984.md`).
+
 ## Patterns and traps (learned; extend as books add new ones)
 
 - **Specimens are not forms.** Catalogue entries, numbered example drawings and find codes under a type

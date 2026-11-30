@@ -133,11 +133,27 @@ def _keay_inherit(recs: list[FormRecord]) -> list[FormRecord]:
 
 HAYES_PRINTED_OFFSET = 26  # PDF page − 26 = printed page (checked at printed 14, 112, 210, 324)
 
+# 'Form 12.1' / 'Form 171.51': a specimen (catalogue "no. 1") read as a form → its form.
+_HAYES_SPECIMEN = re.compile(r"^(.*\bForm \d+[A-Z]?)\.\d+$")
+# 'Form 3 Type F' (sub-type spelled out) → 'Form 3F', Hayes's own way of writing it.
+_HAYES_TYPE = re.compile(r"^(.*\bForm \d+)\s+Type\s+([A-Z])$")
+
+
+def hayes_form_id(form_id: str) -> str:
+    """Canonical Hayes id: specimen numbers fold into their form; spelled-out sub-types are
+    written as Hayes writes them. Anything else is left as printed."""
+    if m := _HAYES_SPECIMEN.match(form_id):
+        return m.group(1)
+    if m := _HAYES_TYPE.match(form_id):
+        return f"{m.group(1)}{m.group(2)}"
+    return form_id
+
 
 def _hayes(rec: FormRecord) -> FormRecord:
     """Hayes is ingested by PDF page (profile offset 0, no text layer to probe), which left the
     PDF page number in ``page_printed``. Record the page actually printed in the book, so a
-    citation ("Hayes 1972, 112") is right."""
+    citation ("Hayes 1972, 112") is right; and canonicalize the form id (``hayes_form_id``)."""
+    rec = rec.model_copy(update={"id": hayes_form_id(rec.id)})
     src = rec.source
     if src is None or src.page_pdf is None:
         return rec

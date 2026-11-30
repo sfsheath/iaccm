@@ -92,6 +92,9 @@ class FormRecord(BaseModel):
     # Provenance: the backend(s) that read this record, as "provider:model" (e.g.
     # "anthropic:claude-opus-4-8", "vllm:Qwen/Qwen3.6-27B"). Union-merged; empty on legacy records.
     extracted_by: list[str] = Field(default_factory=list)
+    # Review notes, one line per field a reviewed correction changed (catalog/corrections.py):
+    # "field: old → new — reason [evidence]". Empty when uncorrected.
+    corrections: list[str] = Field(default_factory=list)
 
     @property
     def base_id(self) -> str:
@@ -162,6 +165,7 @@ class FormRecord(BaseModel):
                 "part_types": parts,
                 "source": source,
                 "extracted_by": ulist(self.extracted_by, other.extracted_by),
+                "corrections": ulist(self.corrections, other.corrections),
             }
         )
 
