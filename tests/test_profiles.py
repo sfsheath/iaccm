@@ -271,3 +271,43 @@ def test_plate_pairs_read_caption_and_drawing_together(monkeypatch) -> None:
     assert rec.source is not None and rec.source.page_pdf == 428
     assert (rec.id, rec.ware) == ("ESA Hayes 42", "ESA")
     assert "SECOND image" not in units[1].prompt  # a text page: the ordinary prompt
+
+
+def test_atlante_tsni_plain_forms_take_the_first_typology_named() -> None:
+    from iaccm.ingest.source_rules import load_rules
+
+    m = load_rules("atlante-ii-1985")
+    assert m is not None
+    assert m.form_id("TSNI", "9. Forma GOUDINEAU 7")[0] == "TSNI Goud. 7"
+    assert m.form_id("TSNI", "Forma DRAGENDORFF 17A - HALTERN 2 - GOUDINEAU 26")[0] == (
+        "TSNI Drag. 17A")
+    garbled = "Dr29end0rff17A-H21tern2-G0ud1ne2u26"  # as the first text run stored it
+    assert m.form_id("TSNI", garbled)[0] == "TSNI Drag. 17A"
+    assert m.form_id("TSNI", "Forma 10 DD — MAGDALENSBERG 5")[0] == "TSNI Mazzeo Saracino 10D"
+    pontic = m.form_id("Pontic Sigillata", "II. Grandi vassoi ovali")[0]
+    assert pontic == "Pontic Sigillata Hayes II"
+    for done in ("TSNI Goud. 7", "ESA Hayes rare h", "TSH Mezquíriz 37 tarda A"):
+        ware = done.split(" ")[0]
+        assert m.form_id(ware, done)[0] == done  # idempotent
+
+
+def test_atlante_plate_ids_and_type_dates() -> None:
+    from iaccm.catalog.models import FormRecord
+    from iaccm.ingest.source_rules import load_rules
+
+    m = load_rules("atlante-ii-1985")
+    assert m is not None
+    assert m.form_id("Thin-walled", "Tipo 1/100 = MAYET XVIII")[0] == "Thin-walled Ricci 1/100"
+    assert m.form_id("TSI", "III. VARIETÀ 2")[0] == "TSI Pucci III var. 2"
+    assert m.form_id("TSH", "37T.a")[0] == "TSH Mezquíriz 37 tarda A"
+    assert m.form_id("ESA", "Forma tarda c")[0] == "ESA Hayes tarda c"
+
+    def rec(i: str, start: int | None = None) -> FormRecord:
+        return FormRecord(id=i, ware="TSI", vessel_class="cup", date_start=start,
+                          date_end=start and start + 50)
+
+    recs = [rec("TSI Pucci III", 10), rec("TSI Pucci III var. 2"), rec("TSI Pucci N. 4"),
+            rec("Thin-walled Ricci Decorazione 5")]
+    out = {r.id: r for r in m.group(recs)}
+    assert set(out) == {"TSI Pucci III", "TSI Pucci III var. 2"}  # rims, motifs: not forms
+    assert out["TSI Pucci III var. 2"].date_start == 10  # a variety takes its form's date

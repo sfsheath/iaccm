@@ -1,6 +1,6 @@
 # Atlante delle forme ceramiche II (1985) — source dossier
 
-Status: **encoded (2026-11-30); text pages running on Torch; plates ready** · slug
+Status: **text and plates extracted (2026-11-30); checked; ready to merge** · slug
 `atlante-ii-1985` · kind atlas · PDF in this folder (git-ignored)
 
 *Atlante delle forme ceramiche II. Ceramica fine romana nel bacino mediterraneo (tardo ellenismo
@@ -67,4 +67,29 @@ plate, number, form and text page, to check the run against.
 
 ## Runs
 
-(none yet)
+- 2026-11-30, `Text` (238 pages), Qwen 3.5-122B on Torch, next-page context: 877 records, no
+  failed page; 856 after `rules.py` (ESA 84, ESB 71, Çandarlı 24, Cypriot 59, Pontic 14,
+  TSH 86, TSNI 50, Thin-walled 419, TSI 49). Fixes made in `rules.py` from this run: section
+  headings read as forms dropped ("FORME RARE E DUBBIE"); Pontic types are Hayes's numerals
+  I–XIII (+ A, B); TSNI plain forms take the first typology named in the heading
+  (`TSNI Goud. 7`, `TSNI Drag. 17A`), because the first version of the digit repair garbled
+  those names on Torch (rules also run at ingest) — the garbled ids are read back; ESA's
+  lettered "forme rare e dubbie" are `ESA Hayes rare h`. 270 records have no date (to review).
+- 2026-11-30, `Plates` (159 caption + drawing pairs, one call each), Qwen 3.5-122B: 1,101
+  records, all with a box. Against the caption OCR (`evidence/plates.yaml`): the boxed drawing
+  is the caption's "Prototipo" in 160 of 189 checkable cases (85%). Rules added from this run:
+  Pucci's varieties `TSI Pucci III var. 2`; Ricci numbers without the printed equivalences
+  ("1/100 = MAYET XVIII" → `1/100`); ESA `rare a` / `tarda a`; TSH `37 tarda A`, `1 decorata`;
+  dropped as not forms: decoration motifs, kiln plans, moulds, rim fragments (Tav. CXXXIV),
+  "orli diversi", a kiln waster; a type or variety with no date takes its form's.
+- Text + plates after `rules.py`: **957 records** (ESA 125, ESB 82, Çandarlı 28, Cypriot 68,
+  Pontic 16, TSH 90, TSNI 51, Thin-walled 361, TSI 136); 87% with a drawing, 72% dated; 687 of
+  the 776 text forms have a drawing (their own or a type's). Ids stable on re-application.
+
+## Open
+
+- 28% of records undated (mostly types/varieties whose form has no date, and plate-only types).
+- 15% of prototype boxes are on another drawing of the same plate; boxes not otherwise audited.
+- A few odd ids to check: `Thin-walled Ricci 21134` etc. (a lost slash), `TSH Mezquíriz 372`,
+  `TSH Mezquíriz 37b`.
+- Descriptions are the model's paraphrase, not reviewed.
