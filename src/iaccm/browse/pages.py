@@ -1,12 +1,17 @@
 """HTML pages of the catalogue browser. Pure functions of the index (plus what the server knows
-about local PDFs), returning complete documents. Facts, citations and our own archetype SVGs only:
-a drawing appears only as an ``<img>`` pointing at the local ``/crop`` endpoint, never inline."""
+about local PDFs), returning complete documents. A drawing appears only as an ``<img>`` pointing
+at an image URL (the local ``/crop`` endpoint, or a static build's crop file), never inline.
+
+Every URL comes from the current ``Links`` (``use_links``): the live server's query URLs by
+default, a static build's file paths when ``browse/build.py`` renders the pages."""
 
 from __future__ import annotations
 
 import collections
+import contextlib
 import html
-from collections.abc import Mapping
+from collections.abc import Iterator, Mapping
+from contextvars import ContextVar
 from dataclasses import dataclass
 from typing import Literal
 from urllib.parse import urlencode
@@ -21,7 +26,7 @@ from .index import BrowseIndex, Query, RefLink, SourceInfo
 class Drawing:
     """What the record page can show of a form's drawing."""
 
-    state: Literal["ok", "disabled", "no-pointer", "no-pdf"]
+    state: Literal["ok", "disabled", "no-pointer", "no-pdf", "none"]
     form: FormRecord | None = None  # the record whose figure is rendered (may be a sibling)
     pdf_name: str | None = None
 
@@ -35,17 +40,63 @@ def url(path: str, **params: object) -> str:
     return f"{path}?{qs}" if qs else path
 
 
+class Links:
+    """URLs of the live server (``iaccm browse --serve``): query URLs, drawings from ``/crop``."""
+
+    live = True  # pages are served from the user's machine, next to their PDFs
+    home = "/"
+    search_action = "/search"
+    drawing_note = "Rendered from your own PDF; not stored or shared."
+
+    def record(self, rec_id: str) -> str:
+        return url("/record", id=rec_id)
+
+    def source(self, slug: str) -> str:
+        return url("/source", s=slug)
+
+    def ware(self, ware: str) -> str:
+        return url("/ware", w=ware)
+
+    def search(self, **params: object) -> str:
+        return url(self.search_action, **params)
+
+    def crop(self, rec_id: str) -> str | None:
+        return url("/crop", id=rec_id)
+
+    def thumb(self, rec_id: str) -> str | None:
+        return url("/crop", id=rec_id, thumb=1)
+
+    def page(self, rec_id: str) -> str | None:
+        return url("/crop", id=rec_id, page=1)
+
+
+_LINKS: ContextVar[Links] = ContextVar("browse_links", default=Links())  # noqa: B039
+
+
+def links() -> Links:
+    return _LINKS.get()
+
+
+@contextlib.contextmanager
+def use_links(lk: Links) -> Iterator[None]:
+    token = _LINKS.set(lk)
+    try:
+        yield
+    finally:
+        _LINKS.reset(token)
+
+
 def rec_link(r: FormRecord, text: str | None = None) -> str:
     mark = ' <span class="ed" title="corrected in review">✎</span>' if r.corrections else ""
-    return f'<a href="{esc(url("/record", id=r.id))}">{esc(text or r.id)}</a>{mark}'
+    return f'<a href="{esc(links().record(r.id))}">{esc(text or r.id)}</a>{mark}'
 
 
 def ware_link(w: str) -> str:
-    return f'<a href="{esc(url("/ware", w=w))}">{esc(w)}</a>'
+    return f'<a href="{esc(links().ware(w))}">{esc(w)}</a>'
 
 
 def source_link(s: SourceInfo) -> str:
-    return f'<a href="{esc(url("/source", s=s.slug))}">{esc(s.title)}</a>'
+    return f'<a href="{esc(links().source(s.slug))}">{esc(s.title)}</a>'
 
 
 _CSS = """
@@ -92,14 +143,16 @@ ul.corr li{margin-bottom:.3rem}
 
 
 def layout(title: str, body: str, q: str = "") -> str:
+    lk = links()
+    home, act = esc(lk.home), esc(lk.search_action)
     return (
         "<!doctype html><html lang=en><head><meta charset=utf-8>"
         '<meta name=viewport content="width=device-width,initial-scale=1">'
         '<meta name=robots content="noindex">'
         f"<title>{esc(title)} — IACCM catalogue</title><style>{_CSS}</style></head><body>"
-        '<header><a href="/">IACCM catalogue</a><a href="/#sources">Sources</a>'
-        '<a href="/#wares">Wares</a><a href="/search">Search</a>'
-        f'<form action="/search"><input name=q value="{esc(q)}" '
+        f'<header><a href="{home}">IACCM catalogue</a><a href="{home}#sources">Sources</a>'
+        f'<a href="{home}#wares">Wares</a><a href="{act}">Search</a>'
+        f'<form action="{act}"><input name=q value="{esc(q)}" '
         'placeholder="id, reference (Hayes 50B), word…"></form></header>'
         f"<main>{body}</main></body></html>"
     )
@@ -132,12 +185,13 @@ def home(ix: BrowseIndex, pdf_here: Mapping[str, bool], crops: bool) -> str:
     for s in ix.sources.values():
         st = _source_stats(s)
         here = "yes" if pdf_here.get(s.slug) else '<span class="muted">no</span>'
+        here_td = f"<td>{here}</td>" if links().live else ""
         rows.append(
             f"<tr><td>{source_link(s)}</td><td class='small muted'>{esc(s.kind or '')}</td>"
             f"<td class=num>{st['records']}</td><td class=num>{st['wares']}</td>"
             f"<td class=num>{st['dated']}</td><td class=num>{st['drawn']}</td>"
             f"<td class=num>{st['corrected']}</td><td class=num>{st['open']}</td>"
-            f"<td>{here}</td></tr>"
+            f"{here_td}</tr>"
         )
     wrows = []
     for w, recs in ix.wares.items():
@@ -148,8 +202,9 @@ def home(ix: BrowseIndex, pdf_here: Mapping[str, bool], crops: bool) -> str:
             f"<td class='small'>{srcs}</td></tr>"
         )
     note = (
-        "Drawings are rendered on demand from your own copies of the PDFs and are not stored or "
-        "shared."
+        ("Drawings are rendered on demand from your own copies of the PDFs and are not stored or "
+         "shared." if links().live else
+         "Drawings are crops from the source books, shared with project members only.")
         if crops
         else "Drawings are off: this server is reachable beyond this machine, so it serves "
         "facts and citations only (copyright firewall)."
@@ -160,7 +215,8 @@ def home(ix: BrowseIndex, pdf_here: Mapping[str, bool], crops: bool) -> str:
         f"<span class=muted>{note}</span></p>"
         "<h2 id=sources>Sources</h2><table><tr><th>Source</th><th>Kind</th><th>Records</th>"
         "<th>Wares</th><th>Dated</th><th>Drawing located</th><th>Corrected</th><th>Open items"
-        f"</th><th>PDF here</th></tr>{''.join(rows)}</table>"
+        + ("</th><th>PDF here" if links().live else "")
+        + f"</th></tr>{''.join(rows)}</table>"
         "<h2 id=wares>Wares</h2><p class='small muted'>As each source names them (DICOCER codes "
         "such as A-AFR, the books' own names elsewhere).</p>"
         f"<table><tr><th>Ware</th><th>Records</th><th>Sources</th></tr>{''.join(wrows)}</table>"
@@ -173,8 +229,11 @@ def home(ix: BrowseIndex, pdf_here: Mapping[str, bool], crops: bool) -> str:
 
 def _thumb(r: FormRecord) -> str:
     """A small drawing, from the local ``/crop`` endpoint; removed if the form has none here."""
-    href = esc(url("/record", id=r.id))
-    src = esc(url("/crop", id=r.id, thumb=1))
+    href = esc(links().record(r.id))
+    thumb = links().thumb(r.id)
+    if thumb is None:
+        return "<td class=th></td>"
+    src = esc(thumb)
     return (f"<td class=th><a href='{href}'><img src='{src}' alt='' loading=lazy "
             "onerror='this.remove()'></a></td>")
 
@@ -236,15 +295,15 @@ def source_page(ix: BrowseIndex, s: SourceInfo, pdf_here: bool, thumbs: bool = F
         f"<h1>{esc(s.title)}</h1>",
         f"<p class=muted>{esc(s.kind or '')}</p>",
         "<dl class=facts>",
-        f"<dt>PDF</dt><dd>{esc(s.pdf or '—')} "
-        + ("<span class=badge>found here</span>" if pdf_here else
-           "<span class=badge>not found here</span>") + "</dd>",
+        (f"<dt>PDF</dt><dd>{esc(s.pdf or '—')} "
+         + ("<span class=badge>found here</span>" if pdf_here else
+            "<span class=badge>not found here</span>") + "</dd>") if links().live else "",
         f"<dt>Records</dt><dd>{st['records']} in {st['wares']} ware(s)</dd>",
         f"<dt>Dated</dt><dd>{st['dated']}</dd><dt>Drawing located</dt><dd>{st['drawn']}</dd>",
         "<dt>Extracted by</dt><dd>"
         + ", ".join(f"<code>{esc(k)}</code> ({v})" for k, v in by.most_common()) + "</dd>",
         f"<dt>Corrected</dt><dd>{st['corrected']} records "
-        f"(<a href='{esc(url('/search', source=s.slug, corrected=1))}'>list</a>)"
+        f"(<a href='{esc(links().search(source=s.slug, corrected=1))}'>list</a>)"
         + (f"; reviewed by {esc(cf.reviewed_by)}" if cf and cf.reviewed_by else "") + "</dd>",
         "</dl>",
     ]
@@ -303,8 +362,10 @@ def _ref_item(link: RefLink) -> str:
 
 def _drawing_box(rec: FormRecord, d: Drawing) -> str:
     if d.state == "disabled":
-        return ("<div class='drawing muted small'>Drawings are off on a server reachable beyond "
-                "this machine.</div>")
+        why = "on a server reachable beyond this machine" if links().live else "in this build"
+        return f"<div class='drawing muted small'>Drawings are off {why}.</div>"
+    if d.state == "none":
+        return "<div class='drawing muted small'>No drawing located for this form.</div>"
     if d.state == "no-pointer" or d.form is None or d.form.source is None:
         return "<div class='drawing muted small'>No page pointer for a drawing.</div>"
     src = d.form.source
@@ -312,17 +373,20 @@ def _drawing_box(rec: FormRecord, d: Drawing) -> str:
         return (f"<div class='drawing muted small'>Source PDF not found on this machine "
                 f"(<code>{esc(src.source_file or '?')}</code>). Put it in "
                 "<code>sources/&lt;slug&gt;/</code> to see drawings.</div>")
-    crop = url("/crop", id=rec.id)
-    page = url("/crop", id=rec.id, page=1)
+    crop, page = links().crop(rec.id), links().page(rec.id)
+    if crop is None:
+        return "<div class='drawing muted small'>No drawing located for this form.</div>"
     what = "Drawing" if src.bbox else "Page (no drawing located)"
     sib = (f"<br><span class=small>drawn as {rec_link(d.form)} (same type)</span>"
            if d.form.id != rec.id else "")
+    img = f"<img src='{esc(crop)}' alt='{esc(what)} of {esc(rec.id)}' loading=lazy>"
+    where = f"p. {src.page_printed} (PDF {src.page_pdf})"
+    if page:
+        img = f"<a href='{esc(page)}' target=_blank>{img}</a>"
+        where += f" · <a href='{esc(page)}' target=_blank>whole page</a>"
     return (
-        f"<div class=drawing><a href='{esc(page)}' target=_blank>"
-        f"<img src='{esc(crop)}' alt='{esc(what)} of {esc(rec.id)}' loading=lazy></a>"
-        f"<div class=small>{what}, PDF p. {src.page_pdf} · "
-        f"<a href='{esc(page)}' target=_blank>whole page</a>{sib}</div>"
-        "<div class='small muted'>Rendered from your own PDF; not stored or shared.</div></div>"
+        f"<div class=drawing>{img}<div class=small>{what}, {where}{sib}</div>"
+        f"<div class='small muted'>{esc(links().drawing_note)}</div></div>"
     )
 
 
@@ -343,7 +407,7 @@ def record_page(ix: BrowseIndex, r: FormRecord, d: Drawing) -> str:
     facts = [
         ("Source", source_link(s)),
         ("Ware", ware_link(r.ware)),
-        ("Shape", f"<a href='{esc(url('/search', vessel_class=r.vessel_class))}'>"
+        ("Shape", f"<a href='{esc(links().search(vessel_class=r.vessel_class))}'>"
                   f"{esc(r.vessel_class)}</a>" if r.vessel_class else "—"),
         ("Parts", esc(parts)),
         ("Date", esc(_dates(r))),
@@ -378,15 +442,15 @@ def record_page(ix: BrowseIndex, r: FormRecord, d: Drawing) -> str:
             if a is None:
                 out.append(f"<div class=arch><code>{esc(aid)}</code> (unknown)</div>")
                 continue
-            href = esc(url("/search", archetype=a.id))
+            href = esc(links().search(archetype=a.id))
             out.append(
                 f"<div class=arch>{a.svg or ''}<div><a href='{href}'>"
                 f"{esc(a.name)}</a> <code class=small>{esc(a.id)}</code><br>"
                 f"<span class='small muted'>{esc(a.gloss)}</span></div></div>"
             )
-    links = ix.links(r)
-    if links:
-        out.append("<h2>Cross-references</h2><ul>" + "".join(_ref_item(x) for x in links)
+    refs = ix.links(r)
+    if refs:
+        out.append("<h2>Cross-references</h2><ul>" + "".join(_ref_item(x) for x in refs)
                    + "</ul>")
     cited = ix.cited_by(r)
     if cited:
@@ -423,7 +487,7 @@ def search_page(
     ix: BrowseIndex, q: Query, results: list[FormRecord] | None, thumbs: bool = False
 ) -> str:
     form = (
-        "<form class=search action=/search>"
+        f"<form class=search action='{esc(links().search_action)}'>"
         f"<label>Text or reference<input name=q value='{esc(q.q)}'></label>"
         + _select("source", "Source", [(s.slug, s.title) for s in ix.sources.values()], q.source)
         + _select("ware", "Ware", [(w, w) for w in ix.wares], q.ware)
@@ -442,6 +506,9 @@ def search_page(
         + "<label>&nbsp;<button>Search</button></label></form>"
     )
     body = "<h1>Search</h1>" + form
+    if not links().live:  # a static build searches in the browser (search.js + search.json)
+        body += (f"<div id=results data-thumbs='{int(thumbs)}'></div>"
+                 f"<script src='{esc(links().home)}search.js'></script>")
     if results is not None:
         body += (f"<p>{len(results)} record(s). <span class='small muted'>A date filter keeps "
                  "records whose range overlaps it.</span></p>")

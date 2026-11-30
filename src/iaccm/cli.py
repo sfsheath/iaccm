@@ -412,10 +412,25 @@ def browse(
     ),
     port: int = 7870,
     open_browser: bool = typer.Option(False, "--open", help="Open it in the default browser."),
+    build: bool = typer.Option(
+        False, "--build", help="Write a static copy for hosting (build/browse/) instead of serving."
+    ),
+    drawings: bool = typer.Option(
+        False, "--drawings",
+        help="With --build: include cropped drawings and thumbnails (no whole pages, no PDFs). "
+        "Owner's exception for project members behind a login: see docs/deploy-browser.md.",
+    ),
+    out: Path = typer.Option(None, "--out", help="With --build: output folder."),
 ) -> None:
     """Browse the ingested typologies in a local web page: sources, wares, types and their
     variants, cross-references linked between sources, review corrections and open items, and
-    each form's drawing rendered on demand from your own PDF."""
+    each form's drawing rendered on demand from your own PDF. --build writes the same browser as
+    static files for hosting (see docs/deploy-browser.md)."""
+    if build:
+        from .browse.build import build as run_build
+
+        run_build(out, drawings=drawings, say=typer.echo)
+        return
     from .browse.server import serve as run
 
     if serve:

@@ -26,3 +26,18 @@ This is a load-bearing design constraint, not a footnote. Build every feature to
 
 When in doubt: would this let someone who lacks the book obtain its drawings or text? If yes,
 it does not ship.
+
+## Owner's exception: the hosted catalogue browser (2026-11-30)
+
+The project owner (Sebastian Heath) has decided that the catalogue browser may be hosted **with
+drawings** for the project's own members, which he considers fair use. The exception is narrow:
+
+- Only **cropped drawings** (one image per located drawing, `iaccm browse --build --drawings`).
+  Never whole pages, never the PDFs, never book text beyond what falls inside a crop.
+- Only behind an **access login** limited to named project members (Cloudflare Access; see
+  `docs/deploy-browser.md`), with search engines told not to index it.
+- The build output (`build/browse/`) is git-ignored and never committed or put in the bundle.
+
+Everything else above still holds: the repository, the bundle and anything public carry no
+plates. Without `--drawings` the build is facts only and needs no exception. Do not widen this
+(public hosting, whole pages, PDFs) without the owner's explicit decision.
