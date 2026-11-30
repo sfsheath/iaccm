@@ -88,8 +88,10 @@ plate, number, form and text page, to check the run against.
 
 ## Open
 
-- 28% of records undated (mostly types/varieties whose form has no date, and plate-only types).
+- Dates: 20 filled from the Cronologia text (`corrections.yaml`, 2026-11-30); now 713 of 950
+  dated (75%). Most of the rest are undated in the Atlante itself; partial dates and unread
+  headings are listed in `corrections.yaml` → open.
 - 15% of prototype boxes are on another drawing of the same plate; boxes not otherwise audited.
-- A few odd ids to check: `Thin-walled Ricci 21134` etc. (a lost slash), `TSH Mezquíriz 372`,
-  `TSH Mezquíriz 37b`.
+- Odd ids to check: `TSH Mezquíriz 372`, `TSH Mezquíriz 37b`. (The lost-slash Ricci ids on
+  plate PDF 698, `21391` etc., are now read as `2/391` and merged: 950 records.)
 - Descriptions are the model's paraphrase, not reviewed.

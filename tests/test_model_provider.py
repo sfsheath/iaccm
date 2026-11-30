@@ -105,3 +105,9 @@ def test_featherless_key_resolves_from_env(monkeypatch) -> None:
     assert _resolve_key("featherless", "generic-key") == "fk-123"
     monkeypatch.delenv("FEATHERLESS_API_KEY", raising=False)
     assert _resolve_key("featherless", "generic-key") == "generic-key"
+
+
+def test_ingest_defaults_to_open_weights_identification_to_claude() -> None:
+    m = Settings().model.__class__()  # class defaults, not the local .env
+    assert (m.provider, m.ingest_provider) == ("anthropic", "vllm")
+    assert m.ingest_name.startswith("Qwen/")

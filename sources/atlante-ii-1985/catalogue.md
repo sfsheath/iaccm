@@ -5,13 +5,24 @@ _Generated 2026-11-30 by `iaccm report atlante-ii-1985` from `bundle/catalog.jso
 ## Summary
 
 - **Source file**: `Atlante_II_1985_Ceramica_fine_romana.pdf`
-- **Records**: 957
-- **Extracted by**: `vllm:Qwen/Qwen3.5-122B-A10B` (957)
-- **Corrected after review**: 0 records, 0 field changes
-- **Wares**: Thin-walled (361), TSI (136), ESA (125), TSH (90), ESB (82), Cypriot Sigillata (68), TSNI (51), Çandarlı (28), Pontic Sigillata (16)
-- **Dated**: 694 of 957 (73%)
-- **Drawing located**: 828 of 957 (87%)
-- **Cross-references**: 818 of 957 (85%)
+- **Records**: 950
+- **Extracted by**: `vllm:Qwen/Qwen3.5-122B-A10B` (950)
+- **Corrected after review**: 20 records, 20 field changes; reviewed by Claude (chat review, 2026-11-30), for Sebastian Heath
+- **Wares**: Thin-walled (354), TSI (136), ESA (125), TSH (90), ESB (82), Cypriot Sigillata (68), TSNI (51), Çandarlı (28), Pontic Sigillata (16)
+- **Dated**: 714 of 950 (75%)
+- **Drawing located**: 825 of 950 (87%)
+- **Cross-references**: 818 of 950 (86%)
+
+## How this catalogue was reviewed
+
+Extraction: Qwen 3.5-122B on NYU Torch (text and plate runs, 2026-11-30); ids, wares and printed pages set by the source rules from the OCR text layer. Review of undated records (264 after merge): each one's text entry (its own page, or the caption's 'Pag.' for plate records) was located in the OCR text and its Cronologia paragraph read; garbled passages were read on the page image (ESB 63, 78). Only explicit statements are filled below; 'from the Augustan period' alone (no end), a Pompeian/Vesuvian findspot alone, or 'uncertain' are left undated.
+
+## Open items
+
+- Most of the remaining undated records are undated in the Atlante itself: many thin-walled types state that chronology cannot be established, ESB forms are often 'incerta' or have no Cronologia, and several TSI/TSH/Çandarlı entries give none. Variants and plate-only items (rare/tarda ESA, Çandarlı A1-A12) inherit nothing.
+- Partial dates not filled: ESA Hayes 25 (later than Form 24, perhaps into the first half of the 2nd c. AD); Thin-walled Ricci 1/59 and 1/105 (from the Augustan period, no end); 1/31, 1/169, 2/393 (Pompeii/Vesuvian sites only); ESB Hayes 23 ('piuttosto antica'); TSI Pucci XXXII ('non tra le più antiche').
+- Thin-walled Ricci 2/280 and 2/282 (PDF 323): the OCR mixes columns; a date ('ultimo quarto del I sec. a.C. - primo quarto del I sec. d.C.') may belong to a neighbour. Check on the page image.
+- About 90 undated records' headings were not found in the OCR text (merged or garbled headings); not yet read.
 
 ## Records
 
@@ -1975,9 +1986,9 @@ Jug with an angular body and a double-convex profile. It features an angular sho
 
 _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
-### ESA Hayes 107
+### ESA Hayes 107 ✎
 
-**Ware** ESA · **Origin** — · **Date** — · **Shape** oinochoe (rim, wall, base, handle, complete)
+**Ware** ESA · **Origin** — · **Date** AD 1–100 · **Shape** oinochoe (rim, wall, base, handle, complete)
 
 **Cited** PDF p. 434 · Tavola IX no. 7 · drawing located
 
@@ -1986,6 +1997,10 @@ Taller jug similar to the preceding form but with an ovoid, lower-belly body. A 
 **Cross-references** HOLWERDA Cat. Leiden, tav. III, 364
 
 _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
+
+**Corrections**
+
+- date_start: — → 1; date_end: — → 100 — Datazione suggerita: inizio - fine del I sec. d.C. [Atlante II, p.44 (PDF 56)]
 
 ### ESA Hayes 108
 
@@ -2565,9 +2580,9 @@ A bowl with a flat floor and smooth, flaring walls. It has a low, heavy foot tha
 
 _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
-### ESB Hayes 22
+### ESB Hayes 22 ✎
 
-**Ware** ESB · **Origin** — · **Date** — · **Shape** coppa (rim, base, wall, complete, foot)
+**Ware** ESB · **Origin** — · **Date** 27 BC–AD 14 · **Shape** coppa (rim, base, wall, complete, foot)
 
 **Cited** PDF p. 440 · Tav. XII no. 16 · drawing located
 
@@ -2576,6 +2591,10 @@ Similar to the preceding form but with a rim folded downward and a groove at the
 **Cross-references** Hayes Corinth, tav. 86.141; Corinto C-35-861; Goudineau 7; Loeschcke 1942, tipo 9
 
 _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
+
+**Corrections**
+
+- date_start: — → -27; date_end: — → 14 — Probabilmente si tratta di un'altra forma di età augustea. [Atlante II, p.57 (PDF 69)]
 
 ### ESB Hayes 23
 
@@ -2891,9 +2910,9 @@ Plate with vertical rim, grooved and wheel-cut, featuring a small flange, inclin
 
 _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
-### ESB Hayes 59
+### ESB Hayes 59 ✎
 
-**Ware** ESB · **Origin** Antica · **Date** — · **Shape** piatto (rim, wall, base, foot)
+**Ware** ESB · **Origin** Antica · **Date** AD 50–150 · **Shape** piatto (rim, wall, base, foot)
 
 **Cited** PDF p. 444 · Tav. XIV no. 4 · drawing located
 
@@ -2902,6 +2921,10 @@ Plate with flat bottom and straight, inclined walls. Two grooves or a wheel-cut 
 **Cross-references** HAYES Corinth, tav. 87.151; Forma 71; Forma 18
 
 _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
+
+**Corrections**
+
+- date_start: — → 50; date_end: — → 150 — Per il tipo più antico, 50/60-80/90 d.C. circa; il tipo più tardo continua fin verso il 150 d.C. [Atlante II, p.63 (PDF 75)]
 
 ### ESB Hayes 60
 
@@ -2963,9 +2986,9 @@ Plate with a slightly everted rim and a carinated wall.
 
 _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
-### ESB Hayes 63
+### ESB Hayes 63 ✎
 
-**Ware** ESB · **Origin** — · **Date** — · **Shape** piatto (rim, wall, base)
+**Ware** ESB · **Origin** — · **Date** AD 69–117 · **Shape** piatto (rim, wall, base)
 
 **Cited** PDF p. 444 · Tav. XIV no. 12 · drawing located
 
@@ -2974,6 +2997,10 @@ Plate with a flat bottom, similar to Forma 62 but with a projecting rim curved o
 **Cross-references** Athenian Agora V, tav. 61, G 213; PELAGATTI 1969-70, fig. 3 f; Forma 62; Forma 73 (comparison); Athenian Agora V, p. 44, G 213, tav. 61; Pelagatti 1969-70, fig. 3f a p. 87; Tarsus I, p. 253, n. 559; Guzzo 1970, p. 45, n. 112; Kenchreai IV, p. 66, ER 47
 
 _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
+
+**Corrections**
+
+- date_start: — → 69; date_end: — → 117 — Analoga a quella della Forma 62, apparentemente flavio-traianea. [Atlante II, p.65 (PDF 77)]
 
 ### ESB Hayes 64
 
@@ -3053,9 +3080,9 @@ Hemispherical bowl with a flat flange decorating the exterior of the rim and a l
 
 _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
-### ESB Hayes 70
+### ESB Hayes 70 ✎
 
-**Ware** ESB · **Origin** — · **Date** — · **Shape** coppa (rim, wall, base, foot)
+**Ware** ESB · **Origin** — · **Date** AD 80–100 · **Shape** coppa (rim, wall, base, foot)
 
 **Cited** PDF p. 446 · Tav. XV no. 1 · drawing located
 
@@ -3064,6 +3091,10 @@ Bowl/cup with a conical profile, vertical molded rim, and an undecorated low foo
 **Cross-references** Athenian Agora V, tav. 62, M 33; Knipovic Olbia; Tarsus I, p. 254, n. 564; Verulamium Museum, H.C.M. 7; Athenian Agora V, p. 87, M 33; Wiseman-Mano Zissi Stobi
 
 _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
+
+**Corrections**
+
+- date_start: — → 80; date_end: — → 100 — Come quella della Forma 58 (dated 80-100 in the catalogue). [Atlante II, p.66 (PDF 78)]
 
 ### ESB Hayes 71
 
@@ -3193,9 +3224,9 @@ Large flat-bottomed plate with a low, wide foot. Walls are low and rounded. The 
 
 _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
-### ESB Hayes 78
+### ESB Hayes 78 ✎
 
-**Ware** ESB · **Origin** — · **Date** — · **Shape** piatto (rim, wall, base, complete)
+**Ware** ESB · **Origin** — · **Date** AD 75–125 · **Shape** piatto (rim, wall, base, complete)
 
 **Cited** PDF p. 446 · Tav. XV no. 13 · drawing located
 
@@ -3204,6 +3235,10 @@ Large plate similar to Form 77 but with a wide recurved rim and a lip folded dow
 **Cross-references** Corinto C-36-2306
 
 _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
+
+**Corrections**
+
+- date_start: — → 75; date_end: — → 125 — Fine I-inizio II sec. d.C. ? [Atlante II, p.69 (PDF 81)]
 
 ### ESB Hayes 79
 
@@ -3831,9 +3866,9 @@ Double-handled cup. The form is very similar to Type 1/35. The rim features a sh
 
 _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
-### Thin-walled Ricci 1/38
+### Thin-walled Ricci 1/38 ✎
 
-**Ware** Thin-walled · **Origin** Tarragona · **Date** — · **Shape** coppa (rim, wall, base, foot)
+**Ware** Thin-walled · **Origin** Tarragona · **Date** 25 BC–AD 14 · **Shape** coppa (rim, wall, base, foot)
 
 **Cited** PDF p. 578 · Tavola LXXXI no. 3 · drawing located
 
@@ -3842,6 +3877,10 @@ Ovoidal cup with an outwardly inclined rim. A slight angle appears on the extern
 **Cross-references** MAYET 1975, tav. VI, n. 49; MAYET III; Mayet III
 
 _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
+
+**Corrections**
+
+- date_start: — → -25; date_end: — → 14 — orientativamente collocabile nell'ambito della fine del I sec. a.C. - età augustea [Atlante II, p.254 (PDF 264)]
 
 ### Thin-walled Ricci 1/39
 
@@ -4011,9 +4050,9 @@ Bicchiere dal corpo ovoide. Orlo piuttosto piccolo e inclinato verso l'esterno; 
 
 _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
-### Thin-walled Ricci 1/53
+### Thin-walled Ricci 1/53 ✎
 
-**Ware** Thin-walled · **Origin** Cosa · **Date** — · **Shape** coppa (rim, wall, base, complete)
+**Ware** Thin-walled · **Origin** Cosa · **Date** 50 BC–25 BC · **Shape** coppa (rim, wall, base, complete)
 
 **Cited** PDF p. 578 · Tavola LXXXI no. 12 · drawing located
 
@@ -4022,6 +4061,10 @@ Ovoid cup. Tall vertical rim resting on the wall, forming an almost right angle.
 **Cross-references** MARABINI 1973, forma X; MARABINI X; Marabini X
 
 _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
+
+**Corrections**
+
+- date_start: — → -50; date_end: — → -25 — La cronologia dell'esemplare di Cosa rimanda al terzo quarto del I sec. a.C. (one of two known pieces) [Atlante II, p.256 (PDF 266)]
 
 ### Thin-walled Ricci 1/54
 
@@ -4059,9 +4102,9 @@ Cup with ovoid body. The belly is quite low; the upper walls incline inward. The
 
 _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
-### Thin-walled Ricci 1/57
+### Thin-walled Ricci 1/57 ✎
 
-**Ware** Thin-walled · **Origin** Settefinestre · **Date** — · **Shape** coppa (rim, wall, base, complete)
+**Ware** Thin-walled · **Origin** Settefinestre · **Date** 27 BC–AD 14 · **Shape** coppa (rim, wall, base, complete)
 
 **Cited** PDF p. 580 · Tav. LXXXII no. 1 · drawing located
 
@@ -4070,6 +4113,10 @@ Ovoid cup with a tall neck and a small rim slightly protruding outward. The base
 **Cross-references** Settefinestre II, p. 172; MARABINI LX; Marabini LX
 
 _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
+
+**Corrections**
+
+- date_start: — → -27; date_end: — → 14 — Esemplari simili sono attestati a Mont-Beuvray e Cosa, databili in età augustea [Atlante II, p.256 (PDF 266)]
 
 ### Thin-walled Ricci 1/59
 
@@ -4083,9 +4130,9 @@ Globular cup with a straight or slightly outward-inclined neck forming a sharp a
 
 _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
-### Thin-walled Ricci 1/60
+### Thin-walled Ricci 1/60 ✎
 
-**Ware** Thin-walled · **Origin** — · **Date** — · **Shape** coppa (rim, wall, base, foot)
+**Ware** Thin-walled · **Origin** — · **Date** AD 14–54 · **Shape** coppa (rim, wall, base, foot)
 
 **Cited** PDF p. 580 · Tav. LXXXII no. 3 · drawing located
 
@@ -4094,6 +4141,10 @@ Globular cup with a very bulbous body. The neck is slightly rounded outward. The
 **Cross-references** Mayet 1975, tav. XXVI, n. 195; MAYET XXI
 
 _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
+
+**Corrections**
+
+- date_start: — → 14; date_end: — → 54 — l'unico dato ... è l'esemplare proveniente da Ampurias e databile al periodo tiberio-claudio [Atlante II, p.257 (PDF 267)]
 
 ### Thin-walled Ricci 1/61
 
@@ -4119,9 +4170,9 @@ Cup with a rather globular body that narrows towards the flat base. The rim is s
 
 _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
-### Thin-walled Ricci 1/63
+### Thin-walled Ricci 1/63 ✎
 
-**Ware** Thin-walled · **Origin** Yugoslavia (Emona) · **Date** — · **Shape** coppa (rim, wall, base, complete)
+**Ware** Thin-walled · **Origin** Yugoslavia (Emona) · **Date** 25 BC–AD 25 · **Shape** coppa (rim, wall, base, complete)
 
 **Cited** PDF p. 580 · Tav. LXXXII no. 13 · drawing located
 
@@ -4130,6 +4181,10 @@ Ovoidal beaker with a rather pronounced rim that is almost straight and inclined
 **Cross-references** Petru 1972, tav. LXXXI, tomba 25, n. 15; Petru 25
 
 _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
+
+**Corrections**
+
+- date_start: — → -25; date_end: — → 25 — orientativamente ... tra l'ultimo quarto del I sec. a.C. ed il primo quarto del I sec. d.C. [Atlante II, p.259 (PDF 269)]
 
 ### Thin-walled Ricci 1/64
 
@@ -4251,9 +4306,9 @@ Cup with a generally ovoidal body featuring a very sharp carination in the upper
 
 _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
-### Thin-walled Ricci 1/81
+### Thin-walled Ricci 1/81 ✎
 
-**Ware** Thin-walled · **Origin** — · **Date** — · **Shape** coppa a due manici (rim, wall, handle, foot, base)
+**Ware** Thin-walled · **Origin** — · **Date** AD 41–68 · **Shape** coppa a due manici (rim, wall, handle, foot, base)
 
 **Cited** PDF p. 582 · Tavola LXXXIII no. 7 · drawing located
 
@@ -4262,6 +4317,10 @@ Carinated cup. The walls show a rather rounded carination emphasized by a groove
 **Cross-references** Mayet 1975, tav. VIII, n. 60; MAYET III; Mayet III
 
 _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
+
+**Corrections**
+
+- date_start: — → 41; date_end: — → 68 — Difficile è stabilire la cronologia di questo esemplare, attestato a Cosa in età claudio-neroniana. [Atlante II, p.261 (PDF 271)]
 
 ### Thin-walled Ricci 1/82
 
@@ -4981,15 +5040,19 @@ Conical cup with two strap handles and a flat base.
 
 _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
-### Thin-walled Ricci 1/167
+### Thin-walled Ricci 1/167 ✎
 
-**Ware** Thin-walled · **Origin** Centri Vesuviani · **Date** — · **Shape** coppa (rim, wall, base, handle, complete)
+**Ware** Thin-walled · **Origin** Centri Vesuviani · **Date** 27 BC–AD 14 · **Shape** coppa (rim, wall, base, handle, complete)
 
 **Cited** PDF p. 696 · Tavola CXL no. 2 · drawing located
 
 Single-handled cylindrical cup. The rim is nearly horizontal and slightly concave on the inner surface. The base is flat. The handle attaches at the top and middle of the body. Small cylindrical cup with a single handle. The rim is nearly horizontal and slightly concave on the inner surface. The base is flat. The handle attaches at the upper and lower parts, roughly at the middle of the body. A tall, cylindrical cup with a slightly everted rim and a small, loop handle. The body is decorated with a band of impressed decoration near the top.
 
 _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
+
+**Corrections**
+
+- date_start: — → -27; date_end: — → 14 — È stata proposta ... una cronologia in età augustea (Mayet 1975, p. 53). [Atlante II, p.276 (PDF 286)]
 
 ### Thin-walled Ricci 1/168
 
@@ -5515,9 +5578,9 @@ Tall, conical cup with everted rim and flat base.
 
 _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
-### Thin-walled Ricci 1/363
+### Thin-walled Ricci 1/363 ✎
 
-**Ware** Thin-walled · **Origin** Luni · **Date** — · **Shape** coppa (rim, wall, base, handle, complete)
+**Ware** Thin-walled · **Origin** Luni · **Date** 100 BC–1 BC · **Shape** coppa (rim, wall, base, handle, complete)
 
 **Cited** PDF p. 574 · Tavola LXXIX no. 10 · drawing located
 
@@ -5526,6 +5589,10 @@ A biconical beaker with an ovoid body, straight rim inclined outward, and a flat
 **Cross-references** Banti 1937, tav. XII a, n. 3
 
 _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
+
+**Corrections**
+
+- date_start: — → -100; date_end: — → -1 — Non abbiamo elementi per stabilire la cronologia ... può essere collocato nell'ambito del I sec. a.C. [Atlante II, p.249 (PDF 259)]
 
 ### Thin-walled Ricci 1/364
 
@@ -5815,11 +5882,11 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 ### Thin-walled Ricci 2/134
 
-**Ware** Thin-walled · **Origin** Pompei · **Date** — · **Shape** coppa (rim, wall, base, handle, complete)
+**Ware** Thin-walled · **Origin** Pompei · **Date** — · **Shape** coppa (rim, wall, base, handle, complete, foot)
 
 **Cited** PDF p. 610 · Tav. XCVII no. 5 · drawing located
 
-A two-handled cup with a slightly swollen rim and very small handles. The body is tall, and the walls constrict towards a completely flat base. A two-handled cup with a slightly swollen rim and very small handles. The body is tall, tapering towards a completely flat bottom. Deep hemispherical cup with a slightly flaring rim and two horizontal handles.
+A two-handled cup with a slightly swollen rim and very small handles. The body is tall, and the walls constrict towards a completely flat base. A two-handled cup with a slightly swollen rim and very small handles. The body is tall, tapering towards a completely flat bottom. Deep hemispherical cup with a slightly flaring rim and two horizontal handles. Deep hemispherical bowl with a thickened rim and two handles attached to the shoulder.
 
 _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
@@ -5907,9 +5974,9 @@ Bisected cup with a rather deep body. The rim is straight, indistinct from the w
 
 _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
-### Thin-walled Ricci 2/214
+### Thin-walled Ricci 2/214 ✎
 
-**Ware** Thin-walled · **Origin** Mediterranean basin · **Date** — · **Shape** scodella (rim, wall, base)
+**Ware** Thin-walled · **Origin** Mediterranean basin · **Date** 27 BC–AD 70 · **Shape** scodella (rim, wall, base)
 
 **Cited** PDF p. 600 · Tav. XCII no. 4 · drawing located
 
@@ -5918,6 +5985,10 @@ Hemispherical cup without a rim. Walls narrow slightly towards the mouth. The ba
 **Cross-references** Mayet 1975, tav. XXXVII, n. 304; MARABINI XXXVI; MAYET XXXV; Decorazione 63; Decorazione 70
 
 _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
+
+**Corrections**
+
+- date_start: — → -27; date_end: — → 70 — inizio della produzione in età augustea; forse già dai primi decenni del I sec. d.C. lasciarono il posto a 2/216; i prodotti di Lione tra il 40 ed il 70 d.C. (Greene 1979) [Atlante II, p.287 (PDF 297)]
 
 ### Thin-walled Ricci 2/216
 
@@ -5931,9 +6002,9 @@ A cup with a very rounded carination positioned low on the wall, giving it a nea
 
 _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
-### Thin-walled Ricci 2/217
+### Thin-walled Ricci 2/217 ✎
 
-**Ware** Thin-walled · **Origin** La Graufesenque · **Date** — · **Shape** ciotola emisferica (rim, wall, base, foot)
+**Ware** Thin-walled · **Origin** La Graufesenque · **Date** AD 41–68 · **Shape** ciotola emisferica (rim, wall, base, foot)
 
 **Cited** PDF p. 604 · Tavola XCIV no. 8 · drawing located
 
@@ -5942,6 +6013,10 @@ A hemispherical cup with a rounded, projecting rim. The base has a distinct, str
 **Cross-references** Greene 1979, fig. 21, n. 7; Greene fig. 21.7
 
 _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
+
+**Corrections**
+
+- date_start: — → 41; date_end: — → 68 — attribuibile ai centri del S della Gallia, è datato in età claudio-neroniana (Greene 1979, p. 54). [Atlante II, p.294 (PDF 304)]
 
 ### Thin-walled Ricci 2/219
 
@@ -6205,9 +6280,9 @@ Bowl with a simple rim, flaring walls, and a flat base.
 
 _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
-### Thin-walled Ricci 2/244
+### Thin-walled Ricci 2/244 ✎
 
-**Ware** Thin-walled · **Origin** Cosa · **Date** — · **Shape** ciotola emisferica (rim, wall, base, foot)
+**Ware** Thin-walled · **Origin** Cosa · **Date** 27 BC–AD 14 · **Shape** ciotola emisferica (rim, wall, base, foot)
 
 **Cited** PDF p. 604 · Tavola XCIV no. 5 · drawing located
 
@@ -6216,6 +6291,10 @@ A cup with walls sloping outwards. The rim is rounded at the top and inclined ou
 **Cross-references** Marabini 1973, tav. 31, n. 284; Marabini XXXVIII
 
 _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
+
+**Corrections**
+
+- date_start: — → -27; date_end: — → 14 — I frammenti di Cosa sono datati in età augustea (an Ostia piece, if this type, is Flavian to Hadrianic). [Atlante II, p.294 (PDF 304)]
 
 ### Thin-walled Ricci 2/247
 
@@ -6573,21 +6652,21 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 ### Thin-walled Ricci 2/283
 
-**Ware** Thin-walled · **Origin** Campania · **Date** — · **Shape** coppa biansata (rim, wall, base, handle, complete)
+**Ware** Thin-walled · **Origin** Provenienza indeterminata · **Date** — · **Shape** coppa (rim, wall, base, foot, handle, complete)
 
-**Cited** p. 300 (PDF 310) · Tav. CXLI, 3
+**Cited** PDF p. 698 · Tav. CXLI no. 3 · drawing located
 
-A two-handled cup, rather deep, with a constriction at the middle of the body. The rim is straight. The base is flat. Handles are set on the two rounded parts of the wall. A two-handled cup that is rather deep, featuring a constriction at the middle of the body. The rim is straight, the base is flat, and the handles are set on the two rounded sections of the wall.
+A two-handled cup, rather deep, with a constriction at the middle of the body. The rim is straight. The base is flat. Handles are set on the two rounded parts of the wall. A two-handled cup that is rather deep, featuring a constriction at the middle of the body. The rim is straight, the base is flat, and the handles are set on the two rounded sections of the wall. Globular body with a distinct carination, a single handle, and a small foot.
 
 _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 ### Thin-walled Ricci 2/284
 
-**Ware** Thin-walled · **Origin** — · **Date** — · **Shape** coppetta biansata (rim, base, wall, handle, complete)
+**Ware** Thin-walled · **Origin** Provenienza indeterminata · **Date** — · **Shape** coppa (rim, wall, base, foot, handle, complete)
 
-**Cited** p. 301 (PDF 311) · Tav. CXLI, 4 no. 4
+**Cited** PDF p. 698 · Tav. CXLI no. 4 · drawing located
 
-A two-handled cup. The wall is slightly ovoid and rounded. The rim is very high and swollen. The base is flat. The handles are set on the rim and at about the middle of the belly; they present a flat section and are decorated on the highest part by a horizontal strip. A two-handled small cup with a slightly ovoid, rounded wall. The rim is very high and swollen. The base is flat. The handles are set on the rim and at approximately half the body height; they have a flat section and are decorated with a horizontal line on the upper part.
+A two-handled cup. The wall is slightly ovoid and rounded. The rim is very high and swollen. The base is flat. The handles are set on the rim and at about the middle of the belly; they present a flat section and are decorated on the highest part by a horizontal strip. A two-handled small cup with a slightly ovoid, rounded wall. The rim is very high and swollen. The base is flat. The handles are set on the rim and at approximately half the body height; they have a flat section and are decorated with a horizontal line on the upper part. Spherical body with a thickened rim and two horizontal handles attached near the rim.
 
 _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
@@ -6723,11 +6802,11 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 ### Thin-walled Ricci 2/304
 
-**Ware** Thin-walled · **Origin** Campania · **Date** — · **Shape** coppa carenata biansata (rim, wall, base, foot, handle, complete)
+**Ware** Thin-walled · **Origin** Pompei · **Date** — · **Shape** coppa (rim, wall, base, foot, handle, complete)
 
-**Cited** p. 300 (PDF 310) · Tav. CXLI, 2
+**Cited** PDF p. 698 · Tav. CXLI no. 2 · drawing located
 
-A two-handled carinated cup with the carination positioned slightly below the middle of the wall. The rim is slightly molded and placed almost perpendicularly to the wall. The base is flat with a small foot tilted outward. Handles are set in the upper half of the wall. A two-handled carinated cup with the carination positioned slightly below the vertical center. The rim is slightly molded and set almost perpendicularly to the wall. The base is flat with a small foot inclined outward. Handles are located in the upper half of the wall.
+A two-handled carinated cup with the carination positioned slightly below the middle of the wall. The rim is slightly molded and placed almost perpendicularly to the wall. The base is flat with a small foot tilted outward. Handles are set in the upper half of the wall. A two-handled carinated cup with the carination positioned slightly below the vertical center. The rim is slightly molded and set almost perpendicularly to the wall. The base is flat with a small foot inclined outward. Handles are located in the upper half of the wall. Conical cup with loop handles attached to the upper wall, narrowing to a small flat base.
 
 _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
@@ -6743,11 +6822,11 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 ### Thin-walled Ricci 2/306
 
-**Ware** Thin-walled · **Origin** Italy · **Date** AD 14–69 · **Shape** coppa carenata biansata (rim, wall, handle, base, complete)
+**Ware** Thin-walled · **Origin** Roma · **Date** AD 14–69 · **Shape** coppa (rim, wall, base, foot, handle, complete)
 
-**Cited** p. 312 (PDF 322) · Tav. CXLI, 6
+**Cited** PDF p. 698 · Tav. CXLI no. 6 · drawing located
 
-Carinated bipartite cup with a sharp angle slightly above the middle of the wall. Above the carination, walls narrow rapidly toward the opening. The rim is indistinct. The base has a pronounced, outward-inclined foot. Handles are placed above the carination. Two-handled carinated cup. The carination is a sharp angle located slightly above the middle of the wall. Above the carination, the walls narrow rapidly toward the rim. The rim is indistinct. The base has a pronounced foot inclined outward. The handles are placed above the carination.
+Carinated bipartite cup with a sharp angle slightly above the middle of the wall. Above the carination, walls narrow rapidly toward the opening. The rim is indistinct. The base has a pronounced, outward-inclined foot. Handles are placed above the carination. Two-handled carinated cup. The carination is a sharp angle located slightly above the middle of the wall. Above the carination, the walls narrow rapidly toward the rim. The rim is indistinct. The base has a pronounced foot inclined outward. The handles are placed above the carination. Wide hemispherical bowl with a carinated shoulder, relief decoration on the body, and a pedestal foot.
 
 _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
@@ -6833,9 +6912,9 @@ A hemispherical cup with a deep body and no distinct rim, the lip emphasized by 
 
 _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
-### Thin-walled Ricci 2/319
+### Thin-walled Ricci 2/319 ✎
 
-**Ware** Thin-walled · **Origin** Nimega · **Date** — · **Shape** coppa (rim, wall, base, complete)
+**Ware** Thin-walled · **Origin** Nimega · **Date** AD 40–60 · **Shape** coppa (rim, wall, base, complete)
 
 **Cited** PDF p. 614 · Tav. XCIX no. 3 · drawing located
 
@@ -6844,6 +6923,10 @@ Deep cup with a pronounced belly in the lower part of the wall. The straight rim
 **Cross-references** Greene 1979, fig. 25, n. 16; Greene fig. 25.16
 
 _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
+
+**Corrections**
+
+- date_start: — → 40; date_end: — → 60 — La cronologia di questi esemplari può essere collocata intorno alla metà del I sec. d.C. [Atlante II, p.308 (PDF 318)]
 
 ### Thin-walled Ricci 2/320
 
@@ -7171,11 +7254,11 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 ### Thin-walled Ricci 2/391
 
-**Ware** Thin-walled · **Origin** Centri Vesuviani · **Date** — · **Shape** ciotola (rim, wall, foot, handle, complete)
+**Ware** Thin-walled · **Origin** Centri Vesuviani · **Date** — · **Shape** ciotola (rim, wall, foot, handle, complete, base)
 
 **Cited** PDF p. 606 · Tavola XCV no. 5 · drawing located
 
-A two-handled cup similar to 2/289 but with a higher rim and handles identical to those of type 2/390. A two-handled cup similar to type 2/289, distinguished by a taller rim and handles identical to those of type 2/390. Deep bowl with a thickened, everted rim and two horizontal handles, standing on a low foot.
+A two-handled cup similar to 2/289 but with a higher rim and handles identical to those of type 2/390. A two-handled cup similar to type 2/289, distinguished by a taller rim and handles identical to those of type 2/390. Deep bowl with a thickened, everted rim and two horizontal handles, standing on a low foot. Deep bowl with vertical handles attached to the rim and body, resting on a high pedestal foot.
 
 **Cross-references** CARANDINI 1977, p. 26, tav. X, n. 18
 
@@ -7543,7 +7626,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Cited** PDF p. 616 · Tavola C no. 8 · drawing located
 
-Cylindrical cup with nearly vertical walls. It lacks a rim and has a completely flat base, where concentric ridges replace the foot. Cylindrical cup. The walls are almost vertical. The cup lacks a rim, and the base is completely flat. Some concentric ridges replace the foot. Cup with a simple rim, straight vertical walls, and a flat base.
+Cylindrical cup with nearly vertical walls. It lacks a rim and has a completely flat base, where concentric ridges replace the foot. Cylindrical cup. The walls are almost vertical. The cup lacks a rim, and the base is completely flat. Some concentric ridges replace the foot. Cup with a simple rim, straight vertical walls, and a flat base. Cylindrical cup with a slightly everted rim and a flat base.
 
 _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
@@ -7556,76 +7639,6 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 Carinated cup with an accentuated sharp edge at the carination. The rim is underlined by a groove and slightly protruding outward. The bottom is flat. Carinated cup with an accentuated edge at the carina. The rim is slightly projecting outward, marked by a groove. The base is flat. Bowl with a slightly flared rim and a carinated wall.
 
 **Cross-references** Graue 1974, p. 100, fig. 23.7
-
-_Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
-
-### Thin-walled Ricci 21134
-
-**Ware** Thin-walled · **Origin** Pompei · **Date** — · **Shape** coppa (rim, wall, base, foot, handle, complete)
-
-**Cited** PDF p. 698 · Tav. CXLI no. 5 · drawing located
-
-Deep hemispherical bowl with a thickened rim and two handles attached to the shoulder.
-
-_Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
-
-### Thin-walled Ricci 21283
-
-**Ware** Thin-walled · **Origin** Provenienza indeterminata · **Date** — · **Shape** coppa (rim, wall, base, foot, handle, complete)
-
-**Cited** PDF p. 698 · Tav. CXLI no. 3 · drawing located
-
-Globular body with a distinct carination, a single handle, and a small foot.
-
-_Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
-
-### Thin-walled Ricci 21284
-
-**Ware** Thin-walled · **Origin** Provenienza indeterminata · **Date** — · **Shape** coppa (rim, wall, base, foot, handle, complete)
-
-**Cited** PDF p. 698 · Tav. CXLI no. 4 · drawing located
-
-Spherical body with a thickened rim and two horizontal handles attached near the rim.
-
-_Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
-
-### Thin-walled Ricci 21304
-
-**Ware** Thin-walled · **Origin** Pompei · **Date** — · **Shape** coppa (rim, wall, base, foot, handle, complete)
-
-**Cited** PDF p. 698 · Tav. CXLI no. 2 · drawing located
-
-Conical cup with loop handles attached to the upper wall, narrowing to a small flat base.
-
-_Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
-
-### Thin-walled Ricci 21306
-
-**Ware** Thin-walled · **Origin** Roma · **Date** — · **Shape** coppa (rim, wall, base, foot, handle, complete)
-
-**Cited** PDF p. 698 · Tav. CXLI no. 6 · drawing located
-
-Wide hemispherical bowl with a carinated shoulder, relief decoration on the body, and a pedestal foot.
-
-_Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
-
-### Thin-walled Ricci 21391
-
-**Ware** Thin-walled · **Origin** Centri Vesuviani · **Date** — · **Shape** coppa (rim, wall, base, foot, handle, complete)
-
-**Cited** PDF p. 698 · Tav. CXLI no. 1 · drawing located
-
-Deep bowl with vertical handles attached to the rim and body, resting on a high pedestal foot.
-
-_Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
-
-### Thin-walled Ricci 21428
-
-**Ware** Thin-walled · **Origin** Pompei · **Date** — · **Shape** coppa (rim, wall, base, complete)
-
-**Cited** PDF p. 698 · Tav. CXLI no. 7a-b · drawing located
-
-Cylindrical cup with a slightly everted rim and a flat base.
 
 _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
@@ -8179,9 +8192,9 @@ Large-format goblet with curved wall and slightly open, internally concave rim. 
 
 _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
-### TSH Mezquíriz 40
+### TSH Mezquíriz 40 ✎
 
-**Ware** TSH · **Origin** Ispanica · **Date** — · **Shape** coppa (rim, wall, base, complete, foot, handle, spout)
+**Ware** TSH · **Origin** Ispanica · **Date** AD 70–100 · **Shape** coppa (rim, wall, base, complete, foot, handle, spout)
 
 **Cited** PDF p. 512 · Tavola XLVIII no. 1 · drawing located
 
@@ -8190,6 +8203,10 @@ A bowl with a curved or carinated wall, featuring a thick rim that is often mold
 **Cross-references** Cástulo
 
 _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
+
+**Corrections**
+
+- date_start: — → 70; date_end: — → 100 — Ultimi trent'anni del I secolo. [Atlante II, p.171 (PDF 182)]
 
 ### TSH Mezquíriz 41
 
@@ -9489,15 +9506,19 @@ A cylindrical cup with a vertical band rim. It features external barbotine decor
 
 _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
-### TSI Pucci XLIII
+### TSI Pucci XLIII ✎
 
-**Ware** TSI · **Origin** — · **Date** — · **Shape** coppa (rim, wall, base, foot, complete)
+**Ware** TSI · **Origin** — · **Date** AD 50–100 · **Shape** coppa (rim, wall, base, foot, complete)
 
 **Cited** PDF p. 682 · Tavola CXXXIII no. 3 · drawing located
 
 A beaker on a ring foot with a globular body. It has a collar rim that is convex, vertical, and slightly inclined outward. The external wall is decorated with pine scale motifs in barbotine. Glass (cup) with a ring foot. Globular body. Collared rim that is convex, vertical, and slightly inclined outwards. External wall decoration of pine scales in barbotine. Deep cup with a rounded, bulbous wall profile. The rim is slightly thickened and everted. It stands on a low ring foot.
 
 _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
+
+**Corrections**
+
+- date_start: — → 50; date_end: — → 100 — È presente in contesti della metà o seconda metà del I sec., ma la sua apparizione può essere più antica. [Atlante II, p.398 (PDF 407)]
 
 ### TSI Pucci XLIV
 

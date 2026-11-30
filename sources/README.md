@@ -13,7 +13,7 @@ Layout and process: `../docs/adding-a-typology.md`.
 | `ettlinger-1990/` | Ettlinger et al. 1990, *Conspectus* | conspectus | — | — | ingested |
 | `hayes-1972/` | Hayes 1972, *Late Roman Pottery* | monograph | yes | yes | under review |
 | `keay-1984/` | Keay 1984, *Late Roman Amphorae* (BAR S196) | monograph | yes | yes | reviewed |
-| `atlante-ii-1985/` | *Atlante delle forme ceramiche II* (1985): ESA, ESB, Çandarlı, Cypriot, Pontic, TSH, TSNI, thin-walled, TSI | atlas | yes | — | encoded |
+| `atlante-ii-1985/` | *Atlante delle forme ceramiche II* (1985): ESA, ESB, Çandarlı, Cypriot, Pontic, TSH, TSNI, thin-walled, TSI | atlas | yes | — | under review |
 
 ```
 <slug>/

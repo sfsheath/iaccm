@@ -80,6 +80,27 @@ def test_cross_refs_resolve_between_sources(ix: BrowseIndex) -> None:
     assert [t.id for t in k.targets] == [f"{ARS} Form 50B"] and k.match == "exact"
 
 
+def test_ref_key_authors_accents_and_pucci_numerals() -> None:
+    assert ref_key("Goudineau 7") == ref_key("Goud. 7") == "goud 7"
+    assert ref_key("Dragendorff 17 B") == "drag 17b"
+    assert ref_key("TSH Mezquíriz 37A") == "tsh mezquiriz 37a"
+    assert ref_key("Çandarlı L19") == "candarli l19"
+    assert ref_key("Pucci VI") == ref_key("Pucci 6") == "pucci 6"
+
+
+def test_pucci_variety_lists_link_each_variety() -> None:
+    atl = "Atlante II 1985"
+    recs = [rec("TSI Pucci VI", "TSI", atl), *(rec(f"TSI Pucci VI var. {n}", "TSI", atl)
+                                               for n in (1, 2, 3, 4)),
+            rec("Conspectus 4.3", "ITS", "Conspectus", ["Pucci 6,2-3", "Pucci 6,4.1", "Pucci 6"])]
+    profs = {"atl": prof("atl", atl), "con": prof("con", "Conspectus")}
+    x = BrowseIndex(recs, profs)
+    links = {k.text: [t.id for t in k.targets] for k in x.links(x.by_id["Conspectus 4.3"])}
+    assert links["Pucci 6,2-3"] == ["TSI Pucci VI var. 2", "TSI Pucci VI var. 3"]
+    assert links["Pucci 6,4.1"] == ["TSI Pucci VI var. 1", "TSI Pucci VI var. 4"]
+    assert links["Pucci 6"][0] == "TSI Pucci VI"
+
+
 def test_in_book_reference_uses_the_citing_ware(ix: BrowseIndex) -> None:
     (link,) = ix.links(ix.by_id[f"{ARS} Form 50B"])
     assert [t.id for t in link.targets] == [f"{ARS} Form 50A"]

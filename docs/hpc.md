@@ -1,8 +1,11 @@
-# Ingest on the NYU HPC (Torch) — optional
+# Ingest on the NYU HPC (Torch)
 
-An alternative to the Anthropic API for **ingest** (reading typology PDFs into the catalog): run an
+The ingest path (reading typology PDFs into the catalog): run an
 open vision-language model (default `Qwen/Qwen3.5-122B-A10B`, BF16 on 2×B200) on a Torch GPU node.
-Claude stays the default everywhere; nothing here changes `iaccm ingest`, `iaccm ui`, `iaccm id` or `.env` defaults.
+Ingest uses open-weight models only (owner, 2026-11-30): `iaccm ingest` defaults to `vllm` with
+Qwen 3.5-122B (`IACCM_MODEL_INGEST_*`). Claude's part in ingest is setup and review in chat.
+Identification (`iaccm ui` / `iaccm id`) defaults to Claude, with Featherless open models as the
+alternative; `iaccm hpc eval` measures open models on the eval cases.
 
 Everything is started from your own machine. Under the hood each Slurm job starts a vLLM server and
 runs the ordinary `iaccm ingest` live path against it (`--provider vllm`), writing to its own run
@@ -106,6 +109,21 @@ ingest-quality checks (`pytest -m ingest`) and `iaccm eval`.
 - Source PDFs on the cluster sit in a directory readable only by you (`chmod 700`).
 - `--workers` (default 8, `IACCM_HPC_WORKERS`) is the number of concurrent pages per job; vLLM
   batches them on the GPU. The same flag also works for local live ingest.
+
+## Identification evals on Torch
+
+```bash
+iaccm hpc eval ars_hayes_67            # one case; omit ids for every case in eval/cases/
+iaccm hpc eval --model Qwen/Qwen3.6-27B --gpus 1
+```
+
+One GPU job (`hpc/eval.sbatch`): starts vLLM (shared startup in `hpc/vllm_up.sh`), runs
+`iaccm eval --provider vllm` on the same node against the catalogue and fixtures synced with the
+code, then copies `results.jsonl` back — appended to the local `index/eval/results.jsonl`, so HPC
+and earlier runs sit side by side — and prints the PASS/FAIL report. Context window 65536
+(`IACCM_HPC_EVAL_MAX_MODEL_LEN`): an identification sends the sherd photo, up to 10 drawings and
+the candidate text. Time limit 1 h (`IACCM_HPC_EVAL_TIME`). Run dir:
+`/scratch/<netid>/iaccm/evals/<model>/<timestamp>/`.
 
 ## Observed run times (for estimates)
 

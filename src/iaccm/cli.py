@@ -115,10 +115,12 @@ def ingest(
         typer.echo(f"resuming: {len(done)} page(s) already done — skipping them")
     typer.echo(f"reading {profile.short_title} pp.{printed[0]}–{printed[-1]} (source={source}) …")
 
+    from .config import get_settings
     from .model import get_model_client
     from .model.anthropic_client import AnthropicClient
 
-    client = get_model_client(provider=provider, model=model)
+    m = get_settings().model  # ingest: open weights only, unless --provider/--model say otherwise
+    client = get_model_client(provider=provider or m.ingest_provider, model=model or m.ingest_name)
     typer.echo(f"model: {client.model_name} ({type(client).__name__})")
     if batch and not isinstance(client, AnthropicClient):
         typer.echo("note: the Batch API is Anthropic-only — using the live path for this provider.")
@@ -435,6 +437,40 @@ def browse(
 
     if serve:
         run(host=host, port=port, open_browser=open_browser)
+
+
+@app.command(name="rebuild-browser")
+def rebuild_browser(
+    dry_run: bool = typer.Option(False, "--dry-run", help="Show the changes without writing."),
+) -> None:
+    """"Rebuild the browser": re-apply every source's rules and reviewed corrections to the
+    catalogue, rewrite each source's catalogue.md, then print what the browser will show (records,
+    dated, with a drawing, cross-references resolved). A running `iaccm browse --serve` picks up
+    the new catalogue by itself; otherwise start it."""
+    from .browse.index import BrowseIndex
+    from .catalog.corrections import corrections_path
+    from .ingest.profiles import PROFILES
+    from .ingest.source_rules import rules_path
+    from .report import write_report
+
+    for slug in sorted(PROFILES):
+        if rules_path(slug).exists() or corrections_path(slug).exists():
+            typer.echo(f"── {slug}")
+            apply_rules(slug, dry_run=dry_run)
+            if not dry_run:
+                write_report(slug)
+    ix = BrowseIndex.load()
+    typer.echo(f"\n{'source':18} {'records':>7} {'dated':>6} {'drawing':>7} {'links':>11}")
+    for slug, s in ix.sources.items():
+        n = len(s.records)
+        dated = sum(r.date_start is not None for r in s.records)
+        drawn = sum(bool(r.source and r.source.bbox) for r in s.records)
+        links = [k for r in s.records for k in ix.links(r)]
+        ok = sum(bool(k.targets) for k in links)
+        pct = lambda a, b: f"{100 * a // b}%" if b else "—"  # noqa: E731
+        typer.echo(f"{slug:18} {n:7} {pct(dated, n):>6} {pct(drawn, n):>7} "
+                   f"{ok:5}/{len(links):<5}")
+    typer.echo("\nBrowser: `iaccm browse --serve --open` (a running one reloads by itself).")
 
 
 @app.command(name="id")

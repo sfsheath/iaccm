@@ -46,12 +46,17 @@ def find_root(start: Path | None = None) -> Path:
 
 
 class ModelSettings(BaseSettings):
-    """Model backend. Default is Claude via the official SDK (``provider="anthropic"``); set
-    ``provider="ollama"`` (or another OpenAI-compatible value) for a local path. Provider/model
-    are never hardcoded elsewhere — read from here.
+    """Model backend. Owner's policy (2026-11-30): open-weight models by default; Claude where an
+    open model would really get in the way.
 
-    For Claude, leave ``api_key`` empty to let the SDK read ``ANTHROPIC_API_KEY`` from the
-    environment, or set ``IACCM_MODEL_API_KEY`` in ``.env`` to pass a key explicitly.
+    - Identification (`iaccm ui`, `iaccm id`): Claude (``provider="anthropic"``), with the
+      Featherless open models (Qwen) as the alternative — per run with --provider/--model, or the
+      UI's model picker. For Claude, leave ``api_key`` empty to let the SDK read
+      ``ANTHROPIC_API_KEY``, or set ``IACCM_MODEL_API_KEY``.
+    - Ingest (`iaccm ingest`, `iaccm hpc …`): open weights only — ``ingest_provider`` /
+      ``ingest_name`` (Qwen 3.5-122B on vLLM), used when --provider/--model are not given.
+
+    Provider/model are never hardcoded elsewhere — read from here.
     """
 
     model_config = SettingsConfigDict(
@@ -61,6 +66,8 @@ class ModelSettings(BaseSettings):
     provider: str = "anthropic"
     base_url: str = ""  # OpenAI-compatible endpoint; blank → per-provider default (see `endpoint`)
     name: str = "claude-opus-4-8"
+    ingest_provider: str = "vllm"  # open weights only for ingest
+    ingest_name: str = "Qwen/Qwen3.5-122B-A10B"
     api_key: str = ""
     # Reasoning ("thinking") mode for OpenAI-compatible open models that have one (Qwen3.5/3.6).
     # Off by default for provider=vllm/featherless: the thinking trace can contain braces that
@@ -107,6 +114,10 @@ class HpcSettings(BaseSettings):
     cpus: int = 8
     workers: int = 8  # concurrent model calls per job (vLLM batches them on the GPU)
     max_model_len: int = 32768
+    # Evals send the sherd photo + up to 10 candidate drawings + the full candidate text: longer
+    # than an ingest page, so a larger window (memory permitting; fine on 2×B200 for the 122B).
+    eval_max_model_len: int = 65536
+    eval_time: str = "01:00:00"  # a few cases take minutes once the model is loaded
     vllm_image: str = "docker://vllm/vllm-openai:latest"
     vllm_args: str = ""  # extra `vllm serve` args, e.g. "--quantization fp8"
 

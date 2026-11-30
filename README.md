@@ -30,14 +30,14 @@ photo + notes ─▶ triage ─▶ retrieve candidates ─▶ shortlist drawings
 | Concern | Module |
 |---|---|
 | Settings / paths / model provider | `src/iaccm/config.py` |
-| Model access (Anthropic default; any OpenAI-compatible endpoint) | `src/iaccm/model/` |
+| Model access (ingest: open weights, vLLM on Torch; identification: Claude, or Featherless open models) | `src/iaccm/model/` |
 | PDF → records | `src/iaccm/ingest/` |
 | Form catalog + ~20 profile archetypes | `src/iaccm/catalog/` |
 | Candidate retrieval (breadth-enforcing) | `src/iaccm/retrieve/` |
 | Dialog agent (triage → shortlist → rank cascade, human-in-the-loop) | `src/iaccm/agent/` |
 | UI (Gradio workbench) | `src/iaccm/ui/` |
 | CLI | `src/iaccm/cli.py` |
-| Optional: ingest on the NYU HPC with an open model (`iaccm hpc …`, see `docs/hpc.md`) | `src/iaccm/hpc.py`, `hpc/` |
+| Ingest on the NYU HPC with an open-weight model (`iaccm hpc …`, see `docs/hpc.md`) | `src/iaccm/hpc.py`, `hpc/` |
 
 ## Distribution model
 
@@ -61,6 +61,7 @@ cp .env.example .env                       # edit for your model provider
 iaccm ingest sources/dicocer/Lattara_6_Dicocer_dictionnaire_des_ceram.pdf
 iaccm ui
 iaccm browse --serve                      # browse the catalogue at http://127.0.0.1:7870/
+iaccm rebuild-browser                     # re-apply rules + corrections, rewrite catalogue.md, summary
 pytest
 ```
 

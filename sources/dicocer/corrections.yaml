@@ -16,8 +16,9 @@ open:
   - "Printed twice with different dates, so the model's date is kept: CL-MAS 712 (p.221),
     GREC-OR Am4 (p.436)."
   - "Descriptions are the model's paraphrase and have not been reviewed."
-  - "33 entries whose dates differ from Hayes 1972 for the form they cite: see
-    evidence/hayes-concordance.yaml and the dossier (README.md)."
+  - "33 entries whose dates differ from Hayes 1972 for the form they cite (kept; see
+    evidence/hayes-concordance.yaml). Extreme, for a look: CLAIR-D 58B1 (p.191) and CLAIR-D 95
+    (p.194); see README.md."
   - "Drawing boxes (source.bbox) were located by the model and have not been audited; some cut
     off the drawing (A-AFR 2c was found from the browser)."
 corrections:

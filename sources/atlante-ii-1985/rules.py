@@ -92,6 +92,9 @@ def form_id(ware: str, raw: str) -> tuple[str, bool]:
     s = re.sub(r"(?i)^\s*(forma|form|tipo|type)\s+", "", s).strip(" .,:;)")
     if ware == "TSNI":
         return _tsni(s)
+    if ware == "Thin-walled" and (m := re.fullmatch(r"([12])1(\d{3})", s)):
+        # "21391": the slash read as "1" (plate PDF 698)
+        return f"{sec.prefix} {m.group(1)}/{int(m.group(2))}", True
     ricci = r"([0-9IlOoSs]{1,2})\s*/\s*([0-9IlOoSsgz]{1,4})"
     if ware == "Thin-walled" and (m := re.match(ricci, s)):
         a, ok1 = _num(m.group(1))  # "1/100 = MAYET XVIII": the Ricci number only

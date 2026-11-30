@@ -97,3 +97,16 @@ Relations: `same` (equivalent), `narrower` (member is a sub-type of the concept)
   input for the proposer (50% of Keay records have some).
 - Peacock and Sciallano still use non-DICOCER ware names (`Roman amphora`, `Amphore africaine`);
   the concordance makes that less urgent but the planned full re-ingest should map them.
+
+## Name links in the browser (2026-11-30)
+
+Separate from the concordance: the browser links a printed reference to the records that carry
+the **same name** (`browse/index.py`, `ref_key`). That is identity, not equivalence, so it needs no
+owner review. Rules: accents folded; one key per author ('Goudineau'/'Goud.', 'Dragendorff'/
+'Drag.', 'Ritterling'/'Ritt.'; 'Dr.' left alone, it is also Dressel); Pucci forms in Arabic or
+Roman; 'Pucci 10,3-8.10' links each Atlante variety named. Resolution rate of cross_refs
+(2026-11-30): Conspectus 29% (was 6%), Hayes 31%, Peacock 32%, Keay 11%, DICOCER 6%,
+Atlante 3%. Most misses cite works not in the catalogue (Mayet, Marabini, Lamboglia, Morel,
+Arcelin, Py, Ostia, Atlante I 1981) or are bibliography (plate/figure refs), not type names.
+Next gains need new sources (Atlante I for DICOCER's African refs; Mayet/Marabini for
+thin-walled) or concordance rows (e.g. Conspectus 'Mazzeo N' ↔ TSNI).

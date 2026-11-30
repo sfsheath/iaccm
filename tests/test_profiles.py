@@ -239,6 +239,7 @@ def test_atlante_ids_keep_the_fields_citation() -> None:
     assert m.form_id("ESA", "Forma 4oC") == ("ESA Hayes 40C", True)
     assert m.form_id("Cypriot Sigillata", "FORMA X 38")[0] == "Cypriot Sigillata Hayes P38"
     assert m.form_id("Thin-walled", "Tipo 1/23")[0] == "Thin-walled Ricci 1/23"
+    assert m.form_id("Thin-walled", "21391")[0] == "Thin-walled Ricci 2/391"  # slash read as "1"
     assert m.form_id("TSI", "Forma IT.")[0] == "TSI Pucci II"
     assert m.form_id("Çandarlı", "Forma L zo") == ("Çandarlı L20", False)  # 'z' is a guess
     rec = FormRecord(id="Forma 42", ware="SIGILLATE ORIENTALI", vessel_class="coppa",

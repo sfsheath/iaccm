@@ -4,6 +4,7 @@ records; search with filters. Pure and headless (no HTTP, no PDFs), so it is tes
 from __future__ import annotations
 
 import re
+import unicodedata
 from collections import defaultdict
 from collections.abc import Iterable, Mapping
 from dataclasses import dataclass, field
@@ -16,7 +17,7 @@ from ..catalog.models import FormRecord, form_base_id
 from ..catalog.store import CatalogStore
 from ..ingest.profiles import PROFILES, SourceProfile
 from ..report import natural_key
-from ..retrieve.search import _norm
+from ..retrieve.search import _norm, _roman
 
 UNKNOWN_SOURCE = "unknown"
 
@@ -30,11 +31,43 @@ _YEAR = re.compile(r"^(1[89]|20)\d\d$")
 _VARIANT_TOKEN = re.compile(r" [A-Za-z](\.\d+)?$")
 
 
+# An author's name and its usual abbreviation are one key: the same author's numbering, not a
+# concordance between typologies ('Goudineau 7' = 'Goud. 7'). 'Dr.' is left alone: also Dressel.
+_AUTHOR = {"goudineau": "goud", "dragendorff": "drag", "ritterling": "ritt"}
+# Typologies numbered in Roman numerals that are also cited in Arabic ('Pucci 6' = 'Pucci VI').
+_ROMAN_AFTER = frozenset({"pucci"})
+
+
+# 'Pucci 6,2-3' / 'Pucci 10,3-8.10': a form and a list of its numbered varieties (Atlante II).
+_VARIETIES = re.compile(r"(?i)^\s*(pucci\s+[0-9ivxl]+)\s*,\s*(\d+(?:\s*[-–.]\s*\d+)*)\s*$")
+
+
+def _expand(spec: str) -> list[int]:
+    """'3-8.10' → [3, 4, 5, 6, 7, 8, 10]."""
+    out: list[int] = []
+    for part in re.split(r"\s*\.\s*", spec.strip()):
+        a, _, b = part.partition("-") if "-" in part else part.partition("–")
+        lo, hi = int(a), int(b or a)
+        out.extend(range(lo, min(hi, lo + 40) + 1))
+    return out
+
+
+def _fold(text: str) -> str:
+    """Accents off, so 'Mezquíriz' and 'Çandarlı' keep their letters through ``_norm``."""
+    text = text.replace("ı", "i")
+    return "".join(c for c in unicodedata.normalize("NFKD", text) if not unicodedata.combining(c))
+
+
 def ref_key(text: str) -> str:
-    """Canonical key for a printed reference or a record name: ``_norm`` (punctuation, Keay
-    numerals), then drop years and filler words and fuse a variant letter onto its number —
+    """Canonical key for a printed reference or a record name: accents folded, ``_norm``
+    (punctuation, Keay numerals), then drop years and filler words, one spelling per author
+    ('Goudineau' → 'goud'), Arabic numbers for Pucci, and fuse a variant letter onto its number —
     'Hayes 1972, forme 71A', 'Hayes 71 A' and 'hayes 71a' all become 'hayes 71a'."""
-    toks = [t for t in _norm(text).split() if t not in _FILLER and not _YEAR.match(t)]
+    toks = [t for t in _norm(_fold(text)).split() if t not in _FILLER and not _YEAR.match(t)]
+    toks = [_AUTHOR.get(t, t) for t in toks]
+    for i in range(1, len(toks)):
+        if toks[i - 1] in _ROMAN_AFTER and (n := _roman(toks[i])):
+            toks[i] = str(n)
     out = " ".join(toks)
     return re.sub(r"(\d) ([a-z])\b", r"\1\2", out)
 
@@ -177,6 +210,14 @@ class BrowseIndex:
         part that still names a number ('Hayes 48 A et B' → Hayes 48A), else the type it names
         (its family). A bare in-book reference ('Form 73B' on a Hayes ARS record) is also tried
         under the citing record's ware."""
+        if m := _VARIETIES.match(_fold(text)):  # 'Pucci 10,3-8.10': each variety named
+            found: list[FormRecord] = []
+            for v in _expand(m.group(2)):
+                for r in self._exact.get(ref_key(f"{m.group(1)} {v}"), []):
+                    if r is not exclude and r not in found:
+                        found.append(r)
+            if found:
+                return RefLink(text, sorted(found, key=lambda r: natural_key(r.id)), "exact")
         link = self._resolve(ref_key(text).split(), exclude)
         if link.match == "none" and exclude is not None and exclude.ware:
             link = self._resolve(ref_key(f"{exclude.ware} {text}").split(), exclude)

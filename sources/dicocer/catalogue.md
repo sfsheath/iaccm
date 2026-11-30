@@ -22,7 +22,7 @@ Extraction: the seed (amphorae, CLAIR-C) by Claude; every other category by Qwen
 - Not extracted (6 printed entries): CL-REC 13 (p.237), CNT-ALP 2b (p.252), CNT-LOC A3 (p.275), CNT-LOR U3 (p.300), ETRU-PEINTE Sl1 (p.427), GREC-OR Pl4 (p.444).
 - Printed twice with different dates, so the model's date is kept: CL-MAS 712 (p.221), GREC-OR Am4 (p.436).
 - Descriptions are the model's paraphrase and have not been reviewed.
-- 33 entries whose dates differ from Hayes 1972 for the form they cite: see evidence/hayes-concordance.yaml and the dossier (README.md).
+- 33 entries whose dates differ from Hayes 1972 for the form they cite (kept; see evidence/hayes-concordance.yaml). Extreme, for a look: CLAIR-D 58B1 (p.191) and CLAIR-D 95 (p.194); see README.md.
 - Drawing boxes (source.bbox) were located by the model and have not been audited; some cut off the drawing (A-AFR 2c was found from the browser).
 
 ## Records

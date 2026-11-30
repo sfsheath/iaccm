@@ -23,16 +23,16 @@ PDFs, working the identification in dialog with the user.
 
 | Concern | Module | Notes |
 |---|---|---|
-| Settings / paths / model provider | `src/iaccm/config.py` | pydantic-settings, reads `.env`, paths relative to a configurable root |
-| Model access | `src/iaccm/model/` | `base.py` ABC + `anthropic_client.py` (default) / `openai_client.py` (Featherless, Ollama, any OpenAI-compatible); prompted-JSON structured output |
+| Settings / paths / model provider | `src/iaccm/config.py` | pydantic-settings, reads `.env`, paths relative to a configurable root. Model policy (owner, 2026-11-30): open weights by default; Claude where an open model would really get in the way. Ingest: open weights only (`ingest_provider` vllm, Qwen 3.5-122B). `ui`/`id`: Claude by default, Featherless Qwen models as the alternative |
+| Model access | `src/iaccm/model/` | `base.py` ABC + `openai_client.py` (vLLM on Torch for ingest, Featherless, Ollama, any OpenAI-compatible) / `anthropic_client.py` (identification default); prompted-JSON structured output |
 | PDF → records | `src/iaccm/ingest/` | PyMuPDF render, OCR fallback, structured extraction |
 | Form catalog + archetypes | `src/iaccm/catalog/` | one record per published form; profile archetypes |
 | Candidate retrieval | `src/iaccm/retrieve/` | structured filter + vector + archetype funnel |
 | Dialog/agent | `src/iaccm/agent/identify.py` | cascade of up to three model calls per turn: triage → text-only drawing shortlist (`_pick_drawings`; skipped when the shown candidates fit the drawing cap, falls back to ware-stratified order on failure) → part-bounded rank against the drawings. Triage can end the turn early (empty read, or a "which part is it?" question). Category keys via `guidance.py`; human-in-the-loop in the UI |
 | UI | `src/iaccm/ui/app.py` | Gradio workbench |
 | Catalogue browser | `src/iaccm/browse/` | `iaccm browse --serve`: stdlib local server; `index.py` (families, cross-refs resolved via `ref_key` + profile `cite_as`, search), `pages.py`, `server.py`. Drawing crops on demand from the user's PDFs, loopback only (`/crop` is 403 otherwise) |
-| CLI | `src/iaccm/cli.py` | `iaccm survey`, `iaccm ingest`, `iaccm ui`, `iaccm browse`, `iaccm id`, `iaccm merge-catalog` |
-| Optional HPC ingest | `src/iaccm/hpc.py`, `hpc/` | `iaccm hpc …`: Torch GPU jobs run the live ingest path against vLLM (`--provider vllm`); run specs in `sources/*/run.yaml`; see `docs/hpc.md`. Claude stays the default |
+| CLI | `src/iaccm/cli.py` | `iaccm survey`, `iaccm ingest`, `iaccm ui`, `iaccm browse`, `iaccm rebuild-browser`, `iaccm id`, `iaccm merge-catalog` |
+| HPC ingest (the ingest path) | `src/iaccm/hpc.py`, `hpc/` | `iaccm hpc …`: Torch GPU jobs run the live ingest path against vLLM (`--provider vllm`, Qwen 3.5-122B); run specs in `sources/*/run.yaml`; see `docs/hpc.md`. **Ingest uses open-weight models only** (owner, 2026-11-30); Claude's role in ingest is setup and review in chat, not extraction |
 
 ## Hard rules
 
@@ -69,6 +69,13 @@ iaccm ingest sources/<slug>/<file>.pdf --source <slug>
 iaccm ui
 iaccm browse --serve   # local catalogue browser (http://127.0.0.1:7870/)
 ```
+
+**Owner shorthand.** "Rebuild browser" (in any chat) = run `iaccm rebuild-browser`: it re-applies
+every source's `rules.py` + `corrections.yaml` to `bundle/catalog.jsonl`, rewrites each
+`sources/<slug>/catalogue.md`, and prints per source records / dated / with drawing / cross-refs
+resolved. Report that table and the diffstat. A running `iaccm browse --serve` reloads by itself;
+otherwise tell the owner to run `iaccm browse --serve --open` on his machine. Not a mandatory step
+after every change, and never commit or push for him.
 
 The bar for "it works": index/prompt/model changes still pass `iaccm eval` (case format and pass
 bar: `src/iaccm/evals.py`).

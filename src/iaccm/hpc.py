@@ -393,21 +393,7 @@ def _submit_sections(
             "WORKERS": str(h.workers), "RESUME": "0" if redo else "1",
             "MAX_MODEL_LEN": str(h.max_model_len), "VLLM_ARGS": h.vllm_args,
         })
-        opts = [
-            f"--account={h.account}", f"--job-name={name}",
-            f"--gres={gres}", f"--time={h.time}", f"--mem={mem}",
-            f"--cpus-per-task={h.cpus}", f"--output={run_dir}/slurm-%j.out",
-            f"--export=ALL,JOB_ENV={run_dir}/job.env",
-        ]
-        if h.constraint:
-            opts.append(f"--constraint={h.constraint}")
-        if h.partition:
-            opts.append(f"--partition={h.partition}")
-        if _preemptible(h.preempt, h.constraint):
-            # Torch's B200s are stakeholder-owned: other accounts reach them only through the
-            # preemption partitions. Requeue is safe — ingest resumes from its finished pages.
-            opts.append("--comment=preemption=yes;preemption_partitions_only=yes;requeue=true")
-        sb = " ".join(shlex.quote(o) for o in opts)
+        sb = _sbatch_opts(name, run_dir, gres, mem, h.time)
         out = remote(
             host,
             f"mkdir -p {rd} && cat > {rd}/job.env && "
@@ -418,6 +404,27 @@ def _submit_sections(
         typer.echo(f"submitted {spec.slug}/{slugify(s.name)} pp.{s.pages} ({model}) → job {job}")
         jobs.append((s, job))
     return jobs
+
+
+def _sbatch_opts(name: str, run_dir: str, gres: str, mem: str, time_limit: str) -> str:
+    """The sbatch options every IACCM GPU job shares (quoted, ready for the command line)."""
+    h = get_settings().hpc
+    opts = [
+        f"--account={h.account}", f"--job-name={name}",
+        f"--gres={gres}", f"--time={time_limit}", f"--mem={mem}",
+        f"--cpus-per-task={h.cpus}", f"--output={run_dir}/slurm-%j.out",
+        f"--export=ALL,JOB_ENV={run_dir}/job.env",
+    ]
+    if h.constraint:
+        opts.append(f"--constraint={h.constraint}")
+    if h.partition:
+        opts.append(f"--partition={h.partition}")
+    if _preemptible(h.preempt, h.constraint):
+        # Torch's B200s are stakeholder-owned: other accounts reach them only through the
+        # preemption partitions. Requeue is safe — ingest resumes from its finished pages, and an
+        # eval simply reruns.
+        opts.append("--comment=preemption=yes;preemption_partitions_only=yes;requeue=true")
+    return " ".join(shlex.quote(o) for o in opts)
 
 
 def _preemptible(preempt: str, constraint: str) -> bool:
@@ -623,6 +630,83 @@ def run(
     fetch(typology, replace=False, dry_run=not merge, model=model)
     compare(typology, section=section)
     if not ok:
+        raise typer.Exit(1)
+
+
+@app.command(name="eval")
+def eval_(
+    case_ids: list[str] = typer.Argument(None, help="Eval case ids (default: every case)."),
+    model: str = _MODEL_OPT,
+    gpus: int = _GPUS_OPT,
+    mem: str = _MEM_OPT,
+    interval: int = typer.Option(30, "--interval", help="Seconds between checks."),
+) -> None:
+    """Run identification evals (eval/cases/*.yaml) against an open model on a Torch GPU.
+
+    One job: start vLLM, run `iaccm eval --provider vllm` on the same node, copy the results back
+    (appended to the local index/eval/results.jsonl, next to earlier runs) and print the job's
+    PASS/FAIL report. Uses the catalogue and fixtures as synced with the code. Ctrl-C stops
+    watching, not the job (check it with `iaccm hpc status`)."""
+    _require_account()
+    h = get_settings().hpc
+    model = model or h.model
+    gres, mem = _resources(gpus, mem)
+    host, _ = _hosts()
+    _check_master(host)
+    if case_ids:  # fail here, not after the queue, on a mistyped id
+        from . import evals
+
+        evals.load_cases(list(case_ids))
+    sync_code()
+    _ensure_model(model, interval)
+    root = remote_root()
+    run_dir = f"{root}/evals/{slugify(model)}/{time.strftime('%Y%m%d-%H%M%S')}"
+    name = f"iaccm-eval-{slugify(model)}"[:60]
+    env = _env_file({
+        "ROOT": root, "RUN_DIR": run_dir, "MODEL": model, "CASES": " ".join(case_ids or []),
+        "MAX_MODEL_LEN": str(h.eval_max_model_len), "VLLM_ARGS": h.vllm_args,
+    })
+    rd = shlex.quote(run_dir)
+    out = remote(
+        host,
+        f"mkdir -p {rd} && cat > {rd}/job.env && sbatch --parsable "
+        f"{_sbatch_opts(name, run_dir, gres, mem, h.eval_time)} "
+        f"{shlex.quote(root)}/code/hpc/eval.sbatch",
+        stdin=env, capture=True,
+    )
+    job = out.stdout.strip().splitlines()[-1] if out.stdout.strip() else "?"
+    typer.echo(f"submitted eval ({', '.join(case_ids) if case_ids else 'all cases'}; {model}) "
+               f"→ job {job}; following — Ctrl-C stops watching, not the job")
+    last = ""
+    while True:
+        st = remote(host, f'squeue -h -j {job} -o "%T %M %R" 2>/dev/null', capture=True,
+                    check=False).stdout.strip()
+        if st != last:
+            typer.echo(f"[{_stamp()}] {st.lower() or 'finished'}")
+            last = st
+        if not st:
+            break
+        time.sleep(interval)
+
+    local = get_settings().index_path / "eval"
+    local.mkdir(parents=True, exist_ok=True)
+    got = remote(host, f"cat {rd}/index/eval/results.jsonl 2>/dev/null", capture=True,
+                 check=False).stdout
+    if got.strip():
+        with (local / "results.jsonl").open("a", encoding="utf-8") as fh:
+            fh.write(got if got.endswith("\n") else got + "\n")
+        typer.echo(f"{len(got.splitlines())} result(s) appended → {local / 'results.jsonl'}")
+    report = remote(
+        host,
+        f"f=$(ls -t {rd}/slurm-*.out 2>/dev/null | head -n 1); "
+        f"grep -vE ' INFO |^\\s*$' \"$f\" | tail -n 40; echo; "
+        f"echo \"exit: $(cat {rd}/EXIT 2>/dev/null || echo 'none — job did not finish; "
+        f"see iaccm hpc log or {rd}')\"",
+        capture=True, check=False,
+    ).stdout
+    typer.echo(report.rstrip())
+    rc = remote(host, f"cat {rd}/EXIT 2>/dev/null", capture=True, check=False).stdout.strip()
+    if rc != "0":
         raise typer.Exit(1)
 
 

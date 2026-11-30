@@ -4,6 +4,17 @@ Status: **built** (2026-11-30) as a local server only, `iaccm browse --serve`; t
 against a static facts-only build. Read this first, then `CLAUDE.md`, `docs/copyright.md` and
 `sources/README.md`.
 
+## "Rebuild browser" (owner shorthand, any chat)
+
+Run `iaccm rebuild-browser` in the repo (Claude Code, or a chat linked to the owner's Mac via the
+device shell: `cd $HOME/mnt/iaccm && $HOME/venv313/bin/iaccm rebuild-browser`). It re-applies
+every source's `rules.py` + `corrections.yaml` to `bundle/catalog.jsonl`, rewrites each
+`sources/<slug>/catalogue.md`, and prints per source: records, % dated, % with a drawing,
+cross-references resolved. Report that table and `git status --short`. A running
+`iaccm browse --serve` reloads by itself; otherwise the owner runs `iaccm browse --serve --open`
+on his machine (the drawings need his PDFs and loopback). Optional, not a step after every
+change. The owner commits; never push.
+
 ## As built
 
 - `src/iaccm/browse/`: `index.py` (pure: sources, wares, types/variants via `family_key`,

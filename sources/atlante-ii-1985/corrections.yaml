@@ -1,0 +1,140 @@
+book: atlante-ii-1985
+reviewed_by: Claude (chat review, 2026-11-30), for Sebastian Heath
+method: 'Extraction: Qwen 3.5-122B on NYU Torch (text and plate runs, 2026-11-30); ids, wares and printed pages
+  set by the source rules from the OCR text layer. Review of undated records (264 after merge): each one''s text
+  entry (its own page, or the caption''s ''Pag.'' for plate records) was located in the OCR text and its Cronologia
+  paragraph read; garbled passages were read on the page image (ESB 63, 78). Only explicit statements are filled
+  below; ''from the Augustan period'' alone (no end), a Pompeian/Vesuvian findspot alone, or ''uncertain'' are left
+  undated.'
+open:
+- 'Most of the remaining undated records are undated in the Atlante itself: many thin-walled types state that chronology
+  cannot be established, ESB forms are often ''incerta'' or have no Cronologia, and several TSI/TSH/Çandarlı entries
+  give none. Variants and plate-only items (rare/tarda ESA, Çandarlı A1-A12) inherit nothing.'
+- 'Partial dates not filled: ESA Hayes 25 (later than Form 24, perhaps into the first half of the 2nd c. AD); Thin-walled
+  Ricci 1/59 and 1/105 (from the Augustan period, no end); 1/31, 1/169, 2/393 (Pompeii/Vesuvian sites only); ESB
+  Hayes 23 (''piuttosto antica''); TSI Pucci XXXII (''non tra le più antiche'').'
+- 'Thin-walled Ricci 2/280 and 2/282 (PDF 323): the OCR mixes columns; a date (''ultimo quarto del I sec. a.C. -
+  primo quarto del I sec. d.C.'') may belong to a neighbour. Check on the page image.'
+- About 90 undated records' headings were not found in the OCR text (merged or garbled headings); not yet read.
+corrections:
+- id: ESA Hayes 107
+  fill:
+    date_start: 1
+    date_end: 100
+  source: Atlante II, p.44 (PDF 56)
+  note: 'Datazione suggerita: inizio - fine del I sec. d.C.'
+- id: ESB Hayes 22
+  fill:
+    date_start: -27
+    date_end: 14
+  source: Atlante II, p.57 (PDF 69)
+  note: Probabilmente si tratta di un'altra forma di età augustea.
+- id: ESB Hayes 59
+  fill:
+    date_start: 50
+    date_end: 150
+  source: Atlante II, p.63 (PDF 75)
+  note: Per il tipo più antico, 50/60-80/90 d.C. circa; il tipo più tardo continua fin verso il 150 d.C.
+- id: ESB Hayes 63
+  fill:
+    date_start: 69
+    date_end: 117
+  source: Atlante II, p.65 (PDF 77)
+  note: Analoga a quella della Forma 62, apparentemente flavio-traianea.
+- id: ESB Hayes 70
+  fill:
+    date_start: 80
+    date_end: 100
+  source: Atlante II, p.66 (PDF 78)
+  note: Come quella della Forma 58 (dated 80-100 in the catalogue).
+- id: ESB Hayes 78
+  fill:
+    date_start: 75
+    date_end: 125
+  source: Atlante II, p.69 (PDF 81)
+  note: Fine I-inizio II sec. d.C. ?
+- id: TSH Mezquíriz 40
+  fill:
+    date_start: 70
+    date_end: 100
+  source: Atlante II, p.171 (PDF 182)
+  note: Ultimi trent'anni del I secolo.
+- id: TSI Pucci XLIII
+  fill:
+    date_start: 50
+    date_end: 100
+  source: Atlante II, p.398 (PDF 407)
+  note: È presente in contesti della metà o seconda metà del I sec., ma la sua apparizione può essere più antica.
+- id: Thin-walled Ricci 1/38
+  fill:
+    date_start: -25
+    date_end: 14
+  source: Atlante II, p.254 (PDF 264)
+  note: orientativamente collocabile nell'ambito della fine del I sec. a.C. - età augustea
+- id: Thin-walled Ricci 1/53
+  fill:
+    date_start: -50
+    date_end: -25
+  source: Atlante II, p.256 (PDF 266)
+  note: La cronologia dell'esemplare di Cosa rimanda al terzo quarto del I sec. a.C. (one of two known pieces)
+- id: Thin-walled Ricci 1/57
+  fill:
+    date_start: -27
+    date_end: 14
+  source: Atlante II, p.256 (PDF 266)
+  note: Esemplari simili sono attestati a Mont-Beuvray e Cosa, databili in età augustea
+- id: Thin-walled Ricci 1/60
+  fill:
+    date_start: 14
+    date_end: 54
+  source: Atlante II, p.257 (PDF 267)
+  note: l'unico dato ... è l'esemplare proveniente da Ampurias e databile al periodo tiberio-claudio
+- id: Thin-walled Ricci 1/63
+  fill:
+    date_start: -25
+    date_end: 25
+  source: Atlante II, p.259 (PDF 269)
+  note: orientativamente ... tra l'ultimo quarto del I sec. a.C. ed il primo quarto del I sec. d.C.
+- id: Thin-walled Ricci 1/81
+  fill:
+    date_start: 41
+    date_end: 68
+  source: Atlante II, p.261 (PDF 271)
+  note: Difficile è stabilire la cronologia di questo esemplare, attestato a Cosa in età claudio-neroniana.
+- id: Thin-walled Ricci 1/167
+  fill:
+    date_start: -27
+    date_end: 14
+  source: Atlante II, p.276 (PDF 286)
+  note: È stata proposta ... una cronologia in età augustea (Mayet 1975, p. 53).
+- id: Thin-walled Ricci 1/363
+  fill:
+    date_start: -100
+    date_end: -1
+  source: Atlante II, p.249 (PDF 259)
+  note: Non abbiamo elementi per stabilire la cronologia ... può essere collocato nell'ambito del I sec. a.C.
+- id: Thin-walled Ricci 2/214
+  fill:
+    date_start: -27
+    date_end: 70
+  source: Atlante II, p.287 (PDF 297)
+  note: inizio della produzione in età augustea; forse già dai primi decenni del I sec. d.C. lasciarono il posto
+    a 2/216; i prodotti di Lione tra il 40 ed il 70 d.C. (Greene 1979)
+- id: Thin-walled Ricci 2/217
+  fill:
+    date_start: 41
+    date_end: 68
+  source: Atlante II, p.294 (PDF 304)
+  note: attribuibile ai centri del S della Gallia, è datato in età claudio-neroniana (Greene 1979, p. 54).
+- id: Thin-walled Ricci 2/244
+  fill:
+    date_start: -27
+    date_end: 14
+  source: Atlante II, p.294 (PDF 304)
+  note: I frammenti di Cosa sono datati in età augustea (an Ostia piece, if this type, is Flavian to Hadrianic).
+- id: Thin-walled Ricci 2/319
+  fill:
+    date_start: 40
+    date_end: 60
+  source: Atlante II, p.308 (PDF 318)
+  note: La cronologia di questi esemplari può essere collocata intorno alla metà del I sec. d.C.

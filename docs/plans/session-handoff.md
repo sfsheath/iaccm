@@ -29,8 +29,7 @@ on HPC)._
 5. **Before the big rerun of everything**: several sections per HPC job (amortize the model
    load), `iaccm audit <typology>` (flag specimen runs, header-less ids, text-only / drawing-only
    records), DICOCER ware codes for Peacock / Sciallano, multiple drawings per record.
-6. **Identification evals on open models**: interactive 2×B200 session (OOD or `srun`), `vllm
-   serve` + `iaccm eval --provider vllm` on the same node. Qwen3.6-27B failed `ars_hayes_67`;
+6. **Identification evals on open models**: `iaccm hpc eval [case ids]` (built 2026-11-30). Qwen3.6-27B failed `ars_hayes_67`;
    122B untested for identification.
 
 ## What changed this session (uncommitted)

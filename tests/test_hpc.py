@@ -305,3 +305,48 @@ def test_keay_rules_canonicalize_ids_and_ware(monkeypatch) -> None:
         FormRecord(id="Keay XIIIC", ware="A-AFR", vessel_class="amphora"),
     ])
     assert {r.id: r.ware for r in fam} == {"Keay XIII": "A-BET", "Keay XIII C": "A-BET"}
+
+
+def test_hpc_eval_submits_one_job_and_collects_results(monkeypatch, tmp_path) -> None:
+    import pytest
+
+    calls: list[str] = []
+    monkeypatch.setattr(hpc, "remote_root", lambda: "/scratch/u/iaccm")
+    monkeypatch.setattr(hpc, "_check_master", lambda host: None)
+    monkeypatch.setattr(hpc, "sync_code", lambda: None)
+    monkeypatch.setattr(hpc, "_ensure_model", lambda model, interval: None)
+    monkeypatch.setattr(hpc, "_require_account", lambda: None)
+    monkeypatch.setattr(hpc.time, "sleep", lambda s: None)
+    monkeypatch.setenv("IACCM_INDEX_DIR", str(tmp_path / "index"))
+    from iaccm.config import get_settings
+
+    get_settings.cache_clear()
+
+    class R:
+        def __init__(self, out: str = "") -> None:
+            self.stdout, self.returncode = out, 0
+
+    def fake_remote(host, script, **kw):
+        calls.append(script)
+        if "sbatch --parsable" in script:
+            assert kw.get("stdin") and 'CASES=ars_hayes_67' in kw["stdin"]
+            return R("777\n")
+        if "squeue" in script:
+            return R("")  # already finished
+        if "results.jsonl" in script:
+            return R('{"case": "ars_hayes_67", "passed": true}\n')
+        if "EXIT" in script and "cat" in script and "slurm" not in script:
+            return R("0\n")
+        return R("PASS  ars_hayes_67\nexit: 0\n")
+
+    monkeypatch.setattr(hpc, "remote", fake_remote)
+    hpc.eval_(["ars_hayes_67"], model="Qwen/Qwen3.5-122B-A10B", gpus=None, mem=None, interval=1)
+    sub = next(c for c in calls if "sbatch" in c)
+    assert "hpc/eval.sbatch" in sub and "/evals/qwen-qwen3-5-122b-a10b/" in sub
+    assert "--time=01:00:00" in sub
+    res = (tmp_path / "index" / "eval" / "results.jsonl").read_text()
+    assert '"ars_hayes_67"' in res
+
+    with pytest.raises(KeyError):  # a mistyped case id fails before anything is submitted
+        hpc.eval_(["no_such_case"], model=None, gpus=None, mem=None, interval=1)
+    get_settings.cache_clear()

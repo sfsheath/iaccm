@@ -83,4 +83,8 @@ error in either; to be reviewed.
   (oenochoé, pyxis, cratérisque, plémochoé, alabastre); add them to its vocabulary.
 - The class word is kept as the model read it (canonicalized to English downstream); the printed
   word is in `evidence/entries.yaml` for a check.
-- Review the 33 date differences with Hayes.
+- Date differences with Hayes: most are ordinary scholarly drift and are kept (owner, 2026-11-30).
+  Extreme ones (no overlap, or ends >100 years apart), for a look: CLAIR-D 58B1 450-550 vs Hayes
+  58B 290-375 (p.191); CLAIR-D 95 400-450 vs Hayes 95 500-550, Hayes "first half of sixth
+  century" (p.194). Near misses, not flagged: AF-CUI 193 1-100 vs Hayes "predominantly first
+  century B.C." (adjacent); CLAIR-D 89 450-520 cites 89A and B (89B 440-525 agrees).
