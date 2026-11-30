@@ -7,6 +7,7 @@ kind: monograph (Late Roman fine wares; scanned, no text layer)
 pdf: Hayes_1972_Late Roman Pottery.pdf
 page_offset: 0  # scanned, no text layer; PDF page numbers (rules.py records the printed page)
 layout: forms-per-page  # many FORM N per page; ware supplied per section (run.yaml)
+cite_as: ["Hayes"]  # how other books cite this one (browser cross-reference links)
 prev_page_context: true  # specimen lists run over pages with no FORM header
 next_page_context: true  # ... and the Suggested date often follows on the next page
 prompt: |

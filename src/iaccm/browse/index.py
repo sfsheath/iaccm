@@ -1,0 +1,308 @@
+"""The browser's in-memory index: records by source, ware and family; cross-references resolved to
+records; search with filters. Pure and headless (no HTTP, no PDFs), so it is testable offline."""
+
+from __future__ import annotations
+
+import re
+from collections import defaultdict
+from collections.abc import Iterable, Mapping
+from dataclasses import dataclass, field
+from typing import Literal
+
+from pydantic import BaseModel
+
+from ..catalog.corrections import CorrectionsFile, load_corrections
+from ..catalog.models import FormRecord, form_base_id
+from ..catalog.store import CatalogStore
+from ..ingest.profiles import PROFILES, SourceProfile
+from ..report import natural_key
+from ..retrieve.search import _norm
+
+UNKNOWN_SOURCE = "unknown"
+
+# Words that carry no identity in a printed citation ("Hayes 1972, forme 57" = "Hayes 57").
+_FILLER = frozenset(
+    "form forme formes forma forms type types tipo typ class classe variant variante var no n"
+    .split()
+)
+_YEAR = re.compile(r"^(1[89]|20)\d\d$")
+# A trailing variant letter as its own token: "Keay XXV B" → family "Keay XXV".
+_VARIANT_TOKEN = re.compile(r" [A-Za-z](\.\d+)?$")
+
+
+def ref_key(text: str) -> str:
+    """Canonical key for a printed reference or a record name: ``_norm`` (punctuation, Keay
+    numerals), then drop years and filler words and fuse a variant letter onto its number —
+    'Hayes 1972, forme 71A', 'Hayes 71 A' and 'hayes 71a' all become 'hayes 71a'."""
+    toks = [t for t in _norm(text).split() if t not in _FILLER and not _YEAR.match(t)]
+    out = " ".join(toks)
+    return re.sub(r"(\d) ([a-z])\b", r"\1\2", out)
+
+
+def family_key(rec_id: str) -> str:
+    """The type a variant belongs to: sub-form suffix stripped ('Form 8A' → 'Form 8',
+    'CLAIR-C 42.1' → 'CLAIR-C 42') and a spaced variant letter too ('Keay XXV B' → 'Keay XXV')."""
+    base = form_base_id(rec_id)
+    return _VARIANT_TOKEN.sub("", base) if base == rec_id else base
+
+
+def designation(rec: FormRecord) -> str | None:
+    """The id without its ware prefix ('African Red Slip Ware Form 50B' → 'Form 50B'), or None
+    when the id does not start with the ware (Keay)."""
+    if rec.ware and rec.id.startswith(rec.ware + " "):
+        return rec.id[len(rec.ware) + 1 :]
+    return None
+
+
+@dataclass
+class SourceInfo:
+    slug: str
+    title: str
+    kind: str | None = None
+    pdf: str | None = None
+    cite_as: list[str] = field(default_factory=list)
+    corrections: CorrectionsFile | None = None
+    records: list[FormRecord] = field(default_factory=list)
+
+
+Match = Literal["exact", "partial", "family", "none"]
+
+
+@dataclass
+class RefLink:
+    text: str  # the reference as printed
+    targets: list[FormRecord]
+    match: Match  # exact; a shorter prefix ('Hayes 48 A et B' → 48A); only a type's variants; none
+
+
+class Query(BaseModel):
+    q: str = ""
+    source: str = ""
+    ware: str = ""
+    vessel_class: str = ""
+    part: str = ""
+    origin: str = ""
+    archetype: str = ""
+    date_from: int | None = None
+    date_to: int | None = None
+    corrected: bool = False
+    undated: bool = False
+
+    def is_empty(self) -> bool:
+        return self == Query()
+
+
+class BrowseIndex:
+    def __init__(
+        self,
+        records: Iterable[FormRecord],
+        profiles: Mapping[str, SourceProfile],
+        corrections: Mapping[str, CorrectionsFile | None] | None = None,
+    ) -> None:
+        corrections = corrections or {}
+        by_title = {p.short_title: p for p in profiles.values()}
+        self.sources: dict[str, SourceInfo] = {}
+        for p in sorted(profiles.values(), key=lambda p: p.short_title):
+            self.sources[p.slug] = SourceInfo(
+                slug=p.slug, title=p.short_title, kind=p.kind, pdf=p.pdf,
+                cite_as=list(p.cite_as), corrections=corrections.get(p.slug),
+            )
+        self._slug: dict[str, str] = {}
+        for r in records:
+            title = r.source.short_title if r.source else ""
+            prof = by_title.get(title)
+            slug = prof.slug if prof else UNKNOWN_SOURCE
+            if slug not in self.sources:
+                self.sources[slug] = SourceInfo(slug=slug, title=title or "(no source)")
+            self.sources[slug].records.append(r)
+            self._slug[r.id] = slug
+        for s in self.sources.values():
+            s.records.sort(key=lambda r: natural_key(r.id))
+        self.sources = {k: v for k, v in self.sources.items() if v.records or k in profiles}
+        self.records: list[FormRecord] = [r for s in self.sources.values() for r in s.records]
+        self.by_id: dict[str, FormRecord] = {r.id: r for r in self.records}
+        self._pos = {r.id: i for i, r in enumerate(self.records)}
+
+        self.wares: dict[str, list[FormRecord]] = defaultdict(list)
+        self._families: dict[tuple[str, str, str], list[FormRecord]] = defaultdict(list)
+        for r in self.records:
+            self.wares[r.ware].append(r)
+            self._families[(self._slug[r.id], r.ware, family_key(r.id))].append(r)
+        self.wares = dict(sorted(self.wares.items(), key=lambda kv: kv[0].lower()))
+
+        # name keys → records, and type keys → records (for a family-level fallback)
+        self._exact: dict[str, list[FormRecord]] = defaultdict(list)
+        self._family: dict[str, list[FormRecord]] = defaultdict(list)
+        for r in self.records:
+            for k in self._keys(r.id, r):
+                if r not in self._exact[k]:
+                    self._exact[k].append(r)
+            for k in self._keys(family_key(r.id), r):
+                if r not in self._family[k]:
+                    self._family[k].append(r)
+        self._cited_by: dict[str, list[tuple[FormRecord, str]]] = defaultdict(list)
+        self._links: dict[str, list[RefLink]] = {}
+        for r in self.records:
+            links = [self.resolve(c, exclude=r) for c in r.cross_refs]
+            self._links[r.id] = links
+            for link in links:
+                for t in link.targets:
+                    self._cited_by[t.id].append((r, link.text))
+
+    @classmethod
+    def load(cls, store: CatalogStore | None = None) -> BrowseIndex:
+        return cls(
+            store or CatalogStore(), PROFILES, {slug: load_corrections(slug) for slug in PROFILES}
+        )
+
+    # --- names -------------------------------------------------------------------------------
+
+    def _keys(self, name: str, rec: FormRecord) -> set[str]:
+        """Every key a printed reference could use for ``name`` (a record id or its type): the
+        name itself, the name without its ware ('Dressel 1A', 'Conspectus 3.1'), and the source's
+        citation forms ('Hayes 50B' for 'African Red Slip Ware Form 50B')."""
+        keys = {ref_key(name)}
+        if rec.ware and name.startswith(rec.ware + " "):
+            rest = name[len(rec.ware) + 1 :]
+            rk = ref_key(rest)
+            if re.match(r"[a-z]{3,}", rk):  # 'Dressel 1A' yes; a bare '17B' is too generic
+                keys.add(rk)
+            src = self.sources.get(self._slug.get(rec.id, ""))
+            for prefix in src.cite_as if src else []:
+                keys.add(ref_key(f"{prefix} {rest}"))
+        return {k for k in keys if k}
+
+    def resolve(self, text: str, exclude: FormRecord | None = None) -> RefLink:
+        """Resolve one printed reference to records: the whole key, else its longest leading
+        part that still names a number ('Hayes 48 A et B' → Hayes 48A), else the type it names
+        (its family). A bare in-book reference ('Form 73B' on a Hayes ARS record) is also tried
+        under the citing record's ware."""
+        link = self._resolve(ref_key(text).split(), exclude)
+        if link.match == "none" and exclude is not None and exclude.ware:
+            link = self._resolve(ref_key(f"{exclude.ware} {text}").split(), exclude)
+        return RefLink(text, link.targets, link.match)
+
+    def _resolve(self, toks: list[str], exclude: FormRecord | None) -> RefLink:
+        def hits(table: Mapping[str, list[FormRecord]], n: int) -> list[FormRecord]:
+            if n < len(toks) and not any(c.isdigit() for c in " ".join(toks[:n])):
+                return []  # a shortened key must keep the number ('stamp m' is not a match)
+            return [r for r in table.get(" ".join(toks[:n]), []) if r is not exclude]
+
+        # At each length, a record named exactly AND the variants of a type of that name: 'Hayes 3'
+        # is LRC/CRS/TRS Form 3 and also ARS 3A-3C (Hayes numbers per ware; breadth, rule 2).
+        for n in range(len(toks), 1, -1):
+            exact = hits(self._exact, n)
+            # a shortened key names only what it names: 'Keay XXV Variant Z3' → Keay XXV itself,
+            # not every XXV variant; the whole type stands in only when nothing has that name
+            fam = hits(self._family, n) if n == len(toks) or not exact else []
+            if exact or fam:
+                found = exact + [r for r in fam if r not in exact]
+                found.sort(key=lambda r: natural_key(r.id))
+                kind: Match = "family" if not exact else "exact" if n == len(toks) else "partial"
+                return RefLink("", found, kind)
+        return RefLink("", [], "none")
+
+    # --- navigation --------------------------------------------------------------------------
+
+    def slug_of(self, rec: FormRecord) -> str:
+        return self._slug[rec.id]
+
+    def family(self, rec: FormRecord) -> tuple[str, list[FormRecord]]:
+        key = family_key(rec.id)
+        return key, self._families[(self.slug_of(rec), rec.ware, key)]
+
+    def families(self, recs: list[FormRecord]) -> list[tuple[str, list[FormRecord]]]:
+        """Group (already ordered) records into their types, keeping first-seen order."""
+        out: dict[str, list[FormRecord]] = {}
+        for r in recs:
+            out.setdefault(f"{r.ware}\x00{family_key(r.id)}", []).append(r)
+        return [(k.split("\x00", 1)[1], v) for k, v in out.items()]
+
+    def links(self, rec: FormRecord) -> list[RefLink]:
+        return self._links.get(rec.id, [])
+
+    def cited_by(self, rec: FormRecord) -> list[tuple[FormRecord, str]]:
+        return self._cited_by.get(rec.id, [])
+
+    def neighbours(self, rec: FormRecord) -> tuple[FormRecord | None, FormRecord | None]:
+        """Previous and next record in the same source, in type order."""
+        i = self._pos[rec.id]
+        slug = self.slug_of(rec)
+        prev = self.records[i - 1] if i > 0 and self.slug_of(self.records[i - 1]) == slug else None
+        nxt = (
+            self.records[i + 1]
+            if i + 1 < len(self.records) and self.slug_of(self.records[i + 1]) == slug
+            else None
+        )
+        return prev, nxt
+
+    # --- search ------------------------------------------------------------------------------
+
+    def values(self, attr: str) -> list[str]:
+        """Distinct non-empty values of a record attribute, for filter menus."""
+        vals: set[str] = set()
+        for r in self.records:
+            v = getattr(r, attr)
+            if isinstance(v, list):
+                vals.update(str(getattr(x, "value", x)) for x in v)
+            elif v:
+                vals.add(str(v))
+        return sorted(vals, key=str.lower)
+
+    def search(self, q: Query) -> list[FormRecord]:
+        """Records matching every filter. Free text matches all its words anywhere in a record
+        (id, ware, shape, description, attributes, origin, contents, cross-references); a text
+        that resolves as a reference ('Hayes 50B', 'Keay 25B') puts those records first."""
+        words = [w for w in re.split(r"\s+", q.q.lower().strip()) if w]
+        first: list[FormRecord] = []
+        if q.q.strip():
+            link = self.resolve(q.q)
+            if link.match in ("exact", "partial"):
+                first = link.targets
+        out = [r for r in self.records if self._filters(r, q) and self._text(r, words)]
+        if first:
+            keep = {r.id for r in out} | {r.id for r in first if self._filters(r, q)}
+            lead = [r for r in first if r.id in keep]
+            seen = {r.id for r in lead}
+            out = lead + [r for r in self.records if r.id in keep and r.id not in seen]
+        return out
+
+    def _filters(self, r: FormRecord, q: Query) -> bool:
+        if q.source and self.slug_of(r) != q.source:
+            return False
+        if q.ware and r.ware != q.ware:
+            return False
+        if q.vessel_class and r.vessel_class != q.vessel_class:
+            return False
+        if q.part and q.part not in {p.value for p in r.part_types}:
+            return False
+        if q.origin and q.origin.lower() not in (r.origin or "").lower():
+            return False
+        if q.archetype and q.archetype not in r.archetype_ids:
+            return False
+        if q.corrected and not r.corrections:
+            return False
+        dated = r.date_start is not None or r.date_end is not None
+        if q.undated and dated:
+            return False
+        if q.date_from is not None or q.date_to is not None:
+            if not dated:
+                return False
+            start = r.date_start if r.date_start is not None else r.date_end
+            end = r.date_end if r.date_end is not None else r.date_start
+            assert start is not None and end is not None
+            if q.date_to is not None and start > q.date_to:
+                return False
+            if q.date_from is not None and end < q.date_from:
+                return False
+        return True
+
+    @staticmethod
+    def _text(r: FormRecord, words: list[str]) -> bool:
+        if not words:
+            return True
+        hay = " ".join(
+            [r.id, r.ware, r.vessel_class, r.description, r.origin or "", r.contents or "",
+             *r.cross_refs, *(f"{k} {v}" for k, v in r.attributes.items())]
+        ).lower()
+        return all(w in hay for w in words)

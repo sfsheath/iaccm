@@ -7,6 +7,7 @@ kind: conspectus (terra sigillata forms; scanned two-page spreads)
 pdf: ettlinger-conspectus.pdf
 page_offset: 0  # scanned two-page spreads; PDF page numbers (no text layer)
 layout: entry-per-page  # one Form per spread, but many X.Y type records per spread
+cite_as: ["Conspectus"]  # how other books cite this one (browser cross-reference links)
 prompt: |
   This is a two-page SPREAD of the Conspectus catalogue of Italian terra sigillata (Arretine). The LEFT page is descriptive text for ONE numbered Form (header "Form N", multilingual — German / English / French); the RIGHT page is that Form's plate ("Tafel"), with profile drawings of the Form's sub-types and their examples. There is NO usable text layer — read everything from the image.
 

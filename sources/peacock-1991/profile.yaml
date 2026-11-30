@@ -7,6 +7,7 @@ kind: monograph (amphora classes)
 pdf: PeacockDWilliamsD1991-AmphoraeRomanEconomy.pdf
 page_offset: 19  # printed 82 → PDF 101 (catalogue Classes 1–55, printed pp.82–211)
 layout: class-window
+cite_as: ["Peacock & Williams"]  # how other books cite this one (browser cross-reference links)
 window_header: ^\s*CLASS\s+(\d{1,2})\b  # all-caps header at line start; (n) = class number
 prompt: |
   The attached images are ONE catalogue entry (a "class") of this book, spanning one or more pages. The FIRST image carries the entry header "CLASS N (...)"; later images are its continuation (sections ORIGIN, OCCURRENCE, PRINCIPAL CONTENT, DATE RANGE, FABRIC) and its profile drawing. The continuation pages do NOT repeat the class number, so use the header to fix identity.

@@ -150,8 +150,9 @@ Anything that should become a Pattern above.
 - **`profile.yaml`** — read by `src/iaccm/ingest/profiles.py` (`PROFILES`, keyed by folder name).
   Fields: `title` (stored on every record), `kind`, `pdf`, `page_offset` (printed page + offset =
   PDF page), `dpi`, `layout`, `window_header`, `prev_page_context`, `next_page_context`,
-  `id_with_ware`, `default_ware`, and `prompt`: the source's own layout, identity and metadata
-  instructions. Every prompt sits on the shared `BASE_PROMPT` in code, which owns the
+  `id_with_ware`, `default_ware`, `cite_as` (how other books cite this one, e.g. `["Hayes"]`, so
+  the browser links "Hayes 50B" to the record), and `prompt`: the source's own layout, identity
+  and metadata instructions. Every prompt sits on the shared `BASE_PROMPT` in code, which owns the
   non-negotiables (breadth-before-depth, paraphrase-don't-copy, archetype tagging, bbox, the
   copyright firewall). A new source inherits those for free.
 - **`layout`** — the render topology, the *only* field that selects a code path:

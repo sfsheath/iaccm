@@ -1,4 +1,5 @@
-"""Command-line entry points: ``iaccm ingest``, ``iaccm show``, ``iaccm ui``, ``iaccm id``."""
+"""Command-line entry points: ``iaccm ingest``, ``iaccm show``, ``iaccm ui``, ``iaccm browse``,
+``iaccm id``."""
 
 from __future__ import annotations
 
@@ -399,6 +400,26 @@ def ui(
             "Ctrl-C to stop."
         )
     launch(provider=provider, model=model, server_name=host, server_port=port, share=public)
+
+
+@app.command()
+def browse(
+    serve: bool = typer.Option(
+        True, "--serve", help="Run the local catalogue browser (currently its only mode)."
+    ),
+    host: str = typer.Option(
+        "127.0.0.1", help="Bind address. Drawings are served only on loopback (copyright)."
+    ),
+    port: int = 7870,
+    open_browser: bool = typer.Option(False, "--open", help="Open it in the default browser."),
+) -> None:
+    """Browse the ingested typologies in a local web page: sources, wares, types and their
+    variants, cross-references linked between sources, review corrections and open items, and
+    each form's drawing rendered on demand from your own PDF."""
+    from .browse.server import serve as run
+
+    if serve:
+        run(host=host, port=port, open_browser=open_browser)
 
 
 @app.command(name="id")

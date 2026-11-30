@@ -60,6 +60,7 @@ cp .env.example .env                       # edit for your model provider
 # put each typology PDF in its folder under sources/ (see sources/README.md)
 iaccm ingest sources/dicocer/Lattara_6_Dicocer_dictionnaire_des_ceram.pdf
 iaccm ui
+iaccm browse --serve                      # browse the catalogue at http://127.0.0.1:7870/
 pytest
 ```
 

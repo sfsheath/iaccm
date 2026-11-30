@@ -30,7 +30,8 @@ PDFs, working the identification in dialog with the user.
 | Candidate retrieval | `src/iaccm/retrieve/` | structured filter + vector + archetype funnel |
 | Dialog/agent | `src/iaccm/agent/identify.py` | cascade of up to three model calls per turn: triage → text-only drawing shortlist (`_pick_drawings`; skipped when the shown candidates fit the drawing cap, falls back to ware-stratified order on failure) → part-bounded rank against the drawings. Triage can end the turn early (empty read, or a "which part is it?" question). Category keys via `guidance.py`; human-in-the-loop in the UI |
 | UI | `src/iaccm/ui/app.py` | Gradio workbench |
-| CLI | `src/iaccm/cli.py` | `iaccm survey`, `iaccm ingest`, `iaccm ui`, `iaccm id`, `iaccm merge-catalog` |
+| Catalogue browser | `src/iaccm/browse/` | `iaccm browse --serve`: stdlib local server; `index.py` (families, cross-refs resolved via `ref_key` + profile `cite_as`, search), `pages.py`, `server.py`. Drawing crops on demand from the user's PDFs, loopback only (`/crop` is 403 otherwise) |
+| CLI | `src/iaccm/cli.py` | `iaccm survey`, `iaccm ingest`, `iaccm ui`, `iaccm browse`, `iaccm id`, `iaccm merge-catalog` |
 | Optional HPC ingest | `src/iaccm/hpc.py`, `hpc/` | `iaccm hpc …`: Torch GPU jobs run the live ingest path against vLLM (`--provider vllm`); run specs in `sources/*/run.yaml`; see `docs/hpc.md`. Claude stays the default |
 
 ## Hard rules
@@ -66,6 +67,7 @@ iaccm eval             # live eval: one real identification per eval/cases/*.yam
 iaccm eval --static    # the free checks only; `pytest -m live` is the pytest form of the live eval
 iaccm ingest sources/<slug>/<file>.pdf --source <slug>
 iaccm ui
+iaccm browse --serve   # local catalogue browser (http://127.0.0.1:7870/)
 ```
 
 The bar for "it works": index/prompt/model changes still pass `iaccm eval` (case format and pass

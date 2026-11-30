@@ -1,0 +1,431 @@
+"""HTML pages of the catalogue browser. Pure functions of the index (plus what the server knows
+about local PDFs), returning complete documents. Facts, citations and our own archetype SVGs only:
+a drawing appears only as an ``<img>`` pointing at the local ``/crop`` endpoint, never inline."""
+
+from __future__ import annotations
+
+import collections
+import html
+from collections.abc import Mapping
+from dataclasses import dataclass
+from typing import Literal
+from urllib.parse import urlencode
+
+from ..catalog.archetypes import ARCHETYPES, ARCHETYPES_BY_ID
+from ..catalog.models import FormRecord, PartType
+from ..report import _cite, _dates
+from .index import BrowseIndex, Query, RefLink, SourceInfo
+
+
+@dataclass
+class Drawing:
+    """What the record page can show of a form's drawing."""
+
+    state: Literal["ok", "disabled", "no-pointer", "no-pdf"]
+    form: FormRecord | None = None  # the record whose figure is rendered (may be a sibling)
+    pdf_name: str | None = None
+
+
+def esc(x: object) -> str:
+    return html.escape(str(x), quote=True)
+
+
+def url(path: str, **params: object) -> str:
+    qs = urlencode({k: v for k, v in params.items() if v not in (None, "", False)})
+    return f"{path}?{qs}" if qs else path
+
+
+def rec_link(r: FormRecord, text: str | None = None) -> str:
+    mark = ' <span class="ed" title="corrected in review">✎</span>' if r.corrections else ""
+    return f'<a href="{esc(url("/record", id=r.id))}">{esc(text or r.id)}</a>{mark}'
+
+
+def ware_link(w: str) -> str:
+    return f'<a href="{esc(url("/ware", w=w))}">{esc(w)}</a>'
+
+
+def source_link(s: SourceInfo) -> str:
+    return f'<a href="{esc(url("/source", s=s.slug))}">{esc(s.title)}</a>'
+
+
+_CSS = """
+body{font:15px/1.45 system-ui,-apple-system,Segoe UI,sans-serif;margin:0;color:#1d1d1f;
+background:#fafaf8}
+header{background:#2b2a27;color:#eee;padding:.6rem 1.2rem;display:flex;gap:1.2rem;
+align-items:center;flex-wrap:wrap}
+header a{color:#f3e3c3;text-decoration:none;font-weight:600}
+header form{margin-left:auto}
+header input{padding:.3rem .5rem;width:18rem;border-radius:4px;border:0}
+main{max-width:1150px;margin:0 auto;padding:1rem 1.2rem 3rem}
+h1{font-size:1.5rem;margin:.6rem 0}h2{font-size:1.15rem;margin:1.6rem 0 .5rem;
+border-bottom:1px solid #ddd;padding-bottom:.2rem}
+a{color:#8a3b12}
+table{border-collapse:collapse;width:100%;margin:.4rem 0}
+th,td{text-align:left;padding:.25rem .5rem;border-bottom:1px solid #e8e6e1;vertical-align:top}
+th{font-size:.8rem;text-transform:uppercase;letter-spacing:.03em;color:#666}
+tr.fam td{background:#f1eee8;font-weight:600;font-size:.9rem}
+tr.var td:first-child{padding-left:1.6rem}
+.muted{color:#777}.small{font-size:.85rem}.ed{color:#b5560f}
+.num{text-align:right;font-variant-numeric:tabular-nums}
+dl.facts{display:grid;grid-template-columns:9rem 1fr;gap:.25rem .8rem;margin:0}
+dl.facts dt{color:#666}dl.facts dd{margin:0}
+.cols{display:grid;grid-template-columns:1fr 360px;gap:1.5rem}
+@media (max-width:800px){.cols{grid-template-columns:1fr}}
+.drawing{background:#fff;border:1px solid #ddd;padding:.5rem;text-align:center}
+.drawing img{max-width:100%;max-height:520px}
+.arch{display:flex;gap:.6rem;align-items:center;margin:.3rem 0}
+.arch svg{width:56px;height:56px;background:#fff;border:1px solid #ddd}
+.badge{display:inline-block;font-size:.75rem;padding:0 .4rem;border-radius:3px;
+background:#e7e2d8;color:#444;margin-left:.3rem}
+.nav{display:flex;justify-content:space-between;margin:.3rem 0}
+form.search{display:grid;grid-template-columns:repeat(auto-fill,minmax(13rem,1fr));gap:.5rem;
+background:#f1eee8;padding:.8rem;border-radius:6px}
+form.search label{display:flex;flex-direction:column;font-size:.8rem;color:#555}
+form.search input,form.search select{font-size:.95rem;padding:.2rem}
+ul.corr li{margin-bottom:.3rem}
+"""
+
+
+def layout(title: str, body: str, q: str = "") -> str:
+    return (
+        "<!doctype html><html lang=en><head><meta charset=utf-8>"
+        '<meta name=viewport content="width=device-width,initial-scale=1">'
+        '<meta name=robots content="noindex">'
+        f"<title>{esc(title)} — IACCM catalogue</title><style>{_CSS}</style></head><body>"
+        '<header><a href="/">IACCM catalogue</a><a href="/#sources">Sources</a>'
+        '<a href="/#wares">Wares</a><a href="/search">Search</a>'
+        f'<form action="/search"><input name=q value="{esc(q)}" '
+        'placeholder="id, reference (Hayes 50B), word…"></form></header>'
+        f"<main>{body}</main></body></html>"
+    )
+
+
+def _pct(n: int, d: int) -> str:
+    return f"{n / d:.0%}" if d else "—"
+
+
+def _source_stats(s: SourceInfo) -> dict[str, str]:
+    recs = s.records
+    n = len(recs)
+    dated = sum(1 for r in recs if r.date_start is not None or r.date_end is not None)
+    drawn = sum(1 for r in recs if r.source and r.source.bbox)
+    return {
+        "records": str(n),
+        "wares": str(len({r.ware for r in recs})),
+        "dated": _pct(dated, n),
+        "drawn": _pct(drawn, n),
+        "corrected": str(sum(1 for r in recs if r.corrections)),
+        "open": str(len(s.corrections.open) if s.corrections else 0),
+    }
+
+
+# --- home ----------------------------------------------------------------------------------
+
+
+def home(ix: BrowseIndex, pdf_here: Mapping[str, bool], crops: bool) -> str:
+    rows = []
+    for s in ix.sources.values():
+        st = _source_stats(s)
+        here = "yes" if pdf_here.get(s.slug) else '<span class="muted">no</span>'
+        rows.append(
+            f"<tr><td>{source_link(s)}</td><td class='small muted'>{esc(s.kind or '')}</td>"
+            f"<td class=num>{st['records']}</td><td class=num>{st['wares']}</td>"
+            f"<td class=num>{st['dated']}</td><td class=num>{st['drawn']}</td>"
+            f"<td class=num>{st['corrected']}</td><td class=num>{st['open']}</td>"
+            f"<td>{here}</td></tr>"
+        )
+    wrows = []
+    for w, recs in ix.wares.items():
+        per = collections.Counter(ix.sources[ix.slug_of(r)].title for r in recs)
+        srcs = "; ".join(f"{esc(t)} ({n})" for t, n in per.most_common())
+        wrows.append(
+            f"<tr><td>{ware_link(w)}</td><td class=num>{len(recs)}</td>"
+            f"<td class='small'>{srcs}</td></tr>"
+        )
+    note = (
+        "Drawings are rendered on demand from your own copies of the PDFs and are not stored or "
+        "shared."
+        if crops
+        else "Drawings are off: this server is reachable beyond this machine, so it serves "
+        "facts and citations only (copyright firewall)."
+    )
+    body = (
+        f"<h1>Catalogue of the ingested typologies</h1>"
+        f"<p>{len(ix.records)} records from {len(ix.sources)} sources, {len(ix.wares)} wares. "
+        f"<span class=muted>{note}</span></p>"
+        "<h2 id=sources>Sources</h2><table><tr><th>Source</th><th>Kind</th><th>Records</th>"
+        "<th>Wares</th><th>Dated</th><th>Drawing located</th><th>Corrected</th><th>Open items"
+        f"</th><th>PDF here</th></tr>{''.join(rows)}</table>"
+        "<h2 id=wares>Wares</h2><p class='small muted'>As each source names them (DICOCER codes "
+        "such as A-AFR, the books' own names elsewhere).</p>"
+        f"<table><tr><th>Ware</th><th>Records</th><th>Sources</th></tr>{''.join(wrows)}</table>"
+    )
+    return layout("Home", body)
+
+
+# --- record tables ---------------------------------------------------------------------------
+
+
+def _row(r: FormRecord, ix: BrowseIndex, show_source: bool, cls: str = "") -> str:
+    parts = ", ".join(p.value for p in r.part_types if p != PartType.UNKNOWN)
+    src = f"<td class=small>{esc(ix.sources[ix.slug_of(r)].title)}</td>" if show_source else ""
+    flags = ""
+    if r.source and r.source.bbox:
+        flags += '<span class=badge title="drawing located on the page">drawn</span>'
+    return (
+        f"<tr class='{cls}'><td>{rec_link(r)}</td>{src}<td>{esc(r.vessel_class or '—')}</td>"
+        f"<td class=small>{esc(parts or '—')}</td><td>{esc(_dates(r))}</td>"
+        f"<td class=small>{esc(r.origin or '')}</td><td class=small>{esc(_cite(r))}</td>"
+        f"<td>{flags}</td></tr>"
+    )
+
+
+def records_table(
+    ix: BrowseIndex, recs: list[FormRecord], show_source: bool = False, group: bool = True
+) -> str:
+    head = (
+        "<tr><th>Record</th>" + ("<th>Source</th>" if show_source else "")
+        + "<th>Shape</th><th>Parts</th><th>Date</th><th>Origin</th><th>Cited</th><th></th></tr>"
+    )
+    rows: list[str] = []
+    cols = 8 if show_source else 7
+    if group:
+        for key, members in ix.families(recs):
+            if len(members) == 1:
+                rows.append(_row(members[0], ix, show_source))
+                continue
+            rows.append(
+                f"<tr class=fam><td colspan={cols}>{esc(key)} "
+                f"<span class='muted small'>({len(members)} records)</span></td></tr>"
+            )
+            rows += [_row(r, ix, show_source, "var") for r in members]
+    else:
+        rows = [_row(r, ix, show_source) for r in recs]
+    return f"<table>{head}{''.join(rows)}</table>"
+
+
+# --- source / ware ---------------------------------------------------------------------------
+
+
+def source_page(ix: BrowseIndex, s: SourceInfo, pdf_here: bool) -> str:
+    st = _source_stats(s)
+    by = collections.Counter(b for r in s.records for b in (r.extracted_by or ["(not recorded)"]))
+    cf = s.corrections
+    out = [
+        f"<h1>{esc(s.title)}</h1>",
+        f"<p class=muted>{esc(s.kind or '')}</p>",
+        "<dl class=facts>",
+        f"<dt>PDF</dt><dd>{esc(s.pdf or '—')} "
+        + ("<span class=badge>found here</span>" if pdf_here else
+           "<span class=badge>not found here</span>") + "</dd>",
+        f"<dt>Records</dt><dd>{st['records']} in {st['wares']} ware(s)</dd>",
+        f"<dt>Dated</dt><dd>{st['dated']}</dd><dt>Drawing located</dt><dd>{st['drawn']}</dd>",
+        "<dt>Extracted by</dt><dd>"
+        + ", ".join(f"<code>{esc(k)}</code> ({v})" for k, v in by.most_common()) + "</dd>",
+        f"<dt>Corrected</dt><dd>{st['corrected']} records "
+        f"(<a href='{esc(url('/search', source=s.slug, corrected=1))}'>list</a>)"
+        + (f"; reviewed by {esc(cf.reviewed_by)}" if cf and cf.reviewed_by else "") + "</dd>",
+        "</dl>",
+    ]
+    if cf and cf.method:
+        out.append(f"<h2>How it was reviewed</h2><p>{esc(cf.method.strip())}</p>")
+    if cf and cf.open:
+        out.append("<h2>Open items</h2><ul>" + "".join(f"<li>{esc(o)}</li>" for o in cf.open)
+                   + "</ul>")
+    dropped = [c for c in (cf.corrections if cf else []) if c.drop]
+    if dropped:
+        out.append("<h2>Removed in review</h2><ul>" + "".join(
+            f"<li><code>{esc(c.id or c.type)}</code> — {esc(c.note)} "
+            f"<span class=muted>[{esc(c.source)}]</span></li>" for c in dropped) + "</ul>")
+    wares: dict[str, list[FormRecord]] = {}
+    for r in s.records:
+        wares.setdefault(r.ware, []).append(r)
+    if len(wares) > 1:
+        out.append("<p>Wares: " + " · ".join(
+            f"<a href='#w{i}'>{esc(w)}</a> ({len(v)})" for i, (w, v) in enumerate(wares.items()))
+            + "</p>")
+    for i, (w, recs) in enumerate(wares.items()):
+        out.append(f"<h2 id=w{i}>{ware_link(w)} <span class='muted small'>({len(recs)})</span>"
+                   f"</h2>{records_table(ix, recs)}")
+    return layout(s.title, "".join(out))
+
+
+def ware_page(ix: BrowseIndex, ware: str) -> str:
+    recs = ix.wares.get(ware, [])
+    out = [f"<h1>{esc(ware)}</h1><p>{len(recs)} records.</p>"]
+    by_src: dict[str, list[FormRecord]] = {}
+    for r in recs:
+        by_src.setdefault(ix.slug_of(r), []).append(r)
+    for slug, rs in by_src.items():
+        out.append(f"<h2>{source_link(ix.sources[slug])} <span class='muted small'>"
+                   f"({len(rs)})</span></h2>{records_table(ix, rs)}")
+    return layout(ware, "".join(out))
+
+
+# --- record ----------------------------------------------------------------------------------
+
+_MATCH_NOTE = {
+    "exact": "",
+    "partial": "part of the reference",
+    "family": "the type's variants",
+}
+
+
+def _ref_item(link: RefLink) -> str:
+    if not link.targets:
+        return f"<li>{esc(link.text)} <span class='muted small'>(not in the catalogue)</span></li>"
+    targets = ", ".join(rec_link(t) for t in link.targets)
+    note = _MATCH_NOTE[link.match]
+    note = f" <span class='muted small'>({note})</span>" if note else ""
+    return f"<li>{esc(link.text)} → {targets}{note}</li>"
+
+
+def _drawing_box(rec: FormRecord, d: Drawing) -> str:
+    if d.state == "disabled":
+        return ("<div class='drawing muted small'>Drawings are off on a server reachable beyond "
+                "this machine.</div>")
+    if d.state == "no-pointer" or d.form is None or d.form.source is None:
+        return "<div class='drawing muted small'>No page pointer for a drawing.</div>"
+    src = d.form.source
+    if d.state == "no-pdf":
+        return (f"<div class='drawing muted small'>Source PDF not found on this machine "
+                f"(<code>{esc(src.source_file or '?')}</code>). Put it in "
+                "<code>sources/&lt;slug&gt;/</code> to see drawings.</div>")
+    crop = url("/crop", id=rec.id)
+    page = url("/crop", id=rec.id, page=1)
+    what = "Drawing" if src.bbox else "Page (no drawing located)"
+    sib = (f"<br><span class=small>drawn as {rec_link(d.form)} (same type)</span>"
+           if d.form.id != rec.id else "")
+    return (
+        f"<div class=drawing><a href='{esc(page)}' target=_blank>"
+        f"<img src='{esc(crop)}' alt='{esc(what)} of {esc(rec.id)}' loading=lazy></a>"
+        f"<div class=small>{what}, PDF p. {src.page_pdf} · "
+        f"<a href='{esc(page)}' target=_blank>whole page</a>{sib}</div>"
+        "<div class='small muted'>Rendered from your own PDF; not stored or shared.</div></div>"
+    )
+
+
+def record_page(ix: BrowseIndex, r: FormRecord, d: Drawing) -> str:
+    s = ix.sources[ix.slug_of(r)]
+    fam_key, fam = ix.family(r)
+    prev, nxt = ix.neighbours(r)
+    parts = ", ".join(p.value for p in r.part_types) or "—"
+    nav = (
+        "<div class='nav small'><span>"
+        + (f"← {rec_link(prev)}" if prev else "") + "</span><span>"
+        + (f"{rec_link(nxt)} →" if nxt else "") + "</span></div>"
+    )
+    crumbs = f"<p class=small>{source_link(s)} › {ware_link(r.ware)}"
+    if len(fam) > 1:
+        crumbs += f" › type {esc(fam_key)}"
+    crumbs += "</p>"
+    facts = [
+        ("Source", source_link(s)),
+        ("Ware", ware_link(r.ware)),
+        ("Shape", f"<a href='{esc(url('/search', vessel_class=r.vessel_class))}'>"
+                  f"{esc(r.vessel_class)}</a>" if r.vessel_class else "—"),
+        ("Parts", esc(parts)),
+        ("Date", esc(_dates(r))),
+        ("Origin", esc(r.origin or "—")),
+        ("Contents", esc(r.contents or "—")),
+        ("Cited", esc(_cite(r))),
+        ("Pointer", f"<span class=small>{esc(r.source.cite())}</span>" if r.source else "—"),
+        ("Extracted by", ", ".join(f"<code>{esc(b)}</code>" for b in r.extracted_by)
+         or "<span class=muted>not recorded</span>"),
+    ]
+    out = [
+        nav, crumbs,
+        f"<h1>{esc(r.id)}" + (" <span class=ed title='corrected in review'>✎</span>"
+                               if r.corrections else "") + "</h1>",
+        "<div class=cols><div><dl class=facts>"
+        + "".join(f"<dt>{k}</dt><dd>{v}</dd>" for k, v in facts) + "</dl>",
+    ]
+    if r.description:
+        out.append(f"<h2>Description</h2><p>{esc(r.description)}</p>")
+        if len(r.description_by_page) > 1:
+            out.append("<details><summary class=small>By PDF page</summary><ul class=small>"
+                       + "".join(f"<li>p. {p or '?'}: {esc(t)}</li>"
+                                 for p, t in r.description_by_page.items()) + "</ul></details>")
+    if r.attributes:
+        out.append("<h2>Attributes</h2><dl class=facts>" + "".join(
+            f"<dt>{esc(k)}</dt><dd>{esc(v)}</dd>" for k, v in r.attributes.items()) + "</dl>")
+    out.append(f"</div><div>{_drawing_box(r, d)}</div></div>")
+    if r.archetype_ids:
+        out.append("<h2>Profile archetypes</h2>")
+        for aid in r.archetype_ids:
+            a = ARCHETYPES_BY_ID.get(aid)
+            if a is None:
+                out.append(f"<div class=arch><code>{esc(aid)}</code> (unknown)</div>")
+                continue
+            href = esc(url("/search", archetype=a.id))
+            out.append(
+                f"<div class=arch>{a.svg or ''}<div><a href='{href}'>"
+                f"{esc(a.name)}</a> <code class=small>{esc(a.id)}</code><br>"
+                f"<span class='small muted'>{esc(a.gloss)}</span></div></div>"
+            )
+    links = ix.links(r)
+    if links:
+        out.append("<h2>Cross-references</h2><ul>" + "".join(_ref_item(x) for x in links)
+                   + "</ul>")
+    cited = ix.cited_by(r)
+    if cited:
+        out.append("<h2>Cited by</h2><ul>" + "".join(
+            f"<li>{rec_link(c)} <span class='small muted'>({esc(ix.sources[ix.slug_of(c)].title)}"
+            f", as “{esc(t)}”)</span></li>" for c, t in cited) + "</ul>")
+    if len(fam) > 1:
+        out.append(f"<h2>Type {esc(fam_key)}</h2><p>" + " · ".join(
+            f"<strong>{esc(m.id)}</strong>" if m.id == r.id else rec_link(m) for m in fam)
+            + "</p>")
+    if r.corrections:
+        out.append("<h2>Corrections from review</h2><p class='small muted'>field: old → new — "
+                   "reason [evidence]</p><ul class=corr>"
+                   + "".join(f"<li>{esc(c)}</li>" for c in r.corrections) + "</ul>")
+    return layout(r.id, "".join(out))
+
+
+# --- search ----------------------------------------------------------------------------------
+
+
+def _select(name: str, label: str, options: list[tuple[str, str]], value: str) -> str:
+    opts = "".join(
+        f"<option value='{esc(v)}'{' selected' if v == value else ''}>{esc(t)}</option>"
+        for v, t in [("", "any"), *options]
+    )
+    return f"<label>{label}<select name={name}>{opts}</select></label>"
+
+
+def _year(v: int | None) -> str:
+    return "" if v is None else str(v)
+
+
+def search_page(ix: BrowseIndex, q: Query, results: list[FormRecord] | None) -> str:
+    form = (
+        "<form class=search action=/search>"
+        f"<label>Text or reference<input name=q value='{esc(q.q)}'></label>"
+        + _select("source", "Source", [(s.slug, s.title) for s in ix.sources.values()], q.source)
+        + _select("ware", "Ware", [(w, w) for w in ix.wares], q.ware)
+        + _select("vessel_class", "Shape", [(v, v) for v in ix.values("vessel_class")],
+                  q.vessel_class)
+        + _select("part", "Part", [(p, p) for p in ix.values("part_types")], q.part)
+        + _select("archetype", "Archetype", [(a.id, a.name) for a in ARCHETYPES], q.archetype)
+        + f"<label>Origin contains<input name=origin value='{esc(q.origin)}'></label>"
+        + f"<label>Date from (−50 = 50 BC)<input name=date_from value='{_year(q.date_from)}'>"
+          "</label>"
+        + f"<label>Date to<input name=date_to value='{_year(q.date_to)}'></label>"
+        + "<label>&nbsp;<span><input type=checkbox name=corrected value=1"
+        + (" checked" if q.corrected else "") + "> corrected only</span></label>"
+        + "<label>&nbsp;<span><input type=checkbox name=undated value=1"
+        + (" checked" if q.undated else "") + "> undated only</span></label>"
+        + "<label>&nbsp;<button>Search</button></label></form>"
+    )
+    body = "<h1>Search</h1>" + form
+    if results is not None:
+        body += (f"<p>{len(results)} record(s). <span class='small muted'>A date filter keeps "
+                 "records whose range overlaps it.</span></p>")
+        if results:
+            body += records_table(ix, results, show_source=True, group=False)
+    return layout("Search", body, q=q.q)
+
+
+def not_found(what: str) -> str:
+    return layout("Not found", f"<h1>Not found</h1><p>{esc(what)}</p>")

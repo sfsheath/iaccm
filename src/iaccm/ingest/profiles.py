@@ -53,6 +53,10 @@ class SourceProfile(BaseModel):
     # is decided per TYPE from evidence that only some pages carry (Keay: origin stated on text and
     # table pages, not on figures) — a ware in the id would split one type into several records.
     id_with_ware: bool = True
+    # How other books cite this one, as a prefix to a form's designation: "Hayes" makes the
+    # printed reference "Hayes 50B" resolve to "African Red Slip Ware Form 50B" (the browser's
+    # cross-reference links). Empty when ids already carry the citation form (Keay).
+    cite_as: list[str] = []
     # Ware for a form whose page states none (and no --ware override applies).
     default_ware: str | None = None
     # Descriptive, from profile.yaml: what kind of source it is (monograph, dictionary, …),
