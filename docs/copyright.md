@@ -13,7 +13,7 @@ This is a load-bearing design constraint, not a footnote. Build every feature to
 
 ## Consequences for the code
 
-1. `corpus/` is git-ignored. Source PDFs never enter version control.
+1. Source PDFs (`sources/*/*.pdf`, `corpus/`) are git-ignored and never enter version control.
 2. Rendered pages/crops are a transient cache, also ignored. Do not add a feature that exports
    plate images.
 3. The **shareable index bundle** = catalog records + original archetype silhouettes + page

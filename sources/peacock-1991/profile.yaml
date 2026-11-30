@@ -1,0 +1,23 @@
+# Peacock & Williams 1991 — ingest profile (stage 1). Loaded by iaccm.ingest.profiles.
+# The shared base prompt (breadth, paraphrase-don't-copy, archetypes, bbox) is in code;
+# `prompt` below is this source's own layout / identity / metadata instructions.
+# Deterministic clean-up, if any: rules.py in this folder.
+title: Peacock & Williams 1991
+kind: monograph (amphora classes)
+pdf: PeacockDWilliamsD1991-AmphoraeRomanEconomy.pdf
+page_offset: 19  # printed 82 → PDF 101 (catalogue Classes 1–55, printed pp.82–211)
+layout: class-window
+window_header: ^\s*CLASS\s+(\d{1,2})\b  # all-caps header at line start; (n) = class number
+prompt: |
+  The attached images are ONE catalogue entry (a "class") of this book, spanning one or more pages. The FIRST image carries the entry header "CLASS N (...)"; later images are its continuation (sections ORIGIN, OCCURRENCE, PRINCIPAL CONTENT, DATE RANGE, FABRIC) and its profile drawing. The continuation pages do NOT repeat the class number, so use the header to fix identity.
+  Return EXACTLY ONE form: the class named in the "CLASS N" header. The TOP of the first image may show the tail of the PREVIOUS class, and the BOTTOM of the last image may show the head of the NEXT class — IGNORE both; extract only the named class.
+  - form_id: the entry number written as "Class N" (e.g. "Class 4"). This IS the identity.
+  - ware: the broad amphora family the class belongs to (e.g. "Roman amphora"); the specific production region goes in `origin`, not here.
+  - cross_refs: EVERY concordance the entry prints — the equivalent names in other typologies, chiefly the ones in the header parentheses (e.g. "Dressel 1B", "Ostia XX", "Camulodunum 181", "Callender 1"). These are how specialists cross-cite the type; capture them all.
+  - description: a SHORT paraphrase of DISTINCTIVE FEATURES (fold in a diagnostic phrase from FABRIC or OCCURRENCE if useful). Your own words — never copy the book's sentences.
+  - origin: the ORIGIN section (production area). contents: the PRINCIPAL CONTENT (transported good).
+  - date_start / date_end: the DATE RANGE in years (negative = BCE).
+  - part_types: tag EVERY diagnostic part the profile drawing shows (rim, handle, toe, wall) AND `complete`, so a sherd of any part still retrieves this class. Do not tag `complete` alone.
+  - figure_label: the drawing's printed caption (e.g. "Fig. 29").
+  - bbox: a tight box around the MAIN profile drawing only.
+  - bbox_image_index: the 0-based position, among the attached images, of the image the drawing is on (first attached image = 0). Required so the citation points at the right page.

@@ -12,8 +12,8 @@ this terminal. Nothing in this module uses git.
 Remote layout (``<root>`` = ``IACCM_HPC_REMOTE_ROOT``; default
 ``${SCRATCH:-/scratch/$USER}/iaccm``)::
 
-    <root>/code/          rsync mirror of this working tree (no .git, .env, corpus, caches)
-    <root>/corpus/        your PDFs
+    <root>/code/          rsync mirror of this working tree (no .git, .env, PDFs, caches)
+    <root>/corpus/        your source PDFs (flat; from sources/*/ locally)
     <root>/venv/          Python 3.13 env with iaccm + huggingface_hub
     <root>/containers/    vllm.sif
     <root>/hf/            HF_HOME — downloaded model weights
@@ -49,6 +49,7 @@ app.add_typer(models_app, name="models")
 _CODE_EXCLUDES = [
     ".git", ".env", ".env.*", ".venv", ".cache", "index", "tmp", "corpus", ".gradio",
     "__pycache__", ".mypy_cache", ".ruff_cache", ".pytest_cache", ".DS_Store", "*.plate.png",
+    "*.pdf",  # source PDFs live in sources/<slug>/ too; they go via sync-corpus
 ]
 
 
@@ -61,12 +62,12 @@ class Section(BaseModel):
 
 
 class RunSpec(BaseModel):
-    """``hpc/runs/<slug>.yaml``: what to ingest for one typology. Adding a typology to the HPC path
+    """``sources/<slug>/run.yaml``: what to ingest for one source. Adding a source to the HPC path
     is a new spec file, not code."""
 
     slug: str = ""
     source: str = ""  # ingest profile slug; defaults to the spec's slug
-    pdf: str  # file name inside corpus/
+    pdf: str = ""  # PDF file name; defaults to the profile's `pdf`
     pages: str | None = None  # whole-book range when there are no sections
     sections: list[Section] = Field(default_factory=list)
 
@@ -87,18 +88,26 @@ def slugify(text: str) -> str:
     return re.sub(r"[^a-z0-9]+", "-", ascii_.lower()).strip("-") or "section"
 
 
-def specs_dir() -> Path:
-    return get_settings().root / "hpc" / "runs"
+def spec_paths() -> dict[str, Path]:
+    """Every run spec: ``sources/<slug>/run.yaml``, keyed by source slug."""
+    sources = get_settings().sources_path
+    return {p.parent.name: p for p in sorted(sources.glob("*/run.yaml"))}
 
 
 def load_spec(slug: str) -> RunSpec:
-    path = specs_dir() / f"{slug}.yaml"
+    path = get_settings().sources_path / slug / "run.yaml"
     if not path.exists():
-        known = ", ".join(sorted(p.stem for p in specs_dir().glob("*.yaml"))) or "(none)"
-        raise typer.BadParameter(f"no run spec {path.name}; known: {known}")
+        known = ", ".join(spec_paths()) or "(none)"
+        raise typer.BadParameter(f"no run spec sources/{slug}/run.yaml; known: {known}")
     spec = RunSpec.model_validate(yaml.safe_load(path.read_text(encoding="utf-8")) or {})
     spec.slug = slug
     spec.source = spec.source or slug
+    if not spec.pdf:
+        from .ingest.profiles import get_profile
+
+        spec.pdf = get_profile(spec.source).pdf or ""
+    if not spec.pdf:
+        raise typer.BadParameter(f"{slug}: no `pdf` in run.yaml or profile.yaml")
     spec.all_sections()  # validate early
     return spec
 
@@ -263,15 +272,18 @@ def _background(host: str, name: str, command: str) -> None:
 def sync_corpus(
     only: list[str] = typer.Argument(None, help="Specific PDF file names (default: all *.pdf)."),
 ) -> None:
-    """Copy your corpus PDFs to the cluster (via the data-transfer node; incremental)."""
+    """Copy your source PDFs (sources/*/*.pdf, and any in corpus/) to the cluster's corpus/ (via
+    the data-transfer node; incremental)."""
+    from .ingest.pdf import local_pdf, local_pdfs
+
     _, dtn = _hosts()
     _check_master(dtn)
-    corpus = get_settings().corpus_path
-    pdfs = [corpus / n for n in only] if only else sorted(corpus.glob("*.pdf"))
-    missing = [p.name for p in pdfs if not p.exists()]
+    found = {n: local_pdf(n) for n in only} if only else {p.name: p for p in local_pdfs()}
+    missing = [n for n, p in found.items() if p is None]
     if missing:
-        typer.echo(f"error: not in corpus/: {', '.join(missing)}", err=True)
+        typer.echo(f"error: no such PDF in sources/ or corpus/: {', '.join(missing)}", err=True)
         raise typer.Exit(1)
+    pdfs = [p for p in found.values() if p is not None]
     root = remote_root()
     remote(dtn, f"mkdir -p {shlex.quote(root)}/corpus && chmod 700 {shlex.quote(root)}")
     for p in pdfs:
@@ -444,7 +456,7 @@ _MEM_OPT = typer.Option(
 
 @app.command()
 def submit(
-    typology: str = typer.Argument(..., help="Run spec slug: hpc/runs/<slug>.yaml"),
+    typology: str = typer.Argument(..., help="Source slug: sources/<slug>/run.yaml"),
     section: list[str] = _SECTION_OPT,
     model: str = _MODEL_OPT,
     redo: bool = typer.Option(
@@ -573,7 +585,7 @@ def _wait_jobs(spec: RunSpec, jobs: list[tuple[Section, str]], model: str, inter
 
 @app.command()
 def run(
-    typology: str = typer.Argument(..., help="Run spec slug: hpc/runs/<slug>.yaml"),
+    typology: str = typer.Argument(..., help="Source slug: sources/<slug>/run.yaml"),
     section: list[str] = _SECTION_OPT,
     model: str = _MODEL_OPT,
     gpus: int = _GPUS_OPT,
@@ -639,7 +651,7 @@ done""")
 
 @app.command()
 def log(
-    typology: str = typer.Argument(..., help="Run spec slug (hpc/runs/<slug>.yaml)."),
+    typology: str = typer.Argument(..., help="Source slug (sources/<slug>/run.yaml)."),
     section: list[str] = _SECTION_OPT,
     model: str = _MODEL_OPT,
     vllm: bool = typer.Option(
@@ -743,14 +755,13 @@ ids=$(squeue --me -h -o "%i %j" | awk -v p={shlex.quote(prefix)} 'index($2,p)==1
 
 
 def _apply_rules(spec: RunSpec, recs: list[FormRecord]) -> list[FormRecord]:
-    """Apply the book's deterministic clean-up (``SourceProfile.rules``) to fetched records and
-    merge any that now share an id — so a run made before a rule existed is corrected on fetch."""
+    """Apply the source's deterministic clean-up (``sources/<slug>/rules.py``) and its reviewed
+    corrections to fetched records, merging any that now share an id — so a run made before a rule
+    or correction existed is corrected on fetch."""
     from .catalog.corrections import apply_corrections
-    from .ingest.profiles import get_profile
-    from .ingest.source_rules import apply_book_rules
+    from .ingest.source_rules import apply_source_rules
 
-    profile = get_profile(spec.source)
-    return apply_corrections(profile.slug, apply_book_rules(profile.rules, recs))
+    return apply_corrections(spec.source, apply_source_rules(spec.source, recs))
 
 
 _ID_PREFIX = re.compile(r"\b(?:form|stamp|type|motif|class)\s+", re.IGNORECASE)

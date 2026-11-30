@@ -1,0 +1,24 @@
+# Sciallano & Sibella 1994 — ingest profile (stage 1). Loaded by iaccm.ingest.profiles.
+# The shared base prompt (breadth, paraphrase-don't-copy, archetypes, bbox) is in code;
+# `prompt` below is this source's own layout / identity / metadata instructions.
+# Deterministic clean-up, if any: rules.py in this folder.
+title: Sciallano & Sibella 1994
+kind: identification guide (amphorae)
+pdf: SciallanoMSibellaP1994-AmphoresCommentIdentifier.pdf
+page_offset: 0  # PDF page numbers are passed directly; page_pdf is the locator of record
+layout: entry-per-page
+prompt: |
+  This page is one catalogue entry: ONE named amphora type per page (a few span two pages — use the same id on both so they merge). Some pages are section dividers or photo-only spreads with no new type — return no forms for those.
+  - ware: the production-region / cultural family, in French as the book groups them, e.g.
+    "Amphore italique", "Amphore gauloise", "Amphore de Bétique", "Amphore africaine",
+    "Amphore grecque", "Amphore orientale". This is the coarse retrieval axis; the finer place goes
+    in `origin`.
+  - form_id: the canonical type NAME as printed and as specialists cite it — e.g. "Dressel 1A",
+    "Gauloise 4", "Pascual 1", "Beltrán IIB", "Africaine II", "Late Roman 1". This book has no
+    catalogue numbers; the name IS the identity.
+  - part_types: whole amphorae are rarely found whole — users photograph a sherd. Tag EVERY diagnostic part the drawing shows (rim, handle, toe, wall) AND `complete`, so a rim/toe/handle sherd still retrieves this type. Do not tag `complete` alone.
+  - The metadata box gives origin (Origine), contents (Produit transporté) and date range (Époque
+    de circulation) — read them into `origin` / `contents` / `date_start` / `date_end`.
+  - The row of small drawings at the bottom are dated provenance VARIANTS of the same type — summarize them in `description` (with their dates if useful); do NOT emit them as separate forms.
+  - figure_label: the type title printed at the top of the entry (the robust locator for this book).
+  - bbox: the main large profile drawing near the top of the entry.

@@ -200,27 +200,27 @@ def apply_rules(
     source: str = typer.Argument(..., help="Profile slug, e.g. hayes-1972."),
     dry_run: bool = typer.Option(False, "--dry-run", help="Show the changes without writing."),
 ) -> None:
-    """Re-apply a book's deterministic source rules (``SourceProfile.rules``) and its reviewed
-    corrections (``bundle/corrections/<book>.yaml``) to the records already in the catalog — so a
+    """Re-apply a source's deterministic rules (``sources/<slug>/rules.py``) and its reviewed
+    corrections (``sources/<slug>/corrections.yaml``) to the records already in the catalog — so a
     rule or correction added after an ingest fixes existing records without a re-ingest. Touches
-    only that book's records (matched by short title). Atomic write."""
+    only that source's records (matched by short title). Atomic write."""
     from .catalog.corrections import apply_corrections, corrections_path
     from .catalog.store import CatalogStore
     from .ingest.profiles import get_profile
-    from .ingest.source_rules import apply_book_rules
+    from .ingest.source_rules import apply_source_rules, rules_path
 
     try:
         profile = get_profile(source)
     except KeyError as e:
         typer.echo(str(e))
         raise typer.Exit(1) from None
-    if not profile.rules and not corrections_path(profile.slug).exists():
+    if not rules_path(profile.slug).exists() and not corrections_path(profile.slug).exists():
         typer.echo(f"{source} has no source rules and no corrections file — nothing to apply.")
         return
     store = CatalogStore()
     records = list(store)
     mine = [r for r in records if r.source and r.source.short_title == profile.short_title]
-    fixed = apply_corrections(profile.slug, apply_book_rules(profile.rules, mine))
+    fixed = apply_corrections(profile.slug, apply_source_rules(profile.slug, mine))
 
     before = {r.id: r.model_dump() for r in mine}
     after = {r.id: r.model_dump() for r in fixed}
@@ -276,7 +276,7 @@ def apply_rules(
 def report(
     source: str = typer.Argument(..., help="Profile slug, e.g. keay-1984."),
 ) -> None:
-    """Write the book's corrected catalogue as readable Markdown: docs/catalogue/<source>.md
+    """Write the source's corrected catalogue as readable Markdown: sources/<slug>/catalogue.md
     (every record in type order, corrections marked with old value, reason and evidence)."""
     from .report import write_report
 

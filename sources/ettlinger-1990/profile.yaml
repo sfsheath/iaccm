@@ -1,0 +1,24 @@
+# Ettlinger Conspectus 1990 — ingest profile (stage 1). Loaded by iaccm.ingest.profiles.
+# The shared base prompt (breadth, paraphrase-don't-copy, archetypes, bbox) is in code;
+# `prompt` below is this source's own layout / identity / metadata instructions.
+# Deterministic clean-up, if any: rules.py in this folder.
+title: Ettlinger Conspectus 1990
+kind: conspectus (terra sigillata forms; scanned two-page spreads)
+pdf: ettlinger-conspectus.pdf
+page_offset: 0  # scanned two-page spreads; PDF page numbers (no text layer)
+layout: entry-per-page  # one Form per spread, but many X.Y type records per spread
+prompt: |
+  This is a two-page SPREAD of the Conspectus catalogue of Italian terra sigillata (Arretine). The LEFT page is descriptive text for ONE numbered Form (header "Form N", multilingual — German / English / French); the RIGHT page is that Form's plate ("Tafel"), with profile drawings of the Form's sub-types and their examples. There is NO usable text layer — read everything from the image.
+
+  Emit ONE record per TYPE at the X.Y level (e.g. 18.1, 18.2, 18.3) — the typology's granularity. The THIRD decimal (18.2.1, 18.2.2 …) marks specific EXAMPLE drawings of a type; do NOT emit a record per example. If a Form has no sub-types (only Form N with examples N.1, N.2 …), emit a single record with form_id "Conspectus N".
+  - ware: "Italian terra sigillata".
+  - form_id: the type number as "Conspectus X.Y" (e.g. "Conspectus 18.2"); this is the identity.
+  - vessel_class: the English shape word for this type (cup, bowl, dish, plate, beaker, lid …).
+  - item_label: the SINGLE most representative example number for this type (e.g. "18.2.2") — the nearest example a sherd would be matched to; null if the plate shows no sub-numbered examples.
+  - bbox: a tight box around that representative example drawing on the RIGHT (plate) half.
+  - part_types: tag every diagnostic part the profile shows (rim, wall, base, foot) AND `complete`.
+  - description: a SHORT paraphrase of the rim/wall/foot profile that distinguishes THIS type (and the spread of its examples). Your own words — never copy the book's sentences.
+  - origin / date_start / date_end: from the Form's text (Production, Date) if stated — usually given at the Form level and shared by its types.
+  - cross_refs: EVERY concordance the entry prints (Goudineau, Haltern, Dragendorff, Oxé …).
+  - figure_label: the plate label, e.g. "Tafel 17" (the plate number may differ from the Form no.).
+  A spread that is front-matter or back-matter (no "Form N" plate) has no forms — return none.

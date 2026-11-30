@@ -1,0 +1,55 @@
+# Reviewed corrections to the Hayes 1972 records — applied by `iaccm apply-rules hayes-1972`
+# (and on `iaccm hpc fetch`). Each entry: target (id or type), the change, its evidence and reason.
+# Rendered for reading by `iaccm report hayes-1972` → sources/hayes-1972/catalogue.md.
+book: hayes-1972
+reviewed_by: Claude (chat review, 2026-11-30), for Sebastian Heath
+method: >-
+  Extraction: claude-opus-4-8 via the Batch API (2026-11-29/30; a one-off — Claude is not the
+  default extractor), sections run separately with the ware forced per section; Late Roman C from
+  the same prompt's pilot. Deterministic clean-up by the "hayes" source rule (printed page = PDF
+  page − 26; specimen numbers folded into their form; one spelling for "var."). Review: the
+  composite ids (14/17, 27/31, 32/58, 50A/B, 50B/64, 2/3B, 183/184) were checked on the page
+  images and are Hayes's own headings or variants, so they are kept. Undated forms were sampled
+  on the page images (PDF 118-119, 200, 224-225, 229, 333, 419-420): most misses are dates printed
+  on the page after the form's header (the specimen list runs over), or one date given for a
+  whole series; others are genuinely undated in Hayes. Verified dates are corrected below.
+open:
+  - "Composite ids not yet checked on the page: African Red Slip Ware Form 91B/C, 103A/B, 104A/B
+    (same pattern as the checked ones, so kept)."
+  - "Undated forms not yet read: see the records without a date in this catalogue. The sample
+    suggests about a third have a date on a following page or in a series discussion; the rest
+    are undated in Hayes. Reading the remaining text pages is the next review step."
+  - "Tripolitanian Red Slip Ware: Hayes gives no dates in the form entries sampled (PDF 333 is
+    plates, Figs. 61-62); check the section's introduction for ware-level dating."
+  - "African Red Slip Ware stamps and decoration (printed pp. 211-302) were excluded from the
+    ingest on purpose: there are no ARS stamp records."
+  - "Gaulish Terra Sigillata Grise and Other Late Roman Wares: Hayes defines no numbered forms
+    (illustrated examples only, Figs. 89-91), so they have no records (owner's decision,
+    2026-11-30)."
+  - "Drawing coverage for African Red Slip Ware (about 61% of records) has not been sampled."
+corrections:
+  - id: African Red Slip Ware Form 57
+    fill: {date_start: 325, date_end: 400}
+    source: "Hayes 1972, p.93 (PDF 119)"
+    note: >-
+      date printed on the page after the form's header: "Suggested date: c. 325-400 (?)"
+  - id: African Red Slip Ware Form 182
+    fill: {date_start: 150, date_end: 250}
+    source: "Hayes 1972, p.203 (PDF 229)"
+    note: >-
+      date printed on the page after the form's header: "Suggested dates: second half of second
+      to first half of third century (as Form 181)"
+  - type: African Red Slip Ware Form 171
+    fill: {date_start: 200, date_end: 300}
+    source: "Hayes 1972, p.199 (PDF 225)"
+    note: &series >-
+      series date for the Salomonson flask series (Forms 171-179): "Suggested dates: c.
+      200/210-250, with a few debased examples of later date (down to c. 280/300)"
+  - {type: African Red Slip Ware Form 172, fill: {date_start: 200, date_end: 300}, source: "Hayes 1972, p.199 (PDF 225)", note: *series}
+  - {type: African Red Slip Ware Form 173, fill: {date_start: 200, date_end: 300}, source: "Hayes 1972, p.199 (PDF 225)", note: *series}
+  - {type: African Red Slip Ware Form 174, fill: {date_start: 200, date_end: 300}, source: "Hayes 1972, p.199 (PDF 225)", note: *series}
+  - {type: African Red Slip Ware Form 175, fill: {date_start: 200, date_end: 300}, source: "Hayes 1972, p.199 (PDF 225)", note: *series}
+  - {type: African Red Slip Ware Form 176, fill: {date_start: 200, date_end: 300}, source: "Hayes 1972, p.199 (PDF 225)", note: *series}
+  - {type: African Red Slip Ware Form 177, fill: {date_start: 200, date_end: 300}, source: "Hayes 1972, p.199 (PDF 225)", note: *series}
+  - {type: African Red Slip Ware Form 178, fill: {date_start: 200, date_end: 300}, source: "Hayes 1972, p.199 (PDF 225)", note: *series}
+  - {type: African Red Slip Ware Form 179, fill: {date_start: 200, date_end: 300}, source: "Hayes 1972, p.199 (PDF 225)", note: *series}

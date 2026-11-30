@@ -117,7 +117,10 @@ class Settings(BaseSettings):
     )
 
     root: Path = Field(default_factory=find_root)
-    corpus_dir: Path = Path("corpus")  # user's own PDFs — git-ignored (copyright firewall)
+    # one folder per source: profile.yaml, run.yaml, rules.py, corrections.yaml, README.md and
+    # the PDF itself (PDFs git-ignored — copyright firewall)
+    sources_dir: Path = Path("sources")
+    corpus_dir: Path = Path("corpus")  # extra PDFs not (yet) in a source folder — git-ignored
     bundle_dir: Path = Path("bundle")  # shareable derived facts (the catalog) — committed
     index_dir: Path = Path("index")  # local-only derived artifacts (vectors, caches) — git-ignored
     eval_dir: Path = Path("eval")  # regression cases (cases/*.yaml) + sherd-photo fixtures
@@ -130,6 +133,10 @@ class Settings(BaseSettings):
     def _resolve(self, p: Path) -> Path:
         p = Path(p)
         return p if p.is_absolute() else (self.root / p)
+
+    @property
+    def sources_path(self) -> Path:
+        return self._resolve(self.sources_dir)
 
     @property
     def corpus_path(self) -> Path:

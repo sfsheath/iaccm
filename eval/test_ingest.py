@@ -36,13 +36,12 @@ CASES = _flatten_cases()
 @pytest.mark.ingest
 @pytest.mark.parametrize("label,spec,case", CASES, ids=[c[0] for c in CASES])
 def test_class_window_record_is_complete(label: str, spec: dict, case: dict) -> None:
-    from iaccm.config import get_settings
-    from iaccm.ingest.pdf import extract_forms
+    from iaccm.ingest.pdf import extract_forms, local_pdf
     from iaccm.ingest.profiles import get_profile
 
-    pdf = get_settings().corpus_path / spec["pdf"]
-    if not pdf.exists():
-        pytest.skip(f"{spec['pdf']} not in corpus (git-ignored source)")
+    pdf = local_pdf(spec["pdf"])
+    if pdf is None:
+        pytest.skip(f"{spec['pdf']} not in sources/ (git-ignored PDF)")
     if os.environ.get("IACCM_MODEL_PROVIDER", "anthropic") == "anthropic" and not (
         os.environ.get("ANTHROPIC_API_KEY") or os.environ.get("IACCM_MODEL_API_KEY")
     ):

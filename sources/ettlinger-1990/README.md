@@ -1,9 +1,9 @@
 # Ettlinger *Conspectus* (1990) — ingest plan
 
-Status: **planned, not yet built** (awaiting decision to proceed). Durable record of the assessment
-and the modelling decisions agreed in conversation, so they survive an editor restart.
+Status: **ingested** (235 records). Written as the ingest plan before the build; kept as the
+record of the assessment and the modelling decisions agreed in conversation.
 
-Source file: `corpus/ettlinger-conspectus.pdf` — Ettlinger et al. 1990, *Conspectus formarum terrae
+Source file: `sources/ettlinger-1990/ettlinger-conspectus.pdf` — Ettlinger et al. 1990, *Conspectus formarum terrae
 sigillatae italico modo confectae* (the standard typology for Italian terra sigillata / Arretine,
 ITS). Series: Materialien zur römisch-germanischen Keramik, Heft 10.
 
@@ -72,7 +72,7 @@ Peacock = "Class N"). Ettlinger's `prompt_body` simply specifies: `form_id` = `"
 
 ## Profile spec (to implement)
 
-`PROFILES["ettlinger-1990"]` in `src/iaccm/ingest/profiles.py`:
+`profile.yaml` in this folder (originally a `PROFILES` entry in code):
 - `short_title = "Ettlinger Conspectus 1990"`, `layout = "entry-per-page"`, `page_offset = 0`
   (pass PDF/spread page numbers, like Sciallano), `dpi ≈ 180–200` (large pages, small reference text).
 - `prompt_body`: ware = "Italian terra sigillata" (ITS / Arretine); `form_id` = `"Conspectus X.Y"`;
@@ -95,7 +95,7 @@ Peacock = "Class N"). Ettlinger's `prompt_body` simply specifies: `form_id` = `"
 
 ## Verification (when built)
 
-- Pilot one form spread: `iaccm ingest corpus/ettlinger-conspectus.pdf --source ettlinger-1990
+- Pilot one form spread: `iaccm ingest sources/ettlinger-1990/ettlinger-conspectus.pdf --source ettlinger-1990
   --pages <spread>` → confirm one record, `id` = `"...Conspectus 18.2"`, `item_label` = the example,
   `cross_refs` populated, then `iaccm show "<id>"` renders the correct plate drawing (validates
   offset + bbox-page).

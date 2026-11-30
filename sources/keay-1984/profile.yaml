@@ -1,0 +1,28 @@
+# Keay 1984 Late Roman Amphorae — ingest profile (stage 1). Loaded by iaccm.ingest.profiles.
+# The shared base prompt (breadth, paraphrase-don't-copy, archetypes, bbox) is in code;
+# `prompt` below is this source's own layout / identity / metadata instructions.
+# Deterministic clean-up, if any: rules.py in this folder.
+title: Keay 1984 Late Roman Amphorae
+kind: monograph, BAR International Series 196 (Late Roman amphorae; scanned spreads)
+pdf: Keay_1984_Late Roman amphorae in the Western Mediterranean.pdf
+page_offset: 0  # scanned two-page spreads; PDF page numbers
+layout: forms-per-page  # a spread may carry several types/variants, text or figures
+prev_page_context: true  # a variant's text and figures run across spreads
+id_with_ware: false  # ware is per type (origin), stated on text/table pages only
+default_ware: A-AFR  # DICOCER code, as the rest of the catalogue uses
+prompt: |
+  This is a two-page SPREAD (scanned, two printed pages side by side) from Keay 1984, the typology of Late Roman amphorae in the western Mediterranean. Its OCR text layer is poor — read everything from the image. A spread is one or more of:
+  (a) OVERVIEW PLATES: whole-vessel drawings, each labelled "TYPE XXV.B", "TYPE XXIIIBis" etc.;
+  (b) TYPE TEXT: a "TYPE N" heading (Roman numeral), "Variant A", "Variant B"… sub-headings, and sections (Rim, Foot, Fabric, Epigraphy, Origin and content, Dating Evidence);
+  (c) TYPE FIGURES: headed "TYPE XXVA" (numeral + variant letter fused), with NUMBERED drawings and a caption listing find codes ("1. B/2/9; 2. T/1/239; …  FIG. 77");
+  (d) the closing SUMMARY TABLE (type → date → origin).
+  - form_id: "Keay " + the Roman numeral of the TYPE, then a space and the variant letter if there is one: "Keay XXV B" — whether the page prints "TYPE XXVA", "TYPE XXV.B" or a "Variant B" heading under TYPE XXV. A type without variants is just "Keay XXV". Keep extra markers as printed after the letter: "Keay XXV Z.3", "Keay XXIII bis". Use this EXACT spelling on every kind of page so the text, the figures, the overview plates and the summary table merge into one record per variant.
+  - SPECIMENS ARE NEVER FORMS: the numbered drawings (1, 2, 3 …) and the find codes in a figure caption (T/1/239, E/P/58, R/5/1804 …) are individual excavated pieces. Never emit a record per numbered drawing; each drawing belongs to the TYPE/variant heading above it on the figure.
+  - ware: a DICOCER ware code, exactly as written here. Default "A-AFR" (African) — UNLESS this page directly states a non-African origin for the type (text "Origin and content", or the summary table's origin column). Then: Baetica → "A-BET"; Lusitania → "A-LUS"; Tarraconensis → "A-TAR"; Gaul → "A-GAUL"; Italy (incl. Sicily, Calabria) → "A-ITI"; East Mediterranean (Aegean, Asia Minor, Cyprus, Levant, Egypt) → "A-ORI"; any other stated non-African origin → "A-ROM". An origin given as "Not known" or uncertain, or no origin on this page (e.g. a figure), keeps "A-AFR". The region itself still goes in `origin`. Never let the ware change the form_id.
+  - vessel_class: "amphora".
+  - origin / contents: from "Origin and content" (production province/region; olive oil, wine, fish products…), or the summary table's origin column.
+  - date_start / date_end: from "Dating Evidence" or the summary table, in years (centuries → e.g. "fourth to middle fifth century AD" = 300–450).
+  - cross_refs: EVERY equivalence the text names in other typologies (Dressel, Beltrán, Almagro, Ostia, Africana, Lamboglia, Panella, Manacorda, Riley, Peacock & Williams…).
+  - part_types: on a figure, the parts the drawings show (most are rims: rim, plus handle / neck / toe when drawn); on an overview plate, every part shown AND `complete`.
+  - bbox: on a TYPE FIGURE, the FIRST numbered drawing under that variant's heading (usually a rim — the part a sherd will be matched to); on an overview plate, the whole vessel; on a text page or the summary table, null. item_label: that drawing's printed number. figure_label: e.g. "Fig. 77".
+  - A spread with no TYPE heading, figure or table row (introduction, site plans, distribution tables, maps, bibliography) has no forms — return none.

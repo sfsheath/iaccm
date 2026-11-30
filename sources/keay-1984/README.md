@@ -1,7 +1,7 @@
 # Keay 1984, *Late Roman Amphorae in the Western Mediterranean* — source dossier
 
 Status: **merged** (2026-11-23) · slug `keay-1984` · file
-`corpus/Keay_1984_Late Roman amphorae in the Western Mediterranean.pdf` (BAR International Series
+`sources/keay-1984/Keay_1984_Late Roman amphorae in the Western Mediterranean.pdf` (BAR International Series
 196, 2 parts in one PDF)
 
 ## Facts (stage 0, verified by inspection)
@@ -51,11 +51,11 @@ Status: **merged** (2026-11-23) · slug `keay-1984` · file
 
 ## Encoding (stage 1)
 
-- `src/iaccm/ingest/profiles.py`: `_KEAY_BODY`, `PROFILES["keay-1984"]` with
-  `id_with_ware=False`, `default_ware="A-AFR"` (both new `SourceProfile` fields).
+- `profile.yaml` (this folder): the Keay prompt, `id_with_ware: false`, `default_ware: A-AFR`
+  (both `SourceProfile` fields added for Keay).
 - `src/iaccm/ingest/pdf.py::_to_record`: honours those two fields.
 - `src/iaccm/catalog/models.py::_merged_ware`: origin-backed ware wins on merge.
-- `hpc/runs/keay-1984.yaml`: sections `Pilot` (55-57, 63-65, 114-119, 214-217) and `Typology`
+- `sources/keay-1984/run.yaml`: sections `Pilot` (55-57, 63-65, 114-119, 214-217) and `Typology`
   (55-217).
 - `src/iaccm/retrieve/search.py`: `_canon_keay` in `_norm` (+ tests in `tests/test_retrieve.py`).
 
@@ -69,13 +69,13 @@ find code**; Baetica / Tarraconensis / East Mediterranean origins recognised; ov
 figure and table pages of Type I merge into `Keay I A` / `Keay I B`.
 
 Went wrong (prompt alone did not hold), fixed **in code**, not the prompt
-(`ingest/source_rules.py`, `rules="keay"`):
+(`rules.py` in this folder):
 - id spelling drifted by page kind: `Keay IA` (overview, table) vs `Keay I A` (figures);
   `XXIIIBis` / `XXIII Bis` / `VBis` → `keay_form_id` canonicalizes to `Keay I A`, `Keay XXIII bis`.
 - ware judged wrongly from origin (Mauretania → A-ROM; Kos → A-AFR) → the model now only reports
   `origin`; `amphora_ware_from_origin` maps it to a DICOCER code.
 - a variant drawn only on an overview plate (`Keay XIII C`) has no origin → takes its type's ware
-  (`_keay_inherit`, applied after merging, at fetch/compare).
+  (`group()` in `rules.py`, applied after merging, at fetch/compare).
 Rules also run at `iaccm hpc fetch` / `compare`, so runs made before a rule existed are corrected
 without re-running.
 
@@ -95,7 +95,7 @@ LXXXVII missing — LXXXVII is in the summary table p.216, LXXXIII not found in 
 drawing box, 61% dated, 50% with cross_refs, 2% unknown part. Wares: A-AFR 182, A-BET 37,
 A-ORI 19, A-TAR 5, A-LUS 1, A-ITI 1, A-ROM 1 (origin "Spain").
 
-Rules extended after this run (`source_rules.py`): `Variant A` / `Var. A` → letter; `LIV/Bis A` →
+Rules extended after this run (`rules.py`): `Variant A` / `Var. A` → letter; `LIV/Bis A` →
 `LIV bis A`; `Z/1` → `Z.1`; `Similar to IIIA` / `IIIA Sim.` → `III A sim.`; numbered variants →
 `var. N`; `misc.`; origins "Southern Spain" → A-BET, "Catalunya" / "Local" → A-TAR, Nabeul and
 other Tunisian sites → A-AFR.

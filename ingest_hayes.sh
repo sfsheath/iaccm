@@ -14,7 +14,7 @@
 set -u
 cd "$(dirname "$0")"   # run from the repo root so the relative paths resolve
 
-PDF="corpus/Hayes_1972_Late Roman Pottery.pdf"
+PDF="sources/hayes-1972/Hayes_1972_Late Roman Pottery.pdf"
 STAGE="index/hayes-reingest"
 LRC_PILOT="index/hpc/hayes-1972/claude-opus-4-8/late-roman-c-ware/bundle/catalog.jsonl"
 

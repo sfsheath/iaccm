@@ -1,8 +1,9 @@
 """Per-source ingest-profile contract tests — no model calls, no PDFs.
 
-This is the seam that keeps "adding a typology is a config entry" honest: every entry in PROFILES
-must be self-consistent and compose a prompt without blowing up, so a new book's registry entry
-fails CI here (cheaply) rather than at ingest time. Add a book → it is exercised automatically.
+This is the seam that keeps "adding a source is a folder, not code" honest: every
+sources/<slug>/profile.yaml must be self-consistent and compose a prompt without blowing up, so a
+new source's profile fails CI here (cheaply) rather than at ingest time. Add a source → it is
+exercised automatically.
 """
 
 from __future__ import annotations
@@ -61,15 +62,39 @@ def test_page_images_attach_previous_page_for_context(monkeypatch) -> None:
     from iaccm.ingest import pdf
 
     monkeypatch.setattr(pdf, "render_page", lambda _p, n, dpi=200: Path(f"/r/{n}.png"))
+    monkeypatch.setattr(pdf, "_page_count", lambda _p: 527)
     hayes = PROFILES["hayes-1972"]
     assert pdf._page_images(Path("x.pdf"), hayes, 359, 200) == [
-        Path("/r/359.png"), Path("/r/358.png"),  # this page first: bbox stays relative to it
+        Path("/r/359.png"), Path("/r/358.png"), Path("/r/360.png"),  # this, previous, next
     ]
-    assert pdf._page_images(Path("x.pdf"), hayes, 1, 200) == [Path("/r/1.png")]
+    assert pdf._page_images(Path("x.pdf"), hayes, 1, 200) == [Path("/r/1.png"), Path("/r/2.png")]
+    assert pdf._page_images(Path("x.pdf"), hayes, 527, 200) == [
+        Path("/r/527.png"), Path("/r/526.png"),  # last page: no next
+    ]
     assert pdf._page_images(Path("x.pdf"), PROFILES["dicocer"], 50, 200) == [Path("/r/50.png")]
+    keay = PROFILES["keay-1984"]  # previous only
+    assert pdf._page_images(Path("x.pdf"), keay, 60, 200) == [Path("/r/60.png"), Path("/r/59.png")]
 
 
-def test_apply_rules_fixes_existing_records_idempotently(tmp_path, monkeypatch) -> None:
+def test_next_page_note_names_the_right_image(monkeypatch) -> None:
+    from pathlib import Path
+
+    from iaccm.ingest import pdf
+
+    monkeypatch.setattr(pdf, "_page_count", lambda _p: 527)
+    hayes = PROFILES["hayes-1972"]
+    both = pdf._page_prompt(Path("x.pdf"), hayes, 333, 359, None)
+    assert "SECOND attached image is the PREVIOUS" in both
+    assert "THIRD attached image is the NEXT" in both
+    first = pdf._page_prompt(Path("x.pdf"), hayes, 1, 1, None)  # no previous page
+    assert "PREVIOUS" not in first and "SECOND attached image is the NEXT" in first
+    last = pdf._page_prompt(Path("x.pdf"), hayes, 527, 527, None)
+    assert "NEXT page" not in last
+    assert "NEXT page" not in build_prompt(PROFILES["keay-1984"], 60, with_prev=True)
+
+
+def test_apply_rules_fixes_existing_records_idempotently(tmp_path, monkeypatch,
+                                                         copy_source) -> None:
     from typer.testing import CliRunner
 
     from iaccm import config
@@ -77,6 +102,7 @@ def test_apply_rules_fixes_existing_records_idempotently(tmp_path, monkeypatch) 
     from iaccm.catalog.store import CatalogStore
     from iaccm.cli import app
 
+    copy_source(tmp_path, "hayes-1972")
     monkeypatch.setenv("IACCM_ROOT", str(tmp_path))
     monkeypatch.setenv("IACCM_LOG_TO_FILE", "false")
     config.get_settings.cache_clear()
@@ -105,12 +131,18 @@ def test_apply_rules_fixes_existing_records_idempotently(tmp_path, monkeypatch) 
 
 
 def test_hayes_form_ids() -> None:
-    from iaccm.ingest.source_rules import hayes_form_id
+    from iaccm.ingest.source_rules import load_rules
+
+    rules = load_rules("hayes-1972")
+    assert rules is not None
+    hayes_form_id = rules.hayes_form_id
 
     assert hayes_form_id("Late Roman C Ware Form 6.2") == "Late Roman C Ware Form 6"
     assert hayes_form_id("African Red Slip Ware Form 171.51") == "African Red Slip Ware Form 171"
     assert hayes_form_id("African Red Slip Ware Form 9A.1") == "African Red Slip Ware Form 9A"
     assert hayes_form_id("Late Roman C Ware Form 3 Type F") == "Late Roman C Ware Form 3F"
+    for v in ("Form 70var", "Form 70 variant", "Form 70 Variant", "Form 70 var."):
+        assert hayes_form_id(f"African Red Slip Ware {v}") == "African Red Slip Ware Form 70 var."
     for keep in ("African Red Slip Ware Form 14/17", "Late Roman C Ware Stamp 70",
                  "African Red Slip Ware Form 50A/B", "Late Roman C Ware Form 3D"):
         assert hayes_form_id(keep) == keep
@@ -118,7 +150,7 @@ def test_hayes_form_ids() -> None:
 
 def test_hayes_rule_merges_a_specimen_into_its_form() -> None:
     from iaccm.catalog.models import FormRecord, SourcePointer
-    from iaccm.ingest.source_rules import apply_book_rules
+    from iaccm.ingest.source_rules import apply_source_rules
 
     def rec(i: str, desc: str, page: int) -> FormRecord:
         return FormRecord(
@@ -127,8 +159,8 @@ def test_hayes_rule_merges_a_specimen_into_its_form() -> None:
                                  page_printed=page, page_pdf=page),
         )
 
-    out = apply_book_rules("hayes", [rec("Late Roman C Ware Form 6", "form", 366),
-                                     rec("Late Roman C Ware Form 6.2", "specimen", 367)])
+    out = apply_source_rules("hayes-1972", [rec("Late Roman C Ware Form 6", "form", 366),
+                                            rec("Late Roman C Ware Form 6.2", "specimen", 367)])
     assert [r.id for r in out] == ["Late Roman C Ware Form 6"]
     assert out[0].source is not None and out[0].source.page_printed == 340
 
@@ -137,7 +169,7 @@ def test_hayes_rule_records_the_printed_page() -> None:
     from iaccm.catalog.models import FormRecord, SourcePointer
     from iaccm.ingest.source_rules import get_rules
 
-    rule = get_rules("hayes")
+    rule = get_rules("hayes-1972")
     assert rule is not None
     rec = FormRecord(
         id="African Red Slip Ware Form 67", ware="African Red Slip Ware", vessel_class="bowl",
@@ -145,3 +177,16 @@ def test_hayes_rule_records_the_printed_page() -> None:
     )
     out = rule(rec)
     assert out.source is not None and (out.source.page_printed, out.source.page_pdf) == (112, 138)
+
+
+@pytest.mark.parametrize("slug,profile", PROFILE_ITEMS, ids=[s for s, _ in PROFILE_ITEMS])
+def test_source_folder_is_a_complete_package(slug: str, profile: SourceProfile) -> None:
+    """Each sources/<slug>/ names its PDF, has a README, and any rules.py loads and has record()."""
+    from iaccm.ingest.source_rules import get_rules, rules_path
+
+    assert profile.dir is not None and profile.dir.name == slug
+    assert profile.pdf, "profile.yaml must name the source PDF (`pdf:`)"
+    assert profile.kind, "profile.yaml must say what kind of source it is (`kind:`)"
+    assert (profile.dir / "README.md").exists(), "every source folder has a README.md"
+    if rules_path(slug).exists():
+        assert get_rules(slug) is not None

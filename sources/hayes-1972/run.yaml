@@ -2,7 +2,6 @@
 # Ranges are PDF pages (profile offset 0), as in ingest_hayes.sh. ARS decoration/stamp pages
 # (printed 211-302) are excluded on purpose.
 source: hayes-1972
-pdf: "Hayes_1972_Late Roman Pottery.pdf"
 sections:
   - {name: African Red Slip Ware,         pages: "39-236",  ware: African Red Slip Ware}
   - {name: Tripolitanian Red Slip Ware,   pages: "329-335", ware: Tripolitanian Red Slip Ware}

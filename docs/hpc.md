@@ -79,8 +79,8 @@ iaccm hpc fetch hayes-1972 --replace             # replace this book's records i
 iaccm hpc cancel hayes-1972
 ```
 
-- **Typologies** are `hpc/runs/<slug>.yaml` (source profile, PDF, page ranges, per-section ware).
-  Adding one is a new file. Ranges marked "check" in those files were inferred, not verified.
+- **Sources** are `sources/<slug>/run.yaml` (page ranges, per-section ware; the PDF and profile
+  are in the same folder). Adding one is a new folder (`docs/adding-a-typology.md`). Ranges marked "check" in those files were inferred, not verified.
 - **Resume**: re-submitting a section skips pages already done (so a failed or timed-out job just
   gets re-submitted); `--redo` discards that section's earlier remote results first.
 - **Models**: `iaccm hpc models list | download <id> | remove <id>`. Weights live in scratch

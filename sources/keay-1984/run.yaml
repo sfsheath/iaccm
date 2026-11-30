@@ -2,9 +2,8 @@
 # ranges are PDF pages (profile offset 0). Part I typology only: overview plates (55-63), per-type
 # text and figures (64-213), summary table of date and origin (214-217). Part II (219-563:
 # economic analysis, distribution tables, find catalogue, photo plates) is excluded on purpose.
-# See docs/sources/keay-1984.md.
+# See sources/keay-1984/README.md.
 source: keay-1984
-pdf: "Keay_1984_Late Roman amphorae in the Western Mediterranean.pdf"
 sections:
   # Stage 2 pilot (16 spreads): overview plates, Type I text + figures (variants A/B, specimen
   # drawings), Type XXV (variants A–Z.4, the hardest naming), the summary table.

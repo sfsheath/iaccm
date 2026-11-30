@@ -1,0 +1,1610 @@
+# Reviewed corrections to the Keay 1984 records — applied by `iaccm apply-rules keay-1984`
+# (and on `iaccm hpc fetch`). Each entry: target (id or type), the change, its evidence and reason.
+# Rendered for reading by `iaccm report keay-1984` → sources/keay-1984/catalogue.md.
+book: keay-1984
+reviewed_by: Claude (chat review, 2026-11-30), for Sebastian Heath
+method: 'Extraction: Qwen/Qwen3.5-122B-A10B on NYU Torch (2026-11-23). Review: the records were compared
+  with Keay''s own summary of dating and origin (Part I, printed pp. 392-398 = PDF 214-217), transcribed
+  from the scan into sources/keay-1984/evidence/summary-table.yaml, and doubtful cases were checked on the
+  page images (overview plates PDF 59-62, figure pages). Type-level corrections set each type''s ware
+  from the table''s origin and fill missing origins and dates; record-level corrections replace origins
+  the table contradicts (most were read from plate pages that state no origin) and dates far outside the
+  table''s range. Every change is listed under its record.'
+open:
+- 'Types in the summary table with no extracted record: Keay LXXXVII — not drawn or not read; add by re-running
+  their pages or by hand.'
+- 'Records whose type is not in the summary table (kept as extracted; check the text pages): Keay I, Keay
+  III, Keay LXXXII.'
+- Types the table gives as 'Not known' / 'Not certain' keep the origin read from their text pages where
+  one was extracted; ware stays as extracted (default A-AFR).
+- Keay III/V is Keay's own combined group (summary table p.392), kept as a type.
+- 'Drawing not located for Keay LXXXVIII, LXXXIX, XC, XCI, XCII, XCIII (their pointer was a bowl on PDF
+  217, removed): re-run their pages (PDF 207-213) or locate by hand.'
+- 'Cited pages are PDF pages: Keay is scanned as two-page spreads and the PDF-to-printed offset varies
+  through the book (PDF 59 = pp. 86-87, PDF 116 = pp. 200-201, PDF 214 = pp. 392-393), so printed page
+  numbers are not computed.'
+- 'Dates: the table''s wording is kept in sources/keay-1984/evidence/summary-table.yaml; numeric ranges there
+  are our reading of it (conventions in that file). Only missing dates are filled and only dates far outside
+  the table (more than 100 years, or no overlap) are replaced; variant-level dates within the table''s
+  range are kept as extracted.'
+corrections:
+- type: Keay I A
+  source: Keay summary table, printed p.392 (PDF 214)
+  set:
+    ware: A-AFR
+  fill:
+    origin: Mauretania
+  note: 'type origin in Keay''s summary table: ''Mauretania'''
+- type: Keay I A
+  fill:
+    date_start: 175
+    date_end: 325
+  source: Keay summary table, printed p.392 (PDF 214)
+  note: 'type date in Keay''s summary table: "No evidence (Catalan sites). Between the late 2nd/early
+    3rd and late 3rd/early 4th century AD (other sites)."'
+- type: Keay I B
+  source: Keay summary table, printed p.392 (PDF 214)
+  set:
+    ware: A-AFR
+  fill:
+    origin: Mauretania
+  note: 'type origin in Keay''s summary table: ''Mauretania'''
+- type: Keay I B
+  fill:
+    date_start: 175
+    date_end: 325
+  source: Keay summary table, printed p.392 (PDF 214)
+  note: 'type date in Keay''s summary table: "Prior to the late 3rd century AD (Catalan sites). Between
+    the late 2nd/early 3rd and late 3rd/early 4th century AD (other sites)."'
+- type: Keay II
+  source: Keay summary table, printed p.392 (PDF 214)
+  fill:
+    origin: Not known
+  note: 'type origin in Keay''s summary table: ''Not known'''
+- type: Keay III A
+  source: Keay summary table, printed p.392 (PDF 214)
+  set:
+    ware: A-AFR
+  fill:
+    origin: Africa
+  note: 'type origin in Keay''s summary table: ''Africa'''
+- type: Keay III A
+  fill:
+    date_start: 175
+    date_end: 330
+  source: Keay summary table, printed p.392 (PDF 214)
+  note: 'type date in Keay''s summary table: "Prior to the later 3rd century AD (Catalan sites). Between
+    the late 2nd and early 4th century (other sites)."'
+- type: Keay III B
+  source: Keay summary table, printed p.392 (PDF 214)
+  set:
+    ware: A-AFR
+  fill:
+    origin: Africa
+  note: 'type origin in Keay''s summary table: ''Africa'''
+- type: Keay III B
+  fill:
+    date_start: 225
+    date_end: 330
+  source: Keay summary table, printed p.392 (PDF 214)
+  note: 'type date in Keay''s summary table: "Prior to the later 3rd century AD (Catalan sites). Between
+    225 and the early 4th century AD (other sites)."'
+- type: Keay III/V
+  source: Keay summary table, printed p.392 (PDF 214)
+  set:
+    ware: A-AFR
+  fill:
+    origin: Africa
+  note: 'type origin in Keay''s summary table: ''Africa'''
+- type: Keay IV
+  source: Keay summary table, printed p.392 (PDF 214)
+  set:
+    ware: A-AFR
+  fill:
+    origin: Africa
+  note: 'type origin in Keay''s summary table: ''Africa'''
+- type: Keay IV
+  fill:
+    date_start: 175
+    date_end: 500
+  source: Keay summary table, printed p.392 (PDF 214)
+  note: 'type date in Keay''s summary table: "Between the late 3rd and the 5th century (Catalan sites).
+    Between the late 2nd/early 3rd and middle 4th century AD (other sites)."'
+- type: Keay V
+  source: Keay summary table, printed p.392 (PDF 214)
+  set:
+    ware: A-AFR
+  fill:
+    origin: Africa
+  note: 'type origin in Keay''s summary table: ''Africa'''
+- type: Keay V
+  fill:
+    date_start: 175
+    date_end: 425
+  source: Keay summary table, printed p.392 (PDF 214)
+  note: 'type date in Keay''s summary table: "Between the early 3rd and early 4th century AD (Catalan
+    sites). Between the late 2nd and 4th/5th century AD (other sites)."'
+- type: Keay V bis
+  source: Keay summary table, printed p.392 (PDF 214)
+  set:
+    ware: A-AFR
+  fill:
+    origin: Africa
+  note: 'type origin in Keay''s summary table: ''Africa'''
+- type: Keay V bis
+  fill:
+    date_start: 175
+    date_end: 450
+  source: Keay summary table, printed p.392 (PDF 214)
+  note: 'type date in Keay''s summary table: "Between the 4th and middle 5th century AD (Catalan sites).
+    Between the late 2nd and the 4th/early 5th century AD (other sites)."'
+- type: Keay VI
+  source: Keay summary table, printed p.392 (PDF 214)
+  set:
+    ware: A-AFR
+  fill:
+    origin: Africa
+  note: 'type origin in Keay''s summary table: ''Africa'''
+- type: Keay VI
+  fill:
+    date_start: 230
+    date_end: 430
+  source: Keay summary table, printed p.392 (PDF 214)
+  note: 'type date in Keay''s summary table: "Between the later 3rd and early 5th century AD (Catalan
+    sites). Between 230 and the first quarter AD (other sites)."'
+- type: Keay VII
+  source: Keay summary table, printed p.392 (PDF 214)
+  set:
+    ware: A-AFR
+  fill:
+    origin: Africa
+  note: 'type origin in Keay''s summary table: ''Africa'''
+- type: Keay VII
+  fill:
+    date_start: 230
+    date_end: 450
+  source: Keay summary table, printed p.392 (PDF 214)
+  note: 'type date in Keay''s summary table: "Between the early 4th and middle 5th century AD (Catalan
+    sites). Between 230 and the middle 4th century AD (other sites)."'
+- type: Keay VIII
+  source: Keay summary table, printed p.392 (PDF 214)
+  set:
+    ware: A-AFR
+  fill:
+    origin: Africa
+  note: 'type origin in Keay''s summary table: ''Africa'''
+- type: Keay VIII
+  fill:
+    date_start: 400
+    date_end: 500
+  source: Keay summary table, printed p.392 (PDF 214)
+  note: 'type date in Keay''s summary table: "No evidence (Catalan sites). 5th century AD (other sites)."'
+- type: Keay IX
+  source: Keay summary table, printed p.392 (PDF 214)
+  set:
+    ware: A-AFR
+  fill:
+    origin: Tripolitania
+  note: 'type origin in Keay''s summary table: ''Tripolitania'''
+- type: Keay IX
+  fill:
+    date_start: 75
+    date_end: 325
+  source: Keay summary table, printed p.392 (PDF 214)
+  note: 'type date in Keay''s summary table: "3rd century AD (Catalan sites). Between the late 1st and
+    3rd/4th century AD (other sites)."'
+- type: Keay X
+  source: Keay summary table, printed p.392 (PDF 214)
+  set:
+    ware: A-AFR
+  fill:
+    origin: Tripolitania
+  note: 'type origin in Keay''s summary table: ''Tripolitania'''
+- type: Keay X
+  fill:
+    date_start: 450
+    date_end: 500
+  source: Keay summary table, printed p.392 (PDF 214)
+  note: 'type date in Keay''s summary table: "Later 5th century AD (Catalan sites)."'
+- type: Keay XI
+  source: Keay summary table, printed p.393 (PDF 214)
+  set:
+    ware: A-AFR
+  fill:
+    origin: Tripolitania
+  note: 'type origin in Keay''s summary table: ''Tripolitania'''
+- type: Keay XI
+  fill:
+    date_start: 200
+    date_end: 400
+  source: Keay summary table, printed p.393 (PDF 214)
+  note: 'type date in Keay''s summary table: "Between the first half of the 3rd and the 4th century AD
+    (Catalan sites). Between the beginning of the 3rd and the 4th century AD (Other sites)."'
+- type: Keay XII
+  source: Keay summary table, printed p.393 (PDF 214)
+  set:
+    ware: A-ORI
+  fill:
+    origin: Kos
+  note: 'type origin in Keay''s summary table: ''Kos'''
+- type: Keay XII
+  fill:
+    date_start: 200
+    date_end: 350
+  source: Keay summary table, printed p.393 (PDF 214)
+  note: 'type date in Keay''s summary table: "No evidence (Catalan sites). Between the beginning of the
+    3rd and the middle 4th century AD (other sites)."'
+- type: Keay XIII
+  source: Keay summary table, printed p.393 (PDF 214)
+  set:
+    ware: A-BET
+  fill:
+    origin: Baetica
+  note: 'type origin in Keay''s summary table: ''Baetica'''
+- type: Keay XIII
+  fill:
+    date_start: 200
+    date_end: 450
+  source: Keay summary table, printed p.393 (PDF 214)
+  note: 'type date in Keay''s summary table: "Between the 4th and middle 5th century AD (Catalan sites).
+    Between the first quarter of the 3rd and the middle 5th century AD (other sites)."'
+- type: Keay XIII bis
+  source: Keay summary table, printed p.393 (PDF 214)
+  set:
+    ware: A-BET
+  fill:
+    origin: Baetica
+  note: 'type origin in Keay''s summary table: ''Baetica'''
+- type: Keay XIV
+  source: Keay summary table, printed p.393 (PDF 214)
+  fill:
+    origin: Not known
+  note: 'type origin in Keay''s summary table: ''Not known'''
+- type: Keay XIV
+  fill:
+    date_start: 300
+    date_end: 450
+  source: Keay summary table, printed p.393 (PDF 214)
+  note: 'type date in Keay''s summary table: "Between the 4th and middle 5th century AD (Catalan sites)."'
+- type: Keay XV
+  source: Keay summary table, printed p.393 (PDF 214)
+  set:
+    ware: A-BET
+  fill:
+    origin: Baetica
+  note: 'type origin in Keay''s summary table: ''Baetica'''
+- type: Keay XV
+  fill:
+    date_start: 250
+    date_end: 400
+  source: Keay summary table, printed p.393 (PDF 214)
+  note: 'type date in Keay''s summary table: "Between the later 3rd and the 4th century AD (Catalan sites)."'
+- type: Keay XVI
+  source: Keay summary table, printed p.393 (PDF 214)
+  set:
+    ware: A-BET
+  fill:
+    origin: Baetica
+  note: 'type origin in Keay''s summary table: ''Baetica'''
+- type: Keay XVI
+  fill:
+    date_start: 150
+    date_end: 350
+  source: Keay summary table, printed p.393 (PDF 214)
+  note: 'type date in Keay''s summary table: "Prior to the later 3rd century AD (Catalan sites). Between
+    the later 2nd and the middle 4th century AD (other sites)."'
+- type: Keay XVII
+  source: Keay summary table, printed p.393 (PDF 214)
+  set:
+    ware: A-BET
+  fill:
+    origin: Baetica
+  note: 'type origin in Keay''s summary table: ''Baetica'''
+- type: Keay XVII
+  fill:
+    date_start: 300
+    date_end: 450
+  source: Keay summary table, printed p.393 (PDF 214)
+  note: 'type date in Keay''s summary table: "Between the 4th and middle 5th century AD (Catalan sites)."'
+- type: Keay XVIII
+  source: Keay summary table, printed p.393 (PDF 214)
+  set:
+    ware: A-BET
+  fill:
+    origin: Baetica
+  note: 'type origin in Keay''s summary table: ''Baetica'''
+- type: Keay XVIII
+  fill:
+    date_start: 300
+    date_end: 430
+  source: Keay summary table, printed p.393 (PDF 214)
+  note: 'type date in Keay''s summary table: "No evidence (Catalan sites). Between the 4th and early 5th
+    century AD (other sites)."'
+- type: Keay XIX
+  source: Keay summary table, printed p.393 (PDF 214)
+  set:
+    ware: A-BET
+  fill:
+    origin: Baetica
+  note: 'type origin in Keay''s summary table: ''Baetica'''
+- type: Keay XIX
+  fill:
+    date_start: 275
+    date_end: 500
+  source: Keay summary table, printed p.393 (PDF 214)
+  note: 'type date in Keay''s summary table: "Between the late 3rd and middle 5th century AD (Catalan
+    sites). 4th or 5th century AD (other sites)."'
+- type: Keay XX
+  source: Keay summary table, printed p.393 (PDF 214)
+  set:
+    ware: A-BET
+  fill:
+    origin: Baetica
+  note: 'type origin in Keay''s summary table: ''Baetica'''
+- type: Keay XX
+  fill:
+    date_start: 300
+    date_end: 450
+  source: Keay summary table, printed p.393 (PDF 214)
+  note: 'type date in Keay''s summary table: "Between the 4th and middle 5th century AD (Catalan sites)."'
+- type: Keay XXI
+  source: Keay summary table, printed p.393 (PDF 214)
+  set:
+    ware: A-AFR
+  fill:
+    origin: ?Africa
+  note: 'type origin in Keay''s summary table: ''?Africa'''
+- type: Keay XXI
+  fill:
+    date_start: 300
+    date_end: 430
+  source: Keay summary table, printed p.393 (PDF 214)
+  note: 'type date in Keay''s summary table: "4th or early 5th century AD (Catalan sites)."'
+- type: Keay XXII
+  source: Keay summary table, printed p.393 (PDF 214)
+  fill:
+    origin: Not known
+  note: 'type origin in Keay''s summary table: ''Not known'''
+- type: Keay XXII
+  fill:
+    date_start: 300
+    date_end: 500
+  source: Keay summary table, printed p.393 (PDF 214)
+  note: 'type date in Keay''s summary table: "Between the 4th and middle 5th century AD (Catalan sites).
+    4th or 5th century AD (other sites)."'
+- type: Keay XXIII
+  source: Keay summary table, printed p.393 (PDF 214)
+  fill:
+    origin: Not certain
+  note: 'type origin in Keay''s summary table: ''Not certain'''
+- type: Keay XXIII
+  fill:
+    date_start: 100
+    date_end: 450
+  source: Keay summary table, printed p.393 (PDF 214)
+  note: 'type date in Keay''s summary table: "Between the 4th and the middle 5th century AD (Catalan sites).
+    Between the 2nd century and the early 5th century AD (other sites)."'
+- type: Keay XXIII bis
+  source: Keay summary table, printed p.393 (PDF 214)
+  fill:
+    origin: Not certain
+  note: 'type origin in Keay''s summary table: ''Not certain'''
+- type: Keay XXIII bis
+  fill:
+    date_start: 300
+    date_end: 450
+  source: Keay summary table, printed p.393 (PDF 214)
+  note: 'type date in Keay''s summary table: "Between the 4th and the middle 5th century AD (Catalan sites)."'
+- type: Keay XXIV
+  source: Keay summary table, printed p.393 (PDF 214)
+  set:
+    ware: A-AFR
+  fill:
+    origin: Africa
+  note: 'type origin in Keay''s summary table: ''Africa'''
+- type: Keay XXIV
+  fill:
+    date_start: 300
+    date_end: 450
+  source: Keay summary table, printed p.393 (PDF 214)
+  note: 'type date in Keay''s summary table: "Between the 4th and the middle 5th century AD (Catalan sites)."'
+- type: Keay XXV
+  source: Keay summary table, printed p.394 (PDF 215)
+  set:
+    ware: A-AFR
+  fill:
+    origin: Africa
+  note: 'type origin in Keay''s summary table: ''Africa'''
+- type: Keay XXV
+  fill:
+    date_start: 275
+    date_end: 450
+  source: Keay summary table, printed p.394 (PDF 215)
+  note: 'type date in Keay''s summary table: "Between the late 3rd/early 4th and the middle 5th century
+    AD (Catalan sites). Between the last quarter of the 3rd and the middle 5th century AD (other sites)."'
+- type: Keay XXVI
+  source: Keay summary table, printed p.394 (PDF 215)
+  set:
+    ware: A-AFR
+  fill:
+    origin: Africa and elsewhere (?)
+  note: 'type origin in Keay''s summary table: ''Africa and elsewhere (?)'''
+- type: Keay XXVI
+  fill:
+    date_start: 325
+    date_end: 630
+  source: Keay summary table, printed p.394 (PDF 215)
+  note: 'type date in Keay''s summary table: "Between the 5th and 6th centuries AD (Catalan sites). Between
+    the early/middle 4th and early 7th century AD (other sites)."'
+- type: Keay XXVII
+  source: Keay summary table, printed p.394 (PDF 215)
+  set:
+    ware: A-AFR
+  fill:
+    origin: Africa
+  note: 'type origin in Keay''s summary table: ''Africa'''
+- type: Keay XXVII
+  fill:
+    date_start: 300
+    date_end: 550
+  source: Keay summary table, printed p.394 (PDF 215)
+  note: 'type date in Keay''s summary table: "Between the early 4th and the middle 6th century AD (Catalan
+    sites). Between the 4th/5th and after the first quarter of the 6th century AD (other sites)."'
+- type: Keay XXVIII
+  source: Keay summary table, printed p.394 (PDF 215)
+  set:
+    ware: A-AFR
+  fill:
+    origin: Africa
+  note: 'type origin in Keay''s summary table: ''Africa'''
+- type: Keay XXVIII
+  fill:
+    date_start: 400
+    date_end: 500
+  source: Keay summary table, printed p.394 (PDF 215)
+  note: 'type date in Keay''s summary table: "5th century AD (Catalan sites)."'
+- type: Keay XXIX
+  source: Keay summary table, printed p.394 (PDF 215)
+  set:
+    ware: A-AFR
+  fill:
+    origin: Africa
+  note: 'type origin in Keay''s summary table: ''Africa'''
+- type: Keay XXIX
+  fill:
+    date_start: 400
+    date_end: 500
+  source: Keay summary table, printed p.394 (PDF 215)
+  note: 'type date in Keay''s summary table: "5th century AD (Catalan sites)."'
+- type: Keay XXX
+  source: Keay summary table, printed p.394 (PDF 215)
+  set:
+    ware: A-AFR
+  fill:
+    origin: Africa
+  note: 'type origin in Keay''s summary table: ''Africa'''
+- type: Keay XXX
+  fill:
+    date_start: 300
+    date_end: 450
+  source: Keay summary table, printed p.394 (PDF 215)
+  note: 'type date in Keay''s summary table: "Between the 4th and middle 5th century AD (Catalan sites)."'
+- type: Keay XXX bis
+  source: Keay summary table, printed p.394 (PDF 215)
+  set:
+    ware: A-AFR
+  fill:
+    origin: Africa
+  note: 'type origin in Keay''s summary table: ''Africa'''
+- type: Keay XXX bis
+  fill:
+    date_start: 300
+    date_end: 450
+  source: Keay summary table, printed p.394 (PDF 215)
+  note: 'type date in Keay''s summary table: "Between the 4th and middle 5th century AD (Catalan sites)."'
+- type: Keay XXXI
+  source: Keay summary table, printed p.394 (PDF 215)
+  set:
+    ware: A-AFR
+  fill:
+    origin: Africa
+  note: 'type origin in Keay''s summary table: ''Africa'''
+- type: Keay XXXI
+  fill:
+    date_start: 300
+    date_end: 450
+  source: Keay summary table, printed p.394 (PDF 215)
+  note: 'type date in Keay''s summary table: "Between the 4th and middle 5th century AD (Catalan sites)."'
+- type: Keay XXXII
+  source: Keay summary table, printed p.394 (PDF 215)
+  set:
+    ware: A-AFR
+  fill:
+    origin: Africa
+  note: 'type origin in Keay''s summary table: ''Africa'''
+- type: Keay XXXII
+  fill:
+    date_start: 300
+    date_end: 450
+  source: Keay summary table, printed p.394 (PDF 215)
+  note: 'type date in Keay''s summary table: "Between the 4th and middle 5th century AD (Catalan sites)."'
+- type: Keay XXXIII
+  source: Keay summary table, printed p.394 (PDF 215)
+  set:
+    ware: A-AFR
+  fill:
+    origin: Africa
+  note: 'type origin in Keay''s summary table: ''Africa'''
+- type: Keay XXXIII
+  fill:
+    date_end: 500
+  source: Keay summary table, printed p.394 (PDF 215)
+  note: 'type date in Keay''s summary table: "Prior to the 6th century AD (Catalan sites)."'
+- type: Keay XXXIV
+  source: Keay summary table, printed p.394 (PDF 215)
+  set:
+    ware: A-AFR
+  fill:
+    origin: Africa
+  note: 'type origin in Keay''s summary table: ''Africa'''
+- type: Keay XXXIV
+  fill:
+    date_start: 300
+    date_end: 500
+  source: Keay summary table, printed p.394 (PDF 215)
+  note: 'type date in Keay''s summary table: "Between the 4th and middle 5th century AD (Catalan sites).
+    5th century AD (other sites)."'
+- type: Keay XXXV
+  source: Keay summary table, printed p.394 (PDF 215)
+  set:
+    ware: A-AFR
+  fill:
+    origin: Africa
+  note: 'type origin in Keay''s summary table: ''Africa'''
+- type: Keay XXXV
+  fill:
+    date_start: 450
+    date_end: 550
+  source: Keay summary table, printed p.394 (PDF 215)
+  note: 'type date in Keay''s summary table: "Between the middle 5th and the middle 6th century AD (Catalan
+    sites). Prior to the second quarter of the 6th century AD (other sites)."'
+- type: Keay XXXVI
+  source: Keay summary table, printed p.394 (PDF 215)
+  set:
+    ware: A-AFR
+  fill:
+    origin: Africa
+  note: 'type origin in Keay''s summary table: ''Africa'''
+- type: Keay XXXVI
+  fill:
+    date_start: 425
+    date_end: 550
+  source: Keay summary table, printed p.394 (PDF 215)
+  note: 'type date in Keay''s summary table: "Between the early/middle 5th and the middle 6th century
+    AD (Catalan sites). After the last quarter of the 5th century AD (other sites)."'
+- type: Keay XXXVII
+  source: Keay summary table, printed p.394 (PDF 215)
+  set:
+    ware: A-AFR
+  fill:
+    origin: Africa
+  note: 'type origin in Keay''s summary table: ''Africa'''
+- type: Keay XXXVII
+  fill:
+    date_start: 300
+    date_end: 450
+  source: Keay summary table, printed p.394 (PDF 215)
+  note: 'type date in Keay''s summary table: "Between the 4th and middle 5th century AD (Catalan sites)."'
+- type: Keay XXXVIII
+  source: Keay summary table, printed p.394 (PDF 215)
+  set:
+    ware: A-AFR
+  fill:
+    origin: Africa
+  note: 'type origin in Keay''s summary table: ''Africa'''
+- type: Keay XXXVIII
+  fill:
+    date_start: 300
+    date_end: 450
+  source: Keay summary table, printed p.394 (PDF 215)
+  note: 'type date in Keay''s summary table: "Between the 4th and middle 5th century AD (Catalan sites)."'
+- type: Keay XXXIX
+  source: Keay summary table, printed p.394 (PDF 215)
+  set:
+    ware: A-AFR
+  fill:
+    origin: Africa
+  note: 'type origin in Keay''s summary table: ''Africa'''
+- type: Keay XXXIX
+  fill:
+    date_start: 300
+    date_end: 450
+  source: Keay summary table, printed p.394 (PDF 215)
+  note: 'type date in Keay''s summary table: "Between the 4th and middle 5th century AD (Catalan sites)."'
+- type: Keay XL
+  source: Keay summary table, printed p.394 (PDF 215)
+  set:
+    ware: A-AFR
+  fill:
+    origin: Africa
+  note: 'type origin in Keay''s summary table: ''Africa'''
+- type: Keay XL
+  fill:
+    date_start: 300
+    date_end: 500
+  source: Keay summary table, printed p.394 (PDF 215)
+  note: 'type date in Keay''s summary table: "4th or 5th century AD (Catalan sites)."'
+- type: Keay XLI
+  source: Keay summary table, printed p.395 (PDF 215)
+  set:
+    ware: A-AFR
+  fill:
+    origin: Africa
+  note: 'type origin in Keay''s summary table: ''Africa'''
+- type: Keay XLI
+  fill:
+    date_start: 275
+    date_end: 450
+  source: Keay summary table, printed p.395 (PDF 215)
+  note: 'type date in Keay''s summary table: "After the later 3rd century AD (Catalan sites). Between
+    the 4th and middle 5th century AD (other sites)."'
+- type: Keay XLII
+  source: Keay summary table, printed p.395 (PDF 215)
+  set:
+    ware: A-AFR
+  fill:
+    origin: Africa
+  note: 'type origin in Keay''s summary table: ''Africa'''
+- type: Keay XLII
+  fill:
+    date_start: 300
+    date_end: 450
+  source: Keay summary table, printed p.395 (PDF 215)
+  note: 'type date in Keay''s summary table: "Between the 4th and middle 5th century AD (Catalan sites)."'
+- type: Keay XLIII
+  source: Keay summary table, printed p.395 (PDF 215)
+  set:
+    ware: A-AFR
+  fill:
+    origin: Africa
+  note: 'type origin in Keay''s summary table: ''Africa'''
+- type: Keay XLIII
+  fill:
+    date_start: 300
+    date_end: 450
+  source: Keay summary table, printed p.395 (PDF 215)
+  note: 'type date in Keay''s summary table: "Between the 4th and middle 5th century AD (Catalan sites)."'
+- type: Keay XLIV
+  source: Keay summary table, printed p.395 (PDF 215)
+  set:
+    ware: A-AFR
+  fill:
+    origin: Africa
+  note: 'type origin in Keay''s summary table: ''Africa'''
+- type: Keay XLIV
+  fill:
+    date_start: 300
+    date_end: 450
+  source: Keay summary table, printed p.395 (PDF 215)
+  note: 'type date in Keay''s summary table: "Between the 4th and middle 5th century AD (Catalan sites).
+    4th century AD (other sites)."'
+- type: Keay XLV
+  source: Keay summary table, printed p.395 (PDF 215)
+  set:
+    ware: A-AFR
+  fill:
+    origin: Africa
+  note: 'type origin in Keay''s summary table: ''Africa'''
+- type: Keay XLV
+  fill:
+    date_start: 300
+    date_end: 550
+  source: Keay summary table, printed p.395 (PDF 215)
+  note: 'type date in Keay''s summary table: "Between the 4th and the middle 6th century AD (Catalan sites)."'
+- type: Keay XLVI
+  source: Keay summary table, printed p.395 (PDF 215)
+  set:
+    ware: A-AFR
+  fill:
+    origin: Africa
+  note: 'type origin in Keay''s summary table: ''Africa'''
+- type: Keay XLVI
+  fill:
+    date_start: 425
+    date_end: 475
+  source: Keay summary table, printed p.395 (PDF 215)
+  note: 'type date in Keay''s summary table: "Towards the middle 5th century AD (Catalan sites)."'
+- type: Keay XLVII
+  source: Keay summary table, printed p.395 (PDF 215)
+  fill:
+    origin: Not known
+  note: 'type origin in Keay''s summary table: ''Not known'''
+- type: Keay XLVII
+  fill:
+    date_start: 300
+    date_end: 450
+  source: Keay summary table, printed p.395 (PDF 215)
+  note: 'type date in Keay''s summary table: "Between the 4th and middle 5th century AD (Catalan sites).
+    Between the 4th and middle 5th century AD (other sites)."'
+- type: Keay XLVIII
+  source: Keay summary table, printed p.395 (PDF 215)
+  fill:
+    origin: Not known
+  note: 'type origin in Keay''s summary table: ''Not known'''
+- type: Keay XLVIII
+  fill:
+    date_start: 250
+    date_end: 550
+  source: Keay summary table, printed p.395 (PDF 215)
+  note: 'type date in Keay''s summary table: "After the first half of the 3rd century and before the second
+    half of the 6th century AD (Catalan sites)."'
+- type: Keay XLIX
+  source: Keay summary table, printed p.395 (PDF 215)
+  fill:
+    origin: Not known
+  note: 'type origin in Keay''s summary table: ''Not known'''
+- type: Keay XLIX
+  fill:
+    date_start: 300
+    date_end: 450
+  source: Keay summary table, printed p.395 (PDF 215)
+  note: 'type date in Keay''s summary table: "Between the 4th and middle 5th century AD (Catalan sites)."'
+- type: Keay L
+  source: Keay summary table, printed p.395 (PDF 215)
+  set:
+    ware: A-AFR
+  fill:
+    origin: Africa
+  note: 'type origin in Keay''s summary table: ''Africa'''
+- type: Keay L
+  fill:
+    date_start: 300
+    date_end: 450
+  source: Keay summary table, printed p.395 (PDF 215)
+  note: 'type date in Keay''s summary table: "Between the 4th and middle 5th century AD (Catalan sites)."'
+- type: Keay LI
+  source: Keay summary table, printed p.395 (PDF 215)
+  set:
+    ware: A-AFR
+  fill:
+    origin: Africa
+  note: 'type origin in Keay''s summary table: ''Africa'''
+- type: Keay LI
+  fill:
+    date_start: 300
+    date_end: 450
+  source: Keay summary table, printed p.395 (PDF 215)
+  note: 'type date in Keay''s summary table: "Between the 4th and middle 5th century AD (Catalan sites)."'
+- type: Keay LII
+  source: Keay summary table, printed p.395 (PDF 215)
+  set:
+    ware: A-ORI
+  fill:
+    origin: East Mediterranean
+  note: 'type origin in Keay''s summary table: ''East Mediterranean'''
+- type: Keay LII
+  fill:
+    date_start: 325
+    date_end: 575
+  source: Keay summary table, printed p.395 (PDF 215)
+  note: 'type date in Keay''s summary table: "Prior to the later sixth century AD (Catalan sites). Between
+    the early/middle 4th and the middle/later 5th century AD (other sites)."'
+- type: Keay LIII
+  source: Keay summary table, printed p.395 (PDF 215)
+  set:
+    ware: A-ORI
+  fill:
+    origin: Syria or Cyprus
+  note: 'type origin in Keay''s summary table: ''Syria or Cyprus'''
+- type: Keay LIII
+  fill:
+    date_start: 400
+    date_end: 675
+  source: Keay summary table, printed p.395 (PDF 215)
+  note: 'type date in Keay''s summary table: "Between the later 5th and later 6th century AD (Catalan
+    sites). Between the first half of the 5th and the middle/later 7th century AD (other sites)."'
+- type: Keay LIV
+  source: Keay summary table, printed p.395 (PDF 215)
+  set:
+    ware: A-ORI
+  fill:
+    origin: Palestine
+  note: 'type origin in Keay''s summary table: ''Palestine'''
+- type: Keay LIV
+  fill:
+    date_start: 300
+    date_end: 600
+  source: Keay summary table, printed p.395 (PDF 215)
+  note: 'type date in Keay''s summary table: "Between the 4th and later 6th century AD (Catalan sites).
+    Between the late 4th and late 6th century AD (other sites)."'
+- type: Keay LIV bis
+  source: Keay summary table, printed p.395 (PDF 215)
+  set:
+    ware: A-ORI
+  fill:
+    origin: Asia minor
+  note: 'type origin in Keay''s summary table: ''Asia minor'''
+- type: Keay LIV bis
+  fill:
+    date_start: 300
+    date_end: 600
+  source: Keay summary table, printed p.395 (PDF 215)
+  note: 'type date in Keay''s summary table: "6th century AD (Catalan sites). Between the early 4th and
+    the late 6th century AD (other sites)."'
+- type: Keay LV
+  source: Keay summary table, printed p.396 (PDF 216)
+  set:
+    ware: A-AFR
+  fill:
+    origin: Africa
+  note: 'type origin in Keay''s summary table: ''Africa'''
+- type: Keay LV
+  fill:
+    date_start: 475
+    date_end: 600
+  source: Keay summary table, printed p.396 (PDF 216)
+  note: 'type date in Keay''s summary table: "Between the later 5th and later 6th century AD (Catalan
+    sites). 6th century AD (other sites)."'
+- type: Keay LVI
+  source: Keay summary table, printed p.396 (PDF 216)
+  set:
+    ware: A-AFR
+  fill:
+    origin: Africa
+  note: 'type origin in Keay''s summary table: ''Africa'''
+- type: Keay LVI
+  fill:
+    date_start: 400
+    date_end: 550
+  source: Keay summary table, printed p.396 (PDF 216)
+  note: 'type date in Keay''s summary table: "Prior to the middle 6th century AD (Catalan sites). 5th
+    century AD (other sites)."'
+- type: Keay LVII
+  source: Keay summary table, printed p.396 (PDF 216)
+  set:
+    ware: A-AFR
+  fill:
+    origin: Africa
+  note: 'type origin in Keay''s summary table: ''Africa'''
+- type: Keay LVII
+  fill:
+    date_start: 400
+    date_end: 575
+  source: Keay summary table, printed p.396 (PDF 216)
+  note: 'type date in Keay''s summary table: "Between the middle 5th and the middle/later 6th century
+    AD (Catalan sites). Between the 5th and middle 6th century AD (other sites)."'
+- type: Keay LVIII
+  source: Keay summary table, printed p.396 (PDF 216)
+  set:
+    ware: A-AFR
+  fill:
+    origin: Africa
+  note: 'type origin in Keay''s summary table: ''Africa'''
+- type: Keay LVIII
+  fill:
+    date_start: 300
+  source: Keay summary table, printed p.396 (PDF 216)
+  note: 'type date in Keay''s summary table: "After the later 5th century AD (Catalan sites). 4th century
+    AD (other sites)."'
+- type: Keay LIX
+  source: Keay summary table, printed p.396 (PDF 216)
+  set:
+    ware: A-AFR
+  fill:
+    origin: Africa
+  note: 'type origin in Keay''s summary table: ''Africa'''
+- type: Keay LIX
+  fill:
+    date_start: 300
+    date_end: 525
+  source: Keay summary table, printed p.396 (PDF 216)
+  note: 'type date in Keay''s summary table: "Between the 4th and 5th/6th century AD (Catalan sites)."'
+- type: Keay LX
+  source: Keay summary table, printed p.396 (PDF 216)
+  set:
+    ware: A-AFR
+  fill:
+    origin: Africa
+  note: 'type origin in Keay''s summary table: ''Africa'''
+- type: Keay LX
+  fill:
+    date_start: 475
+  source: Keay summary table, printed p.396 (PDF 216)
+  note: 'type date in Keay''s summary table: "After the later 5th century AD (Catalan sites)."'
+- type: Keay LXI
+  source: Keay summary table, printed p.396 (PDF 216)
+  set:
+    ware: A-AFR
+  fill:
+    origin: Africa
+  note: 'type origin in Keay''s summary table: ''Africa'''
+- type: Keay LXI
+  fill:
+    date_start: 450
+    date_end: 600
+  source: Keay summary table, printed p.396 (PDF 216)
+  note: 'type date in Keay''s summary table: "Between the middle 5th and middle/later 6th century AD (Catalan
+    sites). 6th century AD (other sites)."'
+- type: Keay LXII
+  source: Keay summary table, printed p.396 (PDF 216)
+  set:
+    ware: A-AFR
+  fill:
+    origin: Africa
+  note: 'type origin in Keay''s summary table: ''Africa'''
+- type: Keay LXII
+  fill:
+    date_start: 450
+    date_end: 575
+  source: Keay summary table, printed p.396 (PDF 216)
+  note: 'type date in Keay''s summary table: "Between the middle 5th and later 6th century AD (Catalan
+    sites). Between the third quarter of the 5th and the later 6th century AD (other sites)."'
+- type: Keay LXIII
+  source: Keay summary table, printed p.396 (PDF 216)
+  set:
+    ware: A-AFR
+  fill:
+    origin: Africa
+  note: 'type origin in Keay''s summary table: ''Africa'''
+- type: Keay LXIII
+  fill:
+    date_end: 575
+  source: Keay summary table, printed p.396 (PDF 216)
+  note: 'type date in Keay''s summary table: "Prior to the middle/later 6th century AD (Catalan sites)."'
+- type: Keay LXIV
+  source: Keay summary table, printed p.396 (PDF 216)
+  set:
+    ware: A-AFR
+  fill:
+    origin: Africa
+  note: 'type origin in Keay''s summary table: ''Africa'''
+- type: Keay LXIV
+  fill:
+    date_start: 450
+    date_end: 575
+  source: Keay summary table, printed p.396 (PDF 216)
+  note: 'type date in Keay''s summary table: "Prior to the middle/later 6th century AD (Catalan sites).
+    Later 5th century AD (other sites)."'
+- type: Keay LXV
+  source: Keay summary table, printed p.396 (PDF 216)
+  set:
+    ware: A-ORI
+  fill:
+    origin: East Mediterranean
+  note: 'type origin in Keay''s summary table: ''East Mediterranean'''
+- type: Keay LXV
+  fill:
+    date_start: 350
+    date_end: 630
+  source: Keay summary table, printed p.396 (PDF 216)
+  note: 'type date in Keay''s summary table: "Prior to the middle/later 6th century AD (Catalan sites).
+    Between the later 4th and the early 7th century AD (other sites)."'
+- type: Keay LXVI
+  source: Keay summary table, printed p.396 (PDF 216)
+  set:
+    ware: A-ORI
+  fill:
+    origin: Palestine
+  note: 'type origin in Keay''s summary table: ''Palestine'''
+- type: Keay LXVI
+  fill:
+    date_start: 460
+    date_end: 600
+  source: Keay summary table, printed p.396 (PDF 216)
+  note: 'type date in Keay''s summary table: "Prior to the middle/later 6th century AD (Catalan sites).
+    Between the middle/later 5th and the late 6th century AD (other sites)."'
+- type: Keay LXVII
+  source: Keay summary table, printed p.396 (PDF 216)
+  set:
+    ware: A-ORI
+  fill:
+    origin: East Mediterranean
+  note: 'type origin in Keay''s summary table: ''East Mediterranean'''
+- type: Keay LXVII
+  fill:
+    date_start: 475
+    date_end: 575
+  source: Keay summary table, printed p.396 (PDF 216)
+  note: 'type date in Keay''s summary table: "Prior to the middle/later 6th century AD (Catalan sites).
+    After the last quarter of the 5th century AD."'
+- type: Keay LXVIII
+  source: Keay summary table, printed p.396 (PDF 216)
+  set:
+    ware: A-TAR
+  fill:
+    origin: Tarraconensis
+  note: 'type origin in Keay''s summary table: ''Tarraconensis'''
+- type: Keay LXVIII
+  fill:
+    date_start: 240
+    date_end: 575
+  source: Keay summary table, printed p.396 (PDF 216)
+  note: 'type date in Keay''s summary table: "Between the 4th and the middle/later 6th century AD (Catalan
+    sites). Middle 3rd century AD (other sites)."'
+- type: Keay LXIX
+  source: Keay summary table, printed p.397 (PDF 216)
+  set:
+    ware: A-BET
+  fill:
+    origin: Baetica
+  note: 'type origin in Keay''s summary table: ''Baetica'''
+- type: Keay LXIX
+  fill:
+    date_start: 475
+  source: Keay summary table, printed p.397 (PDF 216)
+  note: 'type date in Keay''s summary table: "After the later 5th century AD (Catalan sites)."'
+- type: Keay LXX
+  source: Keay summary table, printed p.397 (PDF 216)
+  set:
+    ware: A-BET
+  fill:
+    origin: Baetica
+  note: 'type origin in Keay''s summary table: ''Baetica'''
+- type: Keay LXX
+  fill:
+    date_start: 375
+    date_end: 600
+  source: Keay summary table, printed p.397 (PDF 216)
+  note: 'type date in Keay''s summary table: "Prior to the middle/later 6th century AD (Catalan sites).
+    Between the later 4th/early 5th and the sixth century AD."'
+- type: Keay LXXI
+  source: Keay summary table, printed p.397 (PDF 216)
+  set:
+    ware: A-AFR
+  fill:
+    origin: Africa
+  note: 'type origin in Keay''s summary table: ''Africa'''
+- type: Keay LXXI
+  fill:
+    date_end: 600
+  source: Keay summary table, printed p.397 (PDF 216)
+  note: 'type date in Keay''s summary table: "Prior to the middle/later 6th century AD (Catalan sites).
+    After the middle 6th century AD (other sites)."'
+- type: Keay LXXII
+  source: Keay summary table, printed p.397 (PDF 216)
+  fill:
+    origin: Not known
+  note: 'type origin in Keay''s summary table: ''Not known'''
+- type: Keay LXXII
+  fill:
+    date_start: 500
+    date_end: 600
+  source: Keay summary table, printed p.397 (PDF 216)
+  note: 'type date in Keay''s summary table: "Prior to the middle/later 6th century AD (Catalan sites).
+    6th century AD (other sites)."'
+- type: Keay LXXIII
+  source: Keay summary table, printed p.397 (PDF 216)
+  fill:
+    origin: Not known
+  note: 'type origin in Keay''s summary table: ''Not known'''
+- type: Keay LXXIV
+  source: Keay summary table, printed p.397 (PDF 216)
+  fill:
+    origin: Not known
+  note: 'type origin in Keay''s summary table: ''Not known'''
+- type: Keay LXXIV
+  fill:
+    date_end: 575
+  source: Keay summary table, printed p.397 (PDF 216)
+  note: 'type date in Keay''s summary table: "Prior to the middle/later 6th century AD (Catalan sites)."'
+- type: Keay LXXV
+  source: Keay summary table, printed p.397 (PDF 216)
+  set:
+    ware: A-AFR
+  fill:
+    origin: Africa
+  note: 'type origin in Keay''s summary table: ''Africa'''
+- type: Keay LXXV
+  fill:
+    date_start: 475
+    date_end: 600
+  source: Keay summary table, printed p.397 (PDF 216)
+  note: 'type date in Keay''s summary table: "After the later 5th century AD (Catalan sites). 6th century
+    AD (other sites)."'
+- type: Keay LXXVI
+  source: Keay summary table, printed p.397 (PDF 216)
+  set:
+    ware: A-ORI
+  fill:
+    origin: East Mediterranean
+  note: 'type origin in Keay''s summary table: ''East Mediterranean'''
+- type: Keay LXXVI
+  fill:
+    date_start: 300
+    date_end: 450
+  source: Keay summary table, printed p.397 (PDF 216)
+  note: 'type date in Keay''s summary table: "Between the 4th and middle 5th century AD (Catalan sites)."'
+- type: Keay LXXVII
+  source: Keay summary table, printed p.397 (PDF 216)
+  set:
+    ware: A-AFR
+  fill:
+    origin: Africa
+  note: 'type origin in Keay''s summary table: ''Africa'''
+- type: Keay LXXVII
+  fill:
+    date_start: 300
+    date_end: 600
+  source: Keay summary table, printed p.397 (PDF 216)
+  note: 'type date in Keay''s summary table: "Between the 4th and the middle/later 6th century AD (Catalan
+    sites). 5th and 6th centuries AD (other sites)."'
+- type: Keay LXXVIII
+  source: Keay summary table, printed p.397 (PDF 216)
+  set:
+    ware: A-AFR
+  fill:
+    origin: Africa
+  note: 'type origin in Keay''s summary table: ''Africa'''
+- type: Keay LXXVIII
+  fill:
+    date_start: 300
+    date_end: 450
+  source: Keay summary table, printed p.397 (PDF 216)
+  note: 'type date in Keay''s summary table: "Between the 4th and middle 5th century AD (Catalan sites)."'
+- type: Keay LXXIX
+  source: Keay summary table, printed p.397 (PDF 216)
+  set:
+    ware: A-AFR
+  fill:
+    origin: Africa
+  note: 'type origin in Keay''s summary table: ''Africa'''
+- type: Keay LXXIX
+  fill:
+    date_start: 450
+    date_end: 600
+  source: Keay summary table, printed p.397 (PDF 216)
+  note: 'type date in Keay''s summary table: "Prior to the middle/later 6th century AD (Catalan sites).
+    Between the middle 5th and late 6th century AD (other sites)."'
+- type: Keay LXXX
+  source: Keay summary table, printed p.397 (PDF 216)
+  fill:
+    origin: Not known
+  note: 'type origin in Keay''s summary table: ''Not known'''
+- type: Keay LXXX
+  fill:
+    date_end: 575
+  source: Keay summary table, printed p.397 (PDF 216)
+  note: 'type date in Keay''s summary table: "Prior to the middle/later 6th century AD (Catalan sites)."'
+- type: Keay LXXXI
+  source: Keay summary table, printed p.397 (PDF 216)
+  set:
+    ware: A-AFR
+  fill:
+    origin: Africa/Tripolitania
+  note: 'type origin in Keay''s summary table: ''Africa/Tripolitania'''
+- type: Keay LXXXI
+  fill:
+    date_start: 250
+  source: Keay summary table, printed p.397 (PDF 216)
+  note: 'type date in Keay''s summary table: "After the early 6th century AD (Catalan sites). Between
+    the middle 3rd and the middle 4th century AD (other sites)."'
+- type: Keay LXXXIV
+  source: Keay summary table, printed p.397 (PDF 216)
+  set:
+    ware: A-AFR
+  fill:
+    origin: Africa
+  note: 'type origin in Keay''s summary table: ''Africa'''
+- type: Keay LXXXIV
+  fill:
+    date_start: 300
+    date_end: 450
+  source: Keay summary table, printed p.397 (PDF 216)
+  note: 'type date in Keay''s summary table: "Between the 4th and middle 5th century AD (Catalan sites)."'
+- type: Keay LXXXV
+  source: Keay summary table, printed p.397 (PDF 216)
+  set:
+    ware: A-AFR
+  fill:
+    origin: Africa
+  note: 'type origin in Keay''s summary table: ''Africa'''
+- type: Keay LXXXV
+  fill:
+    date_end: 575
+  source: Keay summary table, printed p.397 (PDF 216)
+  note: 'type date in Keay''s summary table: "Prior to the middle/later 6th century AD (Catalan sites).
+    Prior to mid fifth century (other sites)."'
+- type: Keay LXXXVI
+  source: Keay summary table, printed p.397 (PDF 216)
+  set:
+    ware: A-TAR
+  fill:
+    origin: Tarraconensis
+  note: 'type origin in Keay''s summary table: ''Tarraconensis'''
+- type: Keay LXXXVI
+  fill:
+    date_start: 300
+    date_end: 450
+  source: Keay summary table, printed p.397 (PDF 216)
+  note: 'type date in Keay''s summary table: "No evidence (Catalan sites). Between the 4th and middle
+    5th century AD (other sites)."'
+- type: Keay LXXXVII
+  source: Keay summary table, printed p.397 (PDF 216)
+  fill:
+    origin: Not known
+  note: 'type origin in Keay''s summary table: ''Not known'''
+- type: Keay LXXXVII
+  fill:
+    date_start: 300
+    date_end: 450
+  source: Keay summary table, printed p.397 (PDF 216)
+  note: 'type date in Keay''s summary table: "Between the 4th and middle 5th century AD (Catalan sites)."'
+- type: Keay LXXXVIII
+  source: Keay summary table, printed p.398 (PDF 217)
+  fill:
+    origin: Not known
+  note: 'type origin in Keay''s summary table: ''Not known'''
+- type: Keay LXXXVIII
+  fill:
+    date_start: 300
+    date_end: 450
+  source: Keay summary table, printed p.398 (PDF 217)
+  note: 'type date in Keay''s summary table: "Between the 4th and middle 5th century AD (Catalan sites)."'
+- type: Keay LXXXIX
+  source: Keay summary table, printed p.398 (PDF 217)
+  set:
+    ware: A-AFR
+  fill:
+    origin: Africa
+  note: 'type origin in Keay''s summary table: ''Africa'''
+- type: Keay LXXXIX
+  fill:
+    date_start: 300
+    date_end: 500
+  source: Keay summary table, printed p.398 (PDF 217)
+  note: 'type date in Keay''s summary table: "Possibly of the 4th or 5th century AD (Catalan sites)."'
+- type: Keay XC
+  source: Keay summary table, printed p.398 (PDF 217)
+  set:
+    ware: A-AFR
+  fill:
+    origin: Africa
+  note: 'type origin in Keay''s summary table: ''Africa'''
+- type: Keay XC
+  fill:
+    date_start: 300
+    date_end: 450
+  source: Keay summary table, printed p.398 (PDF 217)
+  note: 'type date in Keay''s summary table: "Between the 4th and middle 5th century AD (Catalan sites).
+    4th century AD (other sites)."'
+- type: Keay XCI
+  source: Keay summary table, printed p.398 (PDF 217)
+  set:
+    ware: A-TAR
+  fill:
+    origin: Tarraconensis
+  note: 'type origin in Keay''s summary table: ''Tarraconensis'''
+- type: Keay XCI
+  fill:
+    date_start: 300
+  source: Keay summary table, printed p.398 (PDF 217)
+  note: 'type date in Keay''s summary table: "Between the 4th and some time after the 5th century AD (Catalan
+    sites)."'
+- type: Keay XCII
+  source: Keay summary table, printed p.398 (PDF 217)
+  set:
+    ware: A-AFR
+  fill:
+    origin: Africa
+  note: 'type origin in Keay''s summary table: ''Africa'''
+- type: Keay XCII
+  fill:
+    date_start: 175
+    date_end: 575
+  source: Keay summary table, printed p.398 (PDF 217)
+  note: 'type date in Keay''s summary table: "Prior to the later 6th century AD (Catalan sites). Some
+    time after the late 2nd/early 3rd century AD (other sites)."'
+- type: Keay XCIII
+  source: Keay summary table, printed p.398 (PDF 217)
+  fill:
+    origin: Not known
+  note: 'type origin in Keay''s summary table: ''Not known'''
+- type: Keay XCIII
+  fill:
+    date_start: 300
+    date_end: 450
+  source: Keay summary table, printed p.398 (PDF 217)
+  note: 'type date in Keay''s summary table: "Between the 4th and middle 5th century AD (Catalan sites)."'
+- id: Keay I B
+  set:
+    date_start: 175
+    date_end: 325
+  source: Keay summary table, printed p.392 (PDF 214)
+  note: extracted date 250–450 ends 125 years after the table's range ("Prior to the late 3rd century
+    AD (Catalan sites). Between the late 2nd/early 3rd and late 3rd/early 4th century AD (other sites).")
+- id: Keay LIII B
+  set:
+    origin: Syria or Cyprus
+    ware: A-ORI
+  source: Keay summary table, printed p.395 (PDF 215)
+  note: origin 'Africa' — the record points to an overview plate (PDF 62), which states no origin
+- id: Keay LIII C
+  set:
+    origin: Syria or Cyprus
+    ware: A-ORI
+  source: Keay summary table, printed p.395 (PDF 215)
+  note: origin 'Africa' contradicts the summary table (record points to PDF 155)
+- id: Keay LVI
+  set:
+    date_start: 400
+    date_end: 550
+  source: Keay summary table, printed p.396 (PDF 216)
+  note: extracted date 400–900 ends 350 years after the table's range ("Prior to the middle 6th century
+    AD (Catalan sites). 5th century AD (other sites).")
+- id: Keay LVII B
+  set:
+    origin: Africa
+    ware: A-AFR
+  source: Keay summary table, printed p.396 (PDF 216)
+  note: origin 'Baetica' — the record points to an overview plate (PDF 60), which states no origin
+- id: Keay LX
+  set:
+    date_start: 475
+  source: Keay summary table, printed p.396 (PDF 216)
+  note: extracted date 300–600 starts 175 years before the table's range ("After the later 5th century
+    AD (Catalan sites).")
+- id: Keay LXII A
+  set:
+    date_start: 450
+    date_end: 575
+  source: Keay summary table, printed p.396 (PDF 216)
+  note: extracted date 300–600 starts 150 years before the table's range ("Between the middle 5th and
+    later 6th century AD (Catalan sites). Between the third quarter of the 5th and the later 6th century
+    AD (other sites).")
+- id: Keay LXIX
+  set:
+    origin: Baetica
+    ware: A-BET
+  source: Keay summary table, printed p.397 (PDF 216)
+  note: origin 'Catalunya' contradicts the summary table (record points to PDF 198)
+- id: Keay LXIX
+  set:
+    date_start: 475
+  source: Keay summary table, printed p.397 (PDF 216)
+  note: extracted date 300–550 starts 175 years before the table's range ("After the later 5th century
+    AD (Catalan sites).")
+- id: Keay LXVI
+  set:
+    date_start: 460
+    date_end: 600
+  source: Keay summary table, printed p.396 (PDF 216)
+  note: extracted date 300–650 starts 160 years before the table's range ("Prior to the middle/later 6th
+    century AD (Catalan sites). Between the middle/later 5th and the late 6th century AD (other sites).")
+- id: Keay LXX
+  set:
+    origin: Baetica
+    ware: A-BET
+  source: Keay summary table, printed p.397 (PDF 216)
+  note: origin 'Spain' contradicts the summary table (record points to PDF 199)
+- id: Keay LXXI
+  set:
+    origin: Africa
+    ware: A-AFR
+  source: Keay summary table, printed p.397 (PDF 216)
+  note: origin 'Eastern Mediterranean' contradicts the summary table (record points to PDF 198)
+- id: Keay LXXVI
+  set:
+    origin: East Mediterranean
+    ware: A-ORI
+  source: Keay summary table, printed p.397 (PDF 216)
+  note: origin 'Baetica' — the record points to an overview plate (PDF 59), which states no origin
+- id: Keay LXXXV
+  set:
+    origin: Africa
+    ware: A-AFR
+  source: Keay summary table, printed p.397 (PDF 216)
+  note: origin 'Baetica' — the record points to an overview plate (PDF 60), which states no origin
+- id: Keay VIII
+  set:
+    date_start: 400
+    date_end: 500
+  source: Keay summary table, printed p.392 (PDF 214)
+  note: extracted date 230–365 does not overlap the table's range; starts 170 years before the table's
+    range ("No evidence (Catalan sites). 5th century AD (other sites).")
+- id: Keay X
+  set:
+    date_start: 450
+    date_end: 500
+  source: Keay summary table, printed p.392 (PDF 214)
+  note: extracted date 100–300 does not overlap the table's range; starts 350 years before the table's
+    range ("Later 5th century AD (Catalan sites).")
+- id: Keay XC
+  set:
+    origin: Africa
+    ware: A-AFR
+  source: Keay summary table, printed p.398 (PDF 217)
+  note: origin 'Tarraconensis' contradicts the summary table (record points to PDF 217)
+- id: Keay XCI
+  set:
+    origin: Tarraconensis
+    ware: A-TAR
+  source: Keay summary table, printed p.398 (PDF 217)
+  note: origin 'Africa' contradicts the summary table (record points to PDF 217)
+- id: Keay XI
+  set:
+    date_start: 200
+    date_end: 400
+  source: Keay summary table, printed p.393 (PDF 214)
+  note: extracted date -100–400 starts 300 years before the table's range ("Between the first half of
+    the 3rd and the 4th century AD (Catalan sites). Between the beginning of the 3rd and the 4th century
+    AD (Other sites).")
+- id: Keay XVI
+  set:
+    date_start: 150
+    date_end: 350
+  source: Keay summary table, printed p.393 (PDF 214)
+  note: extracted date 200–500 ends 150 years after the table's range ("Prior to the later 3rd century
+    AD (Catalan sites). Between the later 2nd and the middle 4th century AD (other sites).")
+- id: Keay XXV G
+  set:
+    origin: Africa
+    ware: A-AFR
+  source: Keay summary table, printed p.394 (PDF 215)
+  note: origin 'Baetica' contradicts the summary table (record points to PDF 116)
+- id: Keay XXV Q
+  set:
+    date_start: 275
+    date_end: 450
+  source: Keay summary table, printed p.394 (PDF 215)
+  note: extracted date 400–600 ends 150 years after the table's range ("Between the late 3rd/early 4th
+    and the middle 5th century AD (Catalan sites). Between the last quarter of the 3rd and the middle
+    5th century AD (other sites).")
+- id: Keay XXV Z.2
+  set:
+    origin: Africa
+    ware: A-AFR
+  source: Keay summary table, printed p.394 (PDF 215)
+  note: origin 'Baetica' — the record points to an overview plate (PDF 59), which states no origin
+- id: Keay XXVII B
+  set:
+    origin: Africa
+    ware: A-AFR
+  source: Keay summary table, printed p.394 (PDF 215)
+  note: origin 'Baetica' — the record points to an overview plate (PDF 59), which states no origin
+- id: Keay XXXV B
+  set:
+    origin: Africa
+    ware: A-AFR
+  source: Keay summary table, printed p.394 (PDF 215)
+  note: origin 'Baetica' — the record points to an overview plate (PDF 61), which states no origin
+- id: Keay XXXVI B
+  set:
+    origin: Africa
+    ware: A-AFR
+  source: Keay summary table, printed p.394 (PDF 215)
+  note: origin 'Baetica' — the record points to an overview plate (PDF 60), which states no origin
+- id: Keay LXXXVIII
+  set:
+    vessel_class: amphora
+    description_by_page:
+      207: Strongly ribbed body cylinder with sharply convex sides. Exterior covered in a light coloured
+        wash.
+      208: A strongly ribbed body cylinder with sharply convex sides, covered in a light colored wash.
+    description: Strongly ribbed body cylinder with sharply convex sides. Exterior covered in a light
+      coloured wash. A strongly ribbed body cylinder with sharply convex sides, covered in a light colored
+      wash.
+    source.page_pdf: 207
+    source.page_printed: 207
+    source.figure_label: null
+    source.item_label: null
+    source.bbox: null
+  source: 'PDF 217 (FIG. 183: African Red Slip and Palaeochristian orange ware from Can Sammaruga); type
+    heading on PDF 207'
+  note: 'a bowl on the Can Sammaruga plate was read as this type: its sentence and drawing pointer removed,
+    shape restored; pointer set to the type''s page, drawing not yet located'
+- id: Keay LXXXIX
+  set:
+    vessel_class: amphora
+    description_by_page:
+      61: Complete vessel with cylindrical body, flat base, simple rim, and two handles.
+      208: A cylindrical body amphora with a gently curved shoulder, tall conical neck, and simple everted
+        rim. It features handles with a rounded, ear-shaped profile and elliptical section.
+      209: A poorly turned cylindrical body with a gently curved shoulder and a tall conical neck. The
+        rim is simple and everted. The handles have a rounded 'ear-shaped' profile with an elliptical
+        section. The exterior was covered in a degraded wash of indeterminate colour.
+    description: Complete vessel with cylindrical body, flat base, simple rim, and two handles. A cylindrical
+      body amphora with a gently curved shoulder, tall conical neck, and simple everted rim. It features
+      handles with a rounded, ear-shaped profile and elliptical section. A poorly turned cylindrical body
+      with a gently curved shoulder and a tall conical neck. The rim is simple and everted. The handles
+      have a rounded 'ear-shaped' profile with an elliptical section. The exterior was covered in a degraded
+      wash of indeterminate colour.
+    source.page_pdf: 208
+    source.page_printed: 208
+    source.figure_label: null
+    source.item_label: null
+    source.bbox: null
+  source: 'PDF 217 (FIG. 183: African Red Slip and Palaeochristian orange ware from Can Sammaruga); type
+    heading on PDF 208'
+  note: 'a bowl on the Can Sammaruga plate was read as this type: its sentence and drawing pointer removed,
+    shape restored; pointer set to the type''s page, drawing not yet located'
+- id: Keay XC
+  set:
+    vessel_class: amphora
+    description_by_page:
+      208: A form characterized by a cylindrical neck, simple everted rim, and handles with an elliptical
+        section.
+      209: A form with a hemispherical shoulder and an exceptionally wide neck. The rim has a simple circular
+        section. The handles are tall and narrow with an oval section. The exterior was covered in a degraded
+        white to yellow wash.
+      210: Hemispherical shoulder with an exceptionally wide neck, simple circular rim section, and tall
+        narrow handles with an oval section. Exterior covered in degraded white to yellow wash.
+    description: A form characterized by a cylindrical neck, simple everted rim, and handles with an elliptical
+      section. A form with a hemispherical shoulder and an exceptionally wide neck. The rim has a simple
+      circular section. The handles are tall and narrow with an oval section. The exterior was covered
+      in a degraded white to yellow wash. Hemispherical shoulder with an exceptionally wide neck, simple
+      circular rim section, and tall narrow handles with an oval section. Exterior covered in degraded
+      white to yellow wash.
+    source.page_pdf: 208
+    source.page_printed: 208
+    source.figure_label: null
+    source.item_label: null
+    source.bbox: null
+  source: 'PDF 217 (FIG. 183: African Red Slip and Palaeochristian orange ware from Can Sammaruga); type
+    heading on PDF 208'
+  note: 'a bowl on the Can Sammaruga plate was read as this type: its sentence and drawing pointer removed,
+    shape restored; pointer set to the type''s page, drawing not yet located'
+- id: Keay XCI
+  set:
+    vessel_class: amphora
+    description_by_page:
+      211: A rim and neck form characterized by a conical neck and a rim with a squared or rounded section.
+        The handles are typically oval in section, often with a pronounced ridge or collar at the rim
+        attachment.
+    description: A rim and neck form characterized by a conical neck and a rim with a squared or rounded
+      section. The handles are typically oval in section, often with a pronounced ridge or collar at the
+      rim attachment.
+    source.page_pdf: 211
+    source.page_printed: 211
+    source.figure_label: null
+    source.item_label: null
+    source.bbox: null
+  source: 'PDF 217 (FIG. 183: African Red Slip and Palaeochristian orange ware from Can Sammaruga); type
+    heading on PDF 211'
+  note: 'a bowl on the Can Sammaruga plate was read as this type: its sentence and drawing pointer removed,
+    shape restored; pointer set to the type''s page, drawing not yet located'
+- id: Keay XCII
+  set:
+    vessel_class: amphora
+    description_by_page:
+      80: A rim sherd with a slightly everted, thickened lip and a short neck.
+      210: Neck with gently convex sides and a rim with a squared section. Examples covered by a white
+        to yellow slip.
+      211: Characterized by a neck with gently convex sides and a rim with a squared section. The examples
+        were covered by a white to yellow slip.
+    description: A rim sherd with a slightly everted, thickened lip and a short neck. Neck with gently
+      convex sides and a rim with a squared section. Examples covered by a white to yellow slip. Characterized
+      by a neck with gently convex sides and a rim with a squared section. The examples were covered by
+      a white to yellow slip.
+    source.page_pdf: 210
+    source.page_printed: 210
+    source.figure_label: null
+    source.item_label: null
+    source.bbox: null
+  source: 'PDF 217 (FIG. 183: African Red Slip and Palaeochristian orange ware from Can Sammaruga); type
+    heading on PDF 210'
+  note: 'a bowl on the Can Sammaruga plate was read as this type: its sentence and drawing pointer removed,
+    shape restored; pointer set to the type''s page, drawing not yet located'
+- id: Keay XCIII
+  set:
+    vessel_class: amphora
+    description_by_page:
+      209: A form with a simple everted rim and a tall conical neck. The handles have a rounded 'ear-shaped'
+        profile with an elliptical section. The exterior was covered in a degraded wash of indeterminate
+        colour.
+      210: Wide everted rim and conical neck. Handles likely had an elliptical profile and oval section.
+      211: Characterised by a wide everted rim and conical neck. The handles probably had an elliptical
+        profile and exhibited an oval section.
+    description: A form with a simple everted rim and a tall conical neck. The handles have a rounded
+      'ear-shaped' profile with an elliptical section. The exterior was covered in a degraded wash of
+      indeterminate colour. Wide everted rim and conical neck. Handles likely had an elliptical profile
+      and oval section. Characterised by a wide everted rim and conical neck. The handles probably had
+      an elliptical profile and exhibited an oval section.
+    source.page_pdf: 210
+    source.page_printed: 210
+    source.figure_label: null
+    source.item_label: null
+    source.bbox: null
+  source: 'PDF 217 (FIG. 183: African Red Slip and Palaeochristian orange ware from Can Sammaruga); type
+    heading on PDF 210'
+  note: 'a bowl on the Can Sammaruga plate was read as this type: its sentence and drawing pointer removed,
+    shape restored; pointer set to the type''s page, drawing not yet located'

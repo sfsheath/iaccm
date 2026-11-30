@@ -9,7 +9,6 @@ from __future__ import annotations
 
 import pytest
 
-from iaccm.config import get_settings
 from iaccm.ingest.profiles import get_profile
 from iaccm.ingest.windows import _assert_contiguous, class_windows
 
@@ -30,9 +29,11 @@ def test_contiguity_guard_rejects_gaps_and_empties() -> None:
 
 
 def _peacock_pdf_or_skip():
-    path = get_settings().corpus_path / PEACOCK_PDF
-    if not path.exists():
-        pytest.skip(f"{PEACOCK_PDF} not in corpus (git-ignored source) — integration test skipped")
+    from iaccm.ingest.pdf import local_pdf
+
+    path = local_pdf(PEACOCK_PDF)
+    if path is None:
+        pytest.skip(f"{PEACOCK_PDF} not in sources/ (git-ignored PDF) — integration test skipped")
     return path
 
 

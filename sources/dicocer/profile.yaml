@@ -1,0 +1,13 @@
+# DICOCER (Lattara 6) — ingest profile (stage 1). Loaded by iaccm.ingest.profiles.
+# The shared base prompt (breadth, paraphrase-don't-copy, archetypes, bbox) is in code;
+# `prompt` below is this source's own layout / identity / metadata instructions.
+# Deterministic clean-up, if any: rules.py in this folder.
+title: DICOCER (Lattara 6)
+kind: 'dictionary (Lattara 6: DICOCER, typological dictionary of Mediterranean ceramics)'
+pdf: Lattara_6_Dicocer_dictionnaire_des_ceram.pdf
+page_offset: 2  # printed page + 2 = PDF page
+layout: forms-per-page
+prompt: |
+  This page is a typology plate: it may carry MANY distinct numbered forms, grouped under a running ware header.
+  - ware: the running ware/header on the page (e.g. "CLAIR-C").
+  - form_id: the printed catalogue number exactly as shown (e.g. "Dn 9.11", "16").

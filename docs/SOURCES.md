@@ -147,7 +147,7 @@ entry** (mostly one page; a few span two), each with a profile drawing + B&W pho
 (Origine / Produit transporté / Époque de circulation / distribution map), and a row of dated
 provenance variants. The type **name** is the identity (no catalogue numbers); the embedded text
 layer is unusable OCR, so ingest renders and reads each page. Ingest with:
-`iaccm ingest corpus/SciallanoMSibellaP1994-AmphoresCommentIdentifier.pdf --source sciallano-1994 --pages 24-105`.
+`iaccm ingest sources/sciallano-1994/SciallanoMSibellaP1994-AmphoresCommentIdentifier.pdf --source sciallano-1994 --pages 24-105`.
 
 **Transport amphorae** → `amphorae.md` (entries, PDF pp. 24–105; partial index, type names verified at ingest)
 
@@ -204,7 +204,7 @@ read one page at a time. The `class-window` layout scans the text layer for `CLA
 renders each class's full page span as one multi-image call. **`Class N` is the catalog id**; the
 header's published concordances (Dressel, Ostia, Camulodunum, Callender, Beltrán, Keay…) become
 `cross_refs`. Ingest with:
-`iaccm ingest corpus/PeacockDWilliamsD1991-AmphoraeRomanEconomy.pdf --source peacock-1991 --pages 82-211 --batch`.
+`iaccm ingest sources/peacock-1991/PeacockDWilliamsD1991-AmphoraeRomanEconomy.pdf --source peacock-1991 --pages 82-211 --batch`.
 
 The Appendix "unclassified amphorae" (Classes 56–66, printed pp. 212–217) is a denser multi-per-page
 layout and is **deferred** (not yet ingested). Class → primary Dressel/named concordance (partial,
@@ -240,14 +240,14 @@ not the PDF pages; measure the offset first):
 ```
 iaccm forget-source "Hayes_1972_Late Roman Pottery.pdf"          # drop the broken 362 records
 # then, per ware-section (PDF pages, offset 0):
-iaccm ingest "corpus/Hayes_1972_Late Roman Pottery.pdf" --source hayes-1972 --ware "African Red Slip Ware" --pages <ARS> --batch --no-resume
-iaccm ingest "corpus/Hayes_1972_Late Roman Pottery.pdf" --source hayes-1972 --ware "Tripolitanian Red Slip Ware" --pages <…> --batch
-iaccm ingest "corpus/Hayes_1972_Late Roman Pottery.pdf" --source hayes-1972 --ware "Çandarlı Ware" --pages <…> --batch
-iaccm ingest "corpus/Hayes_1972_Late Roman Pottery.pdf" --source hayes-1972 --ware "Late Roman C Ware" --pages <…> --batch
-iaccm ingest "corpus/Hayes_1972_Late Roman Pottery.pdf" --source hayes-1972 --ware "Cypriot Red Slip Ware" --pages <…> --batch
-iaccm ingest "corpus/Hayes_1972_Late Roman Pottery.pdf" --source hayes-1972 --ware "Egyptian Red Slip Ware" --pages <…> --batch
-iaccm ingest "corpus/Hayes_1972_Late Roman Pottery.pdf" --source hayes-1972 --ware "Gaulish Terra Sigillata Grise" --pages <…> --batch
-iaccm ingest "corpus/Hayes_1972_Late Roman Pottery.pdf" --source hayes-1972 --ware "Other Late Roman Wares" --pages <…> --batch
+iaccm ingest "sources/hayes-1972/Hayes_1972_Late Roman Pottery.pdf" --source hayes-1972 --ware "African Red Slip Ware" --pages <ARS> --batch --no-resume
+iaccm ingest "sources/hayes-1972/Hayes_1972_Late Roman Pottery.pdf" --source hayes-1972 --ware "Tripolitanian Red Slip Ware" --pages <…> --batch
+iaccm ingest "sources/hayes-1972/Hayes_1972_Late Roman Pottery.pdf" --source hayes-1972 --ware "Çandarlı Ware" --pages <…> --batch
+iaccm ingest "sources/hayes-1972/Hayes_1972_Late Roman Pottery.pdf" --source hayes-1972 --ware "Late Roman C Ware" --pages <…> --batch
+iaccm ingest "sources/hayes-1972/Hayes_1972_Late Roman Pottery.pdf" --source hayes-1972 --ware "Cypriot Red Slip Ware" --pages <…> --batch
+iaccm ingest "sources/hayes-1972/Hayes_1972_Late Roman Pottery.pdf" --source hayes-1972 --ware "Egyptian Red Slip Ware" --pages <…> --batch
+iaccm ingest "sources/hayes-1972/Hayes_1972_Late Roman Pottery.pdf" --source hayes-1972 --ware "Gaulish Terra Sigillata Grise" --pages <…> --batch
+iaccm ingest "sources/hayes-1972/Hayes_1972_Late Roman Pottery.pdf" --source hayes-1972 --ware "Other Late Roman Wares" --pages <…> --batch
 ```
 
 Section → **printed** page ranges (from the table of contents; convert to PDF pages at pin time):
@@ -259,7 +259,7 @@ Gaulish T.S. grise 400–404 · Other Late Roman wares 405–420.
 ### Keay 1984 — `Keay_1984_Late Roman amphorae in the Western Mediterranean.pdf`  **[ingest source: `keay-1984`; pages are PDF pages (two-page spreads), offset 0]**
 
 Late Roman amphorae of the western Mediterranean, Types I–XCII with variants (cite as "Keay XXV B";
-"Keay 25B" in Arabic). Triage category → `amphorae.md`. Dossier: `docs/sources/keay-1984.md`.
+"Keay 25B" in Arabic). Triage category → `amphorae.md`. Dossier: `sources/keay-1984/README.md`.
 
 - Overview plates (whole vessels, all types) → PDF pp. 55–63
 - Typology text + figures, Type I onward → PDF pp. 64–213 (e.g. Type I → 63–65; Type XXV → 114–119)

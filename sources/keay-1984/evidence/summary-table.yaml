@@ -1,0 +1,109 @@
+# Keay 1984, "Summary of dating and origin of amphora types" (Part I, printed pp. 392-398 =
+# PDF 214-217, two-page spreads). Transcribed by reading the scan (Claude, 2026-11-29); the
+# OCR layer is not used. `date` is Keay's wording, as printed; `start`/`end` is our numeric
+# reading of it (null = open-ended or no evidence), the widest span the two statements (Catalan
+# sites / other sites) allow. Conventions: "4th century" = 300-400; early = +30, first quarter =
+# +25, first half / middle = +50, later/late = +75, "middle/later" = +75, "4th/5th" = 400;
+# "prior to X" gives only an end, "after X" only a start. Origin is Keay's column, verbatim.
+# Used as evidence by sources/keay-1984/corrections.yaml.
+pages: {"392": 214, "393": 214, "394": 215, "395": 215, "396": 216, "397": 216, "398": 217}
+types:
+  - {type: I A, p: 392, origin: Mauretania, start: 175, end: 325, date: "No evidence (Catalan sites). Between the late 2nd/early 3rd and late 3rd/early 4th century AD (other sites)."}
+  - {type: I B, p: 392, origin: Mauretania, start: 175, end: 325, date: "Prior to the late 3rd century AD (Catalan sites). Between the late 2nd/early 3rd and late 3rd/early 4th century AD (other sites)."}
+  - {type: II, p: 392, origin: Not known, start: null, end: null, date: "No evidence (Catalan sites)."}
+  - {type: III A, p: 392, origin: Africa, start: 175, end: 330, date: "Prior to the later 3rd century AD (Catalan sites). Between the late 2nd and early 4th century (other sites)."}
+  - {type: III B, p: 392, origin: Africa, start: 225, end: 330, date: "Prior to the later 3rd century AD (Catalan sites). Between 225 and the early 4th century AD (other sites)."}
+  - {type: III/V, p: 392, origin: Africa, start: null, end: null, date: "No evidence (Catalan sites)."}
+  - {type: IV, p: 392, origin: Africa, start: 175, end: 500, date: "Between the late 3rd and the 5th century (Catalan sites). Between the late 2nd/early 3rd and middle 4th century AD (other sites)."}
+  - {type: V, p: 392, origin: Africa, start: 175, end: 425, date: "Between the early 3rd and early 4th century AD (Catalan sites). Between the late 2nd and 4th/5th century AD (other sites)."}
+  - {type: V bis, p: 392, origin: Africa, start: 175, end: 450, date: "Between the 4th and middle 5th century AD (Catalan sites). Between the late 2nd and the 4th/early 5th century AD (other sites)."}
+  - {type: VI, p: 392, origin: Africa, start: 230, end: 430, date: "Between the later 3rd and early 5th century AD (Catalan sites). Between 230 and the first quarter AD (other sites)."}
+  - {type: VII, p: 392, origin: Africa, start: 230, end: 450, date: "Between the early 4th and middle 5th century AD (Catalan sites). Between 230 and the middle 4th century AD (other sites)."}
+  - {type: VIII, p: 392, origin: Africa, start: 400, end: 500, date: "No evidence (Catalan sites). 5th century AD (other sites)."}
+  - {type: IX, p: 392, origin: Tripolitania, start: 75, end: 325, date: "3rd century AD (Catalan sites). Between the late 1st and 3rd/4th century AD (other sites)."}
+  - {type: X, p: 392, origin: Tripolitania, start: 450, end: 500, date: "Later 5th century AD (Catalan sites)."}
+  - {type: XI, p: 393, origin: Tripolitania, start: 200, end: 400, date: "Between the first half of the 3rd and the 4th century AD (Catalan sites). Between the beginning of the 3rd and the 4th century AD (Other sites)."}
+  - {type: XII, p: 393, origin: Kos, start: 200, end: 350, date: "No evidence (Catalan sites). Between the beginning of the 3rd and the middle 4th century AD (other sites)."}
+  - {type: XIII, p: 393, origin: Baetica, start: 200, end: 450, date: "Between the 4th and middle 5th century AD (Catalan sites). Between the first quarter of the 3rd and the middle 5th century AD (other sites)."}
+  - {type: XIII bis, p: 393, origin: Baetica, start: null, end: null, date: "No evidence (Catalan sites)."}
+  - {type: XIV, p: 393, origin: Not known, start: 300, end: 450, date: "Between the 4th and middle 5th century AD (Catalan sites)."}
+  - {type: XV, p: 393, origin: Baetica, start: 250, end: 400, date: "Between the later 3rd and the 4th century AD (Catalan sites)."}
+  - {type: XVI, p: 393, origin: Baetica, start: 150, end: 350, date: "Prior to the later 3rd century AD (Catalan sites). Between the later 2nd and the middle 4th century AD (other sites)."}
+  - {type: XVII, p: 393, origin: Baetica, start: 300, end: 450, date: "Between the 4th and middle 5th century AD (Catalan sites)."}
+  - {type: XVIII, p: 393, origin: Baetica, start: 300, end: 430, date: "No evidence (Catalan sites). Between the 4th and early 5th century AD (other sites)."}
+  - {type: XIX, p: 393, origin: Baetica, start: 275, end: 500, date: "Between the late 3rd and middle 5th century AD (Catalan sites). 4th or 5th century AD (other sites)."}
+  - {type: XX, p: 393, origin: Baetica, start: 300, end: 450, date: "Between the 4th and middle 5th century AD (Catalan sites)."}
+  - {type: XXI, p: 393, origin: "?Africa", start: 300, end: 430, date: "4th or early 5th century AD (Catalan sites)."}
+  - {type: XXII, p: 393, origin: Not known, start: 300, end: 500, date: "Between the 4th and middle 5th century AD (Catalan sites). 4th or 5th century AD (other sites)."}
+  - {type: XXIII, p: 393, origin: Not certain, start: 100, end: 450, date: "Between the 4th and the middle 5th century AD (Catalan sites). Between the 2nd century and the early 5th century AD (other sites)."}
+  - {type: XXIII bis, p: 393, origin: Not certain, start: 300, end: 450, date: "Between the 4th and the middle 5th century AD (Catalan sites)."}
+  - {type: XXIV, p: 393, origin: Africa, start: 300, end: 450, date: "Between the 4th and the middle 5th century AD (Catalan sites)."}
+  - {type: XXV, p: 394, origin: Africa, start: 275, end: 450, date: "Between the late 3rd/early 4th and the middle 5th century AD (Catalan sites). Between the last quarter of the 3rd and the middle 5th century AD (other sites)."}
+  - {type: XXVI, p: 394, origin: "Africa and elsewhere (?)", start: 325, end: 630, date: "Between the 5th and 6th centuries AD (Catalan sites). Between the early/middle 4th and early 7th century AD (other sites)."}
+  - {type: XXVII, p: 394, origin: Africa, start: 300, end: 550, date: "Between the early 4th and the middle 6th century AD (Catalan sites). Between the 4th/5th and after the first quarter of the 6th century AD (other sites)."}
+  - {type: XXVIII, p: 394, origin: Africa, start: 400, end: 500, date: "5th century AD (Catalan sites)."}
+  - {type: XXIX, p: 394, origin: Africa, start: 400, end: 500, date: "5th century AD (Catalan sites)."}
+  - {type: XXX, p: 394, origin: Africa, start: 300, end: 450, date: "Between the 4th and middle 5th century AD (Catalan sites)."}
+  - {type: XXX bis, p: 394, origin: Africa, start: 300, end: 450, date: "Between the 4th and middle 5th century AD (Catalan sites)."}
+  - {type: XXXI, p: 394, origin: Africa, start: 300, end: 450, date: "Between the 4th and middle 5th century AD (Catalan sites)."}
+  - {type: XXXII, p: 394, origin: Africa, start: 300, end: 450, date: "Between the 4th and middle 5th century AD (Catalan sites)."}
+  - {type: XXXIII, p: 394, origin: Africa, start: null, end: 500, date: "Prior to the 6th century AD (Catalan sites)."}
+  - {type: XXXIV, p: 394, origin: Africa, start: 300, end: 500, date: "Between the 4th and middle 5th century AD (Catalan sites). 5th century AD (other sites)."}
+  - {type: XXXV, p: 394, origin: Africa, start: 450, end: 550, date: "Between the middle 5th and the middle 6th century AD (Catalan sites). Prior to the second quarter of the 6th century AD (other sites)."}
+  - {type: XXXVI, p: 394, origin: Africa, start: 425, end: 550, date: "Between the early/middle 5th and the middle 6th century AD (Catalan sites). After the last quarter of the 5th century AD (other sites)."}
+  - {type: XXXVII, p: 394, origin: Africa, start: 300, end: 450, date: "Between the 4th and middle 5th century AD (Catalan sites)."}
+  - {type: XXXVIII, p: 394, origin: Africa, start: 300, end: 450, date: "Between the 4th and middle 5th century AD (Catalan sites)."}
+  - {type: XXXIX, p: 394, origin: Africa, start: 300, end: 450, date: "Between the 4th and middle 5th century AD (Catalan sites)."}
+  - {type: XL, p: 394, origin: Africa, start: 300, end: 500, date: "4th or 5th century AD (Catalan sites)."}
+  - {type: XLI, p: 395, origin: Africa, start: 275, end: 450, date: "After the later 3rd century AD (Catalan sites). Between the 4th and middle 5th century AD (other sites)."}
+  - {type: XLII, p: 395, origin: Africa, start: 300, end: 450, date: "Between the 4th and middle 5th century AD (Catalan sites)."}
+  - {type: XLIII, p: 395, origin: Africa, start: 300, end: 450, date: "Between the 4th and middle 5th century AD (Catalan sites)."}
+  - {type: XLIV, p: 395, origin: Africa, start: 300, end: 450, date: "Between the 4th and middle 5th century AD (Catalan sites). 4th century AD (other sites)."}
+  - {type: XLV, p: 395, origin: Africa, start: 300, end: 550, date: "Between the 4th and the middle 6th century AD (Catalan sites)."}
+  - {type: XLVI, p: 395, origin: Africa, start: 425, end: 475, date: "Towards the middle 5th century AD (Catalan sites)."}
+  - {type: XLVII, p: 395, origin: Not known, start: 300, end: 450, date: "Between the 4th and middle 5th century AD (Catalan sites). Between the 4th and middle 5th century AD (other sites)."}
+  - {type: XLVIII, p: 395, origin: Not known, start: 250, end: 550, date: "After the first half of the 3rd century and before the second half of the 6th century AD (Catalan sites)."}
+  - {type: XLIX, p: 395, origin: Not known, start: 300, end: 450, date: "Between the 4th and middle 5th century AD (Catalan sites)."}
+  - {type: L, p: 395, origin: Africa, start: 300, end: 450, date: "Between the 4th and middle 5th century AD (Catalan sites)."}
+  - {type: LI, p: 395, origin: Africa, start: 300, end: 450, date: "Between the 4th and middle 5th century AD (Catalan sites)."}
+  - {type: LII, p: 395, origin: East Mediterranean, start: 325, end: 575, date: "Prior to the later sixth century AD (Catalan sites). Between the early/middle 4th and the middle/later 5th century AD (other sites)."}
+  - {type: LIII, p: 395, origin: Syria or Cyprus, start: 400, end: 675, date: "Between the later 5th and later 6th century AD (Catalan sites). Between the first half of the 5th and the middle/later 7th century AD (other sites)."}
+  - {type: LIV, p: 395, origin: Palestine, start: 300, end: 600, date: "Between the 4th and later 6th century AD (Catalan sites). Between the late 4th and late 6th century AD (other sites)."}
+  - {type: LIV bis, p: 395, origin: Asia minor, start: 300, end: 600, date: "6th century AD (Catalan sites). Between the early 4th and the late 6th century AD (other sites)."}
+  - {type: LV, p: 396, origin: Africa, start: 475, end: 600, date: "Between the later 5th and later 6th century AD (Catalan sites). 6th century AD (other sites)."}
+  - {type: LVI, p: 396, origin: Africa, start: 400, end: 550, date: "Prior to the middle 6th century AD (Catalan sites). 5th century AD (other sites)."}
+  - {type: LVII, p: 396, origin: Africa, start: 400, end: 575, date: "Between the middle 5th and the middle/later 6th century AD (Catalan sites). Between the 5th and middle 6th century AD (other sites)."}
+  - {type: LVIII, p: 396, origin: Africa, start: 300, end: null, date: "After the later 5th century AD (Catalan sites). 4th century AD (other sites)."}
+  - {type: LIX, p: 396, origin: Africa, start: 300, end: 525, date: "Between the 4th and 5th/6th century AD (Catalan sites)."}
+  - {type: LX, p: 396, origin: Africa, start: 475, end: null, date: "After the later 5th century AD (Catalan sites)."}
+  - {type: LXI, p: 396, origin: Africa, start: 450, end: 600, date: "Between the middle 5th and middle/later 6th century AD (Catalan sites). 6th century AD (other sites)."}
+  - {type: LXII, p: 396, origin: Africa, start: 450, end: 575, date: "Between the middle 5th and later 6th century AD (Catalan sites). Between the third quarter of the 5th and the later 6th century AD (other sites)."}
+  - {type: LXIII, p: 396, origin: Africa, start: null, end: 575, date: "Prior to the middle/later 6th century AD (Catalan sites)."}
+  - {type: LXIV, p: 396, origin: Africa, start: 450, end: 575, date: "Prior to the middle/later 6th century AD (Catalan sites). Later 5th century AD (other sites)."}
+  - {type: LXV, p: 396, origin: East Mediterranean, start: 350, end: 630, date: "Prior to the middle/later 6th century AD (Catalan sites). Between the later 4th and the early 7th century AD (other sites)."}
+  - {type: LXVI, p: 396, origin: Palestine, start: 460, end: 600, date: "Prior to the middle/later 6th century AD (Catalan sites). Between the middle/later 5th and the late 6th century AD (other sites)."}
+  - {type: LXVII, p: 396, origin: East Mediterranean, start: 475, end: 575, date: "Prior to the middle/later 6th century AD (Catalan sites). After the last quarter of the 5th century AD."}
+  - {type: LXVIII, p: 396, origin: Tarraconensis, start: 240, end: 575, date: "Between the 4th and the middle/later 6th century AD (Catalan sites). Middle 3rd century AD (other sites)."}
+  - {type: LXIX, p: 397, origin: Baetica, start: 475, end: null, date: "After the later 5th century AD (Catalan sites)."}
+  - {type: LXX, p: 397, origin: Baetica, start: 375, end: 600, date: "Prior to the middle/later 6th century AD (Catalan sites). Between the later 4th/early 5th and the sixth century AD."}
+  - {type: LXXI, p: 397, origin: Africa, start: null, end: 600, date: "Prior to the middle/later 6th century AD (Catalan sites). After the middle 6th century AD (other sites)."}
+  - {type: LXXII, p: 397, origin: Not known, start: 500, end: 600, date: "Prior to the middle/later 6th century AD (Catalan sites). 6th century AD (other sites)."}
+  - {type: LXXIII, p: 397, origin: Not known, start: null, end: null, date: "No evidence (Catalan sites)."}
+  - {type: LXXIV, p: 397, origin: Not known, start: null, end: 575, date: "Prior to the middle/later 6th century AD (Catalan sites)."}
+  - {type: LXXV, p: 397, origin: Africa, start: 475, end: 600, date: "After the later 5th century AD (Catalan sites). 6th century AD (other sites)."}
+  - {type: LXXVI, p: 397, origin: East Mediterranean, start: 300, end: 450, date: "Between the 4th and middle 5th century AD (Catalan sites)."}
+  - {type: LXXVII, p: 397, origin: Africa, start: 300, end: 600, date: "Between the 4th and the middle/later 6th century AD (Catalan sites). 5th and 6th centuries AD (other sites)."}
+  - {type: LXXVIII, p: 397, origin: Africa, start: 300, end: 450, date: "Between the 4th and middle 5th century AD (Catalan sites)."}
+  - {type: LXXIX, p: 397, origin: Africa, start: 450, end: 600, date: "Prior to the middle/later 6th century AD (Catalan sites). Between the middle 5th and late 6th century AD (other sites)."}
+  - {type: LXXX, p: 397, origin: Not known, start: null, end: 575, date: "Prior to the middle/later 6th century AD (Catalan sites)."}
+  - {type: LXXXI, p: 397, origin: Africa/Tripolitania, start: 250, end: null, date: "After the early 6th century AD (Catalan sites). Between the middle 3rd and the middle 4th century AD (other sites)."}
+  - {type: LXXXIV, p: 397, origin: Africa, start: 300, end: 450, date: "Between the 4th and middle 5th century AD (Catalan sites)."}
+  - {type: LXXXV, p: 397, origin: Africa, start: null, end: 575, date: "Prior to the middle/later 6th century AD (Catalan sites). Prior to mid fifth century (other sites)."}
+  - {type: LXXXVI, p: 397, origin: Tarraconensis, start: 300, end: 450, date: "No evidence (Catalan sites). Between the 4th and middle 5th century AD (other sites)."}
+  - {type: LXXXVII, p: 397, origin: Not known, start: 300, end: 450, date: "Between the 4th and middle 5th century AD (Catalan sites)."}
+  - {type: LXXXVIII, p: 398, origin: Not known, start: 300, end: 450, date: "Between the 4th and middle 5th century AD (Catalan sites)."}
+  - {type: LXXXIX, p: 398, origin: Africa, start: 300, end: 500, date: "Possibly of the 4th or 5th century AD (Catalan sites)."}
+  - {type: XC, p: 398, origin: Africa, start: 300, end: 450, date: "Between the 4th and middle 5th century AD (Catalan sites). 4th century AD (other sites)."}
+  - {type: XCI, p: 398, origin: Tarraconensis, start: 300, end: null, date: "Between the 4th and some time after the 5th century AD (Catalan sites)."}
+  - {type: XCII, p: 398, origin: Africa, start: 175, end: 575, date: "Prior to the later 6th century AD (Catalan sites). Some time after the late 2nd/early 3rd century AD (other sites)."}
+  - {type: XCIII, p: 398, origin: Not known, start: 300, end: 450, date: "Between the 4th and middle 5th century AD (Catalan sites)."}

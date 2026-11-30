@@ -44,7 +44,7 @@ photo + notes ─▶ triage ─▶ retrieve candidates ─▶ shortlist drawings
 Cross-platform (Windows + macOS) native Python app — **not** Docker (no Metal in containers on
 macOS; containers are friction on laptops). The redistributable artifact is the **index bundle**
 (facts + archetypes + page pointers), never the PDFs. Each user adds their own legally-held PDFs
-to `corpus/`; the app binds them to the index by checksum.
+to `sources/<slug>/` (or `corpus/`); the app binds them to the index by checksum.
 
 ## Model
 
@@ -57,8 +57,8 @@ at a remote open-weights provider for larger models. Configured in `.env` — ne
 uv venv && source .venv/bin/activate      # Windows: .venv\Scripts\activate
 uv pip install -e ".[dev]"
 cp .env.example .env                       # edit for your model provider
-# put your typology PDF(s) in corpus/
-iaccm ingest corpus/Lattara_6_Dicocer_dictionnaire_des_ceram.pdf
+# put each typology PDF in its folder under sources/ (see sources/README.md)
+iaccm ingest sources/dicocer/Lattara_6_Dicocer_dictionnaire_des_ceram.pdf
 iaccm ui
 pytest
 ```

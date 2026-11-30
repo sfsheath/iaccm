@@ -24,7 +24,7 @@ on HPC)._
    `caffeinate -i uv run iaccm hpc run hayes-1972 --section "Late Roman C Ware" --redo`.
 4. **~10 new typologies** this week, each through the 5-stage process in
    `docs/adding-a-typology.md` (survey in chat → encode → pilot → full run → eval), one dossier per
-   book in `docs/sources/`. Bartoloni 1988 was surveyed in chat (not encoded): text pages with
+   book in `sources/<slug>/`. Bartoloni 1988 was surveyed in chat (not encoded): text pages with
    "Tipo B 7" headings, plates PDF 66–84 labelled "B 7".
 5. **Before the big rerun of everything**: several sections per HPC job (amortize the model
    load), `iaccm audit <typology>` (flag specimen runs, header-less ids, text-only / drawing-only
@@ -42,7 +42,7 @@ on HPC)._
   clean-up, `ingest/source_rules.py`); Hayes prompt (sub-types, specimens, stamps); Keay profile.
 - HPC: 122B/B200 defaults, preemption, `max_num_seqs` 64, caches on scratch, `hpc log`,
   `hpc compare` prefix-only matches, rules applied at fetch/compare.
-- `iaccm survey`; docs: five-stage process, patterns and traps, dossiers (`docs/sources/`),
+- `iaccm survey`; docs: five-stage process, patterns and traps, dossiers (`sources/<slug>/README.md`),
   timing log, concordance plan.
 - Claude baseline LRC: `Type C`–`H` renamed `Form 3C`–`3H`.
 - Eval cases: `ars_hayes_67.yaml` is still a STUB (FILL IN lines); Dn9.11 founding case still

@@ -2,6 +2,7 @@
 corpus/**
 !corpus/.gitkeep
 !corpus/README.md
+sources/**/*.pdf
 **/*.plate.png
 .cache/
 
@@ -45,3 +46,4 @@ models/
 # scratch and local tool state: never commit
 tmp/
 .gradio/
+bootstrapping_torch.md

@@ -9,9 +9,10 @@ PDFs, working the identification in dialog with the user.
 - `docs/method.md` — the identification **cascade** and output format. The *product logic* the
   agent implements; keep code behavior aligned with it.
 - `docs/copyright.md` — the **firewall** around source PDFs. Non-negotiable.
-- `docs/adding-a-typology.md` — the **five-stage process** for a new typology (survey in chat →
-  encode → pilot → full run → eval) and the patterns/traps learned so far. Each book's decisions live
-  in its dossier, `docs/sources/<slug>.md`; read it before touching that book's profile.
+- `docs/adding-a-typology.md` — adding a source: **setup in chat → processing on Torch →
+  post-processing in chat**, and the patterns/traps learned so far. Everything specific to one
+  source is in `sources/<slug>/` (README dossier, profile.yaml, run.yaml, rules.py,
+  corrections.yaml, evidence/, catalogue.md, the git-ignored PDF); read its README before touching it.
 - `docs/SOURCES.md` — the typology page index (DICOCER form → printed page). Ingest turns this
   kind of mapping into the structured catalog.
 - `docs/typologies/*.md` — per-category diagnostic keys. **Generic, timeless process only** — no
@@ -30,12 +31,12 @@ PDFs, working the identification in dialog with the user.
 | Dialog/agent | `src/iaccm/agent/identify.py` | cascade of up to three model calls per turn: triage → text-only drawing shortlist (`_pick_drawings`; skipped when the shown candidates fit the drawing cap, falls back to ware-stratified order on failure) → part-bounded rank against the drawings. Triage can end the turn early (empty read, or a "which part is it?" question). Category keys via `guidance.py`; human-in-the-loop in the UI |
 | UI | `src/iaccm/ui/app.py` | Gradio workbench |
 | CLI | `src/iaccm/cli.py` | `iaccm survey`, `iaccm ingest`, `iaccm ui`, `iaccm id`, `iaccm merge-catalog` |
-| Optional HPC ingest | `src/iaccm/hpc.py`, `hpc/` | `iaccm hpc …`: Torch GPU jobs run the live ingest path against vLLM (`--provider vllm`); run specs in `hpc/runs/*.yaml`; see `docs/hpc.md`. Claude stays the default |
+| Optional HPC ingest | `src/iaccm/hpc.py`, `hpc/` | `iaccm hpc …`: Torch GPU jobs run the live ingest path against vLLM (`--provider vllm`); run specs in `sources/*/run.yaml`; see `docs/hpc.md`. Claude stays the default |
 
 ## Hard rules
 
-1. **Copyright firewall.** Never commit, bundle, or export source PDFs or plate images. `corpus/`
-   and rendered crops stay git-ignored. The shareable artifact is the index bundle (facts +
+1. **Copyright firewall.** Never commit, bundle, or export source PDFs or plate images. PDFs
+   (`sources/*/*.pdf`, `corpus/`) and rendered crops stay git-ignored. The shareable artifact is the index bundle (facts +
    archetypes + page pointers), never the plates. See `docs/copyright.md`.
 2. **Breadth before depth — never prune a candidate set on a lossy signal.** Founding bug: a
    ware (CLAIR-C) was dropped because a text search for "couvercle" missed a line-wrapped
@@ -63,7 +64,7 @@ uv pip install -e ".[dev]"
 pytest                 # unit + eval static checks (free: case format, catalogue ids, retrieval)
 iaccm eval             # live eval: one real identification per eval/cases/*.yaml (up to 3 model calls each)
 iaccm eval --static    # the free checks only; `pytest -m live` is the pytest form of the live eval
-iaccm ingest corpus/<file>.pdf
+iaccm ingest sources/<slug>/<file>.pdf --source <slug>
 iaccm ui
 ```
 

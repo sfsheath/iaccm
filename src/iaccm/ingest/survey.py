@@ -9,7 +9,7 @@ firewall):
 - ``hits.tsv``      per page: matches of ``--pattern`` (e.g. a type-header regex), if given.
 
 It reads nothing with a model and decides nothing: the output is for a person (or a chat session
-with the PDF) to settle layout, id convention and page ranges, recorded in docs/sources/<slug>.md.
+with the PDF) to settle layout, id convention and page ranges, recorded in sources/<slug>/README.md.
 """
 
 from __future__ import annotations

@@ -19,6 +19,7 @@ import hashlib
 import os
 import time
 from collections.abc import Callable, Iterable, Iterator
+from functools import lru_cache
 from pathlib import Path
 from typing import Any
 
@@ -82,14 +83,24 @@ def checksum(pdf_path: Path) -> str:
     return h.hexdigest()
 
 
+def local_pdfs() -> list[Path]:
+    """Every source PDF on this machine: ``sources/*/*.pdf``, then any loose in ``corpus/``."""
+    s = get_settings()
+    return sorted(s.sources_path.glob("*/*.pdf")) + sorted(s.corpus_path.glob("*.pdf"))
+
+
+def local_pdf(name: str) -> Path | None:
+    """A source PDF by file name (as a run spec or catalog pointer names it)."""
+    return next((p for p in local_pdfs() if p.name == name), None)
+
+
 def find_source_pdf(
     target_checksum: str | None, source_file: str | None = None
 ) -> Path | None:
-    """Resolve a catalog pointer to a local PDF in the corpus dir, so a distributed bundle works
+    """Resolve a catalog pointer to a local PDF (``local_pdfs``), so a distributed bundle works
     against a recipient's own drop-in copy. Tries, in order: exact content checksum (same file),
-    then the original filename, then — if the corpus holds exactly one PDF — that file."""
-    corpus = get_settings().corpus_path
-    pdfs = sorted(corpus.glob("*.pdf"))
+    then the original filename, then — if there is exactly one PDF — that file."""
+    pdfs = local_pdfs()
     if target_checksum:
         for pdf in pdfs:
             if checksum(pdf) == target_checksum:
@@ -430,14 +441,43 @@ def _window_units(
         )
 
 
+@lru_cache(maxsize=16)
+def _page_count(pdf_path: Path) -> int:
+    import fitz
+
+    with fitz.open(Path(pdf_path)) as doc:
+        return int(doc.page_count)
+
+
+def _context_pages(
+    pdf_path: Path, profile: SourceProfile, page_pdf: int
+) -> tuple[int | None, int | None]:
+    """The previous / next PDF page attached as context for this page (None = not attached)."""
+    prev = page_pdf - 1 if profile.prev_page_context and page_pdf > 1 else None
+    nxt = None
+    if profile.next_page_context and page_pdf < _page_count(pdf_path):
+        nxt = page_pdf + 1
+    return prev, nxt
+
+
 def _page_images(
     pdf_path: Path, profile: SourceProfile, page_pdf: int, dpi: int
 ) -> list[Path]:
-    """This page, then (when the profile asks for it) the previous page as context only."""
+    """This page first (bboxes are relative to it), then the context pages the profile asks for:
+    the previous page, then the next page. Order matches the prompt's CONTEXT IMAGE notes."""
+    prev, nxt = _context_pages(pdf_path, profile, page_pdf)
     imgs = [render_page(pdf_path, page_pdf, dpi=dpi)]
-    if profile.prev_page_context and page_pdf > 1:
-        imgs.append(render_page(pdf_path, page_pdf - 1, dpi=dpi))
+    imgs += [render_page(pdf_path, p, dpi=dpi) for p in (prev, nxt) if p is not None]
     return imgs
+
+
+def _page_prompt(
+    pdf_path: Path, profile: SourceProfile, printed: int, page_pdf: int, ware: str | None
+) -> str:
+    prev, nxt = _context_pages(pdf_path, profile, page_pdf)
+    return build_prompt(
+        profile, printed, ware=ware, with_prev=prev is not None, with_next=nxt is not None
+    )
 
 
 def _page_units(
@@ -461,13 +501,13 @@ def _page_units(
             return _to_record(
                 ef, profile.short_title, pdf_path.name, printed, page_pdf, cs, ware_override,
                 extracted_by=tag, id_with_ware=profile.id_with_ware,
-                default_ware=profile.default_ware, rules=get_rules(profile.rules),
+                default_ware=profile.default_ware, rules=get_rules(profile.slug),
             )
 
         yield _Unit(
             f"page {printed} (pdf {page_pdf})",
             printed, page_pdf,
-            build_prompt(profile, printed, ware=ware_override, with_prev=len(imgs) > 1), imgs, rec,
+            _page_prompt(pdf_path, profile, printed, page_pdf, ware_override), imgs, rec,
         )
 
 
@@ -562,9 +602,8 @@ def extract_forms_batch(
             content.append(
                 {
                     "type": "text",
-                    "text": build_prompt(
-                        profile, printed, ware=ware_override, with_prev=len(imgs) > 1
-                    ) + json_instr,
+                    "text": _page_prompt(pdf_path, profile, printed, page_pdf, ware_override)
+                    + json_instr,
                 }
             )
             requests.append(
@@ -601,7 +640,7 @@ def extract_forms_batch(
                 _to_record(
                     ef, short_title, pdf_path.name, printed, page_pdf, cs, ware_override,
                     extracted_by=client.tag, id_with_ware=profile.id_with_ware,
-                    default_ware=profile.default_ware, rules=get_rules(profile.rules),
+                    default_ware=profile.default_ware, rules=get_rules(profile.slug),
                 )
                 for ef in page_forms.forms
             ]

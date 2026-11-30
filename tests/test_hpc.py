@@ -23,11 +23,13 @@ from iaccm.model.openai_client import _strip_thinking
 def test_every_shipped_spec_loads_and_names_a_known_profile() -> None:
     from iaccm.ingest.profiles import PROFILES
 
-    specs = sorted(p.stem for p in hpc.specs_dir().glob("*.yaml"))
+    specs = sorted(hpc.spec_paths())
     assert specs, "no run specs shipped"
     for slug in specs:
         spec = hpc.load_spec(slug)
         assert spec.source in PROFILES, f"{slug}: unknown source {spec.source!r}"
+        assert spec.pdf == PROFILES[spec.source].pdf, f"{slug}: run.yaml and profile.yaml "
+        "disagree on the PDF"
         for s in spec.all_sections():
             assert hpc.page_count(s.pages) > 0
 
@@ -165,6 +167,7 @@ def _run(monkeypatch, tmp_path: Path, workers: int) -> list[tuple[int, int, list
         return p
 
     monkeypatch.setattr(ingest_pdf, "render_page", fake_render)
+    monkeypatch.setattr(ingest_pdf, "_page_count", lambda _p: 1000)  # fake PDF: no file to open
     monkeypatch.setattr(ingest_pdf, "checksum", lambda p: "c" * 64)
     out = ingest_pdf.extract_forms(
         tmp_path / "book.pdf", get_profile("hayes-1972"), range(10, 20),
@@ -255,7 +258,11 @@ def test_log_tails_newest_job_log_of_the_spec_sections(monkeypatch) -> None:
 
 def test_keay_rules_canonicalize_ids_and_ware(monkeypatch) -> None:
     from iaccm.catalog.models import FormRecord, PartType
-    from iaccm.ingest.source_rules import amphora_ware_from_origin, keay_form_id
+    from iaccm.ingest.source_rules import amphora_ware_from_origin, load_rules
+
+    rules = load_rules("keay-1984")
+    assert rules is not None
+    keay_form_id = rules.keay_form_id
 
     assert keay_form_id("Keay IA") == keay_form_id("Keay I A") == "Keay I A"
     assert keay_form_id("Keay XIIIC") == "Keay XIII C"

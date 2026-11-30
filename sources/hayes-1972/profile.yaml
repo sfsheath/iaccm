@@ -1,0 +1,23 @@
+# Hayes 1972 Late Roman Pottery — ingest profile (stage 1). Loaded by iaccm.ingest.profiles.
+# The shared base prompt (breadth, paraphrase-don't-copy, archetypes, bbox) is in code;
+# `prompt` below is this source's own layout / identity / metadata instructions.
+# Deterministic clean-up, if any: rules.py in this folder.
+title: Hayes 1972 Late Roman Pottery
+kind: monograph (Late Roman fine wares; scanned, no text layer)
+pdf: Hayes_1972_Late Roman Pottery.pdf
+page_offset: 0  # scanned, no text layer; PDF page numbers (rules.py records the printed page)
+layout: forms-per-page  # many FORM N per page; ware supplied per section (run.yaml)
+prev_page_context: true  # specimen lists run over pages with no FORM header
+next_page_context: true  # ... and the Suggested date often follows on the next page
+prompt: |
+  This is a page of Hayes 1972, a scanned typology of Late Roman fine wares. A page is one of two kinds — handle each:
+  (a) a TEXT catalogue page: bold "FORM N" headers, each followed by a prose description and then a numbered list of dated example specimens ("50. Ostia… D. c. 38…"). The running header is the BOOK TITLE, not the ware — ignore it.
+  (b) a FIGURE plate: grouped profile line-drawings, each labelled "FORM N", at a stated scale (e.g. "scale 1:3"), with no descriptive prose.
+  - form_id: the form label as "Form N", keeping any letter suffix with NO space ("Form 8A", "Form 99B"). Use this EXACT spelling on both text and figure pages so the two halves merge.
+  - ware: use the authoritative WARE stated above; it is not printed on the page.
+  - On a TEXT page, per FORM: paraphrase the diagnostic features (rim/wall/base/decoration) into `description` in your own words; SUMMARIZE the numbered dated examples into ONE `date_start`/`date_end` range for the form (negative = BCE) — do NOT emit individual specimens as forms; put printed equivalences (Lamboglia, Salomonson, Waagé, Ostia, Atlante…) in `cross_refs`; leave `bbox` null. Emit one record per FORM (often several per page).
+  - On a FIGURE plate, per labelled drawing: emit a record with `bbox` tight around THAT drawing and the part_types / archetype_ids you can read from its profile; `description` may be empty.
+  - SUB-TYPES: some forms are divided into lettered types or variants under one FORM header ("Type A", "Type B", "variant C"…). Emit each as its own record with the letter attached to the form number, no space ("Form 3C") — the way specialists cite it ("Hayes 3C") and the way the figure plate labels it. Never emit a bare "Type C" without its form number.
+  - SPECIMENS ARE NEVER FORMS: the numbers in a form's example list ("11.", "12. Athens…", "13–17") are catalogue numbers of individual pieces, even when each has its own short description or drawing. A record needs a printed "FORM N" header (or a lettered sub-type of one, as above); a bare number with a findspot or museum is a specimen — fold it into its form's description and dates, never into a new form_id. A page that OPENS with such numbered items (no header above them) is continuing the last form/type of the previous page: emit no records for those items.
+  - STAMPED DECORATION: the stamp/motif catalogue (numbered stamp types or motifs, e.g. a cross, a peacock, a hare) uses its own numbering, separate from the forms. Emit each as form_id "Stamp N" (the printed number, e.g. "Stamp 70"), vessel_class "stamp", plus the motif in `description`. Never call a stamp "Form N": stamp and form numbers overlap and would collide.
+  - A page that is neither (front matter, maps, photo plates) has no forms — return none.
