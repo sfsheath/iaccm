@@ -207,3 +207,23 @@ def test_bbox_accepts_a_list_or_an_object() -> None:
          "bbox": {"x0": 0.1, "y0": 0.2, "x1": 0.3, "y1": 0.4}},
     ]})
     assert pf.forms[0].bbox == pf.forms[1].bbox
+
+
+def test_dicocer_rules_take_the_printed_entry() -> None:
+    """DICOCER's facts come from its text layer (sources/dicocer/evidence/entries.yaml): printed id
+    spelling, printed Chrono. (an open model flipped AD dates to BCE), the cited Hayes form; a
+    record that is not a printed entry (read off an introduction chart) is dropped."""
+    from iaccm.catalog.models import FormRecord
+    from iaccm.ingest.source_rules import apply_source_rules
+
+    def rec(i: str, ware: str, start: int | None = None, end: int | None = None) -> FormRecord:
+        return FormRecord(id=i, ware=ware, vessel_class="plate", date_start=start, date_end=end)
+
+    out = {r.id: r for r in apply_source_rules("dicocer", [
+        rec("CLAIR-D 61 A", "CLAIR-D", -325, -400),
+        rec("CLAIR-D Hayes 58", "CLAIR-D", -300, 500),
+        rec("A-AFR 3/ 5", "A-AFR"),
+    ])}
+    assert set(out) == {"CLAIR-D 61A", "A-AFR 3/5"}
+    assert (out["CLAIR-D 61A"].date_start, out["CLAIR-D 61A"].date_end) == (325, 400)
+    assert "Hayes 61A" in out["CLAIR-D 61A"].cross_refs
