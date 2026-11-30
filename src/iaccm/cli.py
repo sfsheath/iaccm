@@ -195,6 +195,71 @@ def show(
         typer.launch(str(out))
 
 
+@app.command(name="apply-rules")
+def apply_rules(
+    source: str = typer.Argument(..., help="Profile slug, e.g. hayes-1972."),
+    dry_run: bool = typer.Option(False, "--dry-run", help="Show the changes without writing."),
+) -> None:
+    """Re-apply a book's deterministic source rules (``SourceProfile.rules``) to the records
+    already in the catalog — so a rule added after an ingest corrects existing records without a
+    re-ingest. Touches only that book's records (matched by short title). Atomic write."""
+    from .catalog.store import CatalogStore
+    from .ingest.profiles import get_profile
+    from .ingest.source_rules import apply_book_rules
+
+    try:
+        profile = get_profile(source)
+    except KeyError as e:
+        typer.echo(str(e))
+        raise typer.Exit(1) from None
+    if not profile.rules:
+        typer.echo(f"{source} has no source rules — nothing to apply.")
+        return
+    store = CatalogStore()
+    records = list(store)
+    mine = [r for r in records if r.source and r.source.short_title == profile.short_title]
+    others = [r for r in records if not (r.source and r.source.short_title == profile.short_title)]
+    fixed = apply_book_rules(profile.rules, mine)
+
+    before = {r.id: r.model_dump() for r in mine}
+    after = {r.id: r.model_dump() for r in fixed}
+    changed = [i for i in after if i in before and after[i] != before[i]]
+    renamed = sorted(set(before) - set(after))
+    typer.echo(
+        f"{profile.short_title}: {len(mine)} record(s) → {len(fixed)}; "
+        f"{len(changed)} changed in place, {len(renamed)} id(s) renamed or merged."
+    )
+    fields: dict[str, int] = {}
+    for i in changed:
+        b, a = before[i], after[i]
+        for k in a:
+            if k == "source" and a[k] and b[k]:
+                for sk in a[k]:
+                    if a[k][sk] != b[k].get(sk):
+                        fields[f"source.{sk}"] = fields.get(f"source.{sk}", 0) + 1
+            elif a[k] != b.get(k):
+                fields[k] = fields.get(k, 0) + 1
+    for k, n in sorted(fields.items()):
+        typer.echo(f"  {k}: {n}")
+    for i in changed[:5]:
+        b, a = before[i]["source"] or {}, after[i]["source"] or {}
+        typer.echo(
+            f"  e.g. {i}: printed p.{b.get('page_printed')} → p.{a.get('page_printed')} "
+            f"(pdf p.{a.get('page_pdf')})"
+        )
+    if renamed:
+        more = " …" if len(renamed) > 10 else ""
+        typer.echo(f"  renamed/merged: {', '.join(renamed[:10])}{more}")
+    if dry_run:
+        typer.echo("dry run — nothing written.")
+        return
+    if not changed and not renamed:
+        typer.echo("already up to date — nothing to write.")
+        return
+    store.save(others + fixed)
+    typer.echo(f"wrote {len(others) + len(fixed)} record(s) → {store.path}")
+
+
 @app.command(name="forget-source")
 def forget_source(
     source_file: str = typer.Argument(..., help="Exact source.source_file to drop (the PDF name)."),

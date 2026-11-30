@@ -67,3 +67,52 @@ def test_page_images_attach_previous_page_for_context(monkeypatch) -> None:
     ]
     assert pdf._page_images(Path("x.pdf"), hayes, 1, 200) == [Path("/r/1.png")]
     assert pdf._page_images(Path("x.pdf"), PROFILES["dicocer"], 50, 200) == [Path("/r/50.png")]
+
+
+def test_apply_rules_fixes_existing_records_idempotently(tmp_path, monkeypatch) -> None:
+    from typer.testing import CliRunner
+
+    from iaccm import config
+    from iaccm.catalog.models import FormRecord, SourcePointer
+    from iaccm.catalog.store import CatalogStore
+    from iaccm.cli import app
+
+    monkeypatch.setenv("IACCM_ROOT", str(tmp_path))
+    monkeypatch.setenv("IACCM_LOG_TO_FILE", "false")
+    config.get_settings.cache_clear()
+    try:
+        hayes = FormRecord(
+            id="African Red Slip Ware Form 67", ware="African Red Slip Ware", vessel_class="bowl",
+            source=SourcePointer(short_title="Hayes 1972 Late Roman Pottery",
+                                 page_printed=138, page_pdf=138),
+        )
+        other = FormRecord(
+            id="CLAIR-C Dn9.11", ware="CLAIR-C", vessel_class="lid",
+            source=SourcePointer(short_title="DICOCER (Lattara 6)", page_printed=40, page_pdf=42),
+        )
+        CatalogStore().save([other, hayes])
+        runner = CliRunner()
+        assert runner.invoke(app, ["apply-rules", "hayes-1972", "--dry-run"]).exit_code == 0
+        assert {r.id: r.source.page_printed for r in CatalogStore()}[hayes.id] == 138  # untouched
+        res = runner.invoke(app, ["apply-rules", "hayes-1972"])
+        assert res.exit_code == 0, res.output
+        pages = {r.id: r.source.page_printed for r in CatalogStore()}
+        assert pages == {hayes.id: 112, other.id: 40}  # only Hayes changed
+        again = runner.invoke(app, ["apply-rules", "hayes-1972"])
+        assert "already up to date" in again.output
+    finally:
+        config.get_settings.cache_clear()
+
+
+def test_hayes_rule_records_the_printed_page() -> None:
+    from iaccm.catalog.models import FormRecord, SourcePointer
+    from iaccm.ingest.source_rules import get_rules
+
+    rule = get_rules("hayes")
+    assert rule is not None
+    rec = FormRecord(
+        id="African Red Slip Ware Form 67", ware="African Red Slip Ware", vessel_class="bowl",
+        source=SourcePointer(short_title="Hayes 1972", page_printed=138, page_pdf=138),
+    )
+    out = rule(rec)
+    assert out.source is not None and (out.source.page_printed, out.source.page_pdf) == (112, 138)

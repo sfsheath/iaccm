@@ -131,9 +131,36 @@ def _keay_inherit(recs: list[FormRecord]) -> list[FormRecord]:
     return out
 
 
-RULES: dict[str, Callable[[FormRecord], FormRecord]] = {"keay": _keay}
+HAYES_PRINTED_OFFSET = 26  # PDF page − 26 = printed page (checked at printed 14, 112, 210, 324)
+
+
+def _hayes(rec: FormRecord) -> FormRecord:
+    """Hayes is ingested by PDF page (profile offset 0, no text layer to probe), which left the
+    PDF page number in ``page_printed``. Record the page actually printed in the book, so a
+    citation ("Hayes 1972, 112") is right."""
+    src = rec.source
+    if src is None or src.page_pdf is None:
+        return rec
+    printed = src.page_pdf - HAYES_PRINTED_OFFSET
+    return rec.model_copy(update={"source": src.model_copy(update={"page_printed": printed})})
+
+
+RULES: dict[str, Callable[[FormRecord], FormRecord]] = {"keay": _keay, "hayes": _hayes}
 # Rules that need the whole book at once; applied after merging (iaccm hpc fetch / compare).
 GROUP_RULES: dict[str, Callable[[list[FormRecord]], list[FormRecord]]] = {"keay": _keay_inherit}
+
+
+def apply_book_rules(name: str | None, recs: list[FormRecord]) -> list[FormRecord]:
+    """Apply a book's per-record rule, merge records that now share an id (field union), then its
+    whole-book rule. Idempotent: running it twice gives the same records."""
+    rules = get_rules(name)
+    if rules is None:
+        return recs
+    out: dict[str, FormRecord] = {}
+    for r in map(rules, recs):
+        out[r.id] = out[r.id].union(r) if r.id in out else r
+    group = GROUP_RULES.get(name or "")
+    return group(list(out.values())) if group else list(out.values())
 
 
 def get_rules(name: str | None) -> Callable[[FormRecord], FormRecord] | None:

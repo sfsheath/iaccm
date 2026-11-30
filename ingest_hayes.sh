@@ -1,14 +1,16 @@
 #!/usr/bin/env bash
-# Re-ingest Hayes 1972 by ware-section — steps 2 & 3 of the re-ingest.
+# Re-ingest Hayes 1972 by ware-section.
 #
-# RUN STEP 1 FIRST (deletes the broken 362 records; backup bundle/catalog.jsonl.bak exists):
+# For a CLEAN re-ingest, first delete the book's records and its resume file (git holds the old
+# bundle), otherwise pages already marked done are skipped:
 #   uv run iaccm forget-source "Hayes_1972_Late Roman Pottery.pdf"
+#   rm index/ingest.hayes-1972.*.done
 # THEN:
 #   bash ingest_hayes.sh
 #
 # Each segment is its own resumable Batch-API run (~50% cheaper) and writes to the catalog as chunks
-# land. printed→PDF offset is +26 (verified at ARS); ARS 39-236 is solid, minor-ware ranges assume
-# the offset holds — spot-check one `iaccm show` per section if a range looks off. Excludes the ARS
+# land; re-running this script after an interruption picks up where it stopped. Ranges are PDF
+# pages (printed page + 26; the "hayes" source rule stores the printed number). Excludes the ARS
 # decoration/stamp pages (printed 211-302) on purpose.
 
 set -u
@@ -26,8 +28,8 @@ run() {  # run() "<ware>" "<pdf-pages>" [extra flags...]
     || echo "  ! '$ware' exited non-zero — continuing; re-run this segment later to finish it."
 }
 
-# African Red Slip Ware — the bulk; first clean run skips the stale resume sidecar.
-run "African Red Slip Ware"          39-236  --no-resume
+# African Red Slip Ware — the bulk.
+run "African Red Slip Ware"          39-236
 
 # Minor wares (one forced --ware each).
 run "Tripolitanian Red Slip Ware"    329-335

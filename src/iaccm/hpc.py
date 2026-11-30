@@ -746,17 +746,9 @@ def _apply_rules(spec: RunSpec, recs: list[FormRecord]) -> list[FormRecord]:
     """Apply the book's deterministic clean-up (``SourceProfile.rules``) to fetched records and
     merge any that now share an id — so a run made before a rule existed is corrected on fetch."""
     from .ingest.profiles import get_profile
-    from .ingest.source_rules import GROUP_RULES, get_rules
+    from .ingest.source_rules import apply_book_rules
 
-    name = get_profile(spec.source).rules
-    rules = get_rules(name)
-    if rules is None:
-        return recs
-    out: dict[str, FormRecord] = {}
-    for r in map(rules, recs):
-        out[r.id] = out[r.id].union(r) if r.id in out else r
-    group = GROUP_RULES.get(name or "")
-    return group(list(out.values())) if group else list(out.values())
+    return apply_book_rules(get_profile(spec.source).rules, recs)
 
 
 _ID_PREFIX = re.compile(r"\b(?:form|stamp|type|motif|class)\s+", re.IGNORECASE)

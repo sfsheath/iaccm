@@ -282,6 +282,7 @@ PROFILES: dict[str, SourceProfile] = {
         layout="forms-per-page",  # many "FORM N" per page; ware supplied per section via --ware
         prompt_body=_HAYES_BODY,
         prev_page_context=True,  # specimen lists run over pages with no FORM header
+        rules="hayes",  # page_printed = PDF page − 26
     ),
     "keay-1984": SourceProfile(
         slug="keay-1984",
