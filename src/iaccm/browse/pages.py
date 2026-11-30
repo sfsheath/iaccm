@@ -66,7 +66,10 @@ th{font-size:.8rem;text-transform:uppercase;letter-spacing:.03em;color:#666}
 tr.fam td{background:#f1eee8;font-weight:600;font-size:.9rem}
 tr.var td.id{padding-left:1.6rem}
 td.th{width:84px;padding:.15rem .3rem}
-td.th img{max-width:80px;max-height:64px;display:block;background:#fff}
+td.th img{max-width:80px;max-height:64px;display:block;background:#fff;position:relative;
+transform-origin:left center;transition:transform .12s ease-out}
+td.th img:hover{transform:scale(5);z-index:10;border:1px solid #bbb;
+box-shadow:0 6px 24px rgba(0,0,0,.25)}
 .muted{color:#777}.small{font-size:.85rem}.ed{color:#b5560f}
 .num{text-align:right;font-variant-numeric:tabular-nums}
 dl.facts{display:grid;grid-template-columns:9rem 1fr;gap:.25rem .8rem;margin:0}
@@ -270,7 +273,7 @@ def source_page(ix: BrowseIndex, s: SourceInfo, pdf_here: bool, thumbs: bool = F
 
 def ware_page(ix: BrowseIndex, ware: str, thumbs: bool = False) -> str:
     recs = ix.wares.get(ware, [])
-    out = [f"<h1>{esc(ware)}</h1><p>{len(recs)} records.</p>"]
+    out = [f"<h1>{esc(ware)}</h1><p>{len(recs)} record{'' if len(recs) == 1 else 's'}.</p>"]
     by_src: dict[str, list[FormRecord]] = {}
     for r in recs:
         by_src.setdefault(ix.slug_of(r), []).append(r)

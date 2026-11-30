@@ -27,8 +27,8 @@ log = get_logger(__name__)
 
 LOOPBACK = frozenset({"127.0.0.1", "localhost", "::1"})
 CROP_DPI = 150
-THUMB_DPI = 100  # rendered, then downsampled into THUMB_PX (sharper than rendering small)
-THUMB_PX = (160, 128)  # 2x the displayed size, for high-density screens
+THUMB_DPI = 150  # rendered, then downsampled into THUMB_PX (sharper than rendering small)
+THUMB_PX = (800, 640)  # shown at 80x64, enlarged 5x on hover: 2x density at full size
 
 
 @dataclass
