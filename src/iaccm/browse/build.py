@@ -16,6 +16,7 @@ import hashlib
 import json
 import re
 import shutil
+import subprocess
 import unicodedata
 from collections.abc import Callable
 from dataclasses import dataclass
@@ -252,3 +253,12 @@ def build(
 def lk_path(out: Path, link: str) -> Path:
     """The file a root-relative link of the build points at."""
     return out / link.lstrip("/")
+
+
+def deploy(out: Path, project: str) -> int:
+    """Upload a build to Cloudflare Pages (``npx wrangler pages deploy``); returns its exit code.
+    Wrangler uploads only files that changed since the last deploy."""
+    cmd = ["npx", "wrangler", "pages", "deploy", str(out), "--project-name", project,
+           "--branch", "main"]
+    print("$ " + " ".join(cmd))
+    return subprocess.call(cmd)

@@ -417,21 +417,32 @@ def browse(
     build: bool = typer.Option(
         False, "--build", help="Write a static copy for hosting (build/browse/) instead of serving."
     ),
-    drawings: bool = typer.Option(
-        False, "--drawings",
-        help="With --build: include cropped drawings and thumbnails (no whole pages, no PDFs). "
-        "Owner's exception for project members behind a login: see docs/deploy-browser.md.",
+    deploy: bool = typer.Option(
+        False, "--deploy",
+        help="Build, then upload to Cloudflare Pages (npx wrangler). The site must already be "
+        "behind its Access login: see docs/deploy-browser.md.",
     ),
-    out: Path = typer.Option(None, "--out", help="With --build: output folder."),
+    project: str = typer.Option(
+        "iaccm-catalogue", "--project", help="With --deploy: the Cloudflare Pages project."
+    ),
+    drawings: bool = typer.Option(
+        True, "--drawings/--no-drawings",
+        help="With --build/--deploy: include the cropped drawings (no whole pages, no PDFs). "
+        "Owner's exception for project members behind a login: see docs/copyright.md.",
+    ),
+    out: Path = typer.Option(None, "--out", help="With --build/--deploy: output folder."),
 ) -> None:
     """Browse the ingested typologies in a local web page: sources, wares, types and their
     variants, cross-references linked between sources, review corrections and open items, and
     each form's drawing rendered on demand from your own PDF. --build writes the same browser as
-    static files for hosting (see docs/deploy-browser.md)."""
-    if build:
+    static files; --deploy builds and uploads them (see docs/deploy-browser.md)."""
+    if build or deploy:
         from .browse.build import build as run_build
+        from .browse.build import deploy as run_deploy
 
-        run_build(out, drawings=drawings, say=typer.echo)
+        path = run_build(out, drawings=drawings, say=typer.echo)
+        if deploy:
+            raise typer.Exit(run_deploy(path, project))
         return
     from .browse.server import serve as run
 
