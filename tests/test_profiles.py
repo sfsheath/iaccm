@@ -227,3 +227,22 @@ def test_dicocer_rules_take_the_printed_entry() -> None:
     assert set(out) == {"CLAIR-D 61A", "A-AFR 3/5"}
     assert (out["CLAIR-D 61A"].date_start, out["CLAIR-D 61A"].date_end) == (325, 400)
     assert "Hayes 61A" in out["CLAIR-D 61A"].cross_refs
+
+
+def test_atlante_ids_keep_the_fields_citation() -> None:
+    """Atlante II: ware from the page range, id as each field cites it, OCR digits repaired."""
+    from iaccm.catalog.models import FormRecord, SourcePointer
+    from iaccm.ingest.source_rules import apply_source_rules, load_rules
+
+    m = load_rules("atlante-ii-1985")
+    assert m is not None
+    assert m.form_id("ESA", "Forma 4oC") == ("ESA Hayes 40C", True)
+    assert m.form_id("Cypriot Sigillata", "FORMA X 38")[0] == "Cypriot Sigillata Hayes P38"
+    assert m.form_id("Thin-walled", "Tipo 1/23")[0] == "Thin-walled Ricci 1/23"
+    assert m.form_id("TSI", "Forma IT.")[0] == "TSI Pucci II"
+    assert m.form_id("Çandarlı", "Forma L zo") == ("Çandarlı L20", False)  # 'z' is a guess
+    rec = FormRecord(id="Forma 42", ware="SIGILLATE ORIENTALI", vessel_class="coppa",
+                     source=SourcePointer(short_title="Atlante II 1985", page_printed=45,
+                                          page_pdf=45))
+    out = apply_source_rules("atlante-ii-1985", [rec])[0]
+    assert (out.id, out.ware, out.source and out.source.page_printed) == ("ESA Hayes 42", "ESA", 33)

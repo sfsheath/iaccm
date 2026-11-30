@@ -1,0 +1,1456 @@
+# Atlante II plate captions read from the OCR text layer by textlayer.py; do not edit.
+# plate, item number, the drawing's PDF page, the form, prototype or not, text page.
+rows:
+- {plate: I, item: '1', pdf: 418, label: r, id: ESA Hayes r, ocr_uncertain: true, text_page: 13}
+- {plate: I, item: '2', pdf: 418, label: '1', id: ESA Hayes 1}
+- {plate: I, item: '3', pdf: 418, label: 2A, id: ESA Hayes 2A, prototype: true, text_page: 14}
+- {plate: I, item: '4', pdf: 418, label: 2A, id: ESA Hayes 2A, prototype: true, text_page: 14}
+- {plate: I, item: '5', pdf: 418, label: 2A, id: ESA Hayes 2A, text_page: 14}
+- {plate: I, item: '6', pdf: 418, label: 2B, id: ESA Hayes 2B, prototype: true, text_page: 14}
+- {plate: I, item: '7', pdf: 418, label: '3', id: ESA Hayes 3, prototype: true, text_page: 14}
+- {plate: I, item: '8', pdf: 418, label: '3', id: ESA Hayes 3, prototype: true, text_page: 14}
+- {plate: I, item: '9', pdf: 418, label: 4A, id: ESA Hayes 4A, prototype: true, text_page: 16}
+- {plate: I, item: '10', pdf: 418, label: 4A, id: ESA Hayes 4A, prototype: true, text_page: 16}
+- {plate: I, item: '12', pdf: 418, label: 4B, id: ESA Hayes 4B, prototype: true, text_page: 16}
+- {plate: II, item: '1', pdf: 420, label: 5A, id: ESA Hayes 5A, prototype: true, text_page: 17}
+- {plate: II, item: '2', pdf: 420, label: 5B, id: ESA Hayes 5B, prototype: true}
+- {plate: II, item: '3', pdf: 420, label: '6', id: ESA Hayes 6, prototype: true, text_page: 17}
+- {plate: II, item: '4', pdf: 420, label: '6', id: ESA Hayes 6, prototype: true, text_page: 17}
+- {plate: II, item: '5', pdf: 420, label: '7', id: ESA Hayes 7, prototype: true, text_page: 18}
+- {plate: II, item: '6', pdf: 420, label: '8', id: ESA Hayes 8, prototype: true, text_page: 18}
+- {plate: II, item: '7', pdf: 420, label: '9', id: ESA Hayes 9, prototype: true, text_page: 18}
+- {plate: II, item: '8', pdf: 420, label: '10', id: ESA Hayes 10, prototype: true, text_page: 19}
+- {plate: II, item: '9', pdf: 420, label: rI, id: ESA Hayes rI, ocr_uncertain: true, prototype: true, text_page: 19}
+- {plate: II, item: '10', pdf: 420, label: '12', id: ESA Hayes 12, prototype: true, text_page: 20}
+- {plate: II, item: '12', pdf: 420, label: r3B, id: ESA Hayes r3B, ocr_uncertain: true, prototype: true, text_page: 20}
+- {plate: II, item: '13', pdf: 420, label: '14', id: ESA Hayes 14, prototype: true, text_page: 20}
+- {plate: III, item: '1', pdf: 422, label: 15A, id: ESA Hayes 15A, prototype: true, text_page: 21}
+- {plate: III, item: '2', pdf: 422, label: 15B, id: ESA Hayes 15B, prototype: true}
+- {plate: III, item: '3', pdf: 422, label: '16, (ROBINSON 1969, fig', id: 'ESA Hayes 16,(ROBINSON1969,fig', ocr_uncertain: true, text_page: 21}
+- {plate: III, item: '4', pdf: 422, label: 17B, id: ESA Hayes 17B, prototype: true, text_page: 21}
+- {plate: III, item: '5', pdf: 422, label: '18', id: ESA Hayes 18, prototype: true, text_page: 22}
+- {plate: III, item: '6', pdf: 422, label: 19A, id: ESA Hayes 19A, prototype: true, text_page: 22}
+- {plate: III, item: '7', pdf: 422, label: 19B, id: ESA Hayes 19B, prototype: true, text_page: 22}
+- {plate: III, item: '8', pdf: 422, label: '20, Prototipo', id: 'ESA Hayes 20,Prototipo', ocr_uncertain: true, text_page: 23}
+- {plate: III, item: '9', pdf: 422, label: '21', id: ESA Hayes 21, prototype: true, text_page: 23}
+- {plate: III, item: '10', pdf: 422, label: 22A, id: ESA Hayes 22A, prototype: true, text_page: 23}
+- {plate: III, item: '11', pdf: 422, label: 22A, id: ESA Hayes 22A, text_page: 23}
+- {plate: III, item: '12', pdf: 422, label: 22B, id: ESA Hayes 22B, prototype: true, text_page: 23}
+- {plate: III, item: '13', pdf: 422, label: 22B, id: ESA Hayes 22B, prototype: true, text_page: 23}
+- {plate: III, item: '14', pdf: 422, label: '23', id: ESA Hayes 23, prototype: true, text_page: 24}
+- {plate: IV, item: '1', pdf: 424, label: '24', id: ESA Hayes 24, text_page: 25}
+- {plate: IV, item: '2', pdf: 424, label: '24', id: ESA Hayes 24, prototype: true, text_page: 25}
+- {plate: IV, item: '3', pdf: 424, label: '24', id: ESA Hayes 24, text_page: 25}
+- {plate: IV, item: '4', pdf: 424, label: '25', id: ESA Hayes 25, text_page: 25}
+- {plate: IV, item: '6', pdf: 424, label: 26B, id: ESA Hayes 26B, prototype: true, text_page: 26}
+- {plate: IV, item: '7', pdf: 424, label: 26C, id: ESA Hayes 26C, prototype: true, text_page: 26}
+- {plate: IV, item: '8', pdf: 424, label: 26D, id: ESA Hayes 26D, prototype: true, text_page: 26}
+- {plate: IV, item: '9', pdf: 424, label: '27', id: ESA Hayes 27, prototype: true, text_page: 26}
+- {plate: IV, item: '11', pdf: 424, label: '28', id: ESA Hayes 28, prototype: true, text_page: 27}
+- {plate: IV, item: '12', pdf: 424, label: '28', id: ESA Hayes 28, text_page: 27}
+- {plate: IV, item: '13', pdf: 424, label: '29', id: ESA Hayes 29, prototype: true, text_page: 27}
+- {plate: IV, item: '14', pdf: 424, label: '30', id: ESA Hayes 30, prototype: true, text_page: 28}
+- {plate: IV, item: '15', pdf: 424, label: '30', id: ESA Hayes 30, prototype: true, text_page: 28}
+- {plate: V, item: '1', pdf: 426, label: '31', id: ESA Hayes 31, prototype: true, text_page: 28}
+- {plate: V, item: '2', pdf: 426, label: '32', id: ESA Hayes 32, prototype: true, text_page: 29}
+- {plate: V, item: '5', pdf: 426, label: '33', id: ESA Hayes 33, text_page: 29}
+- {plate: V, item: '6', pdf: 426, label: '34', id: ESA Hayes 34, prototype: true, text_page: 29}
+- {plate: V, item: '7', pdf: 426, label: '34', id: ESA Hayes 34, text_page: 29}
+- {plate: V, item: '8', pdf: 426, label: '35', id: ESA Hayes 35, prototype: true, text_page: 30}
+- {plate: V, item: '9', pdf: 426, label: '35', id: ESA Hayes 35, text_page: 30}
+- {plate: V, item: '10', pdf: 426, label: '36', id: ESA Hayes 36, prototype: true, text_page: 30}
+- {plate: V, item: '12', pdf: 426, label: '37', id: ESA Hayes 37, prototype: true, text_page: 31}
+- {plate: V, item: '13', pdf: 426, label: 37B, id: ESA Hayes 37B, prototype: true, text_page: 31}
+- {plate: V, item: '14', pdf: 426, label: '38', id: ESA Hayes 38, prototype: true, text_page: 31}
+- {plate: V, item: '15', pdf: 426, label: '38', id: ESA Hayes 38, prototype: true, text_page: 31}
+- {plate: V, item: '16', pdf: 426, label: '39', id: ESA Hayes 39, prototype: true, text_page: 32}
+- {plate: V, item: '17', pdf: 426, label: 40A, id: ESA Hayes 40A, prototype: true, text_page: 32}
+- {plate: V, item: '18', pdf: 426, label: 40B, id: ESA Hayes 40B, prototype: true, text_page: 32}
+- {plate: VI, item: '1', pdf: 428, label: 4oC, id: ESA Hayes 40C, prototype: true, text_page: 32}
+- {plate: VI, item: '2', pdf: 428, label: '41', id: ESA Hayes 41, prototype: true, text_page: 32}
+- {plate: VI, item: '3', pdf: 428, label: '41', id: ESA Hayes 41, prototype: true, text_page: 32}
+- {plate: VI, item: '4', pdf: 428, label: '42', id: ESA Hayes 42, prototype: true, text_page: 33}
+- {plate: VI, item: '5', pdf: 428, label: '42', id: ESA Hayes 42, prototype: true, text_page: 33}
+- {plate: VI, item: '6', pdf: 428, label: '42', id: ESA Hayes 42, prototype: true, text_page: 33}
+- {plate: VI, item: '7', pdf: 428, label: '42', id: ESA Hayes 42, prototype: true, text_page: 33}
+- {plate: VI, item: '8', pdf: 428, label: '43', id: ESA Hayes 43, prototype: true, text_page: 33}
+- {plate: VI, item: '9', pdf: 428, label: '44', id: ESA Hayes 44, prototype: true, text_page: 33}
+- {plate: VI, item: '10', pdf: 428, label: '44', id: ESA Hayes 44, text_page: 34}
+- {plate: VI, item: '11', pdf: 428, label: '45', id: ESA Hayes 45, prototype: true, text_page: 34}
+- {plate: VI, item: '12', pdf: 428, label: '45', id: ESA Hayes 45, prototype: true, text_page: 34}
+- {plate: VI, item: '13', pdf: 428, label: '46', id: ESA Hayes 46, prototype: true, text_page: 34}
+- {plate: VI, item: '14', pdf: 428, label: '46', id: ESA Hayes 46, prototype: true, text_page: 34}
+- {plate: VI, item: '15', pdf: 428, label: '47', id: ESA Hayes 47, prototype: true, text_page: 35}
+- {plate: VI, item: '16', pdf: 428, label: '48', id: ESA Hayes 48, prototype: true, text_page: 36}
+- {plate: VI, item: '17', pdf: 428, label: '49', id: ESA Hayes 49, prototype: true, text_page: 36}
+- {plate: VI, item: '18', pdf: 428, label: so, id: ESA Hayes 50, ocr_uncertain: true, prototype: true, text_page: 37}
+- {plate: VI, item: '19', pdf: 428, label: st, id: ESA Hayes st, ocr_uncertain: true, prototype: true, text_page: 37}
+- {plate: VI, item: '20', pdf: 428, label: '51', id: ESA Hayes 51, prototype: true, text_page: 37}
+- {plate: VI, item: '21', pdf: 428, label: '52', id: ESA Hayes 52, prototype: true, text_page: 38}
+- {plate: VII, item: '1', pdf: 430, label: '53', id: ESA Hayes 53, prototype: true, text_page: 38}
+- {plate: VII, item: '2', pdf: 430, label: '53', id: ESA Hayes 53, prototype: true, text_page: 38}
+- {plate: VII, item: '3', pdf: 430, label: '53', id: ESA Hayes 53, prototype: true, text_page: 38}
+- {plate: VII, item: '4', pdf: 430, label: s4, id: ESA Hayes 54, ocr_uncertain: true, prototype: true, text_page: 38}
+- {plate: VII, item: '5', pdf: 430, label: s4, id: ESA Hayes 54, ocr_uncertain: true, prototype: true, text_page: 38}
+- {plate: VII, item: '6', pdf: 430, label: '55', id: ESA Hayes 55, prototype: true, text_page: 39}
+- {plate: VII, item: '7', pdf: 430, label: '56', id: ESA Hayes 56, prototype: true, text_page: 39}
+- {plate: VII, item: '8', pdf: 430, label: s7, id: ESA Hayes 57, ocr_uncertain: true, prototype: true, text_page: 39}
+- {plate: VII, item: '9', pdf: 430, label: '57', id: ESA Hayes 57, prototype: true, text_page: 39}
+- {plate: VII, item: '10', pdf: 430, label: '57', id: ESA Hayes 57, text_page: 39}
+- {plate: VII, item: '11', pdf: 430, label: '58', id: ESA Hayes 58, text_page: 39}
+- {plate: VII, item: '12', pdf: 430, label: '59', id: ESA Hayes 59, prototype: true, text_page: 40}
+- {plate: VII, item: '13', pdf: 430, label: 60A, id: ESA Hayes 60A, prototype: true}
+- {plate: VII, item: '14', pdf: 430, label: 60B, id: ESA Hayes 60B, prototype: true, text_page: 40}
+- {plate: VII, item: '15', pdf: 430, label: '61', id: ESA Hayes 61, prototype: true, text_page: 40}
+- {plate: VII, item: '16', pdf: 430, label: '62', id: ESA Hayes 62, prototype: true, text_page: 41}
+- {plate: VIII, item: '1', pdf: 432, label: '63', id: ESA Hayes 63, prototype: true, text_page: 41}
+- {plate: VIII, item: '2', pdf: 432, label: '64', id: ESA Hayes 64, prototype: true}
+- {plate: VIII, item: '3', pdf: 432, label: '65', id: ESA Hayes 65, prototype: true, text_page: 41}
+- {plate: VIII, item: '4', pdf: 432, label: tarda a, id: ESA Hayes tardaa, ocr_uncertain: true, text_page: 42}
+- {plate: VIII, item: '5', pdf: 432, label: tarda b, id: ESA Hayes tardab, ocr_uncertain: true, text_page: 42}
+- {plate: VIII, item: '6', pdf: 432, label: tarda b, id: ESA Hayes tardab, ocr_uncertain: true, text_page: 42}
+- {plate: VIII, item: '7', pdf: 432, label: tarda c, id: ESA Hayes tardac, ocr_uncertain: true, text_page: 42}
+- {plate: VIII, item: '8', pdf: 432, label: tarda d, id: ESA Hayes tardad, ocr_uncertain: true, text_page: 42}
+- {plate: VIII, item: '9', pdf: 432, label: tarda e, id: ESA Hayes tardae, ocr_uncertain: true, text_page: 42}
+- {plate: VIII, item: '10', pdf: 432, label: tarda e, id: ESA Hayes tardae, ocr_uncertain: true, text_page: 42}
+- {plate: VIII, item: '11', pdf: 432, label: tarda f, id: ESA Hayes tardaf, ocr_uncertain: true, text_page: 42}
+- {plate: VIII, item: '12', pdf: 432, label: tarda f, id: ESA Hayes tardaf, ocr_uncertain: true, text_page: 42}
+- {plate: VIII, item: '13', pdf: 432, label: tarda f, id: ESA Hayes tardaf, ocr_uncertain: true, text_page: 42}
+- {plate: VIII, item: '14', pdf: 432, label: tarda f, id: ESA Hayes tardaf, ocr_uncertain: true, text_page: 42}
+- {plate: VIII, item: '15', pdf: 432, label: tarda g, id: ESA Hayes tardag, ocr_uncertain: true, text_page: 42}
+- {plate: IX, item: '1', pdf: 434, label: tarda g, id: ESA Hayes tardag, ocr_uncertain: true, text_page: 42}
+- {plate: IX, item: '2', pdf: 434, label: Ior, id: ESA Hayes Ior, ocr_uncertain: true, prototype: true, text_page: 42}
+- {plate: IX, item: '3', pdf: 434, label: '102', id: ESA Hayes 102, prototype: true, text_page: 43}
+- {plate: IX, item: '4', pdf: 434, label: 104A, id: ESA Hayes 104A, prototype: true, text_page: 43}
+- {plate: IX, item: '5', pdf: 434, label: 1r04B, id: ESA Hayes 1r04B, ocr_uncertain: true, prototype: true, text_page: 43}
+- {plate: IX, item: '6', pdf: 434, label: '105', id: ESA Hayes 105, prototype: true, text_page: 44}
+- {plate: IX, item: '7', pdf: 434, label: '107', id: ESA Hayes 107, prototype: true, text_page: 44}
+- {plate: IX, item: '8', pdf: 434, label: '108', id: ESA Hayes 108, prototype: true, text_page: 45}
+- {plate: X, item: '1', pdf: 436, label: '109', id: ESA Hayes 109, prototype: true, text_page: 45}
+- {plate: X, item: '2', pdf: 436, label: r1o, id: ESA Hayes r1o, ocr_uncertain: true, prototype: true, text_page: 45}
+- {plate: X, item: '3', pdf: 436, label: Ir1, id: ESA Hayes Ir1, ocr_uncertain: true, prototype: true, text_page: 45}
+- {plate: X, item: '4', pdf: 436, label: '113', id: ESA Hayes 113, prototype: true, text_page: 46}
+- {plate: X, item: '5', pdf: 436, label: '114', id: ESA Hayes 114, prototype: true, text_page: 46}
+- {plate: X, item: '6', pdf: 436, label: I16A, id: ESA Hayes 116A, prototype: true, text_page: 47}
+- {plate: XI, item: '1', pdf: 438, label: 116B, id: ESA Hayes 116B, prototype: true, text_page: 47}
+- {plate: XI, item: '2', pdf: 438, label: r17, id: ESA Hayes r17, ocr_uncertain: true, prototype: true, text_page: 47}
+- {plate: XI, item: '3', pdf: 438, label: rara a, id: ESA Hayes raraa, ocr_uncertain: true, text_page: 47}
+- {plate: XI, item: '4', pdf: 438, label: rara c, id: ESA Hayes rarac, ocr_uncertain: true, text_page: 47}
+- {plate: XI, item: '5', pdf: 438, label: rara d, id: ESA Hayes rarad, ocr_uncertain: true, text_page: 47}
+- {plate: XI, item: '6', pdf: 438, label: rara f, id: ESA Hayes raraf, ocr_uncertain: true, text_page: 47}
+- {plate: XI, item: '7', pdf: 438, label: rara j, id: ESA Hayes raraj, ocr_uncertain: true, text_page: 48}
+- {plate: XI, item: '8', pdf: 438, label: I, id: ESA Hayes 1, prototype: true, text_page: 53}
+- {plate: XI, item: '9', pdf: 438, label: '2', id: ESA Hayes 2, prototype: true, text_page: 53}
+- {plate: XI, item: '13', pdf: 438, label: '4', id: ESA Hayes 4, prototype: true, text_page: 54}
+- {plate: XI, item: '14', pdf: 438, label: '5', id: ESA Hayes 5, text_page: 54}
+- {plate: XI, item: '15', pdf: 438, label: '6', id: ESA Hayes 6, text_page: 54}
+- {plate: XI, item: '16', pdf: 438, label: '6', id: ESA Hayes 6, prototype: true, text_page: 54}
+- {plate: XI, item: '17', pdf: 438, label: '7', id: ESA Hayes 7, prototype: true, text_page: 55}
+- {plate: XI, item: '18', pdf: 438, label: '7', id: ESA Hayes 7, prototype: true, text_page: 55}
+- {plate: XI, item: '19', pdf: 438, label: '8', id: ESA Hayes 8, text_page: 55}
+- {plate: XII, item: '1', pdf: 440, label: '9', id: ESB Hayes 9, prototype: true, text_page: 55}
+- {plate: XII, item: '2', pdf: 440, label: rr, id: ESB Hayes rr, ocr_uncertain: true, prototype: true}
+- {plate: XII, item: '3', pdf: 440, label: '12', id: ESB Hayes 12, prototype: true, text_page: 55}
+- {plate: XII, item: '4', pdf: 440, label: 13A, id: ESB Hayes 13A, prototype: true, text_page: 56}
+- {plate: XII, item: '5', pdf: 440, label: 13B, id: ESB Hayes 13B, text_page: 56}
+- {plate: XII, item: '6', pdf: 440, label: '14', id: ESB Hayes 14, prototype: true, text_page: 56}
+- {plate: XII, item: '7', pdf: 440, label: '15', id: ESB Hayes 15, prototype: true, text_page: 56}
+- {plate: XII, item: '8', pdf: 440, label: '16', id: ESB Hayes 16, prototype: true, text_page: 56}
+- {plate: XII, item: '9', pdf: 440, label: '16', id: ESB Hayes 16, prototype: true, text_page: 56}
+- {plate: XII, item: '10', pdf: 440, label: I7A, id: ESB Hayes 17A, prototype: true}
+- {plate: XII, item: '11', pdf: 440, label: 17B, id: ESB Hayes 17B, prototype: true, text_page: 56}
+- {plate: XII, item: '12', pdf: 440, label: '18', id: ESB Hayes 18, prototype: true, text_page: 66}
+- {plate: XII, item: '13', pdf: 440, label: '19', id: ESB Hayes 19, prototype: true, text_page: 57}
+- {plate: XII, item: '14', pdf: 440, label: '19', id: ESB Hayes 19, prototype: true, text_page: 57}
+- {plate: XII, item: '15', pdf: 440, label: '21', id: ESB Hayes 21, prototype: true, text_page: 57}
+- {plate: XII, item: '16', pdf: 440, label: '22', id: ESB Hayes 22, prototype: true, text_page: 57}
+- {plate: XII, item: '17', pdf: 440, label: '22', id: ESB Hayes 22, text_page: 57}
+- {plate: XII, item: '18', pdf: 440, label: '23', id: ESB Hayes 23, prototype: true, text_page: 57}
+- {plate: XII, item: '19', pdf: 440, label: '24', id: ESB Hayes 24, prototype: true, text_page: 58}
+- {plate: XII, item: '20', pdf: 440, label: '25', id: ESB Hayes 25, prototype: true, text_page: 58}
+- {plate: XII, item: '21', pdf: 440, label: '25', id: ESB Hayes 25, prototype: true}
+- {plate: XII, item: '22', pdf: 440, label: '26', id: ESB Hayes 26, prototype: true, text_page: 58}
+- {plate: XII, item: '23', pdf: 440, label: '27', id: ESB Hayes 27, prototype: true, text_page: 58}
+- {plate: XII, item: '24', pdf: 440, label: '28', id: ESB Hayes 28, prototype: true, text_page: 58}
+- {plate: XII, item: '25', pdf: 440, label: '28', id: ESB Hayes 28, prototype: true, text_page: 58}
+- {plate: XII, item: '26', pdf: 440, label: '29', id: ESB Hayes 29, prototype: true, text_page: 58}
+- {plate: XII, item: '27', pdf: 440, label: '29', id: ESB Hayes 29, prototype: true, text_page: 68}
+- {plate: XII, item: '28', pdf: 440, label: '30, Prototipo', id: 'ESB Hayes 30,Prototipo', ocr_uncertain: true, text_page: 58}
+- {plate: XIII, item: '1', pdf: 442, label: '31', id: ESB Hayes 31, prototype: true, text_page: 50}
+- {plate: XIII, item: '2', pdf: 442, label: '31', id: ESB Hayes 31}
+- {plate: XIII, item: '3', pdf: 442, label: '32', id: ESB Hayes 32, prototype: true, text_page: 59}
+- {plate: XIII, item: '4', pdf: 442, label: '34', id: ESB Hayes 34, prototype: true, text_page: 60}
+- {plate: XIII, item: '5', pdf: 442, label: '35', id: ESB Hayes 35, prototype: true, text_page: 60}
+- {plate: XIII, item: '6', pdf: 442, label: '36', id: ESB Hayes 36, prototype: true, text_page: 60}
+- {plate: XIII, item: '7', pdf: 442, label: '37', id: ESB Hayes 37, prototype: true, text_page: 60}
+- {plate: XIII, item: '8', pdf: 442, label: '38', id: ESB Hayes 38, prototype: true, text_page: 61}
+- {plate: XIII, item: '9', pdf: 442, label: '39', id: ESB Hayes 39, prototype: true, text_page: 61}
+- {plate: XIII, item: '10', pdf: 442, label: '39', id: ESB Hayes 39, prototype: true, text_page: 61}
+- {plate: XIII, item: '11', pdf: 442, label: go, id: ESB Hayes 90, ocr_uncertain: true, prototype: true, text_page: 61}
+- {plate: XIII, item: '12', pdf: 442, label: go, id: ESB Hayes 90, ocr_uncertain: true, text_page: 61}
+- {plate: XIII, item: '13', pdf: 442, label: '51', id: ESB Hayes 51, prototype: true, text_page: 62}
+- {plate: XIII, item: '14', pdf: 442, label: s2, id: ESB Hayes 52, ocr_uncertain: true, prototype: true, text_page: 62}
+- {plate: XIII, item: '15', pdf: 442, label: '53', id: ESB Hayes 53, prototype: true, text_page: 62}
+- {plate: XIII, item: '16', pdf: 442, label: '53', id: ESB Hayes 53, prototype: true, text_page: 62}
+- {plate: XIII, item: '17', pdf: 442, label: '54', id: ESB Hayes 54, prototype: true, text_page: 62}
+- {plate: XIII, item: '18', pdf: 442, label: '55', id: ESB Hayes 55, prototype: true, text_page: 62}
+- {plate: XIII, item: '19', pdf: 442, label: '55', id: ESB Hayes 55, prototype: true, text_page: 62}
+- {plate: XIV, item: '1', pdf: 444, label: '56', id: ESB Hayes 56, prototype: true, text_page: 63}
+- {plate: XIV, item: '2', pdf: 444, label: '57', id: ESB Hayes 57, prototype: true, text_page: 63}
+- {plate: XIV, item: '3', pdf: 444, label: '58', id: ESB Hayes 58, prototype: true, text_page: 63}
+- {plate: XIV, item: '4', pdf: 444, label: '59', id: ESB Hayes 59, prototype: true, text_page: 63}
+- {plate: XIV, item: '5', pdf: 444, label: '60', id: ESB Hayes 60, prototype: true, text_page: 64}
+- {plate: XIV, item: '6', pdf: 444, label: '60', id: ESB Hayes 60, prototype: true, text_page: 64}
+- {plate: XIV, item: '7', pdf: 444, label: '60', id: ESB Hayes 60, prototype: true, text_page: 64}
+- {plate: XIV, item: '8', pdf: 444, label: '60', id: ESB Hayes 60, prototype: true, text_page: 64}
+- {plate: XIV, item: '9', pdf: 444, label: '61', id: ESB Hayes 61, prototype: true, text_page: 65}
+- {plate: XIV, item: '10', pdf: 444, label: 62A, id: ESB Hayes 62A, prototype: true, text_page: 65}
+- {plate: XIV, item: '11', pdf: 444, label: 62B, id: ESB Hayes 62B, text_page: 65}
+- {plate: XIV, item: '12', pdf: 444, label: '63', id: ESB Hayes 63, text_page: 65}
+- {plate: XIV, item: '13', pdf: 444, label: '63', id: ESB Hayes 63, prototype: true, text_page: 65}
+- {plate: XIV, item: '14', pdf: 444, label: 64B, id: ESB Hayes 64B, prototype: true, text_page: 65}
+- {plate: XIV, item: '15', pdf: 444, label: '65', id: ESB Hayes 65, prototype: true}
+- {plate: XIV, item: '16', pdf: 444, label: '65', id: ESB Hayes 65, text_page: 66}
+- {plate: XIV, item: '17', pdf: 444, label: '66', id: ESB Hayes 66, prototype: true, text_page: 66}
+- {plate: XIV, item: '18', pdf: 444, label: '68', id: ESB Hayes 68, prototype: true, text_page: 66}
+- {plate: XIV, item: '19', pdf: 444, label: '70', id: ESB Hayes 70, prototype: true, text_page: 66}
+- {plate: XV, item: '1', pdf: 446, label: '70', id: ESB Hayes 70, prototype: true, text_page: 66}
+- {plate: XV, item: '2', pdf: 446, label: '71', id: ESB Hayes 71, prototype: true, text_page: 67}
+- {plate: XV, item: '3', pdf: 446, label: '72', id: ESB Hayes 72, prototype: true, text_page: 67}
+- {plate: XV, item: '4', pdf: 446, label: '72', id: ESB Hayes 72, prototype: true, text_page: 67}
+- {plate: XV, item: '5', pdf: 446, label: '73', id: ESB Hayes 73, text_page: 68}
+- {plate: XV, item: '6', pdf: 446, label: 74A, id: ESB Hayes 74A, text_page: 68}
+- {plate: XV, item: '7', pdf: 446, label: 74B, id: ESB Hayes 74B, prototype: true, text_page: 68}
+- {plate: XV, item: '8', pdf: 446, label: '75', id: ESB Hayes 75, prototype: true}
+- {plate: XV, item: '9', pdf: 446, label: '75', id: ESB Hayes 75, text_page: 68}
+- {plate: XV, item: '11', pdf: 446, label: 76B, id: ESB Hayes 76B, prototype: true, text_page: 69}
+- {plate: XV, item: '12', pdf: 446, label: '77', id: ESB Hayes 77, prototype: true, text_page: 69}
+- {plate: XV, item: '13', pdf: 446, label: '78', id: ESB Hayes 78, prototype: true, text_page: 69}
+- {plate: XV, item: '14', pdf: 446, label: '79', id: ESB Hayes 79, prototype: true, text_page: 60}
+- {plate: XV, item: '15', pdf: 446, label: '80', id: ESB Hayes 80, prototype: true, text_page: 70}
+- {plate: XVI, item: '1', pdf: 448, label: A I, id: Çandarlı A1, prototype: true, text_page: 73}
+- {plate: XVI, item: '2', pdf: 448, label: A 2, id: Çandarlı A2, prototype: true, text_page: 73}
+- {plate: XVI, item: '3', pdf: 448, label: A 3, id: Çandarlı A3, prototype: true, text_page: 73}
+- {plate: XVI, item: '4', pdf: 448, label: A 3, id: Çandarlı A3, prototype: true, text_page: 73}
+- {plate: XVI, item: '5', pdf: 448, label: A 4, id: Çandarlı A4, prototype: true, text_page: 73}
+- {plate: XVI, item: '6', pdf: 448, label: A 5, id: Çandarlı A5, prototype: true, text_page: 73}
+- {plate: XVI, item: '7', pdf: 448, label: A 6a, id: Çandarlı A62, ocr_uncertain: true, prototype: true, text_page: 73}
+- {plate: XVI, item: '8', pdf: 448, label: A 6b, id: Çandarlı A6b, prototype: true, text_page: 73}
+- {plate: XVI, item: '9', pdf: 448, label: A 7, id: Çandarlı A7, text_page: 74}
+- {plate: XVI, item: '10', pdf: 448, label: A 8, id: Çandarlı A8, prototype: true, text_page: 74}
+- {plate: XVI, item: '12', pdf: 448, label: A 10, id: Çandarlı A10, prototype: true, text_page: 74}
+- {plate: XVI, item: '13', pdf: 448, label: A II, id: Çandarlı A11, prototype: true, text_page: 74}
+- {plate: XVI, item: '14', pdf: 448, label: 'Athenian Agora V, tav', text_page: 75}
+- {plate: XVI, item: '15', pdf: 448, label: 'KnIpovic Maseriali 25, p'}
+- {plate: XVI, item: '16', pdf: 448, label: L 1, id: Çandarlı L1, prototype: true, text_page: 75}
+- {plate: XVII, item: '1', pdf: 450, label: L 6, id: Çandarlı L6, prototype: true, text_page: 75}
+- {plate: XVII, item: '2', pdf: 450, label: L 9, id: Çandarlı L9, prototype: true, text_page: 76}
+- {plate: XVII, item: '3', pdf: 450, label: L 9, id: Çandarlı L9, text_page: 76}
+- {plate: XVII, item: '4', pdf: 450, label: L 15, id: Çandarlı L15, prototype: true, text_page: 76}
+- {plate: XVII, item: '5', pdf: 450, label: L 19, id: Çandarlı L19, text_page: 76}
+- {plate: XVII, item: '6', pdf: 450, label: L 19, id: Çandarlı L19, text_page: 76}
+- {plate: XVII, item: '8', pdf: 450, label: L 20, id: Çandarlı L20, prototype: true, text_page: 77}
+- {plate: XVII, item: '9', pdf: 450, label: L 20, id: Çandarlı L20, text_page: 77}
+- {plate: XVII, item: '10', pdf: 450, label: L 264, id: Çandarlı L264, prototype: true, text_page: 77}
+- {plate: XVII, item: '11', pdf: 450, label: L 26B, id: Çandarlı L26B, prototype: true}
+- {plate: XVII, item: '12', pdf: 450, label: L 26 A, id: Çandarlı L26A, text_page: 77}
+- {plate: XVII, item: '13', pdf: 450, label: H I, id: Çandarlı H1, prototype: true, text_page: 77}
+- {plate: XVIII, item: '1', pdf: 452, label: H 1, id: Çandarlı H1, text_page: 77}
+- {plate: XVIII, item: '4', pdf: 452, label: H 4, id: Çandarlı H4, text_page: 78}
+- {plate: XVIII, item: '3', pdf: 452, label: P_1, id: Çandarlı P_1, ocr_uncertain: true, prototype: true, text_page: 8}
+- {plate: XVIII, item: '6', pdf: 452, label: P_2, id: Çandarlı P_2, ocr_uncertain: true, prototype: true}
+- {plate: XVIII, item: '8', pdf: 452, label: P_4A, id: Çandarlı P_4A, ocr_uncertain: true, prototype: true, text_page: 81}
+- {plate: XVIII, item: '9', pdf: 452, label: P_4B, id: Çandarlı P_4B, ocr_uncertain: true, prototype: true, text_page: 81}
+- {plate: XVIII, item: '11', pdf: 452, label: P 6, id: Çandarlı P6, ocr_uncertain: true, prototype: true, text_page: 82}
+- {plate: XVIII, item: '12', pdf: 452, label: P_*, id: Çandarlı P_*, ocr_uncertain: true, prototype: true, text_page: 82}
+- {plate: XVIII, item: '13', pdf: 452, label: P_ 8, id: Çandarlı P_8, ocr_uncertain: true, prototype: true}
+- {plate: XVIII, item: '14', pdf: 452, label: P_8, id: Çandarlı P_8, ocr_uncertain: true, prototype: true, text_page: 82}
+- {plate: XVIII, item: '13', pdf: 452, label: P_9, id: Çandarlı P_9, ocr_uncertain: true, prototype: true, text_page: 82}
+- {plate: XIX, item: '2', pdf: 454, label: P_r1, id: Cypriot Sigillata Hayes P_r1, ocr_uncertain: true, prototype: true, text_page: 82}
+- {plate: XIX, item: '3', pdf: 454, label: P_rI, id: Cypriot Sigillata Hayes P_r1, ocr_uncertain: true, prototype: true, text_page: 82}
+- {plate: XIX, item: '4', pdf: 454, label: P_rz, id: Cypriot Sigillata Hayes P_r2, ocr_uncertain: true, prototype: true, text_page: 83}
+- {plate: XIX, item: '5', pdf: 454, label: P 12, id: Cypriot Sigillata Hayes P12, prototype: true, text_page: 83}
+- {plate: XIX, item: '6', pdf: 454, label: P_15, id: Cypriot Sigillata Hayes P_15, ocr_uncertain: true, prototype: true, text_page: 83}
+- {plate: XIX, item: '7', pdf: 454, label: P_I7, id: Cypriot Sigillata Hayes P_17, ocr_uncertain: true, text_page: 83}
+- {plate: XIX, item: '8', pdf: 454, label: 'P_18A, Prototipo', id: 'Cypriot Sigillata Hayes P_18A,Pr0t0t1p0', ocr_uncertain: true, text_page: 84}
+- {plate: XIX, item: '10', pdf: 454, label: P_18B, id: Cypriot Sigillata Hayes P_18B, ocr_uncertain: true, prototype: true, text_page: 84}
+- {plate: XIX, item: '12', pdf: 454, label: P 20, id: Cypriot Sigillata Hayes P20, prototype: true, text_page: 84}
+- {plate: XIX, item: '13', pdf: 454, label: P 21, id: Cypriot Sigillata Hayes P21, prototype: true, text_page: 84}
+- {plate: XIX, item: '14', pdf: 454, label: P_22A, id: Cypriot Sigillata Hayes P_22A, ocr_uncertain: true, prototype: true, text_page: 84}
+- {plate: XIX, item: '15', pdf: 454, label: P 22B, id: Cypriot Sigillata Hayes P22B, ocr_uncertain: true, prototype: true}
+- {plate: XX, item: '1', pdf: 456, label: P 23B, id: Cypriot Sigillata Hayes P23B, ocr_uncertain: true}
+- {plate: XX, item: '2', pdf: 456, label: P 24, id: Cypriot Sigillata Hayes P24, prototype: true}
+- {plate: XX, item: '3', pdf: 456, label: P 25, id: Cypriot Sigillata Hayes P25, prototype: true}
+- {plate: XX, item: '4', pdf: 456, label: P_26, id: Cypriot Sigillata Hayes P_26, ocr_uncertain: true, prototype: true}
+- {plate: XX, item: '8', pdf: 456, label: P 29, id: Cypriot Sigillata Hayes P29, prototype: true}
+- {plate: XX, item: '9', pdf: 456, label: P_30, id: Cypriot Sigillata Hayes P_30, ocr_uncertain: true, prototype: true}
+- {plate: XX, item: '10', pdf: 456, label: P_3rA, id: Cypriot Sigillata Hayes P_3rA, ocr_uncertain: true, prototype: true}
+- {plate: XX, item: '11', pdf: 456, label: P 33, id: Cypriot Sigillata Hayes P33}
+- {plate: XX, item: '12', pdf: 456, label: P_34, id: Cypriot Sigillata Hayes P_34, ocr_uncertain: true, prototype: true}
+- {plate: XX, item: '13', pdf: 456, label: P 36, id: Cypriot Sigillata Hayes P36, prototype: true}
+- {plate: XX, item: '14', pdf: 456, label: P 37B, id: Cypriot Sigillata Hayes P37B, ocr_uncertain: true, prototype: true}
+- {plate: XXI, item: '1', pdf: 458, label: P_37, id: Cypriot Sigillata Hayes P_37, ocr_uncertain: true, prototype: true, text_page: 87}
+- {plate: XXI, item: '2', pdf: 458, label: X 38, id: Cypriot Sigillata Hayes P38, text_page: 88}
+- {plate: XXI, item: '3', pdf: 458, label: X 39, id: Cypriot Sigillata Hayes P39, text_page: 88}
+- {plate: XXI, item: '4', pdf: 458, label: P_40, id: Cypriot Sigillata Hayes P_40, ocr_uncertain: true, prototype: true, text_page: 88}
+- {plate: XXI, item: '5', pdf: 458, label: P_ 40, id: Cypriot Sigillata Hayes P_40, ocr_uncertain: true, text_page: 88}
+- {plate: XXI, item: '6', pdf: 458, label: 'P 41, Prototipo', id: 'Cypriot Sigillata Hayes P41,Pr0t0t1p0', ocr_uncertain: true, text_page: 88}
+- {plate: XXI, item: '7', pdf: 458, label: P 42, id: Cypriot Sigillata Hayes P42, prototype: true, text_page: 88}
+- {plate: XXII, item: '2', pdf: 460, label: X 52, id: Cypriot Sigillata Hayes P52, prototype: true}
+- {plate: XXII, item: '3', pdf: 460, label: X 56, id: Cypriot Sigillata Hayes P56, prototype: true}
+- {plate: XXII, item: '4', pdf: 460, label: X 58, id: Cypriot Sigillata Hayes P58, prototype: true, text_page: 91}
+- {plate: XXII, item: '6', pdf: 460, label: I, id: Cypriot Sigillata Hayes PI, ocr_uncertain: true, prototype: true, text_page: 93}
+- {plate: XXII, item: '7', pdf: 460, label: I Prototipo, id: Cypriot Sigillata Hayes PIPrototipo, ocr_uncertain: true, text_page: 3}
+- {plate: XXII, item: '9', pdf: 460, label: I, id: Cypriot Sigillata Hayes PI, ocr_uncertain: true, prototype: true, text_page: 93}
+- {plate: XXII, item: '10', pdf: 460, label: Ì, id: Cypriot Sigillata Hayes PÌ, ocr_uncertain: true, prototype: true, text_page: 93}
+- {plate: XXIII, item: '1', pdf: 462, label: I, id: Pontic Sigillata Hayes I, text_page: 93}
+- {plate: XXIII, item: '3', pdf: 462, label: III, id: Pontic Sigillata Hayes III, text_page: 93}
+- {plate: XXIII, item: '4', pdf: 462, label: IV, id: Pontic Sigillata Hayes IV, prototype: true, text_page: 93}
+- {plate: XXIII, item: '3', pdf: 462, label: V, id: Pontic Sigillata Hayes V, prototype: true, text_page: 94}
+- {plate: XXIII, item: '6', pdf: 462, label: V, id: Pontic Sigillata Hayes V, prototype: true, text_page: 4}
+- {plate: XXIII, item: '8', pdf: 462, label: VI, id: Pontic Sigillata Hayes VI, prototype: true, text_page: 94}
+- {plate: XXIII, item: '11', pdf: 462, label: X B, id: Pontic Sigillata Hayes XB, text_page: 95}
+- {plate: XXIII, item: '12', pdf: 462, label: Probabile forma pontica, text_page: 95}
+- {plate: XXIII, item: '13', pdf: 462, label: connessa con la produzione pontica, id: Pontic Sigillata Hayes connessaconlaproduzionepontica, text_page: 96}
+- {plate: XXIV, item: '2', pdf: 464, label: '1, Corella, (Mezoufriz T.S.H., tav', id: 'TSH Mezquíriz 1,Corella,(MezoufrizT.S.H.,tav', ocr_uncertain: true}
+- {plate: XXIV, item: '3', pdf: 464, label: '1', id: TSH Mezquíriz 1, text_page: 142}
+- {plate: XXIV, item: '4', pdf: 464, label: '1', id: TSH Mezquíriz 1, text_page: 142}
+- {plate: XXIV, item: '5', pdf: 464, label: '1', id: TSH Mezquíriz 1, text_page: 142}
+- {plate: XXIV, item: '6', pdf: 464, label: '1', id: TSH Mezquíriz 1}
+- {plate: XXIV, item: '8', pdf: 464, label: '2', id: TSH Mezquíriz 2, text_page: 143}
+- {plate: XXIV, item: '10', pdf: 464, label: '2, Numancia', id: 'TSH Mezquíriz 2,Numancia', ocr_uncertain: true, text_page: 143}
+- {plate: XXIV, item: '12', pdf: 464, label: '2', id: TSH Mezquíriz 2, text_page: 143}
+- {plate: XXV, item: '1', pdf: 466, label: '2', id: TSH Mezquíriz 2, text_page: 143}
+- {plate: XXV, item: '2', pdf: 466, label: '2', id: TSH Mezquíriz 2, text_page: 143}
+- {plate: XXV, item: '3', pdf: 466, label: '3', id: TSH Mezquíriz 3, prototype: true, text_page: 143}
+- {plate: XXV, item: '4', pdf: 466, label: '3', id: TSH Mezquíriz 3, text_page: 143}
+- {plate: XXV, item: '5', pdf: 466, label: '4', id: TSH Mezquíriz 4, prototype: true, text_page: 143}
+- {plate: XXV, item: '6', pdf: 466, label: '4', id: TSH Mezquíriz 4, text_page: 143}
+- {plate: XXV, item: '7', pdf: 466, label: '4', id: TSH Mezquíriz 4, text_page: 143}
+- {plate: XXV, item: '8', pdf: 466, label: '4', id: TSH Mezquíriz 4, text_page: 143}
+- {plate: XXV, item: '9', pdf: 466, label: s, id: TSH Mezquíriz 5, ocr_uncertain: true, prototype: true, text_page: 144}
+- {plate: XXV, item: '10', pdf: 466, label: '5', id: TSH Mezquíriz 5, text_page: 144}
+- {plate: XXV, item: '11', pdf: 466, label: '6', id: TSH Mezquíriz 6, prototype: true, text_page: 144}
+- {plate: XXV, item: '12', pdf: 466, label: '6', id: TSH Mezquíriz 6, text_page: 144}
+- {plate: XXV, item: '13', pdf: 466, label: '6, Pedrosa de la Vega (Palencia)', id: 'TSH Mezquíriz 6,PedrosadelaVega(Palencia', ocr_uncertain: true, text_page: 144}
+- {plate: XXV, item: '14', pdf: 466, label: '6', id: TSH Mezquíriz 6, text_page: 144}
+- {plate: XXVI, item: '1', pdf: 468, label: '7', id: TSH Mezquíriz 7, prototype: true, text_page: 145}
+- {plate: XXVI, item: '2', pdf: 468, label: '7', id: TSH Mezquíriz 7, text_page: 145}
+- {plate: XXVI, item: '3', pdf: 468, label: '7', id: TSH Mezquíriz 7, text_page: 145}
+- {plate: XXVI, item: '4', pdf: 468, label: '7', id: TSH Mezquíriz 7, text_page: 145}
+- {plate: XXVI, item: '5', pdf: 468, label: '7', id: TSH Mezquíriz 7, text_page: 145}
+- {plate: XXVI, item: '6', pdf: 468, label: '7', id: TSH Mezquíriz 7, text_page: 145}
+- {plate: XXVI, item: '8', pdf: 468, label: '7', id: TSH Mezquíriz 7, text_page: 145}
+- {plate: XXVI, item: '9', pdf: 468, label: '7', id: TSH Mezquíriz 7, text_page: 145}
+- {plate: XXVI, item: '7', pdf: 468, label: Usata come coperchio di una Forma 46, text_page: 145}
+- {plate: XXVII, item: '1', pdf: 470, label: '8', id: TSH Mezquíriz 8, prototype: true, text_page: 145}
+- {plate: XXVII, item: '2', pdf: 470, label: È, id: TSH Mezquíriz È, ocr_uncertain: true, text_page: 145}
+- {plate: XXVII, item: '3', pdf: 470, label: '8', id: TSH Mezquíriz 8, text_page: 145}
+- {plate: XXVII, item: '4', pdf: 470, label: €, id: TSH Mezquíriz €, ocr_uncertain: true, text_page: 145}
+- {plate: XXVII, item: '5', pdf: 470, label: '8, Mallén', id: 'TSH Mezquíriz 8,Mallén', ocr_uncertain: true, text_page: 145}
+- {plate: XXVII, item: '6', pdf: 470, label: $, id: TSH Mezquíriz $, ocr_uncertain: true, text_page: 145}
+- {plate: XXVII, item: '7', pdf: 470, label: '9', id: TSH Mezquíriz 9, prototype: true, text_page: 146}
+- {plate: XXVII, item: '8', pdf: 470, label: '9', id: TSH Mezquíriz 9, text_page: 146}
+- {plate: XXVII, item: '9', pdf: 470, label: ro, id: TSH Mezquíriz ro, ocr_uncertain: true, text_page: 146}
+- {plate: XXVII, item: '10', pdf: 470, label: '10, Numancia', id: 'TSH Mezquíriz 10,Numancia', ocr_uncertain: true, text_page: 146}
+- {plate: XXVII, item: '12', pdf: 470, label: '10', id: TSH Mezquíriz 10, text_page: 146}
+- {plate: XXVII, item: '13', pdf: 470, label: '10', id: TSH Mezquíriz 10, text_page: 146}
+- {plate: XXVIII, item: '1', pdf: 472, label: '12', id: TSH Mezquíriz 12, text_page: 147}
+- {plate: XXVIII, item: '2', pdf: 472, label: '13', id: TSH Mezquíriz 13, text_page: 147}
+- {plate: XXVIII, item: '4', pdf: 472, label: '13', id: TSH Mezquíriz 13, text_page: 147}
+- {plate: XXVIII, item: '5', pdf: 472, label: '13', id: TSH Mezquíriz 13, text_page: 147}
+- {plate: XXIX, item: '1', pdf: 474, label: '14', id: TSH Mezquíriz 14, text_page: 147}
+- {plate: XXIX, item: '2', pdf: 474, label: '14', id: TSH Mezquíriz 14, text_page: 147}
+- {plate: XXIX, item: '3', pdf: 474, label: rslrr, id: TSH Mezquíriz rslrr, ocr_uncertain: true, prototype: true, text_page: 148}
+- {plate: XXIX, item: '4', pdf: 474, label: Isir7, id: TSH Mezquíriz Isir7, ocr_uncertain: true}
+- {plate: XXIX, item: '5', pdf: 474, label: '15/17, Bezares', id: 'TSH Mezquíriz 15/17,Bezares', ocr_uncertain: true, text_page: 148}
+- {plate: XXIX, item: '6', pdf: 474, label: 15ir7, id: TSH Mezquíriz 15ir7, ocr_uncertain: true, text_page: 148}
+- {plate: XXIX, item: '8', pdf: 474, label: Isiryz, id: TSH Mezquíriz Isiryz, ocr_uncertain: true, text_page: 148}
+- {plate: XXIX, item: '11', pdf: 474, label: 15/17, id: TSH Mezquíriz 15/17, text_page: 148}
+- {plate: XXX, item: '1', pdf: 476, label: '16', id: TSH Mezquíriz 16, text_page: 148}
+- {plate: XXX, item: '2', pdf: 476, label: '17', id: TSH Mezquíriz 17, prototype: true, text_page: 140}
+- {plate: XXX, item: '3', pdf: 476, label: '77', id: TSH Mezquíriz 77, text_page: 140}
+- {plate: XXX, item: '4', pdf: 476, label: '17', id: TSH Mezquíriz 17, text_page: 149}
+- {plate: XXX, item: '5', pdf: 476, label: '17', id: TSH Mezquíriz 17, text_page: 140}
+- {plate: XXX, item: '6', pdf: 476, label: '17', id: TSH Mezquíriz 17, text_page: 140}
+- {plate: XXX, item: '7', pdf: 476, label: '18', id: TSH Mezquíriz 18, prototype: true, text_page: 149}
+- {plate: XXX, item: '8', pdf: 476, label: '18', id: TSH Mezquíriz 18, text_page: 140}
+- {plate: XXX, item: '11', pdf: 476, label: '19', id: TSH Mezquíriz 19}
+- {plate: XXXI, item: '1', pdf: 478, label: '20', id: TSH Mezquíriz 20, prototype: true}
+- {plate: XXXI, item: '2', pdf: 478, label: '20', id: TSH Mezquíriz 20, text_page: 150}
+- {plate: XXXI, item: '3', pdf: 478, label: '21', id: TSH Mezquíriz 21, prototype: true, text_page: 150}
+- {plate: XXXI, item: '4', pdf: 478, label: '21', id: TSH Mezquíriz 21, text_page: 150}
+- {plate: XXXI, item: '5', pdf: 478, label: '21', id: TSH Mezquíriz 21, text_page: 150}
+- {plate: XXXI, item: '6', pdf: 478, label: Formu 22, text_page: 150}
+- {plate: XXXI, item: '7', pdf: 478, label: '22', id: TSH Mezquíriz 22, text_page: 150}
+- {plate: XXXI, item: '8', pdf: 478, label: '23', id: TSH Mezquíriz 23}
+- {plate: XXXII, item: '1', pdf: 480, label: 24!25, id: TSH Mezquíriz 24!25, ocr_uncertain: true, prototype: true}
+- {plate: XXXII, item: '2', pdf: 480, label: 24/25, id: TSH Mezquíriz 24/25}
+- {plate: XXXII, item: '3', pdf: 480, label: '24:23', id: 'TSH Mezquíriz 24:23', ocr_uncertain: true}
+- {plate: XXXII, item: '4', pdf: 480, label: 24'25, id: TSH Mezquíriz 24'25, ocr_uncertain: true, text_page: 151}
+- {plate: XXXII, item: '5', pdf: 480, label: '24:25', id: 'TSH Mezquíriz 24:25', ocr_uncertain: true}
+- {plate: XXXII, item: '6', pdf: 480, label: '24:25', id: 'TSH Mezquíriz 24:25', ocr_uncertain: true, text_page: 151}
+- {plate: XXXII, item: '7', pdf: 480, label: '26', id: TSH Mezquíriz 26}
+- {plate: XXXII, item: '8', pdf: 480, label: '27', id: TSH Mezquíriz 27}
+- {plate: XXXII, item: '9', pdf: 480, label: '27', id: TSH Mezquíriz 27, text_page: 152}
+- {plate: XXXII, item: '10', pdf: 480, label: '27', id: TSH Mezquíriz 27, text_page: 152}
+- {plate: XXXII, item: '12', pdf: 480, label: '27', id: TSH Mezquíriz 27}
+- {plate: XXXII, item: '13', pdf: 480, label: '27', id: TSH Mezquíriz 27, text_page: 152}
+- {plate: XXXIII, item: '1', pdf: 482, label: '28, Irufia, (Mezouiriz T.S.H., tav', id: 'TSH Mezquíriz 28,Irufia,(MezouirizT.S.H.,tav', ocr_uncertain: true, text_page: 182}
+- {plate: XXXIII, item: '2', pdf: 482, label: '29', id: TSH Mezquíriz 29, prototype: true}
+- {plate: XXXIII, item: '3', pdf: 482, label: '29', id: TSH Mezquíriz 29, text_page: 153}
+- {plate: XXXIII, item: '4', pdf: 482, label: '29', id: TSH Mezquíriz 29, text_page: 153}
+- {plate: XXXIII, item: '5', pdf: 482, label: '29', id: TSH Mezquíriz 29}
+- {plate: XXXIII, item: '6', pdf: 482, label: '30', id: TSH Mezquíriz 30, prototype: true, text_page: 153}
+- {plate: XXXIII, item: '8', pdf: 482, label: '31', id: TSH Mezquíriz 31, text_page: 153}
+- {plate: XXXIII, item: '9', pdf: 482, label: '32', id: TSH Mezquíriz 32, text_page: 164}
+- {plate: XXXIII, item: '11', pdf: 482, label: '33', id: TSH Mezquíriz 33, text_page: 154}
+- {plate: XXXIII, item: '12', pdf: 482, label: '33', id: TSH Mezquíriz 33, text_page: 154}
+- {plate: XXXIII, item: '13', pdf: 482, label: '33', id: TSH Mezquíriz 33, text_page: 154}
+- {plate: XXXIV, item: '1', pdf: 484, label: '34', id: TSH Mezquíriz 34, text_page: 154}
+- {plate: XXXIV, item: '2', pdf: 484, label: '35', id: TSH Mezquíriz 35, text_page: 154}
+- {plate: XXXIV, item: '3', pdf: 484, label: '36', id: TSH Mezquíriz 36, prototype: true, text_page: 155}
+- {plate: XXXIV, item: '4', pdf: 484, label: '36', id: TSH Mezquíriz 36, text_page: 155}
+- {plate: XXXIV, item: '6', pdf: 484, label: '36', id: TSH Mezquíriz 36}
+- {plate: XXXIV, item: '7', pdf: 484, label: '36', id: TSH Mezquíriz 36}
+- {plate: XXXIV, item: '8', pdf: 484, label: '36', id: TSH Mezquíriz 36, text_page: 155}
+- {plate: XXXIV, item: '9', pdf: 484, label: '36', id: TSH Mezquíriz 36, text_page: 15}
+- {plate: XXXIV, item: '12', pdf: 484, label: '37', id: TSH Mezquíriz 37, text_page: 155}
+- {plate: XXXV, item: '1', pdf: 486, label: 37 tarda, id: TSH Mezquíriz 37tarda, ocr_uncertain: true, prototype: true, text_page: 156}
+- {plate: XXXV, item: '2', pdf: 486, label: 37 tarda, id: TSH Mezquíriz 37tarda, ocr_uncertain: true, text_page: 156}
+- {plate: XXXV, item: '3', pdf: 486, label: 37 tarda, id: TSH Mezquíriz 37tarda, ocr_uncertain: true, text_page: 156}
+- {plate: XXXV, item: '4', pdf: 486, label: 37 tarda, id: TSH Mezquíriz 37tarda, ocr_uncertain: true, text_page: 156}
+- {plate: XXXV, item: '5', pdf: 486, label: 37 tarda, id: TSH Mezquíriz 37tarda, ocr_uncertain: true, text_page: 156}
+- {plate: XXXV, item: '6', pdf: 486, label: 37 tarda, id: TSH Mezquíriz 37tarda, ocr_uncertain: true, text_page: 156}
+- {plate: XXXV, item: '7', pdf: 486, label: 37 tarda, id: TSH Mezquíriz 37tarda, ocr_uncertain: true, text_page: 156}
+- {plate: XXXV, item: '8', pdf: 486, label: '39', id: TSH Mezquíriz 39, text_page: 156}
+- {plate: XXXVI, item: '1', pdf: 488, label: '44', id: TSH Mezquíriz 44, prototype: true, text_page: 156}
+- {plate: XXXVI, item: '2', pdf: 488, label: '44', id: TSH Mezquíriz 44, text_page: 156}
+- {plate: XXXVI, item: '3', pdf: 488, label: '44', id: TSH Mezquíriz 44, text_page: 156}
+- {plate: XXXVI, item: '4', pdf: 488, label: '44', id: TSH Mezquíriz 44, text_page: 156}
+- {plate: XXXVI, item: '5', pdf: 488, label: '44', id: TSH Mezquíriz 44, text_page: 156}
+- {plate: XXXVI, item: '6', pdf: 488, label: '46', id: TSH Mezquíriz 46, prototype: true, text_page: 157}
+- {plate: XXXVI, item: '8', pdf: 488, label: '46', id: TSH Mezquíriz 46, text_page: 157}
+- {plate: XXXVI, item: '9', pdf: 488, label: '46', id: TSH Mezquíriz 46, text_page: 157}
+- {plate: XXXVI, item: '10', pdf: 488, label: '46', id: TSH Mezquíriz 46, text_page: 157}
+- {plate: XXXVII, item: '1', pdf: 490, label: '50', id: TSH Mezquíriz 50, text_page: 157}
+- {plate: XXXVII, item: '2', pdf: 490, label: s1, id: TSH Mezquíriz 51, ocr_uncertain: true, prototype: true, text_page: 158}
+- {plate: XXXVII, item: '3', pdf: 490, label: s1, id: TSH Mezquíriz 51, ocr_uncertain: true, text_page: 158}
+- {plate: XXXVII, item: '4', pdf: 490, label: s1, id: TSH Mezquíriz 51, ocr_uncertain: true, text_page: 158}
+- {plate: XXXVII, item: '5', pdf: 490, label: '52', id: TSH Mezquíriz 52, text_page: 158}
+- {plate: XXXVII, item: '6', pdf: 490, label: '53', id: TSH Mezquíriz 53, text_page: 159}
+- {plate: XXXVII, item: '7', pdf: 490, label: '54', id: TSH Mezquíriz 54, text_page: 159}
+- {plate: XXXVII, item: '8', pdf: 490, label: 5s, id: TSH Mezquíriz 55, ocr_uncertain: true, text_page: 159}
+- {plate: XXXVII, item: '9', pdf: 490, label: '6', id: TSH Mezquíriz 6, text_page: 159}
+- {plate: XXXVII, item: '10', pdf: 490, label: '57', id: TSH Mezquíriz 57, text_page: 160}
+- {plate: XXXVII, item: '11', pdf: 490, label: '58', id: TSH Mezquíriz 58, text_page: 160}
+- {plate: XXXVII, item: '12', pdf: 490, label: '59', id: TSH Mezquíriz 59, prototype: true, text_page: 160}
+- {plate: XXXVIII, item: '1', pdf: 492, label: '59', id: TSH Mezquíriz 59, text_page: 160}
+- {plate: XXXVIII, item: '59', pdf: 492, label: Herdade do Reguengo}
+- {plate: XXXVIII, item: '3', pdf: 492, label: '60', id: TSH Mezquíriz 60, text_page: 161}
+- {plate: XXXVIII, item: '4', pdf: 492, label: 6r, id: TSH Mezquíriz 6r, ocr_uncertain: true, text_page: 161}
+- {plate: XXXVIII, item: '5', pdf: 492, label: '62', id: TSH Mezquíriz 62, text_page: 161}
+- {plate: XXXVIII, item: '6', pdf: 492, label: '63', id: TSH Mezquíriz 63, text_page: 161}
+- {plate: XXXVIII, item: '8', pdf: 492, label: '65', id: TSH Mezquíriz 65, prototype: true, text_page: 162}
+- {plate: XXXVIII, item: '9', pdf: 492, label: 6%, id: TSH Mezquíriz 6%, ocr_uncertain: true, text_page: 162}
+- {plate: XXXVIII, item: '12', pdf: 492, label: '68', id: TSH Mezquíriz 68, text_page: 162}
+- {plate: XXXVIII, item: '13', pdf: 492, label: '69', id: TSH Mezquíriz 69, text_page: 163}
+- {plate: XXXVIII, item: '15', pdf: 492, label: '70', id: TSH Mezquíriz 70, text_page: 163}
+- {plate: XXXIX, item: '2', pdf: 494, label: '72', id: TSH Mezquíriz 72, text_page: 164}
+- {plate: XXXIX, item: '3', pdf: 494, label: '73', id: TSH Mezquíriz 73, prototype: true, text_page: 164}
+- {plate: XXXIX, item: '4', pdf: 494, label: '73', id: TSH Mezquíriz 73, text_page: 164}
+- {plate: XXXIX, item: '5', pdf: 494, label: '75', id: TSH Mezquíriz 75, text_page: 164}
+- {plate: XXXIX, item: '6', pdf: 494, label: '74', id: TSH Mezquíriz 74, prototype: true, text_page: 164}
+- {plate: XXXIX, item: '9', pdf: 494, label: '74', id: TSH Mezquíriz 74, text_page: 164}
+- {plate: XXXIX, item: '10', pdf: 494, label: '75', id: TSH Mezquíriz 75, text_page: 164}
+- {plate: XXXIX, item: '11', pdf: 494, label: '76', id: TSH Mezquíriz 76, prototype: true, text_page: 165}
+- {plate: XL, item: '1', pdf: 496, label: '76', id: TSH Mezquíriz 76}
+- {plate: XL, item: '2', pdf: 496, label: '76', id: TSH Mezquíriz 76, text_page: 165}
+- {plate: XL, item: '3', pdf: 496, label: '77', id: TSH Mezquíriz 77, prototype: true}
+- {plate: XL, item: '4', pdf: 496, label: '77', id: TSH Mezquíriz 77, text_page: 165}
+- {plate: XL, item: '6', pdf: 496, label: Fornia 77, text_page: 165}
+- {plate: XL, item: '7', pdf: 496, label: '79', id: TSH Mezquíriz 79, text_page: 165}
+- {plate: XL, item: '8', pdf: 496, label: '79', id: TSH Mezquíriz 79, text_page: 165}
+- {plate: XL, item: '10', pdf: 496, label: '80', id: TSH Mezquíriz 80, prototype: true}
+- {plate: XLI, item: '1', pdf: 498, label: '1', id: TSH Mezquíriz 1, prototype: true, text_page: 167}
+- {plate: XLI, item: '2', pdf: 498, label: r, id: TSH Mezquíriz r, ocr_uncertain: true, text_page: 167}
+- {plate: XLI, item: '3', pdf: 498, label: '1', id: TSH Mezquíriz 1, text_page: 167}
+- {plate: XLI, item: '4', pdf: 498, label: '1', id: TSH Mezquíriz 1, text_page: 167}
+- {plate: XLI, item: '5', pdf: 498, label: '1', id: TSH Mezquíriz 1, text_page: 167}
+- {plate: XLI, item: '6', pdf: 498, label: '1', id: TSH Mezquíriz 1, text_page: 167}
+- {plate: XLII, item: '1', pdf: 500, label: '29', id: TSH Mezquíriz 29, prototype: true, text_page: 168}
+- {plate: XLII, item: '2', pdf: 500, label: '29', id: TSH Mezquíriz 29}
+- {plate: XLII, item: '3', pdf: 500, label: '29, Mérida', id: 'TSH Mezquíriz 29,Mérida', ocr_uncertain: true, text_page: 168}
+- {plate: XLII, item: '4', pdf: 500, label: '29', id: TSH Mezquíriz 29, text_page: 168}
+- {plate: XLII, item: '5', pdf: 500, label: '29', id: TSH Mezquíriz 29, text_page: 166}
+- {plate: XLII, item: '6', pdf: 500, label: '29', id: TSH Mezquíriz 29, text_page: 168}
+- {plate: XLII, item: '7', pdf: 500, label: '29', id: TSH Mezquíriz 29, text_page: 168}
+- {plate: XLIII, item: '2', pdf: 502, label: '29:37', id: 'TSH Mezquíriz 29:37', ocr_uncertain: true}
+- {plate: XLIII, item: '4', pdf: 502, label: '29137', id: TSH Mezquíriz 29137, text_page: 168}
+- {plate: XLIII, item: '5', pdf: 502, label: '30', id: TSH Mezquíriz 30, prototype: true, text_page: 168}
+- {plate: XLIII, item: '30', pdf: 502, label: Liédena, text_page: 168}
+- {plate: XLIII, item: '30', pdf: 502, label: Almendralejo, text_page: 168}
+- {plate: XLIV, item: '1', pdf: 504, label: '30', id: TSH Mezquíriz 30, text_page: 168}
+- {plate: XLIV, item: '2', pdf: 504, label: 37 A, id: TSH Mezquíriz 37A, prototype: true}
+- {plate: XLIV, item: '3', pdf: 504, label: 37 A, id: TSH Mezquíriz 37A}
+- {plate: XLIV, item: '4', pdf: 504, label: 37 À, id: TSH Mezquíriz 37À, ocr_uncertain: true, text_page: 169}
+- {plate: XLIV, item: '5', pdf: 504, label: 37 A, id: TSH Mezquíriz 37A}
+- {plate: XLIV, item: '6', pdf: 504, label: 37 A, id: TSH Mezquíriz 37A, text_page: 169}
+- {plate: XLIV, item: '7', pdf: 504, label: 37 A, id: TSH Mezquíriz 37A, text_page: 169}
+- {plate: XLIV, item: '8', pdf: 504, label: 37 A, id: TSH Mezquíriz 37A, text_page: 169}
+- {plate: XLIV, item: '9', pdf: 504, label: 37 A, id: TSH Mezquíriz 37A, text_page: 169}
+- {plate: XLV, item: '1', pdf: 506, label: 37 B, id: TSH Mezquíriz 37B, prototype: true, text_page: 169}
+- {plate: XLV, item: '2', pdf: 506, label: 37 B, id: TSH Mezquíriz 37B, text_page: 169}
+- {plate: XLV, item: '3', pdf: 506, label: 37 B, id: TSH Mezquíriz 37B, text_page: 160}
+- {plate: XLVI, item: '1', pdf: 508, label: 37 tarda A, id: TSH Mezquíriz 37tardaA, ocr_uncertain: true, prototype: true, text_page: 170}
+- {plate: XLVI, item: '2', pdf: 508, label: 37 tarda A, id: TSH Mezquíriz 37tardaA, ocr_uncertain: true, text_page: 170}
+- {plate: XLVI, item: '3', pdf: 508, label: 37 tarda A, id: TSH Mezquíriz 37tardaA, ocr_uncertain: true, text_page: 170}
+- {plate: XLVI, item: '4', pdf: 508, label: 37 tarda B, id: TSH Mezquíriz 37tardaB, ocr_uncertain: true, text_page: 170}
+- {plate: XLVI, item: '5', pdf: 508, label: 37 tarda B, id: TSH Mezquíriz 37tardaB, ocr_uncertain: true, text_page: 170}
+- {plate: XLVI, item: '6', pdf: 508, label: 37 tarda B, id: TSH Mezquíriz 37tardaB, ocr_uncertain: true, text_page: 170}
+- {plate: XLVII, item: '1', pdf: 510, label: 37 tarda P, id: TSH Mezquíriz 37tardaP, ocr_uncertain: true, text_page: 170}
+- {plate: XLVII, item: '2', pdf: 510, label: 37 tarda B, id: TSH Mezquíriz 37tardaB, ocr_uncertain: true}
+- {plate: XLVII, item: '3', pdf: 510, label: 37 tarda B, id: TSH Mezquíriz 37tardaB, ocr_uncertain: true, text_page: 170}
+- {plate: XLVII, item: '4', pdf: 510, label: 37 tarda B, id: TSH Mezquíriz 37tardaB, ocr_uncertain: true, text_page: 170}
+- {plate: XLVII, item: '5', pdf: 510, label: '38', id: TSH Mezquíriz 38, text_page: 171}
+- {plate: XLVII, item: '7', pdf: 510, label: go, id: TSH Mezquíriz 90, ocr_uncertain: true, text_page: 171}
+- {plate: XLVIII, item: '1', pdf: 512, label: go, id: TSH Mezquíriz 90, ocr_uncertain: true, text_page: 171}
+- {plate: XLIX, item: '1', pdf: 514, label: '41', id: TSH Mezquíriz 41, text_page: 171}
+- {plate: XLIX, item: '2', pdf: 514, label: '42', id: TSH Mezquíriz 42, prototype: true, text_page: 171}
+- {plate: XLIX, item: '3', pdf: 514, label: '42', id: TSH Mezquíriz 42, text_page: 171}
+- {plate: XLIX, item: '4', pdf: 514, label: '43', id: TSH Mezquíriz 43, text_page: 172}
+- {plate: XLIX, item: '5', pdf: 514, label: '45', id: TSH Mezquíriz 45, text_page: 172}
+- {plate: XLIX, item: '6', pdf: 514, label: '47', id: TSH Mezquíriz 47, text_page: 172}
+- {plate: L, item: '1', pdf: 516, label: '48', id: TSH Mezquíriz 48, text_page: 172}
+- {plate: L, item: '2', pdf: 516, label: '49', id: TSH Mezquíriz 49, prototype: true, text_page: 173}
+- {plate: L, item: '3', pdf: 516, label: '49', id: TSH Mezquíriz 49, text_page: 173}
+- {plate: L, item: '4', pdf: 516, label: '49', id: TSH Mezquíriz 49, text_page: 173}
+- {plate: L, item: '5', pdf: 516, label: '78', id: TSH Mezquíriz 78, text_page: 173}
+- {plate: L, item: '6', pdf: 516, label: '&1', id: TSH Mezquíriz &1, ocr_uncertain: true, text_page: 173}
+- {plate: LII, item: '1', pdf: 520, label: 'Piramidetta termometrica in ceramica, co', text_page: 117}
+- {plate: LII, item: '2', pdf: 520, label: 'Punzone rappresentante un uccello, con a', text_page: 117}
+- {plate: LII, item: '3', pdf: 520, label: Utensile a disco con becco sporgente usa, text_page: 117}
+- {plate: LII, item: '4', pdf: 520, label: 'Divaricatore perforato, usato per separa', text_page: 118}
+- {plate: LIV, item: '1', pdf: 524, label: 'Bollo VLLO, retrogrado'}
+- {plate: LIV, item: '2', pdf: 524, label: Bollo OF}
+- {plate: LIV, item: '3', pdf: 524, label: Bollo TITI OPPI}
+- {plate: LIV, item: '4', pdf: 524, label: Bollo EXOPF}
+- {plate: LIV, item: '5', pdf: 524, label: Bollo OF SATV}
+- {plate: LIV, item: '6', pdf: 524, label: Bollo TAPILLI}
+- {plate: LIV, item: '9', pdf: 524, label: Bollo m piania pedis OF}
+- {plate: LIV, item: '10', pdf: 524, label: 'Bollo OF MICCIONIS, retrogrado'}
+- {plate: LIV, item: '11', pdf: 524, label: Bolio MICCIONIS}
+- {plate: LIV, item: '12', pdf: 524, label: 'Bello VLLO, retrogrado'}
+- {plate: LIV, item: '13', pdf: 524, label: Firma JA ATTO}
+- {plate: LIV, item: '14', pdf: 524, label: Bollo QSP}
+- {plate: LIV, item: '17', pdf: 524, label: Firma ANIVS}
+- {plate: LIV, item: '18', pdf: 524, label: Firma CV DAS}
+- {plate: LIV, item: '19', pdf: 524, label: Bollo SAA GENIO TITI}
+- {plate: LIV, item: '20', pdf: 524, label: Firma VP}
+- {plate: LVI, item: '3', pdf: 528, label: Gorma Goudineau 2, text_page: 194}
+- {plate: LVI, item: '4', pdf: 528, label: Goudineau 2, id: TSNI Mazzeo Saracino G0ud1ne2u2, ocr_uncertain: true, text_page: 194}
+- {plate: LVI, item: '5', pdf: 528, label: Goudineau 2, id: TSNI Mazzeo Saracino G0ud1ne2u2, ocr_uncertain: true, text_page: 194}
+- {plate: LVI, item: '6', pdf: 528, label: 'Schindier-Scheffenegger 1977, tav', id: 'TSNI Mazzeo Saracino 5ch1nd1er-5cheffene99er1977,t2v', ocr_uncertain: true}
+- {plate: LVI, item: '8', pdf: 528, label: Goudineau 5, id: TSNI Mazzeo Saracino G0ud1ne2u5, ocr_uncertain: true, text_page: 195}
+- {plate: LVI, item: '9', pdf: 528, label: Goudineau 5, id: TSNI Mazzeo Saracino G0ud1ne2u5, ocr_uncertain: true, text_page: 195}
+- {plate: LVI, item: '11', pdf: 528, label: Goudineau 10, id: TSNI Mazzeo Saracino G0ud1ne2u10, ocr_uncertain: true, text_page: 195}
+- {plate: LVI, item: '12', pdf: 528, label: Goudineau 10, id: TSNI Mazzeo Saracino G0ud1ne2u10, ocr_uncertain: true, text_page: 195}
+- {plate: LVI, item: '13', pdf: 528, label: Goudineau 10, id: TSNI Mazzeo Saracino G0ud1ne2u10, ocr_uncertain: true, text_page: 195}
+- {plate: LVI, item: '14', pdf: 528, label: Goudineau 10, id: TSNI Mazzeo Saracino G0ud1ne2u10, ocr_uncertain: true, text_page: 195}
+- {plate: LVI, item: '15', pdf: 528, label: Goudineau 7, id: TSNI Mazzeo Saracino G0ud1ne2u7, ocr_uncertain: true, text_page: 196}
+- {plate: LVI, item: '16', pdf: 528, label: Goudineau 7, id: TSNI Mazzeo Saracino G0ud1ne2u7, ocr_uncertain: true, text_page: 196}
+- {plate: LVI, item: '17', pdf: 528, label: Goudineau 7, id: TSNI Mazzeo Saracino G0ud1ne2u7, ocr_uncertain: true, text_page: 196}
+- {plate: LVI, item: '18', pdf: 528, label: 'Goudineau 18, 24', id: 'TSNI Mazzeo Saracino G0ud1ne2u18,24', ocr_uncertain: true, text_page: 196}
+- {plate: LVII, item: '1', pdf: 530, label: 'Goudineau 18, 24', id: 'TSNI Mazzeo Saracino G0ud1ne2u18,24', ocr_uncertain: true, text_page: 196}
+- {plate: LVII, item: '2', pdf: 530, label: 'Goudineau 18, 24', id: 'TSNI Mazzeo Saracino G0ud1ne2u18,24', ocr_uncertain: true, text_page: 196}
+- {plate: LVII, item: '3', pdf: 530, label: 'Goudineau 18, 24', id: 'TSNI Mazzeo Saracino G0ud1ne2u18,24', ocr_uncertain: true, text_page: 196}
+- {plate: LVII, item: '4', pdf: 530, label: Dragendorff 16, id: TSNI Mazzeo Saracino Dr29end0rff16, ocr_uncertain: true, text_page: 196}
+- {plate: LVII, item: '5', pdf: 530, label: Dragendorff 16, id: TSNI Mazzeo Saracino Dr29end0rff16, ocr_uncertain: true, text_page: 196}
+- {plate: LVII, item: '6', pdf: 530, label: Dragendorff 16, id: TSNI Mazzeo Saracino Dr29end0rff16, ocr_uncertain: true, text_page: 196}
+- {plate: LVII, item: '12', pdf: 530, label: Ritterling s, id: TSNI Mazzeo Saracino R1tter11n95, ocr_uncertain: true}
+- {plate: LVII, item: '13', pdf: 530, label: Ritterline s, id: TSNI Mazzeo Saracino R1tter11ne5, ocr_uncertain: true}
+- {plate: LVII, item: '14', pdf: 530, label: Ritierling s, id: TSNI Mazzeo Saracino R1t1er11n95, ocr_uncertain: true}
+- {plate: LVII, item: '15', pdf: 530, label: Riterling s, id: TSNI Mazzeo Saracino R1ter11n95, ocr_uncertain: true}
+- {plate: LVIII, item: '2', pdf: 532, label: Rirterling s, id: TSNI Mazzeo Saracino R1rter11n95, ocr_uncertain: true}
+- {plate: LVIII, item: '3', pdf: 532, label: Ritterling s, id: TSNI Mazzeo Saracino R1tter11n95, ocr_uncertain: true}
+- {plate: LVIII, item: '4', pdf: 532, label: Ritterline s, id: TSNI Mazzeo Saracino R1tter11ne5, ocr_uncertain: true}
+- {plate: LVIII, item: '5', pdf: 532, label: Rinierling 5, id: TSNI Mazzeo Saracino R1n1er11n95, ocr_uncertain: true, text_page: 197}
+- {plate: LVIII, item: '6', pdf: 532, label: Ritterline s, id: TSNI Mazzeo Saracino R1tter11ne5, ocr_uncertain: true, text_page: 107}
+- {plate: LVIII, item: '9', pdf: 532, label: Rirterling 5, id: TSNI Mazzeo Saracino R1rter11n95, ocr_uncertain: true, text_page: 197}
+- {plate: LVIII, item: '12', pdf: 532, label: Rirterlinge 5, id: TSNI Mazzeo Saracino R1rter11n9e5, ocr_uncertain: true, text_page: 197}
+- {plate: LVIII, item: '13', pdf: 532, label: Ritierling s, id: TSNI Mazzeo Saracino R1t1er11n95, ocr_uncertain: true, text_page: 197}
+- {plate: LVIII, item: '18', pdf: 532, label: Dragendorff 17, id: TSNI Mazzeo Saracino Dr29end0rff17, ocr_uncertain: true}
+- {plate: LVIII, item: '17', pdf: 532, label: Dragendorff 174, id: TSNI Mazzeo Saracino Dr29end0rff174, ocr_uncertain: true, text_page: 198}
+- {plate: LVIII, item: '18', pdf: 532, label: Dragendorff 17.4, id: TSNI Mazzeo Saracino Dr29end0rff17.4, ocr_uncertain: true, text_page: 198}
+- {plate: LIX, item: '2', pdf: 534, label: Dragendorff 17 A, id: TSNI Mazzeo Saracino Dr29end0rff17A, ocr_uncertain: true, text_page: 198}
+- {plate: LIX, item: '3', pdf: 534, label: Dragendorff 17 A, id: TSNI Mazzeo Saracino Dr29end0rff17A, ocr_uncertain: true, text_page: 198}
+- {plate: LIX, item: '4', pdf: 534, label: Dragendorff rv A, id: TSNI Mazzeo Saracino Dr29end0rffrvA, ocr_uncertain: true, text_page: 198}
+- {plate: LIX, item: '5', pdf: 534, label: Dragendorff 17, id: TSNI Mazzeo Saracino Dr29end0rff17, ocr_uncertain: true, text_page: 198}
+- {plate: LIX, item: '6', pdf: 534, label: Dragendorff 27, id: TSNI Mazzeo Saracino Dr29end0rff27, ocr_uncertain: true, text_page: 198}
+- {plate: LIX, item: '9', pdf: 534, label: Dragendorff 27, id: TSNI Mazzeo Saracino Dr29end0rff27, ocr_uncertain: true, text_page: 198}
+- {plate: LIX, item: '10', pdf: 534, label: Dragendorff 27, id: TSNI Mazzeo Saracino Dr29end0rff27, ocr_uncertain: true, text_page: 198}
+- {plate: LIX, item: '12', pdf: 534, label: Dragendorff 24i25, id: TSNI Mazzeo Saracino Dr29end0rff24125, ocr_uncertain: true, text_page: 199}
+- {plate: LIX, item: '13', pdf: 534, label: Dragendorff 24/25, id: TSNI Mazzeo Saracino Dr29end0rff24/25, ocr_uncertain: true, text_page: 199}
+- {plate: LIX, item: '14', pdf: 534, label: Dragendorff 24i25, id: TSNI Mazzeo Saracino Dr29end0rff24125, ocr_uncertain: true, text_page: 100}
+- {plate: LIX, item: '15', pdf: 534, label: Dragendorff 24/25, id: TSNI Mazzeo Saracino Dr29end0rff24/25, ocr_uncertain: true, text_page: 199}
+- {plate: LIX, item: '16', pdf: 534, label: Dragendorff 24i2%, id: TSNI Mazzeo Saracino Dr29end0rff2412%, ocr_uncertain: true, text_page: 199}
+- {plate: LIX, item: '15', pdf: 534, label: Dragendorff 24'25, id: TSNI Mazzeo Saracino Dr29end0rff24'25, ocr_uncertain: true, text_page: 199}
+- {plate: LIX, item: '18', pdf: 534, label: Dragendorff 24125, id: TSNI Mazzeo Saracino Dr29end0rff24125, ocr_uncertain: true, text_page: 199}
+- {plate: LIX, item: '19', pdf: 534, label: Dragendorff 24125, id: TSNI Mazzeo Saracino Dr29end0rff24125, ocr_uncertain: true, text_page: 199}
+- {plate: LX, item: '1', pdf: 536, label: Dragendorff 24/25, text_page: 199}
+- {plate: LX, item: '2', pdf: 536, label: Dragendorff 24125, text_page: 190}
+- {plate: LX, item: '3', pdf: 536, label: Dragendorff 24/25, text_page: 199}
+- {plate: LX, item: '4', pdf: 536, label: Dragendorff 242%, text_page: 190}
+- {plate: LX, item: '6', pdf: 536, label: Ritterline 1, text_page: 200}
+- {plate: LX, item: '7', pdf: 536, label: 'Rirterling 1, Tipo A', text_page: 200}
+- {plate: LX, item: '8', pdf: 536, label: Ritterline r, text_page: 200}
+- {plate: LX, item: '11', pdf: 536, label: Ritterline 1, text_page: 200}
+- {plate: LX, item: '12', pdf: 536, label: Ritterling 1, text_page: 200}
+- {plate: LX, item: '13', pdf: 536, label: Ritterling 1, text_page: 200}
+- {plate: LX, item: '14', pdf: 536, label: Ritterline >, text_page: 200}
+- {plate: LX, item: '15', pdf: 536, label: Ritterlinge 9}
+- {plate: LX, item: '16', pdf: 536, label: Ritrerling 9}
+- {plate: LX, item: '19', pdf: 536, label: Ririerline 9}
+- {plate: LX, item: '18', pdf: 536, label: Ritterling 9}
+- {plate: LXI, item: '1', pdf: 538, label: Ritterline 9, id: TSNI Mazzeo Saracino R1tter11ne9, ocr_uncertain: true}
+- {plate: LXI, item: '2', pdf: 538, label: Ritterling 9, id: TSNI Mazzeo Saracino R1tter11n99, ocr_uncertain: true}
+- {plate: LXI, item: '3', pdf: 538, label: Ritierling 9, id: TSNI Mazzeo Saracino R1t1er11n99, ocr_uncertain: true, text_page: 200}
+- {plate: LXI, item: '4', pdf: 538, label: Ritrerling 9, id: TSNI Mazzeo Saracino R1trer11n99, ocr_uncertain: true}
+- {plate: LXI, item: '5', pdf: 538, label: Ritterling 9, id: TSNI Mazzeo Saracino R1tter11n99, ocr_uncertain: true, text_page: 200}
+- {plate: LXI, item: '6', pdf: 538, label: Rizierling 9, id: TSNI Mazzeo Saracino R121er11n99, ocr_uncertain: true, text_page: 200}
+- {plate: LXI, item: '8', pdf: 538, label: Ritterline 9, id: TSNI Mazzeo Saracino R1tter11ne9, ocr_uncertain: true, text_page: 200}
+- {plate: LXI, item: '9', pdf: 538, label: Ritterling 9, id: TSNI Mazzeo Saracino R1tter11n99, ocr_uncertain: true}
+- {plate: LXI, item: '11', pdf: 538, label: Ritterling 9, id: TSNI Mazzeo Saracino R1tter11n99, ocr_uncertain: true}
+- {plate: LXI, item: '12', pdf: 538, label: Ritterling 9, id: TSNI Mazzeo Saracino R1tter11n99, ocr_uncertain: true}
+- {plate: LXI, item: '13', pdf: 538, label: Dragendorff 17B, id: TSNI Mazzeo Saracino Dr29end0rff17B, ocr_uncertain: true, text_page: 201}
+- {plate: LXI, item: '14', pdf: 538, label: Dragendorff 17B, id: TSNI Mazzeo Saracino Dr29end0rff17B, ocr_uncertain: true, text_page: 201}
+- {plate: LXI, item: '13', pdf: 538, label: Dragendorff 17B, id: TSNI Mazzeo Saracino Dr29end0rff17B, ocr_uncertain: true, text_page: 201}
+- {plate: LXI, item: '16', pdf: 538, label: Dragendorff 17P, id: TSNI Mazzeo Saracino Dr29end0rff17P, ocr_uncertain: true, text_page: 201}
+- {plate: LXI, item: '18', pdf: 538, label: Dragendorff 17B, id: TSNI Mazzeo Saracino Dr29end0rff17B, ocr_uncertain: true, text_page: 201}
+- {plate: LXI, item: '19', pdf: 538, label: Dragendorff 17B, id: TSNI Mazzeo Saracino Dr29end0rff17B, ocr_uncertain: true, text_page: 201}
+- {plate: LXI, item: '20', pdf: 538, label: Dragendorff 178, id: TSNI Mazzeo Saracino Dr29end0rff178, ocr_uncertain: true, text_page: 201}
+- {plate: LXII, item: '2', pdf: 540, label: Dragendorff 178, id: TSNI Mazzeo Saracino Dr29end0rff178, ocr_uncertain: true, text_page: 201}
+- {plate: LXII, item: '3', pdf: 540, label: Goudineau 31, id: TSNI Mazzeo Saracino G0ud1ne2u31, ocr_uncertain: true, text_page: 202}
+- {plate: LXII, item: '4', pdf: 540, label: Goudineau 31, id: TSNI Mazzeo Saracino G0ud1ne2u31, ocr_uncertain: true, text_page: 202}
+- {plate: LXII, item: '5', pdf: 540, label: Goudineau 31, id: TSNI Mazzeo Saracino G0ud1ne2u31, ocr_uncertain: true, text_page: 202}
+- {plate: LXII, item: '6', pdf: 540, label: Goudineau 31, id: TSNI Mazzeo Saracino G0ud1ne2u31, ocr_uncertain: true, text_page: 202}
+- {plate: LXII, item: '7', pdf: 540, label: 'Dragendorff 15{17', id: 'TSNI Mazzeo Saracino Dr29end0rff15{17', ocr_uncertain: true, text_page: 202}
+- {plate: LXII, item: '9', pdf: 540, label: Dragendorff 15/17, id: TSNI Mazzeo Saracino Dr29end0rff15/17, ocr_uncertain: true, text_page: 202}
+- {plate: LXII, item: '10', pdf: 540, label: Dragendorff 15/17, id: TSNI Mazzeo Saracino Dr29end0rff15/17, ocr_uncertain: true, text_page: 202}
+- {plate: LXII, item: '11', pdf: 540, label: Dragendorff 15i17, id: TSNI Mazzeo Saracino Dr29end0rff15117, ocr_uncertain: true, text_page: 202}
+- {plate: LXII, item: '12', pdf: 540, label: Dragendorff 15ir7, id: TSNI Mazzeo Saracino Dr29end0rff151r7, ocr_uncertain: true, text_page: 202}
+- {plate: LXII, item: '13', pdf: 540, label: Dragendorif 15ir7, id: TSNI Mazzeo Saracino Dr29end0r1f151r7, ocr_uncertain: true, text_page: 202}
+- {plate: LXII, item: '14', pdf: 540, label: Dragendorff 15i17, id: TSNI Mazzeo Saracino Dr29end0rff15117, ocr_uncertain: true, text_page: 202}
+- {plate: LXIII, item: '2', pdf: 542, label: Dragendorff 4, id: TSNI Mazzeo Saracino Dr29end0rff4, ocr_uncertain: true, text_page: 203}
+- {plate: LXIII, item: '3', pdf: 542, label: Dragendorff 4, id: TSNI Mazzeo Saracino Dr29end0rff4, ocr_uncertain: true, text_page: 203}
+- {plate: LXIII, item: '4', pdf: 542, label: Dragendorff 4, id: TSNI Mazzeo Saracino Dr29end0rff4, ocr_uncertain: true, text_page: 203}
+- {plate: LXIII, item: '5', pdf: 542, label: Ritterling 12, id: TSNI Mazzeo Saracino R1tter11n912, ocr_uncertain: true, text_page: 204}
+- {plate: LXIII, item: '8', pdf: 542, label: Ritrerling 12, id: TSNI Mazzeo Saracino R1trer11n912, ocr_uncertain: true, text_page: 204}
+- {plate: LXIII, item: '9', pdf: 542, label: Ritterling 12, id: TSNI Mazzeo Saracino R1tter11n912, ocr_uncertain: true, text_page: 204}
+- {plate: LXIII, item: '11', pdf: 542, label: Ritterling 12, id: TSNI Mazzeo Saracino R1tter11n912, ocr_uncertain: true, text_page: 204}
+- {plate: LXIII, item: '12', pdf: 542, label: Ritterling 8, id: TSNI Mazzeo Saracino R1tter11n98, ocr_uncertain: true, text_page: 204}
+- {plate: LXIII, item: '13', pdf: 542, label: Ritrerlinz 8, id: TSNI Mazzeo Saracino R1trer11n28, ocr_uncertain: true, text_page: 204}
+- {plate: LXIII, item: '14', pdf: 542, label: Ritterling 8, id: TSNI Mazzeo Saracino R1tter11n98, ocr_uncertain: true, text_page: 204}
+- {plate: LXIII, item: '15', pdf: 542, label: Rirterline 8, id: TSNI Mazzeo Saracino R1rter11ne8, ocr_uncertain: true, text_page: 204}
+- {plate: LXIII, item: '16', pdf: 542, label: Ritterling 8, id: TSNI Mazzeo Saracino R1tter11n98, ocr_uncertain: true, text_page: 204}
+- {plate: LXIII, item: '17', pdf: 542, label: Ritterline 8, id: TSNI Mazzeo Saracino R1tter11ne8, ocr_uncertain: true, text_page: 204}
+- {plate: LXIII, item: '18', pdf: 542, label: Ritterling 8, id: TSNI Mazzeo Saracino R1tter11n98, ocr_uncertain: true, text_page: 204}
+- {plate: LXIII, item: '19', pdf: 542, label: Ritrerling 8, id: TSNI Mazzeo Saracino R1trer11n98, ocr_uncertain: true, text_page: 204}
+- {plate: LXIII, item: '20', pdf: 542, label: Ritrerling 8, id: TSNI Mazzeo Saracino R1trer11n98, ocr_uncertain: true, text_page: 204}
+- {plate: LXIII, item: '22', pdf: 542, label: Dragendorff 7, id: TSNI Mazzeo Saracino Dr29end0rff7, ocr_uncertain: true, text_page: 205}
+- {plate: LXIV, item: '1', pdf: 544, label: Dragendorff 7, id: TSNI Mazzeo Saracino Dr29end0rff7, ocr_uncertain: true, text_page: 205}
+- {plate: LXIV, item: '2', pdf: 544, label: Dragendorff 7, id: TSNI Mazzeo Saracino Dr29end0rff7, ocr_uncertain: true, text_page: 205}
+- {plate: LXIV, item: '3', pdf: 544, label: Dragendorff 7, id: TSNI Mazzeo Saracino Dr29end0rff7, ocr_uncertain: true, text_page: 205}
+- {plate: LXIV, item: '4', pdf: 544, label: Dragendorff 7, id: TSNI Mazzeo Saracino Dr29end0rff7, ocr_uncertain: true, text_page: 205}
+- {plate: LXIV, item: '5', pdf: 544, label: Dragendorff 7, id: TSNI Mazzeo Saracino Dr29end0rff7, ocr_uncertain: true, text_page: 205}
+- {plate: LXIV, item: '8', pdf: 544, label: 'Dragendorff 18, 18!37', id: 'TSNI Mazzeo Saracino Dr29end0rff18,18!37', ocr_uncertain: true, text_page: 205}
+- {plate: LXIV, item: '9', pdf: 544, label: 'Dragendorff 18, 18/31', id: 'TSNI Mazzeo Saracino Dr29end0rff18,18/31', ocr_uncertain: true, text_page: 205}
+- {plate: LXIV, item: '12', pdf: 544, label: Dragendorff 37132, id: TSNI Mazzeo Saracino Dr29end0rff37132, ocr_uncertain: true, text_page: 205}
+- {plate: LXIV, item: '13', pdf: 544, label: Dragendorff 37!32, id: TSNI Mazzeo Saracino Dr29end0rff37!32, ocr_uncertain: true, text_page: 205}
+- {plate: LXIV, item: '14', pdf: 544, label: Dragendorff 37/32, id: TSNI Mazzeo Saracino Dr29end0rff37/32, ocr_uncertain: true, text_page: 205}
+- {plate: LXIV, item: '15', pdf: 544, label: Dragendorff 37/32, id: TSNI Mazzeo Saracino Dr29end0rff37/32, ocr_uncertain: true, text_page: 205}
+- {plate: LXV, item: '1', pdf: 546, label: Dragendorff 37i32, id: TSNI Mazzeo Saracino Dr29end0rff37132, ocr_uncertain: true, text_page: 205}
+- {plate: LXV, item: '2', pdf: 546, label: Dragendorff 37'32, id: TSNI Mazzeo Saracino Dr29end0rff37'32, ocr_uncertain: true, text_page: 205}
+- {plate: LXV, item: '3', pdf: 546, label: 'Dragendorff 37:32', id: 'TSNI Mazzeo Saracino Dr29end0rff37:32', ocr_uncertain: true, text_page: 205}
+- {plate: LXV, item: '4', pdf: 546, label: Dragendorff 37132, id: TSNI Mazzeo Saracino Dr29end0rff37132, ocr_uncertain: true, text_page: 205}
+- {plate: LXV, item: '5', pdf: 546, label: Dragendorff 31, id: TSNI Mazzeo Saracino Dr29end0rff31, ocr_uncertain: true, text_page: 206}
+- {plate: LXV, item: '6', pdf: 546, label: Dragendorff 31, id: TSNI Mazzeo Saracino Dr29end0rff31, ocr_uncertain: true, text_page: 206}
+- {plate: LXV, item: '7', pdf: 546, label: Dragendorff 31, id: TSNI Mazzeo Saracino Dr29end0rff31, ocr_uncertain: true, text_page: 206}
+- {plate: LXV, item: '11', pdf: 546, label: Dragendorff 46B, id: TSNI Mazzeo Saracino Dr29end0rff46B, ocr_uncertain: true, text_page: 206}
+- {plate: LXV, item: '12', pdf: 546, label: Dragendorff 46B, id: TSNI Mazzeo Saracino Dr29end0rff46B, ocr_uncertain: true, text_page: 206}
+- {plate: LXV, item: '13', pdf: 546, label: Dragendorff 46B, id: TSNI Mazzeo Saracino Dr29end0rff46B, ocr_uncertain: true, text_page: 206}
+- {plate: LXV, item: '14', pdf: 546, label: Dragendorff 46, id: TSNI Mazzeo Saracino Dr29end0rff46, ocr_uncertain: true, text_page: 206}
+- {plate: LXV, item: '13', pdf: 546, label: Dragendorff 46, id: TSNI Mazzeo Saracino Dr29end0rff46, ocr_uncertain: true, text_page: 206}
+- {plate: LXV, item: '16', pdf: 546, label: Dragendorff 46, id: TSNI Mazzeo Saracino Dr29end0rff46, ocr_uncertain: true, text_page: 206}
+- {plate: LXV, item: '17', pdf: 546, label: Dragendorff 46, id: TSNI Mazzeo Saracino Dr29end0rff46, ocr_uncertain: true, text_page: 206}
+- {plate: LXV, item: '18', pdf: 546, label: Dragendorff 46, id: TSNI Mazzeo Saracino Dr29end0rff46, ocr_uncertain: true, text_page: 206}
+- {plate: LXV, item: '19', pdf: 546, label: Curle 15, id: TSNI Mazzeo Saracino Cur1e15, ocr_uncertain: true, text_page: 207}
+- {plate: LXV, item: '20', pdf: 546, label: Curle 15, id: TSNI Mazzeo Saracino Cur1e15, ocr_uncertain: true, text_page: 207}
+- {plate: LXVI, item: '3', pdf: 548, label: Curle 15, id: TSNI Mazzeo Saracino Cur1e15, ocr_uncertain: true, text_page: 207}
+- {plate: LXVI, item: '4', pdf: 548, label: Curle 15, id: TSNI Mazzeo Saracino Cur1e15, ocr_uncertain: true, text_page: 207}
+- {plate: LXVI, item: '5', pdf: 548, label: Dragendorff 35, id: TSNI Mazzeo Saracino Dr29end0rff35, ocr_uncertain: true, text_page: 207}
+- {plate: LXVI, item: '6', pdf: 548, label: Dragendorff 35, id: TSNI Mazzeo Saracino Dr29end0rff35, ocr_uncertain: true, text_page: 207}
+- {plate: LXVI, item: '8', pdf: 548, label: Dragendorff 35, id: TSNI Mazzeo Saracino Dr29end0rff35, ocr_uncertain: true, text_page: 207}
+- {plate: LXVI, item: '9', pdf: 548, label: Dragendorfi 35, id: TSNI Mazzeo Saracino Dr29end0rf135, ocr_uncertain: true, text_page: 207}
+- {plate: LXVI, item: '10', pdf: 548, label: Dragendorjf 35, id: TSNI Mazzeo Saracino Dr29end0rjf35, ocr_uncertain: true, text_page: 207}
+- {plate: LXVI, item: '11', pdf: 548, label: Dragendorff 35, id: TSNI Mazzeo Saracino Dr29end0rff35, ocr_uncertain: true, text_page: 207}
+- {plate: LXVI, item: '12', pdf: 548, label: Dragendorff 35, id: TSNI Mazzeo Saracino Dr29end0rff35, ocr_uncertain: true, text_page: 207}
+- {plate: LXVI, item: '13', pdf: 548, label: Dragendorff 36, id: TSNI Mazzeo Saracino Dr29end0rff36, ocr_uncertain: true, text_page: 208}
+- {plate: LXVI, item: '14', pdf: 548, label: Dragendorff 36, id: TSNI Mazzeo Saracino Dr29end0rff36, ocr_uncertain: true, text_page: 208}
+- {plate: LXVIII, item: '2', pdf: 552, label: 1D, id: TSNI Mazzeo Saracino 1D}
+- {plate: LXVIII, item: '3', pdf: 552, label: ID, id: TSNI Mazzeo Saracino 1D, text_page: 209}
+- {plate: LXVIII, item: '4', pdf: 552, label: 1D, id: TSNI Mazzeo Saracino 1D, text_page: 209}
+- {plate: LXVIII, item: '5', pdf: 552, label: 1D, id: TSNI Mazzeo Saracino 1D}
+- {plate: LXVIII, item: '6', pdf: 552, label: ID, id: TSNI Mazzeo Saracino 1D}
+- {plate: LXVIII, item: '8', pdf: 552, label: 1D, id: TSNI Mazzeo Saracino 1D}
+- {plate: LXVIII, item: '9', pdf: 552, label: ID, id: TSNI Mazzeo Saracino 1D, text_page: 209}
+- {plate: LXVIII, item: '11', pdf: 552, label: ID, id: TSNI Mazzeo Saracino 1D}
+- {plate: LXVIII, item: '12', pdf: 552, label: 1D, id: TSNI Mazzeo Saracino 1D}
+- {plate: LXVIII, item: '13', pdf: 552, label: ID, id: TSNI Mazzeo Saracino 1D}
+- {plate: LXIX, item: '1', pdf: 554, label: 1D, id: TSNI Mazzeo Saracino 1D, text_page: 209}
+- {plate: LXIX, item: '2', pdf: 554, label: 1D, id: TSNI Mazzeo Saracino 1D, text_page: 209}
+- {plate: LXIX, item: '3', pdf: 554, label: 1D, id: TSNI Mazzeo Saracino 1D, text_page: 209}
+- {plate: LXIX, item: '4', pdf: 554, label: ID, id: TSNI Mazzeo Saracino 1D, text_page: 209}
+- {plate: LXIX, item: '5', pdf: 554, label: ID, id: TSNI Mazzeo Saracino 1D, text_page: 209}
+- {plate: LXIX, item: '6', pdf: 554, label: 1D, id: TSNI Mazzeo Saracino 1D, text_page: 209}
+- {plate: LXIX, item: '9', pdf: 554, label: 2D, id: TSNI Mazzeo Saracino 2D, text_page: 215}
+- {plate: LXIX, item: '10', pdf: 554, label: 3D, id: TSNI Mazzeo Saracino 3D, text_page: 215}
+- {plate: LXIX, item: '12', pdf: 554, label: 4D, id: TSNI Mazzeo Saracino 4D, text_page: 218}
+- {plate: LXIX, item: '13', pdf: 554, label: 4D, id: TSNI Mazzeo Saracino 4D, text_page: 216}
+- {plate: LXX, item: '1', pdf: 556, label: 4D, id: TSNI Mazzeo Saracino 4D, text_page: 216}
+- {plate: LXX, item: '2', pdf: 556, label: 5D, id: TSNI Mazzeo Saracino 5D, text_page: 216}
+- {plate: LXX, item: '3', pdf: 556, label: 5D, id: TSNI Mazzeo Saracino 5D, text_page: 216}
+- {plate: LXX, item: '4', pdf: 556, label: sD, id: TSNI Mazzeo Saracino 5D, ocr_uncertain: true, text_page: 216}
+- {plate: LXX, item: '5', pdf: 556, label: 6D, id: TSNI Mazzeo Saracino 6D, text_page: 217}
+- {plate: LXX, item: '6', pdf: 556, label: 7D, id: TSNI Mazzeo Saracino 7D, text_page: 217}
+- {plate: LXX, item: '7', pdf: 556, label: 7D, id: TSNI Mazzeo Saracino 7D, text_page: 217}
+- {plate: LXXI, item: '1', pdf: 558, label: '?D', id: 'TSNI Mazzeo Saracino ?D', ocr_uncertain: true, text_page: 217}
+- {plate: LXXI, item: '2', pdf: 558, label: 8D, id: TSNI Mazzeo Saracino 8D, text_page: 218}
+- {plate: LXXI, item: '3', pdf: 558, label: 8D, id: TSNI Mazzeo Saracino 8D, text_page: 218}
+- {plate: LXXI, item: '4', pdf: 558, label: 8D, id: TSNI Mazzeo Saracino 8D, text_page: 218}
+- {plate: LXXI, item: '5', pdf: 558, label: 9D, id: TSNI Mazzeo Saracino 9D, text_page: 218}
+- {plate: LXXI, item: '6', pdf: 558, label: 10D, id: TSNI Mazzeo Saracino 10D, text_page: 219}
+- {plate: LXXI, item: '8', pdf: 558, label: 10D, id: TSNI Mazzeo Saracino 10D, text_page: 219}
+- {plate: LXXII, item: '2', pdf: 560, label: '11D, Adria', id: 'TSNI Mazzeo Saracino 11D,Adr12', ocr_uncertain: true, text_page: 219}
+- {plate: LXXII, item: '3', pdf: 560, label: 11D, id: TSNI Mazzeo Saracino 11D}
+- {plate: LXXIII, item: '1', pdf: 562, label: 12D, id: TSNI Mazzeo Saracino 12D}
+- {plate: LXXIII, item: '2', pdf: 562, label: 13D, id: TSNI Mazzeo Saracino 13D}
+- {plate: LXXIII, item: '3', pdf: 562, label: 13D, id: TSNI Mazzeo Saracino 13D}
+- {plate: LXXIII, item: '4', pdf: 562, label: 13D, id: TSNI Mazzeo Saracino 13D}
+- {plate: LXXIII, item: '5', pdf: 562, label: 13D, id: TSNI Mazzeo Saracino 13D}
+- {plate: LXXV, item: '1', pdf: 566, label: 13D, id: TSNI Mazzeo Saracino 13D, text_page: 220}
+- {plate: LXXV, item: '2', pdf: 566, label: 13D, id: TSNI Mazzeo Saracino 13D, text_page: 220}
+- {plate: LXXV, item: '2', pdf: 566, label: 13D, id: TSNI Mazzeo Saracino 13D, text_page: 220}
+- {plate: LXXV, item: '4', pdf: 566, label: 13D, id: TSNI Mazzeo Saracino 13D, text_page: 220}
+- {plate: LXXV, item: '5', pdf: 566, label: 13D, id: TSNI Mazzeo Saracino 13D, text_page: 220}
+- {plate: LXXV, item: '6', pdf: 566, label: 13D, id: TSNI Mazzeo Saracino 13D, text_page: 220}
+- {plate: LXXVI, item: '1', pdf: 568, label: 13D, id: TSNI Mazzeo Saracino 13D}
+- {plate: LXXVI, item: '2', pdf: 568, label: 13D, id: TSNI Mazzeo Saracino 13D, text_page: 220}
+- {plate: LXXVI, item: '3', pdf: 568, label: 13D, id: TSNI Mazzeo Saracino 13D, text_page: 220}
+- {plate: LXXVI, item: '4', pdf: 568, label: '13D, Tipo B', id: 'TSNI Mazzeo Saracino 13D,T1p0B', ocr_uncertain: true, text_page: 220}
+- {plate: LXXVI, item: '5', pdf: 568, label: 13D, id: TSNI Mazzeo Saracino 13D, text_page: 220}
+- {plate: LXXVI, item: '6', pdf: 568, label: 13D, id: TSNI Mazzeo Saracino 13D, text_page: 220}
+- {plate: LXXVIII, item: '2', pdf: 572, label: rir, id: Thin-walled Ricci rir, ocr_uncertain: true}
+- {plate: LXXVIII, item: '4', pdf: 572, label: 1/4, id: Thin-walled Ricci 1/4, text_page: 244}
+- {plate: LXXVIII, item: '5', pdf: 572, label: ris, id: Thin-walled Ricci ris, ocr_uncertain: true, text_page: 245}
+- {plate: LXXVIII, item: '8', pdf: 572, label: 1/6, id: Thin-walled Ricci 1/6, text_page: 245}
+- {plate: LXXIX, item: '1', pdf: 574, label: 1jrs, id: Thin-walled Ricci 1jrs, ocr_uncertain: true, text_page: 247}
+- {plate: LXXIX, item: '2', pdf: 574, label: 1i16, id: Thin-walled Ricci 1i16, ocr_uncertain: true, text_page: 247}
+- {plate: LXXIX, item: '3', pdf: 574, label: rilr, id: Thin-walled Ricci rilr, ocr_uncertain: true, text_page: 247}
+- {plate: LXXIX, item: '4', pdf: 574, label: 1/18, id: Thin-walled Ricci 1/18, text_page: 247}
+- {plate: LXXIX, item: '5', pdf: 574, label: rir9, id: Thin-walled Ricci rir9, ocr_uncertain: true, text_page: 247}
+- {plate: LXXIX, item: '8', pdf: 574, label: rizr, id: Thin-walled Ricci rizr, ocr_uncertain: true, text_page: 248}
+- {plate: LXXIX, item: '9', pdf: 574, label: ri22, id: Thin-walled Ricci ri22, ocr_uncertain: true, text_page: 249}
+- {plate: LXXIX, item: '10', pdf: 574, label: 1/363, id: Thin-walled Ricci 1/363, text_page: 249}
+- {plate: LXXIX, item: '12', pdf: 574, label: 1'25, id: Thin-walled Ricci 1'25, ocr_uncertain: true, text_page: 249}
+- {plate: LXXIX, item: '13', pdf: 574, label: 1/26, id: Thin-walled Ricci 1/26, text_page: 250}
+- {plate: LXXIX, item: '14', pdf: 574, label: 1/27, id: Thin-walled Ricci 1/27, text_page: 250}
+- {plate: LXXIX, item: '16', pdf: 574, label: 1/29, id: Thin-walled Ricci 1/29, text_page: 250}
+- {plate: LXXX, item: '1', pdf: 576, label: '1123', id: Thin-walled Ricci 1123, ocr_uncertain: true, text_page: 250}
+- {plate: LXXX, item: '2', pdf: 576, label: ri30, id: Thin-walled Ricci ri30, ocr_uncertain: true, text_page: 251}
+- {plate: LXXX, item: '3', pdf: 576, label: '1731', id: Thin-walled Ricci 1731, ocr_uncertain: true, text_page: 251}
+- {plate: LXXX, item: '4', pdf: 576, label: 1i33, id: Thin-walled Ricci 1i33, ocr_uncertain: true, text_page: 252}
+- {plate: LXXX, item: '7', pdf: 576, label: '137', id: Thin-walled Ricci 137, ocr_uncertain: true, text_page: 252}
+- {plate: LXXX, item: '8', pdf: 576, label: 1/39, id: Thin-walled Ricci 1/39, text_page: 252}
+- {plate: LXXX, item: '11', pdf: 576, label: ri42, id: Thin-walled Ricci ri42, ocr_uncertain: true, text_page: 253}
+- {plate: LXXX, item: '12', pdf: 576, label: 1/43, id: Thin-walled Ricci 1/43, text_page: 253}
+- {plate: LXXXI, item: '1', pdf: 578, label: rigg, id: Thin-walled Ricci rigg, ocr_uncertain: true, text_page: 253}
+- {plate: LXXXI, item: '2', pdf: 578, label: rias, id: Thin-walled Ricci rias, ocr_uncertain: true, text_page: 254}
+- {plate: LXXXI, item: '3', pdf: 578, label: 1/38, id: Thin-walled Ricci 1/38, text_page: 254}
+- {plate: LXXXI, item: '4', pdf: 578, label: 1/46, id: Thin-walled Ricci 1/46, text_page: 254}
+- {plate: LXXXI, item: '5', pdf: 578, label: rj4y, id: Thin-walled Ricci rj4y, ocr_uncertain: true, text_page: 255}
+- {plate: LXXXI, item: '6', pdf: 578, label: 1/48, id: Thin-walled Ricci 1/48, text_page: 255}
+- {plate: LXXXI, item: '7', pdf: 578, label: '1549', id: Thin-walled Ricci 1549, ocr_uncertain: true, text_page: 255}
+- {plate: LXXXI, item: '5', pdf: 578, label: riso, id: Thin-walled Ricci riso, ocr_uncertain: true, text_page: 255}
+- {plate: LXXXI, item: '11', pdf: 578, label: risg, id: Thin-walled Ricci risg, ocr_uncertain: true, text_page: 256}
+- {plate: LXXXI, item: '12', pdf: 578, label: 1/53, id: Thin-walled Ricci 1/53, text_page: 256}
+- {plate: LXXXI, item: '13', pdf: 578, label: r/ss, id: Thin-walled Ricci r/55, ocr_uncertain: true, text_page: 256}
+- {plate: LXXXI, item: '14', pdf: 578, label: 1/56, id: Thin-walled Ricci 1/56, text_page: 256}
+- {plate: LXXXII, item: '1', pdf: 580, label: '1157', id: Thin-walled Ricci 1157, ocr_uncertain: true, text_page: 256}
+- {plate: LXXXII, item: '2', pdf: 580, label: risg, id: Thin-walled Ricci risg, ocr_uncertain: true, text_page: 257}
+- {plate: LXXXII, item: '3', pdf: 580, label: 'ri60, Ibiza', id: 'Thin-walled Ricci ri60,Ibiza', ocr_uncertain: true, text_page: 257}
+- {plate: LXXXII, item: '4', pdf: 580, label: rizir, id: Thin-walled Ricci rizir, ocr_uncertain: true}
+- {plate: LXXXII, item: '5', pdf: 580, label: 1/61, id: Thin-walled Ricci 1/61, text_page: 257}
+- {plate: LXXXII, item: '6', pdf: 580, label: 1/62, id: Thin-walled Ricci 1/62, text_page: 257}
+- {plate: LXXXII, item: '11', pdf: 580, label: ri65, id: Thin-walled Ricci ri65, ocr_uncertain: true, text_page: 259}
+- {plate: LXXXII, item: '12', pdf: 580, label: 1i350, id: Thin-walled Ricci 1i350, ocr_uncertain: true, text_page: 250}
+- {plate: LXXXII, item: '13', pdf: 580, label: 1/63, id: Thin-walled Ricci 1/63, text_page: 259}
+- {plate: LXXXII, item: '14', pdf: 580, label: 'Tipe I{70', text_page: 259}
+- {plate: LXXXII, item: '15', pdf: 580, label: '1/66, Carmona', id: 'Thin-walled Ricci 1/66,C2rm0n2', ocr_uncertain: true, text_page: 259}
+- {plate: LXXXII, item: '16', pdf: 580, label: '1/366, Auerberg', id: 'Thin-walled Ricci 1/366,Auerber9', ocr_uncertain: true, text_page: 260}
+- {plate: LXXXIII, item: '1', pdf: 582, label: 1/64, id: Thin-walled Ricci 1/64, text_page: 260}
+- {plate: LXXXIII, item: '2', pdf: 582, label: 'ri291., Emona', id: 'Thin-walled Ricci ri291.,Emona', ocr_uncertain: true, text_page: 260}
+- {plate: LXXXIII, item: '3', pdf: 582, label: ri76, id: Thin-walled Ricci ri76, ocr_uncertain: true, text_page: 260}
+- {plate: LXXXIII, item: '4', pdf: 582, label: 1/78, id: Thin-walled Ricci 1/78, text_page: 260}
+- {plate: LXXXIII, item: '5', pdf: 582, label: 1/79, id: Thin-walled Ricci 1/79, text_page: 261}
+- {plate: LXXXIII, item: '6', pdf: 582, label: ri80, id: Thin-walled Ricci ri80, ocr_uncertain: true, text_page: 261}
+- {plate: LXXXIII, item: '7', pdf: 582, label: 1/81, id: Thin-walled Ricci 1/81, text_page: 261}
+- {plate: LXXXIII, item: '8', pdf: 582, label: r'82, id: Thin-walled Ricci r'82, ocr_uncertain: true, text_page: 261}
+- {plate: LXXXIII, item: '9', pdf: 582, label: 1/83, id: Thin-walled Ricci 1/83, text_page: 261}
+- {plate: LXXXIII, item: '11', pdf: 582, label: 1/85, id: Thin-walled Ricci 1/85, text_page: 262}
+- {plate: LXXXIII, item: '12', pdf: 582, label: 1/86, id: Thin-walled Ricci 1/86, text_page: 262}
+- {plate: LXXXIII, item: '13', pdf: 582, label: 1!$7, id: Thin-walled Ricci 1!$7, ocr_uncertain: true, text_page: 262}
+- {plate: LXXXIII, item: '14', pdf: 582, label: 1/89, id: Thin-walled Ricci 1/89, text_page: 262}
+- {plate: LXXXIV, item: '1', pdf: 584, label: rl9r, id: Thin-walled Ricci rl9r, ocr_uncertain: true}
+- {plate: LXXXIV, item: '2', pdf: 584, label: 1/96, id: Thin-walled Ricci 1/96, text_page: 263}
+- {plate: LXXXIV, item: '3', pdf: 584, label: 1j97, id: Thin-walled Ricci 1j97, ocr_uncertain: true, text_page: 263}
+- {plate: LXXXIV, item: '4', pdf: 584, label: '1:99', id: 'Thin-walled Ricci 1:99', ocr_uncertain: true}
+- {plate: LXXXIV, item: '5', pdf: 584, label: Ii100, id: Thin-walled Ricci Ii100, ocr_uncertain: true, text_page: 264}
+- {plate: LXXXIV, item: '6', pdf: 584, label: 1'103, id: Thin-walled Ricci 1'103, ocr_uncertain: true, text_page: 264}
+- {plate: LXXXIV, item: '7', pdf: 584, label: 'r:10I', id: 'Thin-walled Ricci r:10I', ocr_uncertain: true, text_page: 264}
+- {plate: LXXXIV, item: '8', pdf: 584, label: '1102', id: Thin-walled Ricci 1102, ocr_uncertain: true, text_page: 265}
+- {plate: LXXXIV, item: '9', pdf: 584, label: rir4g, id: Thin-walled Ricci rir4g, ocr_uncertain: true, text_page: 265}
+- {plate: LXXXIV, item: '10', pdf: 584, label: riIIz, id: Thin-walled Ricci riIIz, ocr_uncertain: true, text_page: 265}
+- {plate: LXXXIV, item: '11', pdf: 584, label: riros, id: Thin-walled Ricci riros, ocr_uncertain: true, text_page: 266}
+- {plate: LXXXIV, item: '12', pdf: 584, label: rir06, id: Thin-walled Ricci rir06, ocr_uncertain: true, text_page: 266}
+- {plate: LXXXIV, item: '13', pdf: 584, label: '1109', id: Thin-walled Ricci 1109, ocr_uncertain: true, text_page: 266}
+- {plate: LXXXIV, item: '14', pdf: 584, label: 'Ijrr1, Pompei', id: 'Thin-walled Ricci Ijrr1,Pompei', ocr_uncertain: true, text_page: 267}
+- {plate: LXXXV, item: '1', pdf: 586, label: r/r16, id: Thin-walled Ricci r/r16, ocr_uncertain: true, text_page: 267}
+- {plate: LXXXV, item: '2', pdf: 586, label: 1!r22, id: Thin-walled Ricci 1!r22, ocr_uncertain: true, text_page: 267}
+- {plate: LXXXV, item: '3', pdf: 586, label: ri123, id: Thin-walled Ricci ri123, ocr_uncertain: true, text_page: 268}
+- {plate: LXXXV, item: '4', pdf: 586, label: 1Î367, id: Thin-walled Ricci 1Î367, ocr_uncertain: true, text_page: 268}
+- {plate: LXXXV, item: '5', pdf: 586, label: rirz4, id: Thin-walled Ricci rirz4, ocr_uncertain: true, text_page: 268}
+- {plate: LXXXV, item: '6', pdf: 586, label: 1/368, id: Thin-walled Ricci 1/368, text_page: 269}
+- {plate: LXXXV, item: '8', pdf: 586, label: rir3zo, id: Thin-walled Ricci rir3zo, ocr_uncertain: true, text_page: 260}
+- {plate: LXXXV, item: '11', pdf: 586, label: 1/r29, id: Thin-walled Ricci 1/r29, ocr_uncertain: true, text_page: 270}
+- {plate: LXXXV, item: '12', pdf: 586, label: rirr3, id: Thin-walled Ricci rirr3, ocr_uncertain: true, text_page: 270}
+- {plate: LXXXVI, item: '1', pdf: 588, label: '1369', id: Thin-walled Ricci 1369, ocr_uncertain: true, text_page: 270}
+- {plate: LXXXVI, item: '2', pdf: 588, label: rizro, id: Thin-walled Ricci rizro, ocr_uncertain: true}
+- {plate: LXXXVI, item: '3', pdf: 588, label: 1fs371, id: Thin-walled Ricci 1fs371, ocr_uncertain: true, text_page: 270}
+- {plate: LXXXVI, item: '4', pdf: 588, label: '15183', id: Thin-walled Ricci 15183, ocr_uncertain: true, text_page: 270}
+- {plate: LXXXVI, item: '5', pdf: 588, label: 1!382, id: Thin-walled Ricci 1!382, ocr_uncertain: true, text_page: 270}
+- {plate: LXXXVI, item: '6', pdf: 588, label: ririr, id: Thin-walled Ricci ririr, ocr_uncertain: true, text_page: 271}
+- {plate: LXXXVI, item: '7', pdf: 588, label: rirzo, id: Thin-walled Ricci rirzo, ocr_uncertain: true, text_page: 271}
+- {plate: LXXXVII, item: '1', pdf: 590, label: Tipe 1/r33, text_page: 271}
+- {plate: LXXXVII, item: '2', pdf: 590, label: Ij153, id: Thin-walled Ricci Ij153, ocr_uncertain: true, text_page: 272}
+- {plate: LXXXVII, item: '3', pdf: 590, label: '1184', id: Thin-walled Ricci 1184, ocr_uncertain: true, text_page: 272}
+- {plate: LXXXVII, item: '4', pdf: 590, label: r1i182, id: Thin-walled Ricci r1i182, ocr_uncertain: true, text_page: 272}
+- {plate: LXXXVII, item: '5', pdf: 590, label: Tipe rir85, text_page: 272}
+- {plate: LXXXVII, item: '6', pdf: 590, label: rir51, id: Thin-walled Ricci rir51, ocr_uncertain: true, text_page: 272}
+- {plate: LXXXVII, item: '8', pdf: 590, label: rir49, id: Thin-walled Ricci rir49, ocr_uncertain: true, text_page: 273}
+- {plate: LXXXVIII, item: '1', pdf: 592, label: '1150', id: Thin-walled Ricci 1150, ocr_uncertain: true, text_page: 273}
+- {plate: LXXXVIII, item: '2', pdf: 592, label: '1377', id: Thin-walled Ricci 1377, ocr_uncertain: true, text_page: 273}
+- {plate: LXXXVIII, item: '3', pdf: 592, label: '1170', id: Thin-walled Ricci 1170, ocr_uncertain: true, text_page: 273}
+- {plate: LXXXVIII, item: '4', pdf: 592, label: 1j215, id: Thin-walled Ricci 1j215, ocr_uncertain: true, text_page: 274}
+- {plate: LXXXVIII, item: '5', pdf: 592, label: Tipe rirs6, text_page: 274}
+- {plate: LXXXVIII, item: '6', pdf: 592, label: Tipe 1157, text_page: 274}
+- {plate: LXXXVIII, item: '7', pdf: 592, label: '1158', id: Thin-walled Ricci 1158, ocr_uncertain: true, text_page: 274}
+- {plate: LXXXVIII, item: '5', pdf: 592, label: 1!159, id: Thin-walled Ricci 1!159, ocr_uncertain: true, text_page: 274}
+- {plate: LXXXVIII, item: '6', pdf: 592, label: '1159', id: Thin-walled Ricci 1159, ocr_uncertain: true, text_page: 275}
+- {plate: LXXXVIII, item: '10', pdf: 592, label: rjr6r, id: Thin-walled Ricci rjr6r, ocr_uncertain: true, text_page: 275}
+- {plate: LXXXIX, item: '2', pdf: 594, label: 1!166, id: Thin-walled Ricci 1!166, ocr_uncertain: true, text_page: 274}
+- {plate: LXXXIX, item: '3', pdf: 594, label: '11168', id: Thin-walled Ricci 11168, ocr_uncertain: true, text_page: 276}
+- {plate: LXXXIX, item: '4', pdf: 594, label: rir69, id: Thin-walled Ricci rir69, ocr_uncertain: true, text_page: 276}
+- {plate: LXXXIX, item: '5', pdf: 594, label: r!171, id: Thin-walled Ricci r!171, ocr_uncertain: true, text_page: 276}
+- {plate: LXXXIX, item: '6', pdf: 594, label: '1{r72', id: 'Thin-walled Ricci 1{r72', ocr_uncertain: true, text_page: 276}
+- {plate: LXXXIX, item: '8', pdf: 594, label: 11/378, id: Thin-walled Ricci 11/378, text_page: 276}
+- {plate: LXXXIX, item: '9', pdf: 594, label: '11379', id: Thin-walled Ricci 11379, ocr_uncertain: true, text_page: 277}
+- {plate: LXXXIX, item: '11', pdf: 594, label: ri432, id: Thin-walled Ricci ri432, ocr_uncertain: true, text_page: 277}
+- {plate: LXXXIX, item: '12', pdf: 594, label: rizog, id: Thin-walled Ricci rizog, ocr_uncertain: true, text_page: 277}
+- {plate: LXXXIX, item: '13', pdf: 594, label: rizos, id: Thin-walled Ricci rizos, ocr_uncertain: true, text_page: 277}
+- {plate: XC, item: '1', pdf: 596, label: 1'186, id: Thin-walled Ricci 1'186, ocr_uncertain: true, text_page: 278}
+- {plate: XC, item: '2', pdf: 596, label: '71186, Ornavassa', id: 'Thin-walled Ricci 71186,Ornavassa', ocr_uncertain: true, text_page: 278}
+- {plate: XC, item: '3', pdf: 596, label: rir&7, id: Thin-walled Ricci rir&7, ocr_uncertain: true, text_page: 278}
+- {plate: XC, item: '4', pdf: 596, label: 17/188, id: Thin-walled Ricci 17/188, text_page: 278}
+- {plate: XC, item: '5', pdf: 596, label: 'rir89, Maiorca', id: 'Thin-walled Ricci rir89,Maiorca', ocr_uncertain: true, text_page: 275}
+- {plate: XC, item: '6', pdf: 596, label: rirgo, id: Thin-walled Ricci rirgo, ocr_uncertain: true, text_page: 278}
+- {plate: XC, item: '7', pdf: 596, label: riroz, id: Thin-walled Ricci riroz, ocr_uncertain: true, text_page: 278}
+- {plate: XC, item: '8', pdf: 596, label: 1!194, id: Thin-walled Ricci 1!194, ocr_uncertain: true, text_page: 279}
+- {plate: XC, item: '9', pdf: 596, label: rirgr, id: Thin-walled Ricci rirgr, ocr_uncertain: true}
+- {plate: XC, item: '12', pdf: 596, label: 1/208, id: Thin-walled Ricci 1/208, text_page: 280}
+- {plate: XC, item: '13', pdf: 596, label: '1j431, Carmona, (MAYET 1975, tav', id: 'Thin-walled Ricci 1j431,Carmona,(MAYET1975,tav', ocr_uncertain: true, text_page: 280}
+- {plate: XC, item: '14', pdf: 596, label: '1339', id: Thin-walled Ricci 1339, ocr_uncertain: true}
+- {plate: XCI, item: '1', pdf: 598, label: 2i131, id: Thin-walled Ricci 2i131, ocr_uncertain: true, text_page: 281}
+- {plate: XCI, item: '2', pdf: 598, label: '21155', id: Thin-walled Ricci 21155, ocr_uncertain: true, text_page: 282}
+- {plate: XCI, item: '3', pdf: 598, label: 2i138, id: Thin-walled Ricci 2i138, ocr_uncertain: true, text_page: 282}
+- {plate: XCI, item: '4', pdf: 598, label: '21298', id: Thin-walled Ricci 21298, ocr_uncertain: true, text_page: 282}
+- {plate: XCI, item: '5', pdf: 598, label: 2igor, id: Thin-walled Ricci 2igor, ocr_uncertain: true, text_page: 282}
+- {plate: XCI, item: '6', pdf: 598, label: '25302', id: Thin-walled Ricci 25302, ocr_uncertain: true, text_page: 283}
+- {plate: XCI, item: '7', pdf: 598, label: 21/327, id: Thin-walled Ricci 21/327, text_page: 283}
+- {plate: XCI, item: '8', pdf: 598, label: '25320', id: Thin-walled Ricci 25320, ocr_uncertain: true, text_page: 283}
+- {plate: XCI, item: '9', pdf: 598, label: '21248', id: Thin-walled Ricci 21248, ocr_uncertain: true, text_page: 263}
+- {plate: XCI, item: '12', pdf: 598, label: 2i402, id: Thin-walled Ricci 2i402, ocr_uncertain: true, text_page: 285}
+- {plate: XCI, item: '13', pdf: 598, label: 2/403, id: Thin-walled Ricci 2/403, text_page: 285}
+- {plate: XCI, item: '14', pdf: 598, label: 2/404, id: Thin-walled Ricci 2/404, text_page: 285}
+- {plate: XCII, item: '1', pdf: 600, label: 2i344, id: Thin-walled Ricci 2i344, ocr_uncertain: true, text_page: 286}
+- {plate: XCII, item: '2', pdf: 600, label: '21232', id: Thin-walled Ricci 21232, ocr_uncertain: true, text_page: 286}
+- {plate: XCII, item: '3', pdf: 600, label: 2/405, id: Thin-walled Ricci 2/405, text_page: 286}
+- {plate: XCII, item: '4', pdf: 600, label: 2izr4, id: Thin-walled Ricci 2izr4, ocr_uncertain: true, text_page: 287}
+- {plate: XCII, item: '5', pdf: 600, label: '25406', id: Thin-walled Ricci 25406, ocr_uncertain: true, text_page: 287}
+- {plate: XCII, item: '6', pdf: 600, label: 2/348, id: Thin-walled Ricci 2/348, text_page: 287}
+- {plate: XCII, item: '7', pdf: 600, label: 2i407, id: Thin-walled Ricci 2i407, ocr_uncertain: true, text_page: 288}
+- {plate: XCII, item: '8', pdf: 600, label: 2/216, id: Thin-walled Ricci 2/216, text_page: 288}
+- {plate: XCII, item: '10', pdf: 600, label: 2/409, id: Thin-walled Ricci 2/409}
+- {plate: XCII, item: '11', pdf: 600, label: 'zi4ro, Conimbrige, (Mayer 1976, tav', id: 'Thin-walled Ricci zi4ro,Conimbrige,(Mayer1976,tav', ocr_uncertain: true, text_page: 289}
+- {plate: XCII, item: '12', pdf: 600, label: 2j315, id: Thin-walled Ricci 2j315, ocr_uncertain: true, text_page: 289}
+- {plate: XCII, item: '13', pdf: 600, label: 2/345, id: Thin-walled Ricci 2/345, text_page: 290}
+- {plate: XCII, item: '14', pdf: 600, label: 2i242, id: Thin-walled Ricci 2i242, ocr_uncertain: true, text_page: 290}
+- {plate: XCIII, item: '1', pdf: 602, label: 2/346, id: Thin-walled Ricci 2/346, text_page: 290}
+- {plate: XCIII, item: '2', pdf: 602, label: '25235', id: Thin-walled Ricci 25235, ocr_uncertain: true, text_page: 291}
+- {plate: XCIII, item: '3', pdf: 602, label: 2!343, id: Thin-walled Ricci 2!343, ocr_uncertain: true, text_page: 291}
+- {plate: XCIII, item: '4', pdf: 602, label: '21323', id: Thin-walled Ricci 21323, ocr_uncertain: true, text_page: 291}
+- {plate: XCIII, item: '5', pdf: 602, label: 2j411, id: Thin-walled Ricci 2j411, ocr_uncertain: true, text_page: 292}
+- {plate: XCIII, item: '6', pdf: 602, label: 2'347, id: Thin-walled Ricci 2'347, ocr_uncertain: true, text_page: 292}
+- {plate: XCIII, item: '7', pdf: 602, label: 2/230, id: Thin-walled Ricci 2/230, text_page: 292}
+- {plate: XCIII, item: '8', pdf: 602, label: 2j412, id: Thin-walled Ricci 2j412, ocr_uncertain: true, text_page: 292}
+- {plate: XCIII, item: '10', pdf: 602, label: 2/247, id: Thin-walled Ricci 2/247, text_page: 293}
+- {plate: XCIII, item: '12', pdf: 602, label: 2i414, id: Thin-walled Ricci 2i414, ocr_uncertain: true, text_page: 293}
+- {plate: XCIII, item: '13', pdf: 602, label: 2i415, id: Thin-walled Ricci 2i415, ocr_uncertain: true, text_page: 293}
+- {plate: XCIII, item: '14', pdf: 602, label: 2j416, id: Thin-walled Ricci 2j416, ocr_uncertain: true, text_page: 293}
+- {plate: XCIV, item: '1', pdf: 604, label: 2/4r7, id: Thin-walled Ricci 2/4r7, ocr_uncertain: true, text_page: 293}
+- {plate: XCIV, item: '2', pdf: 604, label: 2/418, id: Thin-walled Ricci 2/418, text_page: 293}
+- {plate: XCIV, item: '3', pdf: 604, label: 2i4r9, id: Thin-walled Ricci 2i4r9, ocr_uncertain: true, text_page: 293}
+- {plate: XCIV, item: '4', pdf: 604, label: '25294', id: Thin-walled Ricci 25294, ocr_uncertain: true, text_page: 203}
+- {plate: XCIV, item: '5', pdf: 604, label: '2244', id: Thin-walled Ricci 2244, ocr_uncertain: true, text_page: 294}
+- {plate: XCIV, item: '6', pdf: 604, label: 2/220, id: Thin-walled Ricci 2/220, text_page: 204}
+- {plate: XCIV, item: '7', pdf: 604, label: 2i420, id: Thin-walled Ricci 2i420, ocr_uncertain: true, text_page: 204}
+- {plate: XCIV, item: '8', pdf: 604, label: 2i217, id: Thin-walled Ricci 2i217, ocr_uncertain: true, text_page: 294}
+- {plate: XCIV, item: '10', pdf: 604, label: 2!219, id: Thin-walled Ricci 2!219, ocr_uncertain: true, text_page: 294}
+- {plate: XCIV, item: '11', pdf: 604, label: 2i221, id: Thin-walled Ricci 2i221, ocr_uncertain: true, text_page: 205}
+- {plate: XCIV, item: '12', pdf: 604, label: ziazi, id: Thin-walled Ricci ziazi, ocr_uncertain: true, text_page: 205}
+- {plate: XCIV, item: '13', pdf: 604, label: 2f317, id: Thin-walled Ricci 2f317, ocr_uncertain: true, text_page: 295}
+- {plate: XCIV, item: '14', pdf: 604, label: 2/422, id: Thin-walled Ricci 2/422, text_page: 295}
+- {plate: XCIV, item: '15', pdf: 604, label: 2i424, id: Thin-walled Ricci 2i424, ocr_uncertain: true, text_page: 296}
+- {plate: XCV, item: '1', pdf: 606, label: 2!z10, id: Thin-walled Ricci 2!z10, ocr_uncertain: true, text_page: 296}
+- {plate: XCV, item: '2', pdf: 606, label: 2/341, id: Thin-walled Ricci 2/341, text_page: 206}
+- {plate: XCV, item: '3', pdf: 606, label: 2/34, id: Thin-walled Ricci 2/34, text_page: 296}
+- {plate: XCV, item: '4', pdf: 606, label: '25289', id: Thin-walled Ricci 25289, ocr_uncertain: true, text_page: 296}
+- {plate: XCV, item: '3', pdf: 606, label: '2i39r, Centri Vesuviani', id: 'Thin-walled Ricci 2i39r,CentriVesuviani', ocr_uncertain: true, text_page: 297}
+- {plate: XCV, item: '6', pdf: 606, label: 2i196, id: Thin-walled Ricci 2i196, ocr_uncertain: true, text_page: 297}
+- {plate: XCVI, item: '1', pdf: 608, label: 2/36g, id: Thin-walled Ricci 2/369, ocr_uncertain: true}
+- {plate: XCVI, item: '2', pdf: 608, label: '25385', id: Thin-walled Ricci 25385, ocr_uncertain: true, text_page: 298}
+- {plate: XCVI, item: '3', pdf: 608, label: 2/386, id: Thin-walled Ricci 2/386, text_page: 208}
+- {plate: XCVI, item: '4', pdf: 608, label: 2/388, id: Thin-walled Ricci 2/388, text_page: 208}
+- {plate: XCVI, item: '5', pdf: 608, label: '25287', id: Thin-walled Ricci 25287, ocr_uncertain: true, text_page: 299}
+- {plate: XCVI, item: '6', pdf: 608, label: 2/389, id: Thin-walled Ricci 2/389, text_page: 290}
+- {plate: XCVI, item: '7', pdf: 608, label: 2i223, id: Thin-walled Ricci 2i223, ocr_uncertain: true, text_page: 299}
+- {plate: XCVI, item: '10', pdf: 608, label: 2/222, id: Thin-walled Ricci 2/222, text_page: 300}
+- {plate: XCVI, item: '11', pdf: 608, label: 2/394, id: Thin-walled Ricci 2/394, text_page: 300}
+- {plate: XCVI, item: '12', pdf: 608, label: '25395', id: Thin-walled Ricci 25395, ocr_uncertain: true, text_page: 300}
+- {plate: XCVII, item: '1', pdf: 610, label: 2/290, id: Thin-walled Ricci 2/290, text_page: 301}
+- {plate: XCVII, item: '2', pdf: 610, label: '25293', id: Thin-walled Ricci 25293, ocr_uncertain: true, text_page: 301}
+- {plate: XCVII, item: '3', pdf: 610, label: 2‘397, id: Thin-walled Ricci 2‘397, ocr_uncertain: true, text_page: 301}
+- {plate: XCVII, item: '4', pdf: 610, label: 2i241, id: Thin-walled Ricci 2i241, ocr_uncertain: true, text_page: 302}
+- {plate: XCVII, item: '5', pdf: 610, label: '21134', id: Thin-walled Ricci 21134, ocr_uncertain: true, text_page: 303}
+- {plate: XCVII, item: '6', pdf: 610, label: 2/398, id: Thin-walled Ricci 2/398, text_page: 303}
+- {plate: XCVII, item: '8', pdf: 610, label: 2/399, id: Thin-walled Ricci 2/399, text_page: 303}
+- {plate: XCVII, item: '9', pdf: 610, label: 2/260, id: Thin-walled Ricci 2/260, text_page: 303}
+- {plate: XCVII, item: '12', pdf: 610, label: 2/179, id: Thin-walled Ricci 2/179, text_page: 304}
+- {plate: XCVIII, item: '1', pdf: 612, label: 2/115, id: Thin-walled Ricci 2/115, text_page: 205}
+- {plate: XCVIII, item: '2', pdf: 612, label: '2/332, Italica, (Mayet 1975, tav', id: 'Thin-walled Ricci 2/332,1t211c2,(M2yet1975,t2v', ocr_uncertain: true, text_page: 305}
+- {plate: XCVIII, item: '3', pdf: 612, label: 2i333, id: Thin-walled Ricci 2i333, ocr_uncertain: true, text_page: 305}
+- {plate: XCVIII, item: '4', pdf: 612, label: 2/227, id: Thin-walled Ricci 2/227}
+- {plate: XCVIII, item: '5', pdf: 612, label: '2/249, Cosa', id: 'Thin-walled Ricci 2/249,C052', ocr_uncertain: true, text_page: 306}
+- {plate: XCVIII, item: '7', pdf: 612, label: 2i240, id: Thin-walled Ricci 2i240, ocr_uncertain: true, text_page: 306}
+- {plate: XCVIII, item: '8', pdf: 612, label: '21250', id: Thin-walled Ricci 21250, ocr_uncertain: true, text_page: 306}
+- {plate: XCVIII, item: '9', pdf: 612, label: 2/251, id: Thin-walled Ricci 2/251, text_page: 307}
+- {plate: XCVIII, item: '10', pdf: 612, label: 2/295, id: Thin-walled Ricci 2/295, text_page: 307}
+- {plate: XCVIII, item: '11', pdf: 612, label: 2/262, id: Thin-walled Ricci 2/262, text_page: 307}
+- {plate: XCVIII, item: '12', pdf: 612, label: 2/263, id: Thin-walled Ricci 2/263, text_page: 307}
+- {plate: XCIX, item: '1', pdf: 614, label: '25308', id: Thin-walled Ricci 25308, ocr_uncertain: true}
+- {plate: XCIX, item: '2', pdf: 614, label: 2j265, id: Thin-walled Ricci 2j265, ocr_uncertain: true}
+- {plate: XCIX, item: '3', pdf: 614, label: '25319', id: Thin-walled Ricci 25319, ocr_uncertain: true, text_page: 308}
+- {plate: XCIX, item: '4', pdf: 614, label: '25334', id: Thin-walled Ricci 25334, ocr_uncertain: true, text_page: 308}
+- {plate: XCIX, item: '5', pdf: 614, label: 21/266, id: Thin-walled Ricci 21/266}
+- {plate: XCIX, item: '6', pdf: 614, label: '25267', id: Thin-walled Ricci 25267, ocr_uncertain: true, text_page: 309}
+- {plate: XCIX, item: '8', pdf: 614, label: 2/311, id: Thin-walled Ricci 2/311, text_page: 200}
+- {plate: XCIX, item: '9', pdf: 614, label: 2/336, id: Thin-walled Ricci 2/336, text_page: 300}
+- {plate: XCIX, item: '11', pdf: 614, label: 2!271, id: Thin-walled Ricci 2!271, ocr_uncertain: true, text_page: 310}
+- {plate: XCIX, item: '12', pdf: 614, label: 2/272, id: Thin-walled Ricci 2/272}
+- {plate: XCIX, item: '13', pdf: 614, label: 2/273, id: Thin-walled Ricci 2/273, text_page: 310}
+- {plate: XCIX, item: '14', pdf: 614, label: 2/274, id: Thin-walled Ricci 2/274, text_page: 311}
+- {plate: C, item: '1', pdf: 616, label: 2/338, id: Thin-walled Ricci 2/338, text_page: 311}
+- {plate: C, item: '2', pdf: 616, label: '25253', id: Thin-walled Ricci 25253, ocr_uncertain: true, text_page: 311}
+- {plate: C, item: '3', pdf: 616, label: 2/254, id: Thin-walled Ricci 2/254}
+- {plate: C, item: '4', pdf: 616, label: 2/255, id: Thin-walled Ricci 2/255, text_page: 312}
+- {plate: C, item: '5', pdf: 616, label: '25256', id: Thin-walled Ricci 25256, ocr_uncertain: true, text_page: 312}
+- {plate: C, item: '6', pdf: 616, label: '21258', id: Thin-walled Ricci 21258, ocr_uncertain: true}
+- {plate: C, item: '9', pdf: 616, label: 2/264, id: Thin-walled Ricci 2/264}
+- {plate: C, item: '11', pdf: 616, label: 2/282, id: Thin-walled Ricci 2/282, text_page: 313}
+- {plate: C, item: '12', pdf: 616, label: '25280', id: Thin-walled Ricci 25280, ocr_uncertain: true, text_page: 313}
+- {plate: C, item: '13', pdf: 616, label: 2/281, id: Thin-walled Ricci 2/281, text_page: 313}
+- {plate: CI, item: '1', pdf: 618, label: Decorazione 43, text_page: 313}
+- {plate: CI, item: '2', pdf: 618, label: Decorazione 40, text_page: 314}
+- {plate: CI, item: '3', pdf: 618, label: Decorazione 39, text_page: 314}
+- {plate: CI, item: '96', pdf: 618, label: Magdalensberg, text_page: 314}
+- {plate: CI, item: '5', pdf: 618, label: Decorazione 59, text_page: 314}
+- {plate: CI, item: '6', pdf: 618, label: Decorazione 7}
+- {plate: CI, item: '8', pdf: 618, label: Decorazione 4, text_page: 314}
+- {plate: CI, item: '9', pdf: 618, label: Decorazione 6, text_page: 315}
+- {plate: CI, item: '11', pdf: 618, label: Decorazione 9, text_page: 315}
+- {plate: CI, item: '12', pdf: 618, label: Decorazione 13, text_page: 215}
+- {plate: CI, item: '13', pdf: 618, label: Decorazione 61, text_page: 315}
+- {plate: CI, item: '14', pdf: 618, label: Decorazione 27}
+- {plate: CI, item: '15', pdf: 618, label: Decorazione 60, text_page: 316}
+- {plate: CI, item: '16', pdf: 618, label: Decorazione 97, text_page: 316}
+- {plate: CI, item: '17', pdf: 618, label: Decorazione 121, text_page: 316}
+- {plate: CII, item: '1', pdf: 620, label: Decorazione 5}
+- {plate: CII, item: '2', pdf: 620, label: Decorazione 5 a}
+- {plate: CII, item: '3', pdf: 620, label: Decorazione 5 c}
+- {plate: CII, item: '4', pdf: 620, label: Decorazione 5 m}
+- {plate: CII, item: '6', pdf: 620, label: Decorazione 5 f}
+- {plate: CII, item: '7', pdf: 620, label: Decorazione 5 £}
+- {plate: CII, item: '8', pdf: 620, label: Decorazione 5 e}
+- {plate: CII, item: '12', pdf: 620, label: Decorazione 5g}
+- {plate: CII, item: '13', pdf: 620, label: Decorazione 5 |}
+- {plate: CII, item: '16', pdf: 620, label: Decorazione}
+- {plate: CII, item: '19', pdf: 620, label: Decorazione 11}
+- {plate: CIII, item: '1', pdf: 622, label: 'Decorazione 70, Vindonissa', text_page: 320}
+- {plate: CIII, item: '2', pdf: 622, label: Decorazione 15}
+- {plate: CIII, item: '3', pdf: 622, label: Decorazione 72, text_page: 320}
+- {plate: CIII, item: '4', pdf: 622, label: Decorazione 18, text_page: 321}
+- {plate: CIII, item: '5', pdf: 622, label: Decorazione 111, text_page: 321}
+- {plate: CIII, item: '6', pdf: 622, label: Decorazione 228, text_page: 321}
+- {plate: CIII, item: '7', pdf: 622, label: Decorazione 407, text_page: 321}
+- {plate: CIII, item: '8', pdf: 622, label: Decorazione 408, text_page: 321}
+- {plate: CIII, item: '9', pdf: 622, label: Decorazione 146, text_page: 321}
+- {plate: CIV, item: '1', pdf: 624, label: Decorazione 153, text_page: 321}
+- {plate: CIV, item: '2', pdf: 624, label: Decorazione 135, text_page: 321}
+- {plate: CIV, item: '7', pdf: 624, label: Decorazione 163, text_page: 322}
+- {plate: CIV, item: '8', pdf: 624, label: Decorazione 92, text_page: 322}
+- {plate: CIV, item: '9', pdf: 624, label: Decorazione 12, text_page: 322}
+- {plate: CIV, item: '10', pdf: 624, label: Decorazione 220, text_page: 322}
+- {plate: CIV, item: '12', pdf: 624, label: Decorazione 82, text_page: 322}
+- {plate: CIV, item: '13', pdf: 624, label: Decorazione 32}
+- {plate: CIV, item: '14', pdf: 624, label: Decorazione 47, text_page: 323}
+- {plate: CV, item: '1', pdf: 626, label: Decorazione 31, text_page: 323}
+- {plate: CV, item: '2', pdf: 626, label: Decorazione 123, text_page: 323}
+- {plate: CV, item: '3', pdf: 626, label: Decorazione 29, text_page: 323}
+- {plate: CV, item: '4', pdf: 626, label: Decorazione 1, text_page: 323}
+- {plate: CV, item: '5', pdf: 626, label: Decorazione 23, text_page: 323}
+- {plate: CV, item: '6', pdf: 626, label: 'Decorazione 28, Cosa, (MARABINI 1973, ta', text_page: 324}
+- {plate: CV, item: '8', pdf: 626, label: Decorazione 279, text_page: 324}
+- {plate: CV, item: '9', pdf: 626, label: Decorazione 26, text_page: 324}
+- {plate: CV, item: '10', pdf: 626, label: Decorazione 35, text_page: 324}
+- {plate: CV, item: '11', pdf: 626, label: Decorazione 1r2}
+- {plate: CV, item: '12', pdf: 626, label: Decorazione 227, text_page: 324}
+- {plate: CV, item: '13', pdf: 626, label: 'Decorazione 42, Carmona', text_page: 324}
+- {plate: CV, item: '14', pdf: 626, label: Decorazione 124, text_page: 324}
+- {plate: CV, item: '15', pdf: 626, label: Decorazione 44, text_page: 324}
+- {plate: CV, item: '16', pdf: 626, label: Decorazione 56, text_page: 325}
+- {plate: CV, item: '1', pdf: 626, label: Decorazione 45, text_page: 325}
+- {plate: CVI, item: '1', pdf: 628, label: Decorazione 49, text_page: 325}
+- {plate: CVI, item: '2', pdf: 628, label: Decorazione 19, text_page: 325}
+- {plate: CVI, item: '3', pdf: 628, label: Decorazione 53}
+- {plate: CVI, item: '4', pdf: 628, label: 'Decorazione 222, Tarragona, (MAYET 1975,', text_page: 325}
+- {plate: CVI, item: '6', pdf: 628, label: Decorazione 52, text_page: 326}
+- {plate: CVI, item: '8', pdf: 628, label: Decorazione *5, text_page: 326}
+- {plate: CVI, item: '9', pdf: 628, label: Decorazione 145, text_page: 326}
+- {plate: CVI, item: '10', pdf: 628, label: Decorazione 78, text_page: 326}
+- {plate: CVI, item: '11', pdf: 628, label: Decorazione 33, text_page: 326}
+- {plate: CVI, item: '12', pdf: 628, label: Decorazione 17, text_page: 326}
+- {plate: CVI, item: '13', pdf: 628, label: Decorazione 54, text_page: 326}
+- {plate: CVI, item: '14', pdf: 628, label: Decorazione 16, text_page: 326}
+- {plate: CVI, item: '15', pdf: 628, label: Decorazione 229, text_page: 327}
+- {plate: CVI, item: '16', pdf: 628, label: Decorazione 3, text_page: 327}
+- {plate: CVI, item: '17', pdf: 628, label: Decorazione 230}
+- {plate: CVI, item: '18', pdf: 628, label: Decorezione 37}
+- {plate: CVII, item: '1', pdf: 630, label: 'Decorazione 218, Carmona', text_page: 327}
+- {plate: CVII, item: '2', pdf: 630, label: Decorazione 2, text_page: 328}
+- {plate: CVII, item: '3', pdf: 630, label: Decorazione 168, text_page: 328}
+- {plate: CVII, item: '4', pdf: 630, label: Decorazione 24, text_page: 328}
+- {plate: CVII, item: '5', pdf: 630, label: Decorazione 71, text_page: 328}
+- {plate: CVII, item: '6', pdf: 630, label: Decorazione 81, text_page: 328}
+- {plate: CVII, item: '7', pdf: 630, label: Decorazione 83}
+- {plate: CVII, item: '8', pdf: 630, label: Decorazione 84, text_page: 328}
+- {plate: CVII, item: '9', pdf: 630, label: Decorazione 87, text_page: 329}
+- {plate: CVII, item: '10', pdf: 630, label: Decorazione 225, text_page: 320}
+- {plate: CVII, item: '12', pdf: 630, label: Decorazione 94}
+- {plate: CVII, item: '13', pdf: 630, label: Decorazione 10, text_page: 329}
+- {plate: CVII, item: '14', pdf: 630, label: Decorazione 99, text_page: 329}
+- {plate: CVII, item: '15', pdf: 630, label: Decorazione 226, text_page: 329}
+- {plate: CVII, item: '16', pdf: 630, label: Decorazione 98, text_page: 329}
+- {plate: CVII, item: '17', pdf: 630, label: 'Decorazione 159, Nimega', text_page: 320}
+- {plate: CVIII, item: '1', pdf: 632, label: Decorazione 125, text_page: 330}
+- {plate: CVIII, item: '2', pdf: 632, label: Decorazione 50}
+- {plate: CVIII, item: '3', pdf: 632, label: Decorazione 46}
+- {plate: CVIII, item: '4', pdf: 632, label: Decorazione 126}
+- {plate: CVIII, item: '5', pdf: 632, label: Decorazione 104, text_page: 330}
+- {plate: CVIII, item: '6', pdf: 632, label: Decorazione 14}
+- {plate: CVIII, item: '7', pdf: 632, label: Decorazione 334, text_page: 320}
+- {plate: CVIII, item: '8', pdf: 632, label: Decorazione 336, text_page: 330}
+- {plate: CVIII, item: '9', pdf: 632, label: Decorazione 91}
+- {plate: CVIII, item: '10', pdf: 632, label: Decorazione 337}
+- {plate: CVIII, item: '11', pdf: 632, label: Decorazione 338}
+- {plate: CVIII, item: '12', pdf: 632, label: Decorazione 339, text_page: 331}
+- {plate: CVIII, item: '13', pdf: 632, label: Decorazione 233}
+- {plate: CVIII, item: '14', pdf: 632, label: Decorazione 93}
+- {plate: CVIII, item: '15', pdf: 632, label: Decorazione 340}
+- {plate: CVIII, item: '16', pdf: 632, label: Decorazione 198}
+- {plate: CVIII, item: '17', pdf: 632, label: Decorazione 342, text_page: 332}
+- {plate: CVIII, item: '18', pdf: 632, label: 'Decorazione 343, Vichy', text_page: 332}
+- {plate: CIX, item: '1', pdf: 634, label: Decorazione 105, text_page: 332}
+- {plate: CIX, item: '2', pdf: 634, label: 'Decorazione 107, Vindonissa', text_page: 332}
+- {plate: CIX, item: '3', pdf: 634, label: Decorazione 224, text_page: 332}
+- {plate: CIX, item: '4', pdf: 634, label: Decorazione 106, text_page: 332}
+- {plate: CIX, item: '5', pdf: 634, label: Decorazione 344, text_page: 332}
+- {plate: CIX, item: '6', pdf: 634, label: Decorazione 345, text_page: 332}
+- {plate: CIX, item: '7', pdf: 634, label: Decorazione 108}
+- {plate: CIX, item: '8', pdf: 634, label: Decorazione 346}
+- {plate: CIX, item: '9', pdf: 634, label: Decorazione 1r10, text_page: 333}
+- {plate: CIX, item: '10', pdf: 634, label: Decorazione 348}
+- {plate: CIX, item: '11', pdf: 634, label: Decorazione 103, text_page: 333}
+- {plate: CIX, item: '12', pdf: 634, label: Decorazione 67, text_page: 333}
+- {plate: CIX, item: '13', pdf: 634, label: Decorazione gro, text_page: 333}
+- {plate: CIX, item: '15', pdf: 634, label: Decorazione 351}
+- {plate: CIX, item: '16', pdf: 634, label: Decorazione 350}
+- {plate: CIX, item: '17', pdf: 634, label: Decorazione 352, text_page: 334}
+- {plate: CIX, item: '18', pdf: 634, label: Decorazione 86, text_page: 334}
+- {plate: CIX, item: '19', pdf: 634, label: Decorazione 353, text_page: 334}
+- {plate: CIX, item: '20', pdf: 634, label: Decorazione 139}
+- {plate: CX, item: '1', pdf: 636, label: Decorazione 69, text_page: 335}
+- {plate: CX, item: '2', pdf: 636, label: Decorazione 143, text_page: 325}
+- {plate: CX, item: '3', pdf: 636, label: Decorazione 354}
+- {plate: CX, item: '4', pdf: 636, label: Decorazione 355}
+- {plate: CX, item: '5', pdf: 636, label: 'Decorazione 356, Magdalensberg'}
+- {plate: CX, item: '6', pdf: 636, label: Decorazione 357}
+- {plate: CX, item: '7', pdf: 636, label: Decorazione 358, text_page: 335}
+- {plate: CX, item: '8', pdf: 636, label: Decorazione 359, text_page: 335}
+- {plate: CX, item: '9', pdf: 636, label: Decorazione 360, text_page: 335}
+- {plate: CX, item: '11', pdf: 636, label: Decorazione 363, text_page: 336}
+- {plate: CX, item: '12', pdf: 636, label: Decorazione 119}
+- {plate: CX, item: '13', pdf: 636, label: Decorazione 364, text_page: 336}
+- {plate: CX, item: '14', pdf: 636, label: Decorazione 366}
+- {plate: CX, item: '15', pdf: 636, label: Decorazione 368}
+- {plate: CX, item: '16', pdf: 636, label: Decorazione 367, text_page: 336}
+- {plate: CX, item: '17', pdf: 636, label: Decorazione 369, text_page: 337}
+- {plate: CX, item: '18', pdf: 636, label: Decorazione 370, text_page: 337}
+- {plate: CX, item: '19', pdf: 636, label: 'Decorazione 116, Cosa', text_page: 337}
+- {plate: CX, item: '20', pdf: 636, label: Decorazione 382, text_page: 337}
+- {plate: CXI, item: '1', pdf: 638, label: Decorazione 371, text_page: 337}
+- {plate: CXI, item: '2', pdf: 638, label: Decorazione 372, text_page: 337}
+- {plate: CXI, item: '3', pdf: 638, label: Decorazione 373, text_page: 337}
+- {plate: CXI, item: '4', pdf: 638, label: Decorazione 374, text_page: 337}
+- {plate: CXI, item: '4', pdf: 638, label: Decorazione 133, text_page: 338}
+- {plate: CXI, item: '6', pdf: 638, label: Decorazione 376, text_page: 338}
+- {plate: CXI, item: '7', pdf: 638, label: Decorazione 74, text_page: 336}
+- {plate: CXI, item: '8', pdf: 638, label: Decorazione 378, text_page: 338}
+- {plate: CXI, item: '9', pdf: 638, label: Decorazione 379, text_page: 338}
+- {plate: CXI, item: '12', pdf: 638, label: Decorazione 380, text_page: 339}
+- {plate: CXI, item: '13', pdf: 638, label: Decorazione 381, text_page: 339}
+- {plate: CXI, item: '14', pdf: 638, label: Decorazione 383, text_page: 339}
+- {plate: CXI, item: '15', pdf: 638, label: Decorazione 76}
+- {plate: CXI, item: '16', pdf: 638, label: Decorazione 77, text_page: 339}
+- {plate: CXI, item: '17', pdf: 638, label: Decorazione 136, text_page: 239}
+- {plate: CXII, item: '1', pdf: 640, label: Decorazione 137, text_page: 339}
+- {plate: CXII, item: '2', pdf: 640, label: Decorazione 385}
+- {plate: CXII, item: '3', pdf: 640, label: Decorazione 386, text_page: 340}
+- {plate: CXII, item: '4', pdf: 640, label: Decorazione 158, text_page: 340}
+- {plate: CXII, item: '5', pdf: 640, label: Decorazione 387, text_page: 340}
+- {plate: CXII, item: '6', pdf: 640, label: Decorazione 388, text_page: 340}
+- {plate: CXII, item: '7', pdf: 640, label: Decorazione 389, text_page: 340}
+- {plate: CXII, item: '8', pdf: 640, label: Decorazione 390, text_page: 340}
+- {plate: CXII, item: '6', pdf: 640, label: Decorazione 213, text_page: 340}
+- {plate: CXII, item: '10', pdf: 640, label: Decorazione 212, text_page: 340}
+- {plate: CXII, item: '11', pdf: 640, label: Decorazione 165, text_page: 340}
+- {plate: CXII, item: '12', pdf: 640, label: Decorazione 391, text_page: 340}
+- {plate: CXII, item: '13', pdf: 640, label: Decorazione 392, text_page: 340}
+- {plate: CXII, item: '14', pdf: 640, label: Decorazione 134, text_page: 340}
+- {plate: CXII, item: '15', pdf: 640, label: Decorazione 141, text_page: 341}
+- {plate: CXII, item: '16', pdf: 640, label: Decorazione 393, text_page: 341}
+- {plate: CXIII, item: '1', pdf: 642, label: Decorazione 132, text_page: 341}
+- {plate: CXIII, item: '2', pdf: 642, label: Decorazione 394, text_page: 341}
+- {plate: CXIII, item: '3', pdf: 642, label: Decorazione 397, text_page: 341}
+- {plate: CXIII, item: '4', pdf: 642, label: Decorazione 65, text_page: 341}
+- {plate: CXIII, item: '5', pdf: 642, label: Decorazione 211, text_page: 341}
+- {plate: CXIII, item: '6', pdf: 642, label: 'Decorazione 88, Magdalensberg', text_page: 341}
+- {plate: CXIII, item: '8', pdf: 642, label: Decorazione 399, text_page: 342}
+- {plate: CXIII, item: '9', pdf: 642, label: Decorazione 80, text_page: 342}
+- {plate: CXIII, item: '11', pdf: 642, label: Decorazione 144, text_page: 342}
+- {plate: CXIII, item: '12', pdf: 642, label: Decorazione 117, text_page: 342}
+- {plate: CXIII, item: '13', pdf: 642, label: Decorazione 404, text_page: 342}
+- {plate: CXIII, item: '14', pdf: 642, label: Decorazione 142, text_page: 342}
+- {plate: CXIII, item: '15', pdf: 642, label: Decorazione 149, text_page: 343}
+- {plate: CXIII, item: '16', pdf: 642, label: Decorazione 164, text_page: 343}
+- {plate: CXIII, item: '17', pdf: 642, label: Decorazione 162, text_page: 343}
+- {plate: CXIII, item: '18', pdf: 642, label: Decorazione 209, text_page: 343}
+- {plate: CXIII, item: '19', pdf: 642, label: Decorazione 406, text_page: 343}
+- {plate: CXIII, item: '20', pdf: 642, label: Decorazione 122, text_page: 343}
+- {plate: CXIV, item: '3', pdf: 644, label: 'Napoli, Museo Nazionale, Magazzini'}
+- {plate: CXIV, item: '45', pdf: 644, label: 'Napoli, Museo Nazionale, Magazzini'}
+- {plate: CXIV, item: '6', pdf: 644, label: 'Napoli, Museo Nazionale'}
+- {plate: CXV, item: '1', pdf: 646, label: I, id: TSI Pucci I, text_page: 380}
+- {plate: CXV, item: '2', pdf: 646, label: I, id: TSI Pucci I, text_page: 380}
+- {plate: CXV, item: '3', pdf: 646, label: I, id: TSI Pucci I, text_page: 380}
+- {plate: CXV, item: '4', pdf: 646, label: II, id: TSI Pucci II, text_page: 380}
+- {plate: CXV, item: '5', pdf: 646, label: III, id: TSI Pucci III, text_page: 380}
+- {plate: CXV, item: '6', pdf: 646, label: III, id: TSI Pucci III, text_page: 380}
+- {plate: CXV, item: '7', pdf: 646, label: ILL Varietà 3, id: TSI Pucci ILL VARIEIÀ 3, ocr_uncertain: true, text_page: 380}
+- {plate: CXV, item: '8', pdf: 646, label: INI, id: TSI Pucci INI, ocr_uncertain: true, text_page: 380}
+- {plate: CXV, item: '9', pdf: 646, label: III Varierà 5, id: TSI Pucci III VARIERÀ 5, ocr_uncertain: true, text_page: 380}
+- {plate: CXV, item: '10', pdf: 646, label: III, id: TSI Pucci III, text_page: 380}
+- {plate: CXV, item: '11', pdf: 646, label: II, id: TSI Pucci II, text_page: 380}
+- {plate: CXV, item: '12', pdf: 646, label: IV, id: TSI Pucci IV, text_page: 381}
+- {plate: CXV, item: '13', pdf: 646, label: V, id: TSI Pucci V, text_page: 381}
+- {plate: CXVI, item: '1', pdf: 648, label: VI, id: TSI Pucci VI, text_page: 381}
+- {plate: CXVI, item: '2', pdf: 648, label: VI, id: TSI Pucci VI}
+- {plate: CXVI, item: '3', pdf: 648, label: VI, id: TSI Pucci VI, text_page: 380}
+- {plate: CXVI, item: '4', pdf: 648, label: VI Vanetà 4, id: TSI Pucci VI VANEIÀ 4, ocr_uncertain: true}
+- {plate: CXVI, item: '5', pdf: 648, label: VI, id: TSI Pucci VI, text_page: 381}
+- {plate: CXVI, item: '6', pdf: 648, label: VI, id: TSI Pucci VI, text_page: 381}
+- {plate: CXVI, item: '9', pdf: 648, label: VI, id: TSI Pucci VI, text_page: 381}
+- {plate: CXVI, item: '10', pdf: 648, label: VI, id: TSI Pucci VI, text_page: 387}
+- {plate: CXVI, item: '11', pdf: 648, label: FI Varietà 11, id: TSI Pucci FI VARIEIÀ II, ocr_uncertain: true, text_page: 381}
+- {plate: CXVI, item: '12', pdf: 648, label: VI, id: TSI Pucci VI, text_page: 381}
+- {plate: CXVI, item: '13', pdf: 648, label: VI, id: TSI Pucci VI}
+- {plate: CXVII, item: '1', pdf: 650, label: VI, id: TSI Pucci VI, text_page: 381}
+- {plate: CXVII, item: '2', pdf: 650, label: VII, id: TSI Pucci VII, text_page: 382}
+- {plate: CXVII, item: '3', pdf: 650, label: VII, id: TSI Pucci VII}
+- {plate: CXVII, item: '4', pdf: 650, label: VII, id: TSI Pucci VII, text_page: 382}
+- {plate: CXVII, item: '6', pdf: 650, label: 'VII, Varieià 5', id: 'TSI Pucci VII, VARIEIÀ 5', ocr_uncertain: true, text_page: 362}
+- {plate: CXVII, item: '9', pdf: 650, label: VII, id: TSI Pucci VII, text_page: 382}
+- {plate: CXVII, item: '11', pdf: 650, label: VII Varierà 10, id: TSI Pucci VII VARIERÀ I0, ocr_uncertain: true, text_page: 382}
+- {plate: CXVII, item: '12', pdf: 650, label: VINI, id: TSI Pucci VINI, ocr_uncertain: true, text_page: 362}
+- {plate: CXVIII, item: '1', pdf: 652, label: VII, id: TSI Pucci VII}
+- {plate: CXVIII, item: '2', pdf: 652, label: VIII, id: TSI Pucci VIII, text_page: 382}
+- {plate: CXVIII, item: '3', pdf: 652, label: VII, id: TSI Pucci VII, text_page: 382}
+- {plate: CXVIII, item: '4', pdf: 652, label: TX, id: TSI Pucci IX, text_page: 382}
+- {plate: CXVIII, item: '5', pdf: 652, label: IX, id: TSI Pucci IX}
+- {plate: CXVIII, item: '6', pdf: 652, label: IX, id: TSI Pucci IX, text_page: 383}
+- {plate: CXVIII, item: '7', pdf: 652, label: IX, id: TSI Pucci IX}
+- {plate: CXVIII, item: '9', pdf: 652, label: IX, id: TSI Pucci IX, text_page: 382}
+- {plate: CXVIII, item: '10', pdf: 652, label: 'IX, Varietà 7', id: 'TSI Pucci IX, VARIEIÀ 7', ocr_uncertain: true, text_page: 383}
+- {plate: CXVIII, item: '13', pdf: 652, label: IS, id: TSI Pucci IS, ocr_uncertain: true, text_page: 383}
+- {plate: CXVIII, item: '14', pdf: 652, label: IX, id: TSI Pucci IX, text_page: 383}
+- {plate: CXVIII, item: '15', pdf: 652, label: IX, id: TSI Pucci IX, text_page: 383}
+- {plate: CXVIII, item: '16', pdf: 652, label: IX, id: TSI Pucci IX, text_page: 383}
+- {plate: CXIX, item: '1', pdf: 654, label: IX, id: TSI Pucci IX, text_page: 383}
+- {plate: CXIX, item: '2', pdf: 654, label: LX, id: TSI Pucci LX, text_page: 333}
+- {plate: CXIX, item: '3', pdf: 654, label: IX, id: TSI Pucci IX, text_page: 383}
+- {plate: CXIX, item: '4', pdf: 654, label: X, id: TSI Pucci X, text_page: 383}
+- {plate: CXIX, item: '5', pdf: 654, label: 'X, Varietà 2', id: 'TSI Pucci X, VARIEIÀ 2', ocr_uncertain: true, text_page: 383}
+- {plate: CXIX, item: '6', pdf: 654, label: X, id: TSI Pucci X, text_page: 384}
+- {plate: CXIX, item: '10', pdf: 654, label: X, id: TSI Pucci X, text_page: 364}
+- {plate: CXIX, item: '11', pdf: 654, label: X, id: TSI Pucci X, text_page: 384}
+- {plate: CXIX, item: '12', pdf: 654, label: X, id: TSI Pucci X, text_page: 384}
+- {plate: CXX, item: '1', pdf: 656, label: X, id: TSI Pucci X, text_page: 384}
+- {plate: CXX, item: '2', pdf: 656, label: X, id: TSI Pucci X, text_page: 384}
+- {plate: CXX, item: '3', pdf: 656, label: X, id: TSI Pucci X}
+- {plate: CXX, item: '4', pdf: 656, label: 'X, Varietà 13', id: 'TSI Pucci X, VARIEIÀ I3', ocr_uncertain: true, text_page: 384}
+- {plate: CXX, item: '5', pdf: 656, label: X, id: TSI Pucci X, text_page: 384}
+- {plate: CXX, item: '6', pdf: 656, label: 'X, Varietà 15', id: 'TSI Pucci X, VARIEIÀ I5', ocr_uncertain: true, text_page: 384}
+- {plate: CXX, item: '8', pdf: 656, label: X, id: TSI Pucci X, text_page: 384}
+- {plate: CXX, item: '9', pdf: 656, label: X, id: TSI Pucci X}
+- {plate: CXX, item: '10', pdf: 656, label: X, id: TSI Pucci X, text_page: 384}
+- {plate: CXX, item: '12', pdf: 656, label: X, id: TSI Pucci X, text_page: 384}
+- {plate: CXX, item: '13', pdf: 656, label: XA, id: TSI Pucci XA, ocr_uncertain: true, text_page: 384}
+- {plate: CXX, item: '14', pdf: 656, label: X, id: TSI Pucci X, text_page: 384}
+- {plate: CXXII, item: '2', pdf: 660, label: XI, id: TSI Pucci XI, text_page: 385}
+- {plate: CXXII, item: '3', pdf: 660, label: XI, id: TSI Pucci XI, text_page: 385}
+- {plate: CXXII, item: '4', pdf: 660, label: XII, id: TSI Pucci XII, text_page: 385}
+- {plate: CXXII, item: '5', pdf: 660, label: XII, id: TSI Pucci XII}
+- {plate: CXXII, item: '6', pdf: 660, label: XII Varietà 3, id: TSI Pucci XII VARIEIÀ 3, ocr_uncertain: true, text_page: 385}
+- {plate: CXXII, item: '5', pdf: 660, label: XII Varietà 4, id: TSI Pucci XII VARIEIÀ 4, ocr_uncertain: true, text_page: 386}
+- {plate: CXXII, item: '8', pdf: 660, label: XII, id: TSI Pucci XII, text_page: 386}
+- {plate: CXXII, item: '9', pdf: 660, label: XII Varietà 6, id: TSI Pucci XII VARIEIÀ 6, ocr_uncertain: true, text_page: 386}
+- {plate: CXXII, item: '12', pdf: 660, label: XII Varietà 9, id: TSI Pucci XII VARIEIÀ 9, ocr_uncertain: true, text_page: 386}
+- {plate: CXXII, item: '13', pdf: 660, label: XII, id: TSI Pucci XII, text_page: 386}
+- {plate: CXXII, item: '14', pdf: 660, label: XII, id: TSI Pucci XII, text_page: 386}
+- {plate: CXXII, item: '15', pdf: 660, label: XII, id: TSI Pucci XII, text_page: 386}
+- {plate: CXXIII, item: X111, pdf: 662, label: Varierà 2}
+- {plate: CXXIII, item: '5', pdf: 662, label: XII, id: TSI Pucci XII}
+- {plate: CXXIII, item: '13', pdf: 662, label: XIV, id: TSI Pucci XIV}
+- {plate: CXXIII, item: '13', pdf: 662, label: XIV, id: TSI Pucci XIV}
+- {plate: CXXIII, item: '16', pdf: 662, label: XIV, id: TSI Pucci XIV}
+- {plate: CXXIII, item: '1', pdf: 662, label: Roma, text_page: 387}
+- {plate: CXXIV, item: '1', pdf: 664, label: XV Varietà 3, id: TSI Pucci XV VARIEIÀ 3, ocr_uncertain: true}
+- {plate: CXXIV, item: '2', pdf: 664, label: Basilea, text_page: 387}
+- {plate: CXXIV, item: '3', pdf: 664, label: XVI, id: TSI Pucci XVI}
+- {plate: CXXIV, item: '5', pdf: 664, label: XVI, id: TSI Pucci XVI}
+- {plate: CXXIV, item: '6', pdf: 664, label: XVII, id: TSI Pucci XVII}
+- {plate: CXXIV, item: '7', pdf: 664, label: XVIII, id: TSI Pucci XVIII}
+- {plate: CXXIV, item: '3', pdf: 664, label: Bolsena, text_page: 388}
+- {plate: CXXIV, item: '4', pdf: 664, label: Mariana, text_page: 388}
+- {plate: CXXIV, item: '12', pdf: 664, label: XIX, id: TSI Pucci XIX}
+- {plate: CXXIV, item: '13', pdf: 664, label: XIX, id: TSI Pucci XIX}
+- {plate: CXXIV, item: '14', pdf: 664, label: XIX, id: TSI Pucci XIX}
+- {plate: CXXIV, item: '15', pdf: 664, label: XIX, id: TSI Pucci XIX}
+- {plate: CXXIV, item: '9', pdf: 664, label: Bolsena, text_page: 388}
+- {plate: CXXIV, item: '16', pdf: 664, label: XIX, id: TSI Pucci XIX}
+- {plate: CXXIV, item: '17', pdf: 664, label: XIX, id: TSI Pucci XIX}
+- {plate: CXXV, item: '1', pdf: 666, label: XIX, id: TSI Pucci XIX, text_page: 388}
+- {plate: CXXV, item: '3', pdf: 666, label: XIX, id: TSI Pucci XIX, text_page: 388}
+- {plate: CXXV, item: '4', pdf: 666, label: XIX, id: TSI Pucci XIX}
+- {plate: CXXV, item: '5', pdf: 666, label: XIX, id: TSI Pucci XIX, text_page: 388}
+- {plate: CXXV, item: '6', pdf: 666, label: XIX, id: TSI Pucci XIX, text_page: 386}
+- {plate: CXXV, item: '1', pdf: 666, label: XIX, id: TSI Pucci XIX, text_page: 388}
+- {plate: CXXV, item: '9', pdf: 666, label: XX, id: TSI Pucci XX, text_page: 389}
+- {plate: CXXV, item: '11', pdf: 666, label: XX, id: TSI Pucci XX, text_page: 389}
+- {plate: CXXV, item: '12', pdf: 666, label: XX, id: TSI Pucci XX, text_page: 389}
+- {plate: CXXV, item: '13', pdf: 666, label: XX, id: TSI Pucci XX, text_page: 389}
+- {plate: CXXV, item: '4', pdf: 666, label: XX, id: TSI Pucci XX, text_page: 389}
+- {plate: CXXV, item: '15', pdf: 666, label: XX, id: TSI Pucci XX, text_page: 389}
+- {plate: CXXV, item: '16', pdf: 666, label: XX, id: TSI Pucci XX, text_page: 389}
+- {plate: CXXV, item: '17', pdf: 666, label: XX, id: TSI Pucci XX, text_page: 389}
+- {plate: CXXVI, item: '1', pdf: 668, label: XX, id: TSI Pucci XX, text_page: 389}
+- {plate: CXXVI, item: '2', pdf: 668, label: XX, id: TSI Pucci XX, text_page: 389}
+- {plate: CXXVI, item: '3', pdf: 668, label: XXI, id: TSI Pucci XXI, text_page: 389}
+- {plate: CXXVI, item: '4', pdf: 668, label: XXI, id: TSI Pucci XXI, text_page: 380}
+- {plate: CXXVI, item: '8', pdf: 668, label: XXI, id: TSI Pucci XXI, text_page: 386}
+- {plate: CXXVI, item: '11', pdf: 668, label: XXI, id: TSI Pucci XXI}
+- {plate: CXXVI, item: '13', pdf: 668, label: ZXI, id: TSI Pucci ZXI, ocr_uncertain: true, text_page: 380}
+- {plate: CXXVI, item: '13', pdf: 668, label: XXII, id: TSI Pucci XXII, text_page: 300}
+- {plate: CXXVI, item: '14', pdf: 668, label: XXII, id: TSI Pucci XXII, text_page: 390}
+- {plate: CXXVI, item: '15', pdf: 668, label: XXXII, id: TSI Pucci XXXII, text_page: 260}
+- {plate: CXXVI, item: '16', pdf: 668, label: XXI, id: TSI Pucci XXI, text_page: 390}
+- {plate: CXXVI, item: '17', pdf: 668, label: XXII, id: TSI Pucci XXII, text_page: 390}
+- {plate: CXXVI, item: '18', pdf: 668, label: XXII, id: TSI Pucci XXII}
+- {plate: CXXVI, item: '19', pdf: 668, label: XXII, id: TSI Pucci XXII, text_page: 300}
+- {plate: CXXVI, item: '20', pdf: 668, label: XXII Varietà 2, id: TSI Pucci XXII VARIEIÀ 2, ocr_uncertain: true, text_page: 390}
+- {plate: CXXVI, item: '32', pdf: 668, label: XXIII, id: TSI Pucci XXIII, text_page: 390}
+- {plate: CXXVI, item: '23', pdf: 668, label: XXII, id: TSI Pucci XXII, text_page: 390}
+- {plate: CXXVII, item: '1', pdf: 670, label: XXII, id: TSI Pucci XXII, text_page: 390}
+- {plate: CXXVII, item: '2', pdf: 670, label: XXI, id: TSI Pucci XXI, text_page: 390}
+- {plate: CXXVII, item: '3', pdf: 670, label: XXII, id: TSI Pucci XXII, text_page: 390}
+- {plate: CXXVII, item: '4', pdf: 670, label: X.XII, id: TSI Pucci X.XII, ocr_uncertain: true, text_page: 290}
+- {plate: CXXVII, item: '5', pdf: 670, label: XXII, id: TSI Pucci XXII, text_page: 390}
+- {plate: CXXVII, item: '6', pdf: 670, label: XXIII, id: TSI Pucci XXIII, text_page: 360}
+- {plate: CXXVII, item: '8', pdf: 670, label: XXIII, id: TSI Pucci XXIII, text_page: 390}
+- {plate: CXXVII, item: '9', pdf: 670, label: XXIII Varietà 5, id: TSI Pucci XXIII VARIEIÀ 5, ocr_uncertain: true, text_page: 390}
+- {plate: CXXVII, item: '12', pdf: 670, label: XXV, id: TSI Pucci XXV, text_page: 391}
+- {plate: CXXVII, item: '13', pdf: 670, label: XXV, id: TSI Pucci XXV, text_page: 391}
+- {plate: CXXVII, item: '14', pdf: 670, label: XXV, id: TSI Pucci XXV, text_page: 391}
+- {plate: CXXVII, item: '15', pdf: 670, label: XXV, id: TSI Pucci XXV, text_page: 392}
+- {plate: CXXVII, item: '16', pdf: 670, label: XXVI, id: TSI Pucci XXVI}
+- {plate: CXXVII, item: '17', pdf: 670, label: XXVII, id: TSI Pucci XXVII, text_page: 392}
+- {plate: CXXVII, item: '18', pdf: 670, label: XXVII Varietà 2, id: TSI Pucci XXVII VARIEIÀ 2, ocr_uncertain: true, text_page: 302}
+- {plate: CXXVII, item: '10', pdf: 670, label: XXVII, id: TSI Pucci XXVII, text_page: 392}
+- {plate: CXXVII, item: '21', pdf: 670, label: XXVII Varietà s, id: TSI Pucci XXVII VARIEIÀ S, ocr_uncertain: true, text_page: 392}
+- {plate: CXXVIII, item: '1', pdf: 672, label: XXVII, id: TSI Pucci XXVII, text_page: 392}
+- {plate: CXXVIII, item: '2', pdf: 672, label: XXVIII, id: TSI Pucci XXVIII, text_page: 392}
+- {plate: CXXVIII, item: '3', pdf: 672, label: XXVII, id: TSI Pucci XXVII, text_page: 392}
+- {plate: CXXVIII, item: '4', pdf: 672, label: XXVHII, id: TSI Pucci XXVHII, ocr_uncertain: true, text_page: 392}
+- {plate: CXXVIII, item: '5', pdf: 672, label: XXLX, id: TSI Pucci XXLX, ocr_uncertain: true, text_page: 393}
+- {plate: CXXVIII, item: '6', pdf: 672, label: XXIX, id: TSI Pucci XXIX, text_page: 393}
+- {plate: CXXVIII, item: '8', pdf: 672, label: XXIX, id: TSI Pucci XXIX, text_page: 393}
+- {plate: CXXVIII, item: '10', pdf: 672, label: XXIX, id: TSI Pucci XXIX, text_page: 393}
+- {plate: CXXVIII, item: '11', pdf: 672, label: XXIX, id: TSI Pucci XXIX, text_page: 393}
+- {plate: CXXVIII, item: '12', pdf: 672, label: XXIX, id: TSI Pucci XXIX, text_page: 393}
+- {plate: CXXVIII, item: '13', pdf: 672, label: XXIX, id: TSI Pucci XXIX, text_page: 303}
+- {plate: CXXVIII, item: '14', pdf: 672, label: XXIX, id: TSI Pucci XXIX, text_page: 303}
+- {plate: CXXVIII, item: '15', pdf: 672, label: XXIX, id: TSI Pucci XXIX, text_page: 393}
+- {plate: CXXVIII, item: '16', pdf: 672, label: 'XXIX, Varietà 73', id: 'TSI Pucci XXIX, VARIEIÀ 73', ocr_uncertain: true, text_page: 393}
+- {plate: CXXVIII, item: '17', pdf: 672, label: XXIX, id: TSI Pucci XXIX, text_page: 393}
+- {plate: CXXVIII, item: '18', pdf: 672, label: XXIX, id: TSI Pucci XXIX, text_page: 393}
+- {plate: CXXIX, item: '2', pdf: 674, label: XXXI, id: TSI Pucci XXXI}
+- {plate: CXXIX, item: '3', pdf: 674, label: XXXI, id: TSI Pucci XXXI, text_page: 394}
+- {plate: CXXIX, item: '4', pdf: 674, label: XXXI, id: TSI Pucci XXXI, text_page: 394}
+- {plate: CXXIX, item: '5', pdf: 674, label: 'XXXI, Varietà 4', id: 'TSI Pucci XXXI, VARIEIÀ 4', ocr_uncertain: true, text_page: 394}
+- {plate: CXXIX, item: '6', pdf: 674, label: XXXI, id: TSI Pucci XXXI, text_page: 294}
+- {plate: CXXIX, item: '7', pdf: 674, label: XXXI, id: TSI Pucci XXXI, text_page: 304}
+- {plate: CXXIX, item: '8', pdf: 674, label: XXXI, id: TSI Pucci XXXI, text_page: 394}
+- {plate: CXXIX, item: '9', pdf: 674, label: XXXII, id: TSI Pucci XXXII, text_page: 394}
+- {plate: CXXIX, item: '12', pdf: 674, label: XXXIII, id: TSI Pucci XXXIII, text_page: 396}
+- {plate: CXXIX, item: '13', pdf: 674, label: XXXIV, id: TSI Pucci XXXIV, text_page: 394}
+- {plate: CXXIX, item: '14', pdf: 674, label: XXXIV, id: TSI Pucci XXXIV, text_page: 394}
+- {plate: CXXIX, item: '15', pdf: 674, label: XXXIV, id: TSI Pucci XXXIV, text_page: 394}
+- {plate: CXXIX, item: '16', pdf: 674, label: XXXIV, id: TSI Pucci XXXIV, text_page: 394}
+- {plate: CXXIX, item: '19', pdf: 674, label: XXXIV, id: TSI Pucci XXXIV, text_page: 305}
+- {plate: CXXX, item: '2', pdf: 676, label: XXXIV, id: TSI Pucci XXXIV, text_page: 395}
+- {plate: CXXX, item: '3', pdf: 676, label: XXXV, id: TSI Pucci XXXV, text_page: 395}
+- {plate: CXXX, item: '4', pdf: 676, label: XXXV, id: TSI Pucci XXXV, text_page: 305}
+- {plate: CXXX, item: '5', pdf: 676, label: XXXV, id: TSI Pucci XXXV, text_page: 305}
+- {plate: CXXX, item: '6', pdf: 676, label: XXXV, id: TSI Pucci XXXV, text_page: 395}
+- {plate: CXXX, item: '10', pdf: 676, label: XXXV, id: TSI Pucci XXXV, text_page: 305}
+- {plate: CXXX, item: '12', pdf: 676, label: XXXV, id: TSI Pucci XXXV, text_page: 395}
+- {plate: CXXX, item: '13', pdf: 676, label: XXXV, id: TSI Pucci XXXV, text_page: 305}
+- {plate: CXXX, item: '14', pdf: 676, label: 'XXXVI, Variciè r', id: 'TSI Pucci XXXVI, VARICIÈ R', ocr_uncertain: true, text_page: 305}
+- {plate: CXXX, item: '15', pdf: 676, label: XXXVI Varietà 2, id: TSI Pucci XXXVI VARIEIÀ 2, ocr_uncertain: true, text_page: 306}
+- {plate: CXXX, item: '16', pdf: 676, label: XXXVL Varietà 3, id: TSI Pucci XXXVL VARIEIÀ 3, ocr_uncertain: true, text_page: 304}
+- {plate: CXXX, item: '17', pdf: 676, label: EXXVI, id: TSI Pucci EXXVI, ocr_uncertain: true, text_page: 206}
+- {plate: CXXXI, item: '1', pdf: 678, label: EXXVI Verietà s, id: TSI Pucci EXXVI VERIEIÀ S, ocr_uncertain: true, text_page: 396}
+- {plate: CXXXI, item: '2', pdf: 678, label: XXXVI, id: TSI Pucci XXXVI, text_page: 396}
+- {plate: CXXXI, item: '3', pdf: 678, label: XXXVI, id: TSI Pucci XXXVI, text_page: 396}
+- {plate: CXXXI, item: '4', pdf: 678, label: XXXVI, id: TSI Pucci XXXVI, text_page: 396}
+- {plate: CXXXI, item: '5', pdf: 678, label: XXXVII, id: TSI Pucci XXXVII, text_page: 396}
+- {plate: CXXXI, item: '6', pdf: 678, label: XXXVII Varietà 2, id: TSI Pucci XXXVII VARIEIÀ 2, ocr_uncertain: true, text_page: 396}
+- {plate: CXXXI, item: '8', pdf: 678, label: XXXVII Varietà 4, id: TSI Pucci XXXVII VARIEIÀ 4, ocr_uncertain: true, text_page: 396}
+- {plate: CXXXI, item: '9', pdf: 678, label: XXXVII, id: TSI Pucci XXXVII, text_page: 396}
+- {plate: CXXXI, item: '13', pdf: 678, label: XXXVII, id: TSI Pucci XXXVII}
+- {plate: CXXXI, item: '15', pdf: 678, label: XXXVII Varierà 11, id: TSI Pucci XXXVII VARIERÀ II, ocr_uncertain: true, text_page: 396}
+- {plate: CXXXII, item: '1', pdf: 680, label: XXXVIL Varietà 12, id: TSI Pucci XXXVIL VARIEIÀ I2, ocr_uncertain: true}
+- {plate: CXXXII, item: '2', pdf: 680, label: XXXVII Varietà 13, id: TSI Pucci XXXVII VARIEIÀ I3, ocr_uncertain: true}
+- {plate: CXXXII, item: '3', pdf: 680, label: XXXVII, id: TSI Pucci XXXVII, text_page: 396}
+- {plate: CXXXII, item: '4', pdf: 680, label: XXXVIII, id: TSI Pucci XXXVIII, text_page: 307}
+- {plate: CXXXII, item: '6', pdf: 680, label: XXXVIII Varicià 3, id: TSI Pucci XXXVIII VARICIÀ 3, ocr_uncertain: true, text_page: 307}
+- {plate: CXXXII, item: '8', pdf: 680, label: XXXIX, id: TSI Pucci XXXIX, text_page: 397}
+- {plate: CXXXII, item: '9', pdf: 680, label: XXXIX, id: TSI Pucci XXXIX, text_page: 397}
+- {plate: CXXXII, item: '10', pdf: 680, label: XXXIX, id: TSI Pucci XXXIX, text_page: 397}
+- {plate: CXXXII, item: '12', pdf: 680, label: Formia XL, text_page: 207}
+- {plate: CXXXII, item: '13', pdf: 680, label: XLI, id: TSI Pucci XLI, text_page: 307}
+- {plate: CXXXII, item: '14', pdf: 680, label: XLI Varieià 2, id: TSI Pucci XLI VARIEIÀ 2, ocr_uncertain: true}
+- {plate: CXXXII, item: '15', pdf: 680, label: XLI, id: TSI Pucci XLI, text_page: 396}
+- {plate: CXXXIII, item: '1', pdf: 682, label: XLI Varietà 4, id: TSI Pucci XLI VARIEIÀ 4, ocr_uncertain: true}
+- {plate: CXXXIII, item: '2', pdf: 682, label: XLII, id: TSI Pucci XLII}
+- {plate: CXXXIII, item: '3', pdf: 682, label: XLIII, id: TSI Pucci XLIII, text_page: 398}
+- {plate: CXXXIII, item: '4', pdf: 682, label: XLIV, id: TSI Pucci XLIV, text_page: 298}
+- {plate: CXXXIII, item: '5', pdf: 682, label: XLV, id: TSI Pucci XLV, text_page: 398}
+- {plate: CXXXIII, item: '6', pdf: 682, label: XLV, id: TSI Pucci XLV, text_page: 398}
+- {plate: CXXXIV, item: '1', pdf: 684, label: Haltemn, text_page: 398}
+- {plate: CXXXIV, item: '3', pdf: 684, label: XLVII, id: TSI Pucci XLVII}
+- {plate: CXXXIV, item: '1', pdf: 684, label: Bolsena, text_page: 399}
+- {plate: CXXXIV, item: '6', pdf: 684, label: N}
+- {plate: CXXXIV, item: '7', pdf: 684, label: N}
+- {plate: CXXXIV, item: '8', pdf: 684, label: N}
+- {plate: CXXXIV, item: '5', pdf: 684, label: Bolsena, text_page: 399}
+- {plate: CXXXIV, item: '6', pdf: 684, label: Bolsena, text_page: 299}
+- {plate: CXXXIV, item: '7', pdf: 684, label: Bolsena, text_page: 399}
+- {plate: CXXXIV, item: '9', pdf: 684, label: Bolsena, text_page: 399}
+- {plate: CXXXIV, item: '15', pdf: 684, label: 'Bolsena, (GOUDINEAU, p', text_page: 200}
+- {plate: CXXXIV, item: '76', pdf: 684, label: Bolsena, text_page: 399}
+- {plate: CXXXIV, item: '21', pdf: 684, label: N}
+- {plate: CXXXIV, item: '18', pdf: 684, label: Bolsena, text_page: 399}
+- {plate: CXXXIV, item: '19', pdf: 684, label: Bolsena}
+- {plate: CXXXIV, item: '25', pdf: 684, label: N}
+- {plate: CXXXIV, item: '22', pdf: 684, label: Bolsena, text_page: 399}
+- {plate: CXXXIV, item: '23', pdf: 684, label: Bolsena, text_page: 399}
+- {plate: CXXXIV, item: '28', pdf: 684, label: N}
+- {plate: CXXXIV, item: '25', pdf: 684, label: Bolsena, text_page: 309}
+- {plate: CXXXV, item: '3', pdf: 686, label: '46', id: TSH Mezquíriz 46}
+- {plate: CXXXV, item: '4', pdf: 686, label: 81 decorate, id: TSH Mezquíriz 81decorate, ocr_uncertain: true, text_page: 173}
+- {plate: CXXXV, item: '5', pdf: 686, label: Matrice di Forma 3 decorare}
+- {plate: CXXXV, item: '6', pdf: 686, label: Matrice di Forma 29 decoraia}
+- {plate: CXXXVI, item: '1', pdf: 688, label: 13 decorara, id: TSH Mezquíriz 13decorara, ocr_uncertain: true}
+- {plate: CXXXVII, item: '4', pdf: 690, label: 'Bezares: forno di pianta oblunga'}
+- {plate: CXXXVIII, item: '2', pdf: 692, label: sicobecher, text_page: 216}
+- {plate: CXXXIX, item: '1', pdf: 694, label: 1/34, id: Thin-walled Ricci 1/34}
+- {plate: CXXXIX, item: '2', pdf: 694, label: 1is7, id: Thin-walled Ricci 1is7, ocr_uncertain: true, text_page: 256}
+- {plate: CXXXIX, item: '3', pdf: 694, label: 1/69, id: Thin-walled Ricci 1/69, text_page: 256}
+- {plate: CXXXIX, item: '4', pdf: 694, label: Ii340, id: Thin-walled Ricci Ii340, ocr_uncertain: true, text_page: 258}
+- {plate: CXXXIX, item: '5', pdf: 694, label: 1/92, id: Thin-walled Ricci 1/92}
+- {plate: CXXXIX, item: '6', pdf: 694, label: 1/93, id: Thin-walled Ricci 1/93}
+- {plate: CXXXIX, item: '7', pdf: 694, label: '1104', id: Thin-walled Ricci 1104, ocr_uncertain: true}
+- {plate: CXXXIX, item: '8', pdf: 694, label: 1/118, id: Thin-walled Ricci 1/118}
+- {plate: CXL, item: '1', pdf: 696, label: 1'126, id: Thin-walled Ricci 1'126, ocr_uncertain: true, text_page: 260}
+- {plate: CXL, item: '2', pdf: 696, label: 'r:167', id: 'Thin-walled Ricci r:167', ocr_uncertain: true, text_page: 276}
+- {plate: CXL, item: '3', pdf: 696, label: 2i322, id: Thin-walled Ricci 2i322, ocr_uncertain: true, text_page: 284}
+- {plate: CXL, item: '5', pdf: 696, label: '21425', id: Thin-walled Ricci 21425, ocr_uncertain: true, text_page: 296}
+- {plate: CXL, item: '6', pdf: 696, label: 2/383, id: Thin-walled Ricci 2/383, text_page: 297}
+- {plate: CXL, item: '8', pdf: 696, label: '21390', id: Thin-walled Ricci 21390, ocr_uncertain: true, text_page: 209}
+- {plate: CXLI, item: '1', pdf: 698, label: '21391', id: Thin-walled Ricci 21391, ocr_uncertain: true}
+- {plate: CXLI, item: '2', pdf: 698, label: '2:304', id: 'Thin-walled Ricci 2:304', ocr_uncertain: true}
+- {plate: CXLI, item: '3', pdf: 698, label: '2:283', id: 'Thin-walled Ricci 2:283', ocr_uncertain: true}
+- {plate: CXLI, item: '4', pdf: 698, label: '21284', id: Thin-walled Ricci 21284, ocr_uncertain: true}
+- {plate: CXLI, item: '4', pdf: 698, label: '25134', id: Thin-walled Ricci 25134, ocr_uncertain: true}
+- {plate: CXLI, item: '6', pdf: 698, label: '2306, Roma', id: 'Thin-walled Ricci 2306,Roma', ocr_uncertain: true}
+- {plate: CXLI, item: '9', pdf: 698, label: Scarto di fornace}

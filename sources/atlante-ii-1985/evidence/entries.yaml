@@ -1,0 +1,513 @@
+# Atlante II form headings read from the OCR text layer by textlayer.py; do not edit.
+# date: the Datazione/Cronologia line as OCR'd (old-style numerals are often misread);
+# years: only when it read as two clean numbers. ocr_uncertain: the id needed a guess.
+rows:
+- {id: ESA Hayes 2, ware: ESA, pdf: 26, page: 14, heading: FORMA 2., date: ':'}
+- {id: ESA Hayes 3, ware: ESA, pdf: 26, page: 14, heading: FORMA 3., date: tardo II sec. — ultimo decennio del I sec.}
+- {id: ESA Hayes 4, ware: ESA, pdf: 27, page: 15, heading: FORMA 4., date: fine II sec. a.C. — 10/20 d.C. circa. Il tipo}
+- {id: ESA Hayes 5, ware: ESA, pdf: 29, page: 17, heading: FORMA 5.}
+- {id: ESA Hayes 6, ware: ESA, pdf: 29, page: 17, heading: ForMA 6., date: tardo II sec. a.C.-50 a.C. circa.}
+- {id: ESA Hayes 7, ware: ESA, pdf: 30, page: 18, heading: FORMA 7., date: circa so-I a.C.}
+- {id: ESA Hayes 8, ware: ESA, pdf: 30, page: 18, heading: FORMA 8.}
+- {id: ESA Hayes 9, ware: ESA, pdf: 30, page: 18, heading: FORMA 9., date: circa so-25 a.C.}
+- {id: ESA Hayes 10, ware: ESA, pdf: 31, page: 19, heading: FORMA IO., date: 'so-20/I a.C. circa,'}
+- {id: ESA Hayes 12, ware: ESA, pdf: 31, page: 19, heading: FORMA 12., date: 40 a.C. circa-10 d.C.}
+- {id: ESA Hayes 13, ware: ESA, pdf: 32, page: 20, heading: FORMA 13., date: seconda merà del I sec. a.C.-inizi I sec. d.C.}
+- {id: ESA Hayes 14, ware: ESA, pdf: 32, page: 20, heading: FORMA 14., date: 'inizi del I sec, d.C.?'}
+- {id: ESA Hayes 15, ware: ESA, pdf: 33, page: 21, heading: FORMA 15., date: forse 100-50 a.C. circa., years: [-100, -50]}
+- {id: ESA Hayes 17, ware: ESA, pdf: 33, page: 21, heading: FORMA 17., date: 'seconda metà del II sec, a.C. e forse un'}
+- {id: ESA Hayes 18, ware: ESA, pdf: 34, page: 22, heading: FORMA 18., date: rardo II o inizio del I sec. a.C.}
+- {id: ESA Hayes 19, ware: ESA, pdf: 34, page: 22, heading: FORMA 19., date: probabilmente la prima metà del I sec. a.C.}
+- {id: ESA Hayes 20, ware: ESA, pdf: 34, page: 22, heading: FORMA 20.}
+- {id: ESA Hayes 21, ware: ESA, pdf: 35, page: 23, heading: FORMA 2I., date: dal tardo II sec. a.C. al 10 d.C. circa.}
+- {id: ESA Hayes 23, ware: ESA, pdf: 36, page: 24, heading: FORMA 23., date: intorno al 100-50 a.C. Gli esemplari di, years: [-100, -50]}
+- {id: ESA Hayes 24, ware: ESA, pdf: 36, page: 24, heading: FORMA 24.}
+- {id: ESA Hayes 25, ware: ESA, pdf: 37, page: 25, heading: FORMA 25., date: 'incerta; più tarda della Forma 24, forse'}
+- {id: ESA Hayes 26, ware: ESA, pdf: 38, page: 26, heading: FORMA 26.}
+- {id: ESA Hayes 27, ware: ESA, pdf: 38, page: 26, heading: FORMA 27.}
+- {id: ESA Hayes 28, ware: ESA, pdf: 39, page: 27, heading: FORMA 28., date: probabilmente 10/1 a.C. circa-15/30 d.C.}
+- {id: ESA Hayes 29, ware: ESA, pdf: 39, page: 27, heading: FORMA 29., date: 30 a.C. circa (2) — 20/25 d.C.}
+- {id: ESA Hayes 30, ware: ESA, pdf: 40, page: 28, heading: FORMA 30., date: '10-50 d.C. circa,', years: [10, 50]}
+- {id: ESA Hayes 31, ware: ESA, pdf: 40, page: 28, heading: FORMA 31., date: 1-30 d.C. circa., years: [1, 30]}
+- {id: ESA Hayes 34, ware: ESA, pdf: 41, page: 29, heading: FORMA 34., date: intorno al secondo quarto e fino alla metà}
+- {id: ESA Hayes 35, ware: ESA, pdf: 42, page: 30, heading: FORMA 35., date: intorno agli anni 40-70 d.C., years: [40, 70]}
+- {id: ESA Hayes 36, ware: ESA, pdf: 42, page: 30, heading: FORMA 36., date: 60-100 d.C. circa., years: [60, 100]}
+- {id: ESA Hayes 37, ware: ESA, pdf: 43, page: 31, heading: FORMA 37.}
+- {id: ESA Hayes 38, ware: ESA, pdf: 43, page: 31, heading: FORMA 38., date: metà del I sec. d.C.}
+- {id: ESA Hayes 39, ware: ESA, pdf: 44, page: 32, heading: FORMA 39., date: '60-80/100 (?} d.C. circa.', years: [60, 80]}
+- {id: ESA Hayes 40, ware: ESA, pdf: 44, page: 32, heading: FORMA 40., date: 'So-Iz0 d.C. circa,'}
+- {id: ESA Hayes 41, ware: ESA, pdf: 44, page: 32, heading: FORMA 4I., date: '60/75-100 circa e oltre,', years: [75, 100]}
+- {id: ESA Hayes 42, ware: ESA, pdf: 44, page: 32, heading: FORMA 42., date: 'incerta, probabilmente tardoaugustea (ana-'}
+- {id: ESA Hayes 44, ware: ESA, pdf: 45, page: 33, heading: FORMA 44., date: 1-50 d.C. circa., years: [1, 50]}
+- {id: ESA Hayes 45, ware: ESA, pdf: 46, page: 34, heading: FORMA 45., date: 1/10-50/60 d.C. circa., years: [10, 50]}
+- {id: ESA Hayes 46, ware: ESA, pdf: 46, page: 34, heading: FORMA 46.}
+- {id: ESA Hayes 47, ware: ESA, pdf: 47, page: 35, heading: FORMA 47., date: 10-60/70 d.C. circa., years: [10, 60]}
+- {id: ESA Hayes 48, ware: ESA, pdf: 48, page: 36, heading: ForMA 48., date: '40-70 d.C, circa e oltre.', years: [40, 70]}
+- {id: ESA Hayes 49, ware: ESA, pdf: 48, page: 36, heading: FORMA 49.}
+- {id: ESA Hayes 50, ware: ESA, pdf: 48, page: 36, heading: FORMA 50., date: 60/70-I00 d.C. circa (il Tipo B è forse più}
+- {id: ESA Hayes 51, ware: ESA, pdf: 49, page: 37, heading: FORMA SI., ocr_uncertain: true, date: 70-120 d.C. circa., years: [70, 120]}
+- {id: ESA Hayes 52, ware: ESA, pdf: 50, page: 38, heading: FORMA 52.}
+- {id: ESA Hayes 53, ware: ESA, pdf: 50, page: 38, heading: FORMA 53.}
+- {id: ESA Hayes 54, ware: ESA, pdf: 50, page: 38, heading: FORMA 54., date: 75/80-130/150 d.C. circa., years: [80, 130]}
+- {id: ESA Hayes 55, ware: ESA, pdf: 51, page: 39, heading: FORMA 55., date: forse la prima metà o proprio la metà}
+- {id: ESA Hayes Sé, ware: ESA, pdf: 51, page: 39, heading: FORMA Sé., ocr_uncertain: true, date: intorno alia AL seconde metà del IT sec. d.C.}
+- {id: ESA Hayes 57, ware: ESA, pdf: 51, page: 39, heading: FORMA 57., date: prima metà del II sec. d.C.}
+- {id: ESA Hayes 58, ware: ESA, pdf: 51, page: 39, heading: ForMA 58., date: prima metà del II sec. dl.}
+- {id: ESA Hayes 59, ware: ESA, pdf: 52, page: 40, heading: FORMA 59., date: 'Tipo A, 100-150 d.C. circa; Tipo B, II', years: [100, 150]}
+- {id: ESA Hayes 61, ware: ESA, pdf: 52, page: 40, heading: FORMA 61., date: inizio del II sec. d.C.}
+- {id: ESA Hayes 62, ware: ESA, pdf: 53, page: 41, heading: FORMA 62.}
+- {id: ESA Hayes 64, ware: ESA, pdf: 53, page: 41, heading: FORMA 64.}
+- {id: ESA Hayes 65, ware: ESA, pdf: 53, page: 41, heading: ForMA 65., date: '80-120 d.C, circa.', years: [80, 120]}
+- {id: ESA Hayes 101, ware: ESA, pdf: 54, page: 42, heading: 'FORMA I01,'}
+- {id: ESA Hayes 104, ware: ESA, pdf: 55, page: 43, heading: FORMA 104., date: 'proposta: seconda metà del I sec. a.C.'}
+- {id: ESA Hayes 1056, ware: ESA, pdf: 56, page: 44, heading: FORMA 1056.}
+- {id: ESA Hayes 106, ware: ESA, pdf: 56, page: 44, heading: FORMA 106., date: 'incerta, probabilmente comincia nel I sec,'}
+- {id: ESA Hayes 107, ware: ESA, pdf: 56, page: 44, heading: FORMA 107., date: 'suggerita: inizio - fine del I sec. d.C.'}
+- {id: ESA Hayes 111, ware: ESA, pdf: 57, page: 45, heading: FORMA III., date: forse dalla metà alla fine del I sec. d.C.}
+- {id: ESA Hayes 112, ware: ESA, pdf: 58, page: 46, heading: FORMA II2., date: probabilmente dal tardo 1 sec. all’inizio del}
+- {id: ESA Hayes 113, ware: ESA, pdf: 58, page: 46, heading: FORMA 113., date: 'incerta (tardo I sec. d.C.9?).'}
+- {id: ESA Hayes 114, ware: ESA, pdf: 58, page: 46, heading: FORMA I14.}
+- {id: ESA Hayes 115, ware: ESA, pdf: 58, page: 46, heading: FORMA IIS., ocr_uncertain: true}
+- {id: ESA Hayes 116, ware: ESA, pdf: 58, page: 46, heading: FORMA II6., date: '70-120 ? d.C. circa.', years: [70, 120]}
+- {id: ESA Hayes 117, ware: ESA, pdf: 59, page: 47, heading: FORMA 117., date: 'II o inizi I sec. 2,0,'}
+- {id: ESB Hayes 1, ware: ESB, pdf: 65, page: 53, heading: FORMA I}
+- {id: ESB Hayes 2, ware: ESB, pdf: 65, page: 53, heading: FoRMA 2.}
+- {id: ESB Hayes 3, ware: ESB, pdf: 65, page: 53, heading: FORMA 3.}
+- {id: ESB Hayes 4, ware: ESB, pdf: 65, page: 53, heading: FORMA 4.}
+- {id: ESB Hayes 5, ware: ESB, pdf: 66, page: 54, heading: FORMA 5.}
+- {id: ESB Hayes 6, ware: ESB, pdf: 66, page: 54, heading: ForMA 6.}
+- {id: ESB Hayes 7, ware: ESB, pdf: 66, page: 54, heading: FORMA 7.}
+- {id: ESB Hayes 8, ware: ESB, pdf: 67, page: 55, heading: ForMA 8.}
+- {id: ESB Hayes 11, ware: ESB, pdf: 67, page: 55, heading: FORMA II.}
+- {id: ESB Hayes 12, ware: ESB, pdf: 67, page: 55, heading: FORMA 12.}
+- {id: ESB Hayes 13, ware: ESB, pdf: 67, page: 55, heading: FORMA 13.}
+- {id: ESB Hayes 14, ware: ESB, pdf: 68, page: 56, heading: FORMA 14.}
+- {id: ESB Hayes 15, ware: ESB, pdf: 68, page: 56, heading: FORMA 15.}
+- {id: ESB Hayes 16, ware: ESB, pdf: 68, page: 56, heading: FORMA 16.}
+- {id: ESB Hayes 17, ware: ESB, pdf: 68, page: 56, heading: FORMA 17.}
+- {id: ESB Hayes 18, ware: ESB, pdf: 68, page: 56, heading: FORMA 18.}
+- {id: ESB Hayes 19, ware: ESB, pdf: 69, page: 57, heading: FORMA 19.}
+- {id: ESB Hayes 22, ware: ESB, pdf: 69, page: 57, heading: FORMA 22.}
+- {id: ESB Hayes 23, ware: ESB, pdf: 69, page: 57, heading: FORMA 23.}
+- {id: ESB Hayes 24, ware: ESB, pdf: 70, page: 58, heading: FORMA 24.}
+- {id: ESB Hayes 256, ware: ESB, pdf: 70, page: 58, heading: FORMA 256.}
+- {id: ESB Hayes 26, ware: ESB, pdf: 70, page: 58, heading: FORMA 26.}
+- {id: ESB Hayes 27, ware: ESB, pdf: 70, page: 58, heading: FORMA 27.}
+- {id: ESB Hayes 28, ware: ESB, pdf: 70, page: 58, heading: FORMA 28.}
+- {id: ESB Hayes 29, ware: ESB, pdf: 71, page: 59, heading: FORMA 29.}
+- {id: ESB Hayes 20, ware: ESB, pdf: 71, page: 59, heading: 'FORMA 20,'}
+- {id: ESB Hayes 31, ware: ESB, pdf: 71, page: 59, heading: FORMA 31.}
+- {id: ESB Hayes 32, ware: ESB, pdf: 71, page: 59, heading: FORMA 32.}
+- {id: ESB Hayes 33, ware: ESB, pdf: 72, page: 60, heading: FORMA 33.}
+- {id: ESB Hayes 34, ware: ESB, pdf: 72, page: 60, heading: FORMA 34.}
+- {id: ESB Hayes 35, ware: ESB, pdf: 72, page: 60, heading: FoRMA 35.}
+- {id: ESB Hayes 36, ware: ESB, pdf: 72, page: 60, heading: FORMA 36.}
+- {id: ESB Hayes 37, ware: ESB, pdf: 72, page: 60, heading: FORMA 37.}
+- {id: ESB Hayes 38, ware: ESB, pdf: 72, page: 60, heading: FORMA 38.}
+- {id: ESB Hayes 40, ware: ESB, pdf: 73, page: 61, heading: FORMA 40.}
+- {id: ESB Hayes dr, ware: ESB, pdf: 73, page: 61, heading: FORMA dr., ocr_uncertain: true}
+- {id: ESB Hayes 51, ware: ESB, pdf: 74, page: 62, heading: FORMA SI., ocr_uncertain: true}
+- {id: ESB Hayes 52, ware: ESB, pdf: 74, page: 62, heading: FORMA 52.}
+- {id: ESB Hayes 53, ware: ESB, pdf: 74, page: 62, heading: FORMA 53.}
+- {id: ESB Hayes 54, ware: ESB, pdf: 74, page: 62, heading: FORMA 54.}
+- {id: ESB Hayes 55, ware: ESB, pdf: 74, page: 62, heading: FORMA 55.}
+- {id: ESB Hayes 56, ware: ESB, pdf: 74, page: 62, heading: FORMA 56.}
+- {id: ESB Hayes 57, ware: ESB, pdf: 75, page: 63, heading: FORMA 57.}
+- {id: ESB Hayes 59, ware: ESB, pdf: 75, page: 63, heading: FORMA 59.}
+- {id: ESB Hayes 61, ware: ESB, pdf: 76, page: 64, heading: FORMA 61.}
+- {id: ESB Hayes 64, ware: ESB, pdf: 77, page: 65, heading: FORMA 64.}
+- {id: ESB Hayes 66, ware: ESB, pdf: 78, page: 66, heading: ForMa 66.}
+- {id: ESB Hayes 67, ware: ESB, pdf: 78, page: 66, heading: FORMA 67.}
+- {id: ESB Hayes 68, ware: ESB, pdf: 78, page: 66, heading: FORMA 68.}
+- {id: ESB Hayes 69, ware: ESB, pdf: 78, page: 66, heading: ForMA 69.}
+- {id: ESB Hayes 70, ware: ESB, pdf: 78, page: 66, heading: FORMA 70.}
+- {id: ESB Hayes 72, ware: ESB, pdf: 79, page: 67, heading: FoRMA 72.}
+- {id: ESB Hayes 73, ware: ESB, pdf: 80, page: 68, heading: FORMA 73.}
+- {id: ESB Hayes 74, ware: ESB, pdf: 80, page: 68, heading: FORMA 74.}
+- {id: ESB Hayes 75, ware: ESB, pdf: 80, page: 68, heading: FORMA 75.}
+- {id: ESB Hayes 76, ware: ESB, pdf: 80, page: 68, heading: FORMA 76.}
+- {id: ESB Hayes 78, ware: ESB, pdf: 81, page: 69, heading: FORMA 78.}
+- {id: ESB Hayes 50, ware: ESB, pdf: 81, page: 69, heading: 'ForMA So,', ocr_uncertain: true}
+- {id: Çandarlı A7, ware: Çandarlı, pdf: 86, page: 74, heading: Forma A 7.}
+- {id: Çandarlı A5, ware: Çandarlı, pdf: 86, page: 74, heading: Forma AS., ocr_uncertain: true}
+- {id: Çandarlı A9, ware: Çandarlı, pdf: 86, page: 74, heading: 'Forma Ag,', ocr_uncertain: true}
+- {id: Çandarlı A11, ware: Çandarlı, pdf: 86, page: 74, heading: Forma A II.}
+- {id: Çandarlı L6, ware: Çandarlı, pdf: 87, page: 75, heading: Forma L 6.}
+- {id: Çandarlı L9, ware: Çandarlı, pdf: 88, page: 76, heading: Forma Lg., ocr_uncertain: true}
+- {id: Çandarlı L15, ware: Çandarlı, pdf: 88, page: 76, heading: Forma L 15.}
+- {id: Çandarlı L19, ware: Çandarlı, pdf: 88, page: 76, heading: Forma L 19.}
+- {id: Çandarlı L20, ware: Çandarlı, pdf: 88, page: 76, heading: 'Forma L zo,', ocr_uncertain: true}
+- {id: Çandarlı H-2, ware: Çandarlı, pdf: 89, page: 77, heading: Forma H-2.}
+- {id: Çandarlı H3, ware: Çandarlı, pdf: 90, page: 78, heading: Forma H 3.}
+- {id: Çandarlı H4, ware: Çandarlı, pdf: 90, page: 78, heading: Forma H 4.}
+- {id: Çandarlı H5, ware: Çandarlı, pdf: 90, page: 78, heading: Forma H s., ocr_uncertain: true}
+- {id: Cypriot Sigillata Hayes P1, ware: Cypriot Sigillata, pdf: 93, page: 81, heading: Forma Pi.}
+- {id: Cypriot Sigillata Hayes P20, ware: Cypriot Sigillata, pdf: 93, page: 81, heading: Forma P 20).}
+- {id: Cypriot Sigillata Hayes P2, ware: Cypriot Sigillata, pdf: 93, page: 81, heading: 'Forma Pa,', ocr_uncertain: true}
+- {id: Cypriot Sigillata Hayes P3, ware: Cypriot Sigillata, pdf: 93, page: 81, heading: Forma P3.}
+- {id: Cypriot Sigillata Hayes P4, ware: Cypriot Sigillata, pdf: 93, page: 81, heading: Forma P 4.}
+- {id: Cypriot Sigillata Hayes P5, ware: Cypriot Sigillata, pdf: 93, page: 81, heading: FORMA Ps., ocr_uncertain: true}
+- {id: Cypriot Sigillata Hayes P6, ware: Cypriot Sigillata, pdf: 94, page: 82, heading: ForMa P6.}
+- {id: Cypriot Sigillata Hayes P7, ware: Cypriot Sigillata, pdf: 94, page: 82, heading: FoRMA P 7.}
+- {id: Cypriot Sigillata Hayes P8, ware: Cypriot Sigillata, pdf: 94, page: 82, heading: Forma P 8.}
+- {id: Cypriot Sigillata Hayes P9, ware: Cypriot Sigillata, pdf: 94, page: 82, heading: 'Forma Pg,', ocr_uncertain: true}
+- {id: Cypriot Sigillata Hayes P0, ware: Cypriot Sigillata, pdf: 94, page: 82, heading: ForMa Po.}
+- {id: Cypriot Sigillata Hayes Pr, ware: Cypriot Sigillata, pdf: 94, page: 82, heading: Forma Pr., ocr_uncertain: true}
+- {id: Cypriot Sigillata Hayes P12, ware: Cypriot Sigillata, pdf: 95, page: 83, heading: Forma P 12.}
+- {id: Cypriot Sigillata Hayes P14, ware: Cypriot Sigillata, pdf: 95, page: 83, heading: Forma P 14.}
+- {id: Cypriot Sigillata Hayes P15, ware: Cypriot Sigillata, pdf: 95, page: 83, heading: ForMA P is., ocr_uncertain: true}
+- {id: Cypriot Sigillata Hayes P16, ware: Cypriot Sigillata, pdf: 95, page: 83, heading: Forma P 16.}
+- {id: Cypriot Sigillata Hayes P17, ware: Cypriot Sigillata, pdf: 95, page: 83, heading: FORMA P 17.}
+- {id: Cypriot Sigillata Hayes P5, ware: Cypriot Sigillata, pdf: 95, page: 83, heading: Forma Ps., ocr_uncertain: true}
+- {id: Cypriot Sigillata Hayes Pr0, ware: Cypriot Sigillata, pdf: 96, page: 84, heading: Forma Pro., ocr_uncertain: true}
+- {id: Cypriot Sigillata Hayes P20, ware: Cypriot Sigillata, pdf: 96, page: 84, heading: Forma P 20.}
+- {id: Cypriot Sigillata Hayes P21, ware: Cypriot Sigillata, pdf: 96, page: 84, heading: ForMA P 21.}
+- {id: Cypriot Sigillata Hayes P22, ware: Cypriot Sigillata, pdf: 96, page: 84, heading: Forma P 22.}
+- {id: Cypriot Sigillata Hayes P25, ware: Cypriot Sigillata, pdf: 97, page: 85, heading: Forma P 25}
+- {id: Cypriot Sigillata Hayes P26, ware: Cypriot Sigillata, pdf: 97, page: 85, heading: Forma P 26.}
+- {id: Cypriot Sigillata Hayes P27, ware: Cypriot Sigillata, pdf: 97, page: 85, heading: Forma P 27.}
+- {id: Cypriot Sigillata Hayes P28, ware: Cypriot Sigillata, pdf: 97, page: 85, heading: Forma P 28., date: 'I sec. d.C., dall’inizio alla fine.'}
+- {id: Cypriot Sigillata Hayes P29, ware: Cypriot Sigillata, pdf: 98, page: 86, heading: FoRMA P 29.}
+- {id: Cypriot Sigillata Hayes P30, ware: Cypriot Sigillata, pdf: 98, page: 86, heading: FORMA P 30.}
+- {id: Cypriot Sigillata Hayes P31, ware: Cypriot Sigillata, pdf: 98, page: 86, heading: ForMA P 31.}
+- {id: Cypriot Sigillata Hayes P32, ware: Cypriot Sigillata, pdf: 98, page: 86, heading: FORMA P 32.}
+- {id: Cypriot Sigillata Hayes P33, ware: Cypriot Sigillata, pdf: 98, page: 86, heading: FORMA P 33.}
+- {id: Cypriot Sigillata Hayes P34, ware: Cypriot Sigillata, pdf: 98, page: 86, heading: FORMA P 34.}
+- {id: Cypriot Sigillata Hayes P26, ware: Cypriot Sigillata, pdf: 99, page: 87, heading: Forma P 26.}
+- {id: Cypriot Sigillata Hayes P40, ware: Cypriot Sigillata, pdf: 99, page: 87, heading: Forma P 40).}
+- {id: Cypriot Sigillata Hayes P38, ware: Cypriot Sigillata, pdf: 99, page: 87, heading: FORMA X 38.}
+- {id: Cypriot Sigillata Hayes P39, ware: Cypriot Sigillata, pdf: 100, page: 88, heading: FORMA X 39.}
+- {id: Cypriot Sigillata Hayes P40, ware: Cypriot Sigillata, pdf: 100, page: 88, heading: ForMA P 4o.}
+- {id: Cypriot Sigillata Hayes P41, ware: Cypriot Sigillata, pdf: 100, page: 88, heading: FORMA P 41.}
+- {id: Cypriot Sigillata Hayes P42, ware: Cypriot Sigillata, pdf: 100, page: 88, heading: FoRMA P 42.}
+- {id: Cypriot Sigillata Hayes P43, ware: Cypriot Sigillata, pdf: 100, page: 88, heading: ForMa P 43.}
+- {id: Cypriot Sigillata Hayes P48, ware: Cypriot Sigillata, pdf: 101, page: 89, heading: ForMa P 48.}
+- {id: Cypriot Sigillata Hayes P40, ware: Cypriot Sigillata, pdf: 101, page: 89, heading: FORMA P 40.}
+- {id: Cypriot Sigillata Hayes P50, ware: Cypriot Sigillata, pdf: 101, page: 89, heading: Forma P so., ocr_uncertain: true}
+- {id: Cypriot Sigillata Hayes P51, ware: Cypriot Sigillata, pdf: 101, page: 89, heading: Forma X si, ocr_uncertain: true}
+- {id: Cypriot Sigillata Hayes P53, ware: Cypriot Sigillata, pdf: 102, page: 90, heading: Forma X 53.}
+- {id: Cypriot Sigillata Hayes P54, ware: Cypriot Sigillata, pdf: 102, page: 90, heading: Forma P 54.}
+- {id: Cypriot Sigillata Hayes P55, ware: Cypriot Sigillata, pdf: 102, page: 90, heading: FORMA X 55.}
+- {id: Cypriot Sigillata Hayes P566, ware: Cypriot Sigillata, pdf: 102, page: 90, heading: ForMA X 566., date: incerta.}
+- {id: Cypriot Sigillata Hayes P47, ware: Cypriot Sigillata, pdf: 102, page: 90, heading: 'FoRMA X 47,'}
+- {id: Cypriot Sigillata Hayes P58, ware: Cypriot Sigillata, pdf: 102, page: 90, heading: Forma X 58.}
+- {id: Cypriot Sigillata Hayes P59, ware: Cypriot Sigillata, pdf: 103, page: 91, heading: Forma X 59.}
+- {id: Pontic Sigillata Hayes A, ware: Pontic Sigillata, pdf: 106, page: 94, heading: 'Tipo A: Olbia tipo 15.'}
+- {id: Pontic Sigillata Hayes È, ware: Pontic Sigillata, pdf: 107, page: 95, heading: 'Tipo È: Tiritaka tipo 3.'}
+- {id: TSH Mezquíriz IL, ware: TSH, pdf: 153, page: 142, heading: FORMA IL., ocr_uncertain: true}
+- {id: TSH Mezquíriz 2, ware: TSH, pdf: 154, page: 143, heading: FORMA 2.}
+- {id: TSH Mezquíriz 3, ware: TSH, pdf: 154, page: 143, heading: FORMA 3.}
+- {id: TSH Mezquíriz 4, ware: TSH, pdf: 154, page: 143, heading: FORMA 4.}
+- {id: TSH Mezquíriz 5, ware: TSH, pdf: 155, page: 144, heading: FORMA 5.}
+- {id: TSH Mezquíriz 6, ware: TSH, pdf: 155, page: 144, heading: FORMA 6.}
+- {id: TSH Mezquíriz 7, ware: TSH, pdf: 156, page: 145, heading: FORMA 7.}
+- {id: TSH Mezquíriz 8, ware: TSH, pdf: 156, page: 145, heading: FORMA 8.}
+- {id: TSH Mezquíriz 9, ware: TSH, pdf: 157, page: 146, heading: FORMA 9.}
+- {id: TSH Mezquíriz 10, ware: TSH, pdf: 157, page: 146, heading: FORMA 10.}
+- {id: TSH Mezquíriz 11, ware: TSH, pdf: 157, page: 146, heading: FORMA II.}
+- {id: TSH Mezquíriz 12, ware: TSH, pdf: 158, page: 147, heading: FORMA I2.}
+- {id: TSH Mezquíriz 13, ware: TSH, pdf: 158, page: 147, heading: FORMA 13.}
+- {id: TSH Mezquíriz 14, ware: TSH, pdf: 158, page: 147, heading: FORMA 14.}
+- {id: TSH Mezquíriz 15/17, ware: TSH, pdf: 159, page: 148, heading: FORMA 15/17.}
+- {id: TSH Mezquíriz 16, ware: TSH, pdf: 159, page: 148, heading: FORMA 16.}
+- {id: TSH Mezquíriz 17, ware: TSH, pdf: 160, page: 149, heading: FORMA 17.}
+- {id: TSH Mezquíriz 18, ware: TSH, pdf: 160, page: 149, heading: FORMA 18.}
+- {id: TSH Mezquíriz 19, ware: TSH, pdf: 160, page: 149, heading: FORMA 19.}
+- {id: TSH Mezquíriz 20, ware: TSH, pdf: 161, page: 150, heading: FORMA 20.}
+- {id: TSH Mezquíriz 21, ware: TSH, pdf: 161, page: 150, heading: FORMA 21.}
+- {id: TSH Mezquíriz 22, ware: TSH, pdf: 161, page: 150, heading: FORMA 22.}
+- {id: TSH Mezquíriz 23, ware: TSH, pdf: 162, page: 151, heading: FORMA 23.}
+- {id: TSH Mezquíriz 24/25, ware: TSH, pdf: 162, page: 151, heading: FORMA 24/25.}
+- {id: TSH Mezquíriz 26, ware: TSH, pdf: 162, page: 151, heading: FORMA 26.}
+- {id: TSH Mezquíriz 27, ware: TSH, pdf: 163, page: 152, heading: FORMA 27.}
+- {id: TSH Mezquíriz 28, ware: TSH, pdf: 163, page: 152, heading: FORMA 28.}
+- {id: TSH Mezquíriz 29, ware: TSH, pdf: 164, page: 153, heading: FORMA 29.}
+- {id: TSH Mezquíriz 30, ware: TSH, pdf: 164, page: 153, heading: FORMA 30.}
+- {id: TSH Mezquíriz 31, ware: TSH, pdf: 164, page: 153, heading: FORMA 3I.}
+- {id: TSH Mezquíriz 32, ware: TSH, pdf: 165, page: 154, heading: FORMA 32.}
+- {id: TSH Mezquíriz 33, ware: TSH, pdf: 165, page: 154, heading: FORMA 33.}
+- {id: TSH Mezquíriz 34, ware: TSH, pdf: 165, page: 154, heading: FORMA 34.}
+- {id: TSH Mezquíriz 35, ware: TSH, pdf: 165, page: 154, heading: FORMA 35.}
+- {id: TSH Mezquíriz 36, ware: TSH, pdf: 166, page: 155, heading: FORMA 36.}
+- {id: TSH Mezquíriz 37, ware: TSH, pdf: 166, page: 155, heading: FORMA 37.}
+- {id: TSH Mezquíriz 39, ware: TSH, pdf: 167, page: 156, heading: FORMA 39.}
+- {id: TSH Mezquíriz 44, ware: TSH, pdf: 167, page: 156, heading: FORMA 44.}
+- {id: TSH Mezquíriz 46, ware: TSH, pdf: 168, page: 157, heading: FORMA 46.}
+- {id: TSH Mezquíriz 51, ware: TSH, pdf: 169, page: 158, heading: FORMA SI., ocr_uncertain: true}
+- {id: TSH Mezquíriz 52, ware: TSH, pdf: 169, page: 158, heading: ForMA 52.}
+- {id: TSH Mezquíriz 53, ware: TSH, pdf: 170, page: 159, heading: FORMA 53.}
+- {id: TSH Mezquíriz 54, ware: TSH, pdf: 170, page: 159, heading: FORMA 54.}
+- {id: TSH Mezquíriz 55, ware: TSH, pdf: 170, page: 159, heading: FORMA 55.}
+- {id: TSH Mezquíriz 56, ware: TSH, pdf: 170, page: 159, heading: FORMA 56.}
+- {id: TSH Mezquíriz 57, ware: TSH, pdf: 171, page: 160, heading: FORMA 57.}
+- {id: TSH Mezquíriz 58, ware: TSH, pdf: 171, page: 160, heading: FORMA 58.}
+- {id: TSH Mezquíriz 59, ware: TSH, pdf: 171, page: 160, heading: FORMA 59.}
+- {id: TSH Mezquíriz 61, ware: TSH, pdf: 172, page: 161, heading: FORMA 61.}
+- {id: TSH Mezquíriz 62, ware: TSH, pdf: 172, page: 161, heading: ForMA 62.}
+- {id: TSH Mezquíriz 64, ware: TSH, pdf: 172, page: 161, heading: FORMA 64.}
+- {id: TSH Mezquíriz 65, ware: TSH, pdf: 173, page: 162, heading: FORMA 65.}
+- {id: TSH Mezquíriz 66, ware: TSH, pdf: 173, page: 162, heading: FORMA 66.}
+- {id: TSH Mezquíriz 67, ware: TSH, pdf: 173, page: 162, heading: FORMA 67.}
+- {id: TSH Mezquíriz 68, ware: TSH, pdf: 173, page: 162, heading: FORMA 68.}
+- {id: TSH Mezquíriz 70, ware: TSH, pdf: 174, page: 163, heading: FORMA 70.}
+- {id: TSH Mezquíriz 71, ware: TSH, pdf: 174, page: 163, heading: FORMA 71.}
+- {id: TSH Mezquíriz 72, ware: TSH, pdf: 175, page: 164, heading: FORMA 72.}
+- {id: TSH Mezquíriz 73, ware: TSH, pdf: 175, page: 164, heading: FORMA 73.}
+- {id: TSH Mezquíriz 74, ware: TSH, pdf: 175, page: 164, heading: FORMA 74.}
+- {id: TSH Mezquíriz 75, ware: TSH, pdf: 175, page: 164, heading: FORMA 75.}
+- {id: TSH Mezquíriz 77, ware: TSH, pdf: 176, page: 165, heading: FORMA 77.}
+- {id: TSH Mezquíriz 79, ware: TSH, pdf: 176, page: 165, heading: FORMA 79.}
+- {id: TSH Mezquíriz 1, ware: TSH, pdf: 178, page: 167, heading: FORMA I.}
+- {id: TSH Mezquíriz 13, ware: TSH, pdf: 178, page: 167, heading: FORMA 13.}
+- {id: TSH Mezquíriz 20, ware: TSH, pdf: 178, page: 167, heading: FORMA 20.}
+- {id: TSH Mezquíriz 29, ware: TSH, pdf: 179, page: 168, heading: 'FORMA 29,'}
+- {id: TSH Mezquíriz 29/37, ware: TSH, pdf: 179, page: 168, heading: FORMA 29/37.}
+- {id: TSH Mezquíriz 30, ware: TSH, pdf: 179, page: 168, heading: FORMA 30.}
+- {id: TSH Mezquíriz 38, ware: TSH, pdf: 182, page: 171, heading: ForMA 38.}
+- {id: TSH Mezquíriz 40, ware: TSH, pdf: 182, page: 171, heading: FoRMA 40.}
+- {id: TSH Mezquíriz 41, ware: TSH, pdf: 182, page: 171, heading: FORMA 4I.}
+- {id: TSH Mezquíriz 42, ware: TSH, pdf: 182, page: 171, heading: FORMA 42.}
+- {id: TSH Mezquíriz 43, ware: TSH, pdf: 183, page: 172, heading: FORMA 43.}
+- {id: TSH Mezquíriz 45, ware: TSH, pdf: 183, page: 172, heading: FORMA 45.}
+- {id: TSH Mezquíriz 47, ware: TSH, pdf: 183, page: 172, heading: FORMA 47.}
+- {id: TSH Mezquíriz 48, ware: TSH, pdf: 183, page: 172, heading: FORMA 48.}
+- {id: TSH Mezquíriz 49, ware: TSH, pdf: 184, page: 173, heading: ForMA 49.}
+- {id: TSH Mezquíriz 78, ware: TSH, pdf: 184, page: 173, heading: FoRMA 78.}
+- {id: TSH Mezquíriz $8I, ware: TSH, pdf: 184, page: 173, heading: FORMA $8I., ocr_uncertain: true}
+- {id: TSNI Mazzeo Saracino 6, ware: TSNI, pdf: 205, page: 195, heading: '6. Forma SCHINDLER-SCHEFFENEGGER 1977, tav.'}
+- {id: TSNI Mazzeo Saracino 12, ware: TSNI, pdf: 207, page: 197, heading: '12. Forma RITTERLING 5 - HALTERN 8, 9 —- Gou-'}
+- {id: TSNI Mazzeo Saracino 15, ware: TSNI, pdf: 209, page: 199, heading: 15. Forma DRAGENDORFF 24/25 — HALTERN 12 —}
+- {id: TSNI Mazzeo Saracino 21, ware: TSNI, pdf: 213, page: 203, heading: 21. Forma DRAGENDOREF 4 — RITTERLING I1 B.}
+- {id: TSNI Mazzeo Saracino 1D, ware: TSNI, pdf: 219, page: 209, heading: Forma 1 D - MAGDALENSBERG I.}
+- {id: TSNI Mazzeo Saracino 2D, ware: TSNI, pdf: 225, page: 215, heading: Forma 2 D.}
+- {id: TSNI Mazzeo Saracino 3D, ware: TSNI, pdf: 225, page: 215, heading: Forma 3 D.}
+- {id: TSNI Mazzeo Saracino 4D, ware: TSNI, pdf: 227, page: 217, heading: 'Forma 4D e 5 D. (Tav. LXX, 5).'}
+- {id: TSNI Mazzeo Saracino 7D, ware: TSNI, pdf: 227, page: 217, heading: Forma 7D - MAGDALENSBERG 4.}
+- {id: TSNI Mazzeo Saracino 5D, ware: TSNI, pdf: 228, page: 218, heading: Forma SD., ocr_uncertain: true}
+- {id: TSNI Mazzeo Saracino 9D, ware: TSNI, pdf: 228, page: 218, heading: Forma 9 D.}
+- {id: TSNI Mazzeo Saracino 10D, ware: TSNI, pdf: 229, page: 219, heading: Forma 10 DD — MAGDALENSBERG 5.}
+- {id: TSNI Mazzeo Saracino 11D, ware: TSNI, pdf: 229, page: 219, heading: Forma I1D.}
+- {id: TSNI Mazzeo Saracino 13D, ware: TSNI, pdf: 230, page: 220, heading: FORMA 13 D - MAGDALENSBERG 2.}
+- {id: TSNI Mazzeo Saracino 75D, ware: TSNI, pdf: 239, page: 229, heading: Forma 75 DD — MAGDALENSBERG 3.}
+- {id: Thin-walled Ricci 1/4, ware: Thin-walled, pdf: 254, page: 244, heading: Tipo 1/4.}
+- {id: Thin-walled Ricci 1/6, ware: Thin-walled, pdf: 255, page: 245, heading: Tipo 1/6.}
+- {id: Thin-walled Ricci 1/8, ware: Thin-walled, pdf: 255, page: 245, heading: 'Tipo 1/8 = MARABINI I,'}
+- {id: Thin-walled Ricci 1/9, ware: Thin-walled, pdf: 255, page: 245, heading: Tipo 1/9.}
+- {id: Thin-walled Ricci 1/2, ware: Thin-walled, pdf: 255, page: 245, heading: 'Tipo 1/2,'}
+- {id: Thin-walled Ricci 1/12, ware: Thin-walled, pdf: 256, page: 246, heading: Tipo 1/12.}
+- {id: Thin-walled Ricci 1/13, ware: Thin-walled, pdf: 256, page: 246, heading: Tipo 1/13 = MAYET II}
+- {id: Thin-walled Ricci 1/14, ware: Thin-walled, pdf: 256, page: 246, heading: Tipo 1/14 = MAYET II.}
+- {id: Thin-walled Ricci 1/360, ware: Thin-walled, pdf: 256, page: 246, heading: Tipo 1/360.}
+- {id: Thin-walled Ricci 1/17, ware: Thin-walled, pdf: 257, page: 247, heading: Tipo 1/17 = MAvET IIL}
+- {id: Thin-walled Ricci 1/18, ware: Thin-walled, pdf: 257, page: 247, heading: Tipo 1/18 = Mayer ILL}
+- {id: Thin-walled Ricci 1/19, ware: Thin-walled, pdf: 257, page: 247, heading: Tipo 1/19 == Mayer II = MaraBmi IV.}
+- {id: Thin-walled Ricci 1/363, ware: Thin-walled, pdf: 259, page: 249, heading: Tipo 1/363.}
+- {id: Thin-walled Ricci 1/26, ware: Thin-walled, pdf: 260, page: 250, heading: Tipo 1/26.}
+- {id: Thin-walled Ricci 1/27, ware: Thin-walled, pdf: 260, page: 250, heading: Tipo 1/27.}
+- {id: Thin-walled Ricci 1/29, ware: Thin-walled, pdf: 260, page: 250, heading: Tipo 1/29 == Mayer I-II}
+- {id: Thin-walled Ricci 1/23, ware: Thin-walled, pdf: 260, page: 250, heading: Tipo 1/23.}
+- {id: Thin-walled Ricci 1/31, ware: Thin-walled, pdf: 261, page: 251, heading: 'Tipo 1/31,'}
+- {id: Thin-walled Ricci 1/34, ware: Thin-walled, pdf: 262, page: 252, heading: Tipo 1/34.}
+- {id: Thin-walled Ricci 1/33, ware: Thin-walled, pdf: 262, page: 252, heading: Tipo 1/33.}
+- {id: Thin-walled Ricci 1/35, ware: Thin-walled, pdf: 262, page: 252, heading: Tipo 1/35 = MAYET II}
+- {id: Thin-walled Ricci 1/36, ware: Thin-walled, pdf: 262, page: 252, heading: Tipo 1/36 = MAvET II.}
+- {id: Thin-walled Ricci 1/39, ware: Thin-walled, pdf: 262, page: 252, heading: Tipo 1/39 == MAYET V.}
+- {id: Thin-walled Ricci 1/45, ware: Thin-walled, pdf: 264, page: 254, heading: Tipo 1/45 = MARABINI LXXI.}
+- {id: Thin-walled Ricci 1/38, ware: Thin-walled, pdf: 264, page: 254, heading: Tipo 1/38 == Mavet II.}
+- {id: Thin-walled Ricci 1/46, ware: Thin-walled, pdf: 264, page: 254, heading: Tipo 1/46 = MayeT V = SCHINDLER KAUDELKA}
+- {id: Thin-walled Ricci 1/50, ware: Thin-walled, pdf: 265, page: 255, heading: Tipo 1/50 = MARABINI IX.}
+- {id: Thin-walled Ricci 1/51, ware: Thin-walled, pdf: 265, page: 255, heading: Tipo 1/51 = Maver IL-IIL}
+- {id: Thin-walled Ricci 1/54, ware: Thin-walled, pdf: 266, page: 256, heading: Tipo 1/54 = MaveT III.}
+- {id: Thin-walled Ricci 1/53, ware: Thin-walled, pdf: 266, page: 256, heading: Tipo 1/53 = MARABINI X.}
+- {id: Thin-walled Ricci 1/55, ware: Thin-walled, pdf: 266, page: 256, heading: Tipo 1/55 == SCHINDLER KAUDELKA 93.}
+- {id: Thin-walled Ricci 1/56, ware: Thin-walled, pdf: 266, page: 256, heading: Tipo 1/56 = GREENE FIG. 25.16.}
+- {id: Thin-walled Ricci 1/57, ware: Thin-walled, pdf: 266, page: 256, heading: Tipo 1/57 == MARABINI LX.}
+- {id: Thin-walled Ricci 1/59, ware: Thin-walled, pdf: 267, page: 257, heading: Tipo 1/59 == MARABINI XXXI.}
+- {id: Thin-walled Ricci 1/60, ware: Thin-walled, pdf: 267, page: 257, heading: 'Tipo 1/60 = MAYET XXI,'}
+- {id: Thin-walled Ricci 1/61, ware: Thin-walled, pdf: 267, page: 257, heading: Tipo 1/61 = MARABINI XIII.}
+- {id: Thin-walled Ricci 1/62, ware: Thin-walled, pdf: 267, page: 257, heading: Tipo 1/62.}
+- {id: Thin-walled Ricci 1/212, ware: Thin-walled, pdf: 268, page: 258, heading: Tipo 1/212.}
+- {id: Thin-walled Ricci 1/364, ware: Thin-walled, pdf: 268, page: 258, heading: Tipo 1/364.}
+- {id: Thin-walled Ricci 1/135, ware: Thin-walled, pdf: 268, page: 258, heading: Tipo 1/135.}
+- {id: Thin-walled Ricci 3/65, ware: Thin-walled, pdf: 269, page: 259, heading: Tipo 3/65.}
+- {id: Thin-walled Ricci 1/350, ware: Thin-walled, pdf: 269, page: 259, heading: Tipo 1/350.}
+- {id: Thin-walled Ricci 1/63, ware: Thin-walled, pdf: 269, page: 259, heading: Tipo 1/63.}
+- {id: Thin-walled Ricci 1/70, ware: Thin-walled, pdf: 269, page: 259, heading: Tipo 1/70 = SCHINDLER KAUDELKA 95.}
+- {id: Thin-walled Ricci 1/66, ware: Thin-walled, pdf: 269, page: 259, heading: 'Tipo 1/66 == MaveT XXXVI,'}
+- {id: Thin-walled Ricci 1/366, ware: Thin-walled, pdf: 270, page: 260, heading: Tipo 1/366 => GREENE FIG. 33.5.}
+- {id: Thin-walled Ricci 1/64, ware: Thin-walled, pdf: 270, page: 260, heading: Tipo 1/64 == MAYET XXXVI.}
+- {id: Thin-walled Ricci 1/73, ware: Thin-walled, pdf: 270, page: 260, heading: Tipo 1/73.}
+- {id: Thin-walled Ricci 1/291, ware: Thin-walled, pdf: 270, page: 260, heading: Tipo 1/291 = HULL 392.}
+- {id: Thin-walled Ricci 1/76, ware: Thin-walled, pdf: 270, page: 260, heading: Tipo 1/76 = MARABINI LIX.}
+- {id: Thin-walled Ricci 1/78, ware: Thin-walled, pdf: 270, page: 260, heading: Tipo 1/78 = MARABINI XVII.}
+- {id: Thin-walled Ricci 1/81, ware: Thin-walled, pdf: 271, page: 261, heading: Tipo 1/81 = Mayer III.}
+- {id: Thin-walled Ricci 1/83, ware: Thin-walled, pdf: 271, page: 261, heading: Tipo 1/83.}
+- {id: Thin-walled Ricci 1/85, ware: Thin-walled, pdf: 272, page: 262, heading: Tipo 1/85 = MAvET VI.}
+- {id: Thin-walled Ricci 1/89, ware: Thin-walled, pdf: 272, page: 262, heading: 'Tipo 1/89 = MARABINI V/VI, VI,'}
+- {id: Thin-walled Ricci 1/01, ware: Thin-walled, pdf: 273, page: 263, heading: Tipo 1/01.}
+- {id: Thin-walled Ricci 1/02, ware: Thin-walled, pdf: 273, page: 263, heading: Tipo 1/02.}
+- {id: Thin-walled Ricci 1/96, ware: Thin-walled, pdf: 273, page: 263, heading: Tipo 1/96 = MAYET XL.}
+- {id: Thin-walled Ricci 1/07, ware: Thin-walled, pdf: 273, page: 263, heading: 'Tipo 1/07 = MARABINI XIV, XVI.'}
+- {id: Thin-walled Ricci 1/98, ware: Thin-walled, pdf: 274, page: 264, heading: Tipo 1/98.}
+- {id: Thin-walled Ricci 1/99, ware: Thin-walled, pdf: 274, page: 264, heading: Tipo 1/99 = DUNCAN I.}
+- {id: Thin-walled Ricci 1/100, ware: Thin-walled, pdf: 274, page: 264, heading: Tipo 1/100 == MaAyeT XVIII.}
+- {id: Thin-walled Ricci 1/102, ware: Thin-walled, pdf: 275, page: 265, heading: 'Tipo 1/102 == SCHINDLER KAUDELKA 12, 13.'}
+- {id: Thin-walled Ricci 1/12, ware: Thin-walled, pdf: 275, page: 265, heading: Tipo 1/12.}
+- {id: Thin-walled Ricci 1/104, ware: Thin-walled, pdf: 275, page: 265, heading: Tipo 1/104.}
+- {id: Thin-walled Ricci 1/105, ware: Thin-walled, pdf: 276, page: 266, heading: Tipo 1/105 = MayeT XLII.}
+- {id: Thin-walled Ricci 1/109, ware: Thin-walled, pdf: 276, page: 266, heading: Tipo 1/109 = MARABINI XLVI = MAvET XLII}
+- {id: 'Thin-walled Ricci 1/:11', ware: Thin-walled, pdf: 277, page: 267, heading: 'Tipo I/:11,', ocr_uncertain: true}
+- {id: Thin-walled Ricci 1/116, ware: Thin-walled, pdf: 277, page: 267, heading: Tipo 1/116 = MARABINI XLVII — GREENE FIG.}
+- {id: Thin-walled Ricci 1/119, ware: Thin-walled, pdf: 277, page: 267, heading: Tipo 1/119.}
+- {id: Thin-walled Ricci 1/122, ware: Thin-walled, pdf: 277, page: 267, heading: Tipo 1/122 = MARABINI LXVIII.}
+- {id: Thin-walled Ricci 1/123, ware: Thin-walled, pdf: 278, page: 268, heading: Tipo 1/123 = DUNCAN I}
+- {id: Thin-walled Ricci 1/124, ware: Thin-walled, pdf: 278, page: 268, heading: Tipo 1/124.}
+- {id: Thin-walled Ricci 1/368, ware: Thin-walled, pdf: 279, page: 269, heading: Tipo 1/368.}
+- {id: Thin-walled Ricci 1/125, ware: Thin-walled, pdf: 279, page: 269, heading: Tipo 1/125.}
+- {id: Thin-walled Ricci 1/128, ware: Thin-walled, pdf: 279, page: 269, heading: Tipo 1/128 = GREENE FIG. 17.3.}
+- {id: Thin-walled Ricci 1/127, ware: Thin-walled, pdf: 279, page: 269, heading: Tipo 1/127 = GREENE TIPO 20.5.}
+- {id: Thin-walled Ricci 1/129, ware: Thin-walled, pdf: 280, page: 270, heading: Tipo 1/129 = GREENE FIG. 24.I0.}
+- {id: Thin-walled Ricci 1/113, ware: Thin-walled, pdf: 280, page: 270, heading: Tipo 1/113 = GREENE TIPO 20.4.}
+- {id: Thin-walled Ricci 1/369, ware: Thin-walled, pdf: 280, page: 270, heading: Tipo 1/369.}
+- {id: Thin-walled Ricci 1/183, ware: Thin-walled, pdf: 280, page: 270, heading: Tipo 1/183.}
+- {id: Thin-walled Ricci 1/382, ware: Thin-walled, pdf: 280, page: 270, heading: Tipo 1/382.}
+- {id: Thin-walled Ricci 1/137, ware: Thin-walled, pdf: 281, page: 271, heading: Tipo 1/137.}
+- {id: Thin-walled Ricci 1/117, ware: Thin-walled, pdf: 281, page: 271, heading: Tipo 1/117.}
+- {id: Thin-walled Ricci 1/120, ware: Thin-walled, pdf: 281, page: 271, heading: Tipo 1/120 = HULL 3914.}
+- {id: Thin-walled Ricci 1/153, ware: Thin-walled, pdf: 282, page: 272, heading: Tipo 1/153}
+- {id: Thin-walled Ricci 1/184, ware: Thin-walled, pdf: 282, page: 272, heading: 'Tipo 1/184 = HULL 4074, B.'}
+- {id: Thin-walled Ricci 1/151, ware: Thin-walled, pdf: 282, page: 272, heading: Tipo I/151 = HULL 409.}
+- {id: Thin-walled Ricci 1/374, ware: Thin-walled, pdf: 283, page: 273, heading: 'Tipo 1/374 = HULL 408, 410.'}
+- {id: Thin-walled Ricci 1/149, ware: Thin-walled, pdf: 283, page: 273, heading: Tipo 1/149.}
+- {id: Thin-walled Ricci 1/376, ware: Thin-walled, pdf: 283, page: 273, heading: Tipo 1/376.}
+- {id: Thin-walled Ricci 1/10, ware: Thin-walled, pdf: 283, page: 273, heading: Tipo 1/10.}
+- {id: Thin-walled Ricci 1/377, ware: Thin-walled, pdf: 283, page: 273, heading: Tipo 1/377 = HULL 394.}
+- {id: Thin-walled Ricci 1/170, ware: Thin-walled, pdf: 283, page: 273, heading: Tipo 1/170 = FULL 393.}
+- {id: Thin-walled Ricci 1/215, ware: Thin-walled, pdf: 284, page: 274, heading: Tipo 1/215 = MAYET V.}
+- {id: Thin-walled Ricci 1/132, ware: Thin-walled, pdf: 284, page: 274, heading: Tipo 1/132 = HULL 392.}
+- {id: Thin-walled Ricci 1/156, ware: Thin-walled, pdf: 284, page: 274, heading: Tipo 1/156 = MARABINI XI.}
+- {id: Thin-walled Ricci 1/162, ware: Thin-walled, pdf: 285, page: 275, heading: Tipo 1/162.}
+- {id: Thin-walled Ricci 1/164, ware: Thin-walled, pdf: 285, page: 275, heading: Tipo 1/164 = Maver XII.}
+- {id: Thin-walled Ricci 1/169, ware: Thin-walled, pdf: 286, page: 276, heading: Tipo 1/169.}
+- {id: Thin-walled Ricci 1/171, ware: Thin-walled, pdf: 286, page: 276, heading: Tipo 1/171 = Mayer XLVI.}
+- {id: Thin-walled Ricci 1/172, ware: Thin-walled, pdf: 286, page: 276, heading: Tipo 1/172 = MAvYET XV.}
+- {id: Thin-walled Ricci 1/379, ware: Thin-walled, pdf: 287, page: 277, heading: Tipo 1/379 = SCHINDLER KAUDELKA 2B.}
+- {id: Thin-walled Ricci 1/178, ware: Thin-walled, pdf: 287, page: 277, heading: Tipo 1/178.}
+- {id: Thin-walled Ricci 1/204, ware: Thin-walled, pdf: 287, page: 277, heading: Tipo 1/204.}
+- {id: Thin-walled Ricci 1/146, ware: Thin-walled, pdf: 287, page: 277, heading: Tipo 1/146 = HULL 396.}
+- {id: Thin-walled Ricci 1/186, ware: Thin-walled, pdf: 288, page: 278, heading: Tipo 1/186.}
+- {id: Thin-walled Ricci 1/187, ware: Thin-walled, pdf: 288, page: 278, heading: Tipo 1/187.}
+- {id: Thin-walled Ricci 1/188, ware: Thin-walled, pdf: 288, page: 278, heading: Tipo 1/188.}
+- {id: Thin-walled Ricci 1/190, ware: Thin-walled, pdf: 288, page: 278, heading: Tipo 1/190 = Maver VIII.}
+- {id: Thin-walled Ricci 1/193, ware: Thin-walled, pdf: 288, page: 278, heading: Tipo 1/193 = Maver VIII.}
+- {id: Thin-walled Ricci 1/380, ware: Thin-walled, pdf: 289, page: 279, heading: Tipo 1/380.}
+- {id: Thin-walled Ricci 1/381, ware: Thin-walled, pdf: 289, page: 279, heading: Tipo 1/381.}
+- {id: Thin-walled Ricci 1/195, ware: Thin-walled, pdf: 289, page: 279, heading: Tipo 1/195.}
+- {id: Thin-walled Ricci 1/198, ware: Thin-walled, pdf: 290, page: 280, heading: Tipo 1/198.}
+- {id: Thin-walled Ricci 1/202, ware: Thin-walled, pdf: 290, page: 280, heading: Tipo 1/202.}
+- {id: Thin-walled Ricci 1/206, ware: Thin-walled, pdf: 290, page: 280, heading: Tipo 1/206 = MavET LI.}
+- {id: Thin-walled Ricci 1/339, ware: Thin-walled, pdf: 290, page: 280, heading: Tipo 1/339.}
+- {id: Thin-walled Ricci 1/356, ware: Thin-walled, pdf: 290, page: 280, heading: Tipo 1/356.}
+- {id: Thin-walled Ricci 1/355, ware: Thin-walled, pdf: 291, page: 281, heading: Tipo 1/355.}
+- {id: Thin-walled Ricci 1/354, ware: Thin-walled, pdf: 291, page: 281, heading: Tipo 1/354.}
+- {id: Thin-walled Ricci 1/353, ware: Thin-walled, pdf: 291, page: 281, heading: Tipo 1/353.}
+- {id: Thin-walled Ricci 1/357, ware: Thin-walled, pdf: 291, page: 281, heading: Tipo 1/357.}
+- {id: Thin-walled Ricci 2/131, ware: Thin-walled, pdf: 291, page: 281, heading: Tipo 2/131 = MAver XXX.}
+- {id: Thin-walled Ricci 2/296, ware: Thin-walled, pdf: 291, page: 281, heading: Tipo 2/296.}
+- {id: Thin-walled Ricci 2/155, ware: Thin-walled, pdf: 292, page: 282, heading: Tipo 2/155 = MARABINI XXI.}
+- {id: Thin-walled Ricci 2/138, ware: Thin-walled, pdf: 292, page: 282, heading: Tipo 2/138 = MARABINI XIX.}
+- {id: Thin-walled Ricci 2/286, ware: Thin-walled, pdf: 292, page: 282, heading: Tipo 2/286=MARABINI XLII Mayer XXXVII.}
+- {id: Thin-walled Ricci 2/401, ware: Thin-walled, pdf: 292, page: 282, heading: Tipo 2/401.}
+- {id: Thin-walled Ricci 2/302, ware: Thin-walled, pdf: 293, page: 283, heading: Tipo 2/302.}
+- {id: Thin-walled Ricci 2/327, ware: Thin-walled, pdf: 293, page: 283, heading: Tipo 2/327 == SCHINDLER KAUDELKA 34.}
+- {id: Thin-walled Ricci 2/248, ware: Thin-walled, pdf: 293, page: 283, heading: Tipo 2/248 = GREENE FIG. 33.3.}
+- {id: Thin-walled Ricci 2/292, ware: Thin-walled, pdf: 293, page: 283, heading: Tipo 2/292.}
+- {id: Thin-walled Ricci 2/433, ware: Thin-walled, pdf: 293, page: 283, heading: Tipo 2/433.}
+- {id: Thin-walled Ricci 2/403, ware: Thin-walled, pdf: 295, page: 285, heading: Tipo 2/403.}
+- {id: Thin-walled Ricci 2/72, ware: Thin-walled, pdf: 296, page: 286, heading: Tipo 2/72.}
+- {id: Thin-walled Ricci 2/216, ware: Thin-walled, pdf: 298, page: 288, heading: Tipo 2/216 = Maragini XXXVI = MAYET}
+- {id: Thin-walled Ricci 2/409, ware: Thin-walled, pdf: 299, page: 289, heading: Tipo 2/409.}
+- {id: Thin-walled Ricci 2/410, ware: Thin-walled, pdf: 299, page: 289, heading: Tipo 2/410.}
+- {id: Thin-walled Ricci 2/316, ware: Thin-walled, pdf: 299, page: 289, heading: Tipo 2/316.}
+- {id: Thin-walled Ricci 2/345, ware: Thin-walled, pdf: 300, page: 290, heading: Tipo 2/345 = MARABINI XXXVI.}
+- {id: Thin-walled Ricci 2/242, ware: Thin-walled, pdf: 300, page: 290, heading: Tipo 2/242 = Maraini LXIV.}
+- {id: Thin-walled Ricci 2/346, ware: Thin-walled, pdf: 300, page: 290, heading: Tipo 2/346.}
+- {id: Thin-walled Ricci 2/235, ware: Thin-walled, pdf: 301, page: 291, heading: Tipo 2/235.}
+- {id: Thin-walled Ricci 2/236, ware: Thin-walled, pdf: 301, page: 291, heading: Tipo 2/236 = GREENE FIG. 11.6.}
+- {id: Thin-walled Ricci 2/347, ware: Thin-walled, pdf: 302, page: 292, heading: Tipo 2/347.}
+- {id: Thin-walled Ricci 2/330, ware: Thin-walled, pdf: 302, page: 292, heading: 'Tipo 2/330 == GREENE FIG. S,I. 1.'}
+- {id: Thin-walled Ricci 2/300, ware: Thin-walled, pdf: 303, page: 293, heading: Tipo 2/300.}
+- {id: Thin-walled Ricci 2/244, ware: Thin-walled, pdf: 304, page: 294, heading: Tipo 2/244 = MARABINI XXXVIII.}
+- {id: Thin-walled Ricci 2/220, ware: Thin-walled, pdf: 304, page: 294, heading: 'Tipo 2/220 = GREENE FIG. 6, 5.4.'}
+- {id: Thin-walled Ricci 2/420, ware: Thin-walled, pdf: 304, page: 294, heading: Tipo 2/420 = GREENE FIG. 5; 1.3.}
+- {id: Thin-walled Ricci 2/217, ware: Thin-walled, pdf: 304, page: 294, heading: Tipo 2/217 == GREENE FIG. 21.7.}
+- {id: Thin-walled Ricci 2/237, ware: Thin-walled, pdf: 304, page: 294, heading: Tipo 2/237.}
+- {id: Thin-walled Ricci 2/219, ware: Thin-walled, pdf: 304, page: 294, heading: Tipo 2/219 = MAYET XXX.}
+- {id: Thin-walled Ricci 2/421, ware: Thin-walled, pdf: 305, page: 295, heading: Tipo 2/421 = MaveT XXIX.}
+- {id: Thin-walled Ricci 2/424, ware: Thin-walled, pdf: 306, page: 296, heading: Tipo 2/424.}
+- {id: Thin-walled Ricci 2/425, ware: Thin-walled, pdf: 306, page: 296, heading: Tipo 2/425.}
+- {id: Thin-walled Ricci 2/210, ware: Thin-walled, pdf: 306, page: 296, heading: Tipo 2/210 = MARABINI XXVIII.}
+- {id: Thin-walled Ricci 2/341, ware: Thin-walled, pdf: 306, page: 296, heading: Tipo 2/341 = Maver IX.}
+- {id: Thin-walled Ricci 2/289, ware: Thin-walled, pdf: 306, page: 296, heading: Tipo 2/289.}
+- {id: Thin-walled Ricci 2/391, ware: Thin-walled, pdf: 307, page: 297, heading: Tipo 2/391.}
+- {id: Thin-walled Ricci 2/383, ware: Thin-walled, pdf: 307, page: 297, heading: Tipo 2/383.}
+- {id: Thin-walled Ricci 2/318, ware: Thin-walled, pdf: 307, page: 297, heading: Tipo 2/318.}
+- {id: Thin-walled Ricci 2/200, ware: Thin-walled, pdf: 307, page: 297, heading: 'Tipo 2/200,'}
+- {id: Thin-walled Ricci 2/201, ware: Thin-walled, pdf: 307, page: 297, heading: Tipo 2/201.}
+- {id: Thin-walled Ricci 2/388, ware: Thin-walled, pdf: 308, page: 298, heading: Tipo 2/388.}
+- {id: Thin-walled Ricci 2/389, ware: Thin-walled, pdf: 309, page: 299, heading: Tipo 2/389.}
+- {id: Thin-walled Ricci 2/222, ware: Thin-walled, pdf: 310, page: 300, heading: 'Tipo 2/222 = MARABINI LXI = GREENE FIG. 34,'}
+- {id: Thin-walled Ricci 2/304, ware: Thin-walled, pdf: 311, page: 301, heading: Tipo 2/304.}
+- {id: Thin-walled Ricci 2/283, ware: Thin-walled, pdf: 311, page: 301, heading: Tipo 2/283.}
+- {id: Thin-walled Ricci 2/257, ware: Thin-walled, pdf: 312, page: 302, heading: Tipo 2/257.}
+- {id: Thin-walled Ricci 2/284, ware: Thin-walled, pdf: 312, page: 302, heading: Tipo 2/284.}
+- {id: Thin-walled Ricci 2/134, ware: Thin-walled, pdf: 313, page: 303, heading: Tipo 2/134.}
+- {id: Thin-walled Ricci 2/260, ware: Thin-walled, pdf: 313, page: 303, heading: Tipo 2/260 == Mayer XXXIX.}
+- {id: Thin-walled Ricci 2/331, ware: Thin-walled, pdf: 314, page: 304, heading: Tipo 2/331.}
+- {id: Thin-walled Ricci 2/226, ware: Thin-walled, pdf: 314, page: 304, heading: Tipo 2/226 = Mayer XXXVII = GREENE FIGG.}
+- {id: Thin-walled Ricci 2/115, ware: Thin-walled, pdf: 315, page: 305, heading: Tipo 2/115 = MARABINI XXVII.}
+- {id: Thin-walled Ricci 2/332, ware: Thin-walled, pdf: 315, page: 305, heading: Tipo 2/332 = MAYET X.}
+- {id: Thin-walled Ricci 2/333, ware: Thin-walled, pdf: 315, page: 305, heading: Tipo 2/333 = MAYET III.}
+- {id: Thin-walled Ricci 2/349, ware: Thin-walled, pdf: 315, page: 305, heading: Tipo 2/349.}
+- {id: Thin-walled Ricci 2/249, ware: Thin-walled, pdf: 316, page: 306, heading: Tipo 2/249 = MARABINI XL.}
+- {id: Thin-walled Ricci 2/239, ware: Thin-walled, pdf: 316, page: 306, heading: Tipo 2/239 == Mayer XXVII.}
+- {id: Thin-walled Ricci 2/250, ware: Thin-walled, pdf: 316, page: 306, heading: Tipo 2/250 == MARABINI XLI.}
+- {id: Thin-walled Ricci 2/295, ware: Thin-walled, pdf: 317, page: 307, heading: Tipo 2/29s., ocr_uncertain: true}
+- {id: Thin-walled Ricci 2/263, ware: Thin-walled, pdf: 317, page: 307, heading: Tipo 2/263 = MARABINI LXXII.}
+- {id: Thin-walled Ricci 2/77, ware: Thin-walled, pdf: 317, page: 307, heading: Tipo 2/77 == MARABINI XXXVI.}
+- {id: Thin-walled Ricci 2/265, ware: Thin-walled, pdf: 318, page: 308, heading: Tipo 2/265 = MARABINI LII.}
+- {id: Thin-walled Ricci 2/334, ware: Thin-walled, pdf: 318, page: 308, heading: 'Tipo 2/334 = MAYET XXXVIII,'}
+- {id: Thin-walled Ricci 2/268, ware: Thin-walled, pdf: 319, page: 309, heading: Tipo 2/268 = Mayer XXXVIII}
+- {id: Thin-walled Ricci 2/274, ware: Thin-walled, pdf: 321, page: 311, heading: Tipo 2/274 = MARABINI LXVI — MAYET}
+- {id: Thin-walled Ricci 2/255, ware: Thin-walled, pdf: 322, page: 312, heading: Tipo 2/255 = Maver XLVIII.}
+- {id: Thin-walled Ricci 2/256, ware: Thin-walled, pdf: 322, page: 312, heading: Tipo 2/256 = MaveT XXVI.}
+- {id: Thin-walled Ricci 2/428, ware: Thin-walled, pdf: 322, page: 312, heading: Tipo 2/428.}
+- {id: Thin-walled Ricci 2/282, ware: Thin-walled, pdf: 323, page: 313, heading: 'Tipo 2/282 =« GREENE FIGG. 12.3, 17.5.'}
+- {id: TSI Pucci II, ware: TSI, pdf: 389, page: 380, heading: Forma IT.}
+- {id: TSI Pucci III, ware: TSI, pdf: 389, page: 380, heading: Forma III}
+- {id: TSI Pucci V, ware: TSI, pdf: 390, page: 381, heading: Forma V.}
+- {id: TSI Pucci VI, ware: TSI, pdf: 390, page: 381, heading: Forma VI.}
+- {id: TSI Pucci VIII, ware: TSI, pdf: 391, page: 382, heading: Forma VIII.}
+- {id: TSI Pucci IX, ware: TSI, pdf: 391, page: 382, heading: Forma IK.}
+- {id: TSI Pucci X, ware: TSI, pdf: 392, page: 383, heading: Forma X.}
+- {id: TSI Pucci XIII, ware: TSI, pdf: 395, page: 386, heading: Forma XIII}
+- {id: TSI Pucci XVII, ware: TSI, pdf: 396, page: 387, heading: Forma XVII}
+- {id: TSI Pucci XIX, ware: TSI, pdf: 397, page: 388, heading: Forma XIX.}
+- {id: TSI Pucci XXI, ware: TSI, pdf: 398, page: 389, heading: 'Forma XXI,'}
+- {id: TSI Pucci XXIII, ware: TSI, pdf: 399, page: 390, heading: Forma XXIII.}
+- {id: TSI Pucci XXIV, ware: TSI, pdf: 400, page: 391, heading: 'Forma XXIV. ,'}
+- {id: TSI Pucci XXV, ware: TSI, pdf: 400, page: 391, heading: Forma XXV.}
+- {id: TSI Pucci XXII, ware: TSI, pdf: 401, page: 392, heading: Forma XXII (vicina alla 2).}
+- {id: TSI Pucci XXXI, ware: TSI, pdf: 403, page: 394, heading: 'Forma XXXI,'}
+- {id: TSI Pucci XXXII, ware: TSI, pdf: 403, page: 394, heading: Forma XXXII.}
+- {id: TSI Pucci XXXIII, ware: TSI, pdf: 403, page: 394, heading: Forma XXXIII}
+- {id: TSI Pucci XXXVI, ware: TSI, pdf: 404, page: 395, heading: Forma XXXVI.}
+- {id: TSI Pucci XXXVII, ware: TSI, pdf: 405, page: 396, heading: Forma XXXVII.}
+- {id: TSI Pucci XXXVIII, ware: TSI, pdf: 406, page: 397, heading: Forma XXXVIII.}
+- {id: TSI Pucci XL, ware: TSI, pdf: 406, page: 397, heading: Forma XL.}
+- {id: TSI Pucci XLI, ware: TSI, pdf: 406, page: 397, heading: Forma XLI.}
+- {id: TSI Pucci XLII, ware: TSI, pdf: 407, page: 398, heading: Forma XLII.}
+- {id: TSI Pucci XLIV, ware: TSI, pdf: 407, page: 398, heading: Forma XLIV.}
+- {id: TSI Pucci XLV, ware: TSI, pdf: 407, page: 398, heading: Forma XLV.}
+- {id: TSI Pucci XLVII, ware: TSI, pdf: 407, page: 398, heading: Forma XLVII.}
+- {id: TSI Pucci XLVIII, ware: TSI, pdf: 408, page: 399, heading: Forma XLVIII.}

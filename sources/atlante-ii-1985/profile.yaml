@@ -1,0 +1,21 @@
+# Atlante II 1985 — ingest profile (stage 1). Loaded by iaccm.ingest.profiles.
+# The shared base prompt (breadth, paraphrase-don't-copy, archetypes, bbox) is in code;
+# `prompt` below is this source's own layout / identity / metadata instructions.
+# Deterministic clean-up: rules.py in this folder (ware by page range, ids, printed pages).
+title: Atlante II 1985
+kind: 'atlas (Atlante delle forme ceramiche II, EAA 1985: nine typologies by different authors)'
+pdf: Atlante_II_1985_Ceramica_fine_romana.pdf
+page_offset: 0  # scanned, OCR text layer added; PDF page numbers (rules.py records the printed page)
+layout: forms-per-page  # two-column text pages, several form entries per page
+next_page_context: true  # an entry's Cronologia / Datazione often falls after the page break
+id_with_ware: false  # rules.py sets ware and id from the page range and the printed heading
+prompt: |
+  This is a TEXT page of the Atlante delle forme ceramiche II (1985), an Italian handbook of Roman fine wares. It has two columns. The drawings are on separate plates (Tavole), so there is no drawing on this page: leave `bbox` null.
+  A page carries several catalogue entries. Each entry starts with a heading in small capitals giving the form, then usually an italic short label, a description, "Diametro", "Prototipo." (the type specimen, with its plate reference, e.g. "(Tav. V, 15)"), "Cronologia." and a line "Datazione: …".
+  - form_id: the entry's heading EXACTLY as printed, e.g. "Forma 42", "Forma 40C", "Forma P 14", "Forma A 7", "Forma L 19", "Tipo 1/23", "Forma XIII", "Forma 1 D", "Forma 15/17". One record per heading on THIS page. Do NOT emit cross-references in the text ("cfr. Forma 38"), the examples listed under "Prototipo." or "Altri esemplari.", stamps, or decoration motifs.
+  - ware: the name in the page's running head (it is corrected in code from the page).
+  - THE TYPEFACE USES OLD-STYLE NUMERALS: a 1 can look like I, a 0 like o, an 8 or 5 like S, a 9 like g. Read numbers from the shapes, carefully.
+  - date_start / date_end: from the "Datazione:" line ("60-80/100 (?) d.C. circa" → 60, 100; "metà del I sec. d.C." → 25, 75; a.C. = negative). Use the Cronologia text only if there is no Datazione line.
+  - cross_refs: the printed equivalences in other typologies (Antiochia forma 128 u, Samaria forma 22, Dragendorff 15/17, Goudineau 1, Conspectus/Haltern, Magdalensberg, Marabini, Mayet, Loeschcke…), as printed.
+  - figure_label: the prototype's plate reference, e.g. "Tav. V, 15" (the first one if several).
+  - vessel_class: the shape word(s) from the italic label (piatto, coppa, scodella, bicchiere, olla…), as printed in Italian.
