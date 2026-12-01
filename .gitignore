@@ -47,3 +47,7 @@ models/
 tmp/
 .gradio/
 bootstrapping_torch.md
+
+# local tool output
+.wrangler/
+Claude outputs/

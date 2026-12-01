@@ -10,6 +10,7 @@ from __future__ import annotations
 import collections
 import contextlib
 import html
+import json
 from collections.abc import Iterator, Mapping
 from contextvars import ContextVar
 from dataclasses import dataclass
@@ -19,6 +20,8 @@ from urllib.parse import urlencode
 from ..catalog.archetypes import ARCHETYPES, ARCHETYPES_BY_ID
 from ..catalog.models import FormRecord, PartType
 from ..report import _cite, _dates
+from ..shape.extract import FLAGS as SHAPE_FLAGS
+from ..shape.models import Profile
 from .index import BrowseIndex, Query, RefLink, SourceInfo
 
 
@@ -68,6 +71,9 @@ class Links:
 
     def page(self, rec_id: str) -> str | None:
         return url("/crop", id=rec_id, page=1)
+
+    def models(self) -> str:
+        return "/models"
 
 
 _LINKS: ContextVar[Links] = ContextVar("browse_links", default=Links())  # noqa: B039
@@ -139,7 +145,57 @@ background:#f1eee8;padding:.8rem;border-radius:6px}
 form.search label{display:flex;flex-direction:column;font-size:.8rem;color:#555}
 form.search input,form.search select{font-size:.95rem;padding:.2rem}
 ul.corr li{margin-bottom:.3rem}
+.badge.auto{background:#fff1dc;color:#8a4b00;border:1px dashed #c98a2b}
+a:has(>.badge.auto){text-decoration:none}
+.autonote{background:#fff6e8;border:1px dashed #c98a2b;color:#5c3a00;padding:.45rem .6rem;
+border-radius:4px;font-size:.85rem;margin:.4rem 0}
+td.m3{width:68px;padding:.1rem .3rem}
+canvas.m3d{display:block;background:#fff;border:1px solid #e3ded4;border-radius:4px;cursor:grab;
+touch-action:none}
+canvas.m3d:active{cursor:grabbing}
+.model{background:#fff;border:1px solid #ddd;padding:.5rem;margin-top:1rem}
+.model canvas.m3d{margin:.3rem auto;border:0}
+.mgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:.8rem}
+.mcard{background:#fff;border:1px solid #ddd;border-radius:6px;padding:.5rem;font-size:.85rem}
+.mcard canvas.m3d{margin:0 auto .3rem;border:0}
+.mcard{position:relative}
+.mcard button.reset{position:absolute;top:.4rem;right:.4rem;font-size:.8rem;padding:0 .35rem;
+border:1px solid #ddd;border-radius:3px;background:#fff;cursor:pointer}
 """
+
+AUTO_NOTE = (
+    "Automatically generated: the profile was traced by computer from the published drawing "
+    "and spun into a solid. Not checked by a specialist. Shape only: height = 1, no scale."
+)
+
+
+def auto_badge(href: str | None = None) -> str:
+    b = f"<span class='badge auto' title='{esc(AUTO_NOTE)}'>3D · auto</span>"
+    return f"<a href='{esc(href)}'>{b}</a>" if href else b
+
+
+def model_canvas(r: FormRecord, prof: Profile, size: str = "small", cid: str = "") -> str:
+    """A live 3D model: shape3d.js spins the half-section in the page (no mesh files)."""
+    w = {"small": 64, "card": 190, "big": 330}[size]
+    poly = json.dumps([[round(a, 4), round(b, 4)] for a, b in prof.polygon],
+                      separators=(",", ":"))
+    ident = f" id='{esc(cid)}'" if cid else ""
+    hd = ""
+    if prof.handles:
+        hs = [[round(h.thickness, 4), round(h.width, 4),
+               [[round(a, 4), round(b, 4)] for a, b in h.path]] for h in prof.handles]
+        hd = f" data-h='{esc(json.dumps(hs, separators=(',', ':')))}'"
+    return (f"<canvas class=m3d{ident} data-size='{'big' if size == 'big' else 'small'}' "
+            f"data-name='{esc(r.id)}' data-p='{esc(poly)}'{hd} width={w} height={w} "
+            f"style='width:{w}px;height:{w}px' title='{esc(AUTO_NOTE)}'></canvas>")
+
+
+def _shape_notes(prof: Profile) -> str:
+    return "; ".join(SHAPE_FLAGS.get(f, f) for f in prof.flags) or "none"
+
+
+def _method(prof: Profile) -> str:
+    return "filled section" if prof.method == "section" else "single-line wall (thickness nominal)"
 
 
 def layout(title: str, body: str, q: str = "") -> str:
@@ -151,10 +207,12 @@ def layout(title: str, body: str, q: str = "") -> str:
         '<meta name=robots content="noindex">'
         f"<title>{esc(title)} — IACCM catalogue</title><style>{_CSS}</style></head><body>"
         f'<header><a href="{home}">IACCM catalogue</a><a href="{home}#sources">Sources</a>'
-        f'<a href="{home}#wares">Wares</a><a href="{act}">Search</a>'
+        f'<a href="{home}#wares">Wares</a><a href="{esc(lk.models())}">3D models</a>'
+        f'<a href="{act}">Search</a>'
         f'<form action="{act}"><input name=q value="{esc(q)}" '
         'placeholder="id, reference (Hayes 50B), word…"></form></header>'
-        f"<main>{body}</main></body></html>"
+        f"<main>{body}</main>"
+        f'<script src="{home}shape3d.js" defer></script></body></html>'
     )
 
 
@@ -213,7 +271,12 @@ def home(ix: BrowseIndex, pdf_here: Mapping[str, bool], crops: bool) -> str:
         f"<h1>Catalogue of the ingested typologies</h1>"
         f"<p>{len(ix.records)} records from {len(ix.sources)} sources, {len(ix.wares)} wares. "
         f"<span class=muted>{note}</span></p>"
-        "<h2 id=sources>Sources</h2><table><tr><th>Source</th><th>Kind</th><th>Records</th>"
+        + (f"<p>{auto_badge(links().models())} <a href='{esc(links().models())}'>"
+           f"{len(ix.shapes)} automatically generated 3D model"
+           f"{'' if len(ix.shapes) == 1 else 's'}</a> "
+           "<span class='small muted'>traced from the drawings by computer; not checked by a "
+           "specialist.</span></p>" if ix.shapes else "")
+        + "<h2 id=sources>Sources</h2><table><tr><th>Source</th><th>Kind</th><th>Records</th>"
         "<th>Wares</th><th>Dated</th><th>Drawing located</th><th>Corrected</th><th>Open items"
         + ("</th><th>PDF here" if links().live else "")
         + f"</th></tr>{''.join(rows)}</table>"
@@ -239,15 +302,23 @@ def _thumb(r: FormRecord) -> str:
 
 
 def _row(
-    r: FormRecord, ix: BrowseIndex, show_source: bool, cls: str = "", thumbs: bool = False
+    r: FormRecord, ix: BrowseIndex, show_source: bool, cls: str = "", thumbs: bool = False,
+    m3d: bool = False,
 ) -> str:
     parts = ", ".join(p.value for p in r.part_types if p != PartType.UNKNOWN)
     src = f"<td class=small>{esc(ix.sources[ix.slug_of(r)].title)}</td>" if show_source else ""
     flags = ""
     if r.source and r.source.bbox:
         flags += '<span class=badge title="drawing located on the page">drawn</span>'
+    prof = ix.shapes.get(r.id)
+    if prof:
+        flags += auto_badge(links().record(r.id) + "#model")
+    cell = ""
+    if m3d:
+        cell = f"<td class=m3>{model_canvas(r, prof) if prof else ''}</td>"
     return (
-        f"<tr class='{cls}'>{_thumb(r) if thumbs else ''}<td class=id>{rec_link(r)}</td>{src}"
+        f"<tr class='{cls}'>{_thumb(r) if thumbs else ''}{cell}"
+        f"<td class=id>{rec_link(r)}</td>{src}"
         f"<td>{esc(r.vessel_class or '—')}</td>"
         f"<td class=small>{esc(parts or '—')}</td><td>{esc(_dates(r))}</td>"
         f"<td class=small>{esc(r.origin or '')}</td><td class=small>{esc(_cite(r))}</td>"
@@ -262,25 +333,27 @@ def records_table(
     group: bool = True,
     thumbs: bool = False,
 ) -> str:
+    m3d = any(r.id in ix.shapes for r in recs)
     head = (
-        "<tr>" + ("<th></th>" if thumbs else "") + "<th>Record</th>"
+        "<tr>" + ("<th></th>" if thumbs else "")
+        + (f"<th title='{esc(AUTO_NOTE)}'>3D</th>" if m3d else "") + "<th>Record</th>"
         + ("<th>Source</th>" if show_source else "")
         + "<th>Shape</th><th>Parts</th><th>Date</th><th>Origin</th><th>Cited</th><th></th></tr>"
     )
     rows: list[str] = []
-    cols = (8 if show_source else 7) + thumbs
+    cols = (8 if show_source else 7) + thumbs + m3d
     if group:
         for key, members in ix.families(recs):
             if len(members) == 1:
-                rows.append(_row(members[0], ix, show_source, thumbs=thumbs))
+                rows.append(_row(members[0], ix, show_source, thumbs=thumbs, m3d=m3d))
                 continue
             rows.append(
                 f"<tr class=fam><td colspan={cols}>{esc(key)} "
                 f"<span class='muted small'>({len(members)} records)</span></td></tr>"
             )
-            rows += [_row(r, ix, show_source, "var", thumbs) for r in members]
+            rows += [_row(r, ix, show_source, "var", thumbs, m3d) for r in members]
     else:
-        rows = [_row(r, ix, show_source, thumbs=thumbs) for r in recs]
+        rows = [_row(r, ix, show_source, thumbs=thumbs, m3d=m3d) for r in recs]
     return f"<table>{head}{''.join(rows)}</table>"
 
 
@@ -390,6 +463,63 @@ def _drawing_box(rec: FormRecord, d: Drawing) -> str:
     )
 
 
+def _model_box(r: FormRecord, prof: Profile) -> str:
+    return (
+        "<div class=model id=model>"
+        f"<div class=autonote><strong>Automatically generated 3D model.</strong> {esc(AUTO_NOTE)}"
+        "</div>"
+        + model_canvas(r, prof, "big", cid="m3d-main")
+        + "<div class=small>Drag to rotate freely · <button data-reset=m3d-main>Reset view</button>"
+        " · <button data-obj=m3d-main>Download OBJ"
+        f"</button> · <a href='{esc(links().models())}'>all 3D models</a></div>"
+        "<dl class='facts small' style='margin-top:.4rem'>"
+        f"<dt>Traced as</dt><dd>{esc(_method(prof))}</dd>"
+        f"<dt>Max diameter ÷ height</dt><dd>{prof.aspect:.2f}</dd>"
+        + (f"<dt>Handles</dt><dd>{len(prof.handles) * 2}, traced from the section side and "
+           "placed opposite; width "
+           + ("from the drawn handle section" if all(h.width_measured for h in prof.handles)
+              else "estimated") + "</dd>" if prof.handles else "")
+        + f"<dt>Extraction notes</dt><dd>{esc(_shape_notes(prof))}</dd>"
+        f"<dt>From</dt><dd>{esc(prof.source)}, PDF p. {esc(prof.page_pdf or '?')}</dd>"
+        "</dl></div>"
+    )
+
+
+def models_page(ix: BrowseIndex) -> str:
+    """Every automatically generated 3D model, by source."""
+    out = [
+        "<h1>3D models <span class='badge auto'>automatically generated</span></h1>",
+        f"<div class=autonote>{esc(AUTO_NOTE)} Each was made by <code>iaccm shapes</code>: the "
+        "half-section is found beside the drawing's axis, normalised to height 1 and spun about "
+        "the axis. Extraction notes on each model say where the tracing may be off.</div>",
+    ]
+    if not ix.shapes:
+        out.append("<p class=muted>No models yet. Run <code>iaccm shapes</code>.</p>")
+        return layout("3D models", "".join(out))
+    out.append(f"<p>{len(ix.shapes)} model{'' if len(ix.shapes) == 1 else 's'}. "
+               "Drag a model to rotate it freely; ↺ or a double-click resets it.</p>")
+    by_src: dict[str, list[FormRecord]] = {}
+    for r in ix.records:  # catalogue order
+        if r.id in ix.shapes:
+            by_src.setdefault(ix.slug_of(r), []).append(r)
+    for slug, recs in by_src.items():
+        cards = []
+        for r in recs:
+            cid = f"m3d-c{len(out)}-{len(cards)}"  # unique on the page, for its reset button
+            prof = ix.shapes[r.id]
+            notes = "".join(f"<span class=badge title='{esc(SHAPE_FLAGS.get(f, f))}'>{esc(f)}"
+                            "</span>" for f in prof.flags)
+            cards.append(
+                f"<div class=mcard>{model_canvas(r, prof, 'card', cid=cid)}"
+                f"<button class=reset data-reset='{cid}' title='Reset view'>↺</button>"
+                f"<div>{rec_link(r)}</div><div class=muted>{esc(r.ware)}</div>"
+                f"<div>{esc(_method(prof))} · ⌀/h {prof.aspect:.2f}</div><div>{notes}</div></div>"
+            )
+        out.append(f"<h2>{source_link(ix.sources[slug])} <span class='muted small'>"
+                   f"({len(recs)})</span></h2><div class=mgrid>{''.join(cards)}</div>")
+    return layout("3D models", "".join(out))
+
+
 def record_page(ix: BrowseIndex, r: FormRecord, d: Drawing) -> str:
     s = ix.sources[ix.slug_of(r)]
     fam_key, fam = ix.family(r)
@@ -434,7 +564,8 @@ def record_page(ix: BrowseIndex, r: FormRecord, d: Drawing) -> str:
     if r.attributes:
         out.append("<h2>Attributes</h2><dl class=facts>" + "".join(
             f"<dt>{esc(k)}</dt><dd>{esc(v)}</dd>" for k, v in r.attributes.items()) + "</dl>")
-    out.append(f"</div><div>{_drawing_box(r, d)}</div></div>")
+    prof = ix.shapes.get(r.id)
+    out.append(f"</div><div>{_drawing_box(r, d)}{_model_box(r, prof) if prof else ''}</div></div>")
     if r.archetype_ids:
         out.append("<h2>Profile archetypes</h2>")
         for aid in r.archetype_ids:

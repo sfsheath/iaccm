@@ -190,7 +190,7 @@ def show(
     if pdf_path is None:
         typer.echo("could not resolve the source PDF (checksum not matched in corpus); pass --pdf")
         raise typer.Exit(1)
-    out = render_region(pdf_path, src.page_pdf, src.bbox, dpi=dpi)
+    out = render_region(pdf_path, src.page_pdf, src.bbox, dpi=dpi, rotate=src.rotate)
     kind = "crop" if src.bbox else "whole page"
     where = f"{src.figure_label or ''} {src.item_label or ''}".strip()
     typer.echo(f"{form_id}: rendered {kind} ({where or 'page ' + str(src.page_pdf)}) → {out}")
@@ -581,6 +581,46 @@ def eval_cases(
 from .hpc import app as _hpc_app  # noqa: E402  (registered after the core commands)
 
 app.add_typer(_hpc_app, name="hpc")
+
+
+
+@app.command()
+def shapes(
+    form_ids: list[str] = typer.Argument(None, help="Catalogue form ids to model."),
+    sample: int = typer.Option(
+        0, "--sample", help="Instead of ids: sample N forms from a grading sheet (--grades)."
+    ),
+    grades: Path = typer.Option(
+        None, "--grades",
+        help="Grading CSV (n, source, id, grade, note); default .cache/grading/grades.csv.",
+    ),
+    grade: str = typer.Option("A", "--grade", help="With --sample: which grade to draw from."),
+    source: str = typer.Option(
+        "", "--source", help="Every record with a drawing in this source (slug, e.g. hayes-1972)."
+    ),
+    ware: str = typer.Option("", "--ware", help="With --source: only this ware."),
+    seed: int = typer.Option(1130, "--seed"),
+    out: Path = typer.Option(None, "--out", help="Output folder (default: config shapes_dir)."),
+    qa: bool = typer.Option(True, "--qa/--no-qa", help="Write crop overlays to .cache/shapes/."),
+) -> None:
+    """Recover each form's half-section from its drawing and revolve it into a scale-independent
+    3D model (profile JSON + OBJ + preview). See docs/shapes.md."""
+    from .config import get_settings
+    from .shape.pipeline import build, sample_from_grades, source_ids
+
+    ids = list(form_ids or [])
+    if source:
+        ids += source_ids(source, ware)
+    if sample:
+        sheet = grades or get_settings().root / ".cache" / "grading" / "grades.csv"
+        ids += sample_from_grades(sheet, sample, grade=grade, seed=seed)
+    if not ids:
+        raise typer.BadParameter("give form ids, --source SLUG or --sample N")
+    res = build(ids, out_dir=out, qa=qa, say=typer.echo)
+    ok = sum(r.status == "ok" for r in res)
+    rej = sum(r.status == "rejected" for r in res)
+    typer.echo(f"\n{ok}/{len(res)} modelled" + (f", {rej} rejected in review" if rej else "")
+               + f" → {out or get_settings().shapes_path}")
 
 
 if __name__ == "__main__":

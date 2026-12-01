@@ -69,7 +69,10 @@
       "<tr>" + (thumbs ? "<td class=th>" + (r.th ? "<a href='" + esc(r.u) + "'><img src='" +
         esc(r.th) + "' alt='' loading=lazy></a>" : "") + "</td>" : "") +
       "<td class=id><a href='" + esc(r.u) + "'>" + esc(r.i) + "</a>" +
-      (r.c ? " <span class=ed title='corrected in review'>✎</span>" : "") + "</td>" +
+      (r.c ? " <span class=ed title='corrected in review'>✎</span>" : "") +
+      (r.m ? " <a href='" + esc(r.u) + "#model'><span class='badge auto' title='" +
+        "Automatically generated 3D model: traced by computer from the drawing; not checked " +
+        "by a specialist.'>3D · auto</span></a>" : "") + "</td>" +
       "<td class=small>" + esc(data.sources[r.s] || r.s) + "</td><td>" + esc(r.v || "—") +
       "</td><td class=small>" + esc(r.p.filter((p) => p !== "unknown").join(", ") || "—") +
       "</td><td>" + esc(r.dt) + "</td><td class=small>" + esc(r.o) + "</td><td class=small>" +

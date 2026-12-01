@@ -155,3 +155,35 @@ corrections:
   - {id: African Red Slip Ware Form 62A, set: {date_start: 350, date_end: 425}, source: "Hayes 1972, p.109 (PDF 135)", note: "the extracted date (325-420) is close to Form 61A's; Hayes: both types would seem to have a similar date-range; c. 350-425."}
   - {id: African Red Slip Ware Form 62B, set: {date_start: 350, date_end: 425}, source: "Hayes 1972, p.109 (PDF 135)", note: "the extracted date (400-450) is Form 61B's; Hayes: both types would seem to have a similar date-range; c. 350-425."}
   - {id: African Red Slip Ware Form 67, set: {date_start: 360, date_end: 470}, source: "Hayes 1972, p.116 (PDF 142)", note: "the extracted start (300) is earlier than Hayes's; Hayes: Suggested dates: c. 360-470."}
+  - id: African Red Slip Ware Form 61B
+    set: {source.rotate: 270}
+    source: "Hayes 1972, PDF p. 128"
+    note: plate printed sideways; turn the drawing 90 degrees clockwise (2026-12-01)
+  - id: African Red Slip Ware Form 59A
+    set: {source.rotate: 270}
+    source: "Hayes 1972, PDF p. 124"
+    note: plate printed sideways; turn the drawing 90 degrees clockwise (2026-12-01)
+  - id: African Red Slip Ware Form 59B
+    set: {source.rotate: 270}
+    source: "Hayes 1972, PDF p. 124"
+    note: plate printed sideways; turn the drawing 90 degrees clockwise (2026-12-01)
+  - id: African Red Slip Ware Form 61A
+    set: {source.rotate: 270}
+    source: "Hayes 1972, PDF p. 128"
+    note: plate printed sideways; turn the drawing 90 degrees clockwise (2026-12-01)
+  - id: African Red Slip Ware Form 60
+    set: {source.rotate: 270}
+    source: "Hayes 1972, PDF p. 124"
+    note: plate printed sideways; turn the drawing 90 degrees clockwise (2026-12-01)
+  - id: African Red Slip Ware Form 104B
+    set: {source.rotate: 270}
+    source: "Hayes 1972, PDF p. 188"
+    note: plate printed sideways; turn the drawing 90 degrees clockwise (2026-12-01)
+  - id: African Red Slip Ware Form 104C
+    set: {source.rotate: 270}
+    source: "Hayes 1972, PDF p. 188"
+    note: plate printed sideways; turn the drawing 90 degrees clockwise (2026-12-01)
+  - id: African Red Slip Ware Form 106
+    set: {source.rotate: 270}
+    source: "Hayes 1972, PDF p. 194"
+    note: plate printed sideways; turn the drawing 90 degrees clockwise (2026-12-01)

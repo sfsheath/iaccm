@@ -13,6 +13,7 @@ PDFs, working the identification in dialog with the user.
   post-processing in chat**, and the patterns/traps learned so far. Everything specific to one
   source is in `sources/<slug>/` (README dossier, profile.yaml, run.yaml, rules.py,
   corrections.yaml, evidence/, catalogue.md, the git-ignored PDF); read its README before touching it.
+- `docs/shapes.md` — recovering scale-independent profiles and 3D models from the drawings.
 - `docs/SOURCES.md` — the typology page index (DICOCER form → printed page). Ingest turns this
   kind of mapping into the structured catalog.
 - `docs/typologies/*.md` — per-category diagnostic keys. **Generic, timeless process only** — no
@@ -30,8 +31,9 @@ PDFs, working the identification in dialog with the user.
 | Candidate retrieval | `src/iaccm/retrieve/` | structured filter + vector + archetype funnel |
 | Dialog/agent | `src/iaccm/agent/identify.py` | cascade of up to three model calls per turn: triage → text-only drawing shortlist (`_pick_drawings`; skipped when the shown candidates fit the drawing cap, falls back to ware-stratified order on failure) → part-bounded rank against the drawings. Triage can end the turn early (empty read, or a "which part is it?" question). Category keys via `guidance.py`; human-in-the-loop in the UI |
 | UI | `src/iaccm/ui/app.py` | Gradio workbench |
-| Catalogue browser | `src/iaccm/browse/` | `iaccm browse --serve`: stdlib local server; `index.py` (families, cross-refs resolved via `ref_key` + profile `cite_as`, search), `pages.py`, `server.py`. Drawing crops on demand from the user's PDFs, loopback only (`/crop` is 403 otherwise) |
-| CLI | `src/iaccm/cli.py` | `iaccm survey`, `iaccm ingest`, `iaccm ui`, `iaccm browse`, `iaccm rebuild-browser`, `iaccm id`, `iaccm merge-catalog` |
+| Catalogue browser | `src/iaccm/browse/` | `iaccm browse --serve`: stdlib local server; `index.py` (families, cross-refs resolved via `ref_key` + profile `cite_as`, search), `pages.py`, `server.py`. Generated 3D models (`index/shapes/`) appear as live, "automatically generated" models via `shape3d.js` (models page, list column, record page). Drawing crops on demand from the user's PDFs, loopback only (`/crop` is 403 otherwise) |
+| Vessel shapes | `src/iaccm/shape/` | `iaccm shapes`: drawing crop → normalised half-section (`extract.py`, `models.Profile`) → revolved OBJ (`revolve.py`); `pipeline.py` wires catalogue + PDFs, writes `index/shapes/` + QA overlays in `.cache/shapes/`. See `docs/shapes.md` |
+| CLI | `src/iaccm/cli.py` | `iaccm survey`, `iaccm ingest`, `iaccm ui`, `iaccm browse`, `iaccm rebuild-browser`, `iaccm id`, `iaccm merge-catalog`, `iaccm shapes` |
 | HPC ingest (the ingest path) | `src/iaccm/hpc.py`, `hpc/` | `iaccm hpc …`: Torch GPU jobs run the live ingest path against vLLM (`--provider vllm`, Qwen 3.5-122B); run specs in `sources/*/run.yaml`; see `docs/hpc.md`. **Ingest uses open-weight models only** (owner, 2026-11-30); Claude's role in ingest is setup and review in chat, not extraction |
 
 ## Hard rules

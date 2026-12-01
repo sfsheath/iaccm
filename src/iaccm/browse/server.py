@@ -20,6 +20,7 @@ from ..config import get_settings
 from ..ingest import pdf as pdfmod
 from ..ingest.profiles import load_profiles
 from ..log import get_logger
+from ..shape.store import manifest_path
 from . import pages
 from .index import BrowseIndex, Query
 
@@ -105,8 +106,8 @@ class BrowserApp:
 
     def _signature(self) -> tuple[tuple[str, float], ...]:
         s = get_settings()
-        files = [s.bundle_path / "catalog.jsonl"]
-        for pat in ("*/profile.yaml", "*/corrections.yaml"):
+        files = [s.bundle_path / "catalog.jsonl", manifest_path()]  # + generated 3D shapes
+        for pat in ("*/profile.yaml", "*/corrections.yaml", "*/shapes.yaml"):
             files += sorted(s.sources_path.glob(pat))
         return tuple((str(f), f.stat().st_mtime) for f in files if f.exists())
 
@@ -170,6 +171,11 @@ class BrowserApp:
             q = query_from(params)
             res = None if q.is_empty() else ix.search(q)
             return html(pages.search_page(ix, q, res, thumbs=self.crops_enabled))
+        if path == "/models":
+            return html(pages.models_page(ix))
+        if path == "/shape3d.js":
+            js = Path(__file__).with_name("shape3d.js").read_bytes()
+            return Response(200, js, "text/javascript; charset=utf-8")
         if path == "/crop":
             return self.crop(ix, arg("id"), whole_page=bool(arg("page")), thumb=bool(arg("thumb")))
         if path == "/favicon.ico":
@@ -193,19 +199,20 @@ class BrowserApp:
             if not src.bbox:  # no located drawing: a whole page is no use as a thumbnail
                 return Response(404, b"no drawing located", "text/plain")
             if rec_id not in self._thumbs:
-                self._thumbs[rec_id] = self._thumbnail(pdf, src.page_pdf, src.bbox)
+                self._thumbs[rec_id] = self._thumbnail(pdf, src.page_pdf, src.bbox, src.rotate)
             return Response(200, self._thumbs[rec_id], "image/png", nocache)
         bbox = None if whole_page else src.bbox
         with self._render_lock:  # PyMuPDF rendering, one at a time
-            png = pdfmod.render_region(pdf, src.page_pdf, bbox, dpi=CROP_DPI)
+            png = pdfmod.render_region(pdf, src.page_pdf, bbox, dpi=CROP_DPI,
+                                       rotate=0 if whole_page else src.rotate)
             data = png.read_bytes()
         return Response(200, data, "image/png", nocache)
 
-    def _thumbnail(self, pdf: Path, page_pdf: int, bbox: list[float]) -> bytes:
+    def _thumbnail(self, pdf: Path, page_pdf: int, bbox: list[float], rotate: int = 0) -> bytes:
         from PIL import Image
 
         with self._render_lock:
-            png = pdfmod.render_region(pdf, page_pdf, bbox, dpi=THUMB_DPI)
+            png = pdfmod.render_region(pdf, page_pdf, bbox, dpi=THUMB_DPI, rotate=rotate)
             img = Image.open(png)
             img.load()
         img.thumbnail(THUMB_PX)

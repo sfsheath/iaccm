@@ -134,6 +134,9 @@ class Settings(BaseSettings):
     corpus_dir: Path = Path("corpus")  # extra PDFs not (yet) in a source folder — git-ignored
     bundle_dir: Path = Path("bundle")  # shareable derived facts (the catalog) — committed
     index_dir: Path = Path("index")  # local-only derived artifacts (vectors, caches) — git-ignored
+    # vessel shapes recovered from drawings (profiles, meshes, previews — no plate pixels);
+    # local until docs/copyright.md admits derived geometry to the shareable bundle
+    shapes_dir: Path = Path("index/shapes")
     eval_dir: Path = Path("eval")  # regression cases (cases/*.yaml) + sherd-photo fixtures
     log_dir: Path = Path("index/logs")  # rotating log files — under git-ignored index/
     log_level: str = "INFO"  # console + file level (DEBUG|INFO|WARNING|ERROR); UI trace stays INFO
@@ -160,6 +163,10 @@ class Settings(BaseSettings):
     @property
     def index_path(self) -> Path:
         return self._resolve(self.index_dir)
+
+    @property
+    def shapes_path(self) -> Path:
+        return self._resolve(self.shapes_dir)
 
     @property
     def eval_path(self) -> Path:

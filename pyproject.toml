@@ -23,6 +23,7 @@ dependencies = [
 [project.optional-dependencies]
 ocr = ["paddleocr>=2.7"]
 embed = ["sentence-transformers>=3.0"]
+shape = ["numpy>=1.26", "scikit-image>=0.24", "matplotlib>=3.8"]  # `iaccm shapes` (docs/shapes.md)
 dev = ["pytest>=8.2", "ruff>=0.6", "mypy>=1.11"]
 
 [project.scripts]

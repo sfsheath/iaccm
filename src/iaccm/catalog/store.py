@@ -10,6 +10,7 @@ from __future__ import annotations
 import os
 from collections.abc import Iterator
 from pathlib import Path
+from typing import Any
 
 from ..config import get_settings
 from .models import FormRecord, PartType
@@ -39,11 +40,13 @@ class CatalogStore:
         with tmp.open("w", encoding="utf-8") as fh:
             for r in records:
                 # omit empty optional fields, so existing records serialize exactly as before
-                skip = {
-                    f for f in ("description_by_page", "extracted_by", "corrections")
+                skip: dict[str, Any] = {
+                    f: True for f in ("description_by_page", "extracted_by", "corrections")
                     if not getattr(r, f)
-                } or None
-                fh.write(r.model_dump_json(exclude=skip) + "\n")
+                }
+                if r.source is not None and not r.source.rotate:
+                    skip["source"] = {"rotate"}
+                fh.write(r.model_dump_json(exclude=skip or None) + "\n")
             fh.flush()
             os.fsync(fh.fileno())
         tmp.replace(self.path)  # atomic on the same filesystem

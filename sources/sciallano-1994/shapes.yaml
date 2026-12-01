@@ -1,0 +1,14 @@
+# Review of the automatically generated 3D shapes (`iaccm shapes --source sciallano-1994`;
+# docs/shapes.md). Forms listed under `rejected` are not modelled and never shown in the browser.
+# Reviewed 2026-12-01 against the QA overlays (.cache/shapes/sciallano-1994/), with handles: kept
+# when the body and the handle were traced; round "ear" handles come out as rings, and are kept.
+rejected:
+  "Amphore gauloise Gauloise 1": "section drawn right of the axis; handle merged into the body"
+  "Amphore punique Ramón 18 / Mañá E": "section side misread"
+  "Amphore orientale Late Roman 5/6": "section side misread"
+  "Amphore gauloise Dressel 16": "handle traced down the body line; body not traced"
+  "Amphore grecque Corinthienne A'": "handle merged into the body"
+  "Amphore de Lusitanie Beltrán 72": "handle not traced; body outline irregular"
+  "Amphore africaine Agora M 254": "handle not traced; handle root left as a flange on the body"
+  "Amphore grecque Pompéi XIII / Agora G 198": "neck and rim not traced"
+  "Amphore gauloise Gauloise 3": "handle traced only as a stub"

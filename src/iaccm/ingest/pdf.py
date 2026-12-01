@@ -145,10 +145,23 @@ def render_page(pdf_path: Path, page_pdf: int, dpi: int = 200) -> Path:
 _CROP_PAD = 0.035  # margin added to every side of a bbox crop, as a fraction of the page
 
 
+def turn_upright(png: Path, rotate: int) -> None:
+    """Turn a rendered crop ``rotate`` degrees counter-clockwise, in place (sideways plates:
+    ``SourcePointer.rotate``)."""
+    if rotate % 360 == 0:
+        return
+    from PIL import Image
+
+    with Image.open(png) as im:
+        turned = im.rotate(rotate % 360, expand=True)
+    turned.save(png)
+
+
 def render_region(
-    pdf_path: Path, page_pdf: int, bbox: list[float] | None, dpi: int = 200
+    pdf_path: Path, page_pdf: int, bbox: list[float] | None, dpi: int = 200, rotate: int = 0
 ) -> Path:
-    """Render a normalized-bbox crop of a page, or the whole page when ``bbox`` is None."""
+    """Render a normalized-bbox crop of a page, or the whole page when ``bbox`` is None; a crop
+    is turned ``rotate`` degrees counter-clockwise (the whole page never is)."""
     import fitz
 
     pdf_path = Path(pdf_path)
@@ -170,8 +183,11 @@ def render_region(
         )
         pix = page.get_pixmap(dpi=dpi, clip=clip)
         tag = "-".join(str(int(round(v * 1000))) for v in bbox)  # unique per crop region
+        if rotate % 360:
+            tag += f"-r{rotate % 360}"
         out = _cache_dir() / f"{pdf_path.stem}_p{page_pdf}_{tag}.crop.plate.png"
         pix.save(out)
+        turn_upright(out, rotate)
     return out
 
 
@@ -198,7 +214,7 @@ def render_candidate_crops(
         if pdf is None:
             continue
         seen.add(key)
-        out.append((render_region(pdf, src.page_pdf, src.bbox, dpi=dpi), f.id))
+        out.append((render_region(pdf, src.page_pdf, src.bbox, dpi=dpi, rotate=src.rotate), f.id))
         if len(out) >= n:
             break
     return out

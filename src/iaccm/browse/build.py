@@ -94,6 +94,9 @@ class StaticLinks(pages.Links):
     def page(self, rec_id: str) -> str | None:
         return None
 
+    def models(self) -> str:
+        return "/models.html"
+
 
 def _render_crop(doc: object, page_pdf: int, bbox: list[float]) -> bytes:
     """PNG bytes of a padded bbox crop, as ``ingest.pdf.render_region`` pads it, kept in memory
@@ -140,8 +143,9 @@ def render_images(
         if not _valid_bbox(src.bbox):
             bad.append(form.id)
             continue
+        turn = f"|r{src.rotate}" if src.rotate else ""  # a turned drawing is a new image
         key = hashlib.sha1(
-            f"{src.source_file}|{src.page_pdf}|{src.bbox}".encode()
+            f"{src.source_file}|{src.page_pdf}|{src.bbox}{turn}".encode()
         ).hexdigest()[:8]
         stem = f"{file_slug(form.id)}-{key}"
         crop = img_dir / f"{stem}.webp"
@@ -159,6 +163,8 @@ def render_images(
                 continue
             with PILImage.open(io.BytesIO(png)) as im:
                 img = im.convert("RGB")
+            if src.rotate % 360:  # a plate printed sideways: turn the drawing upright
+                img = img.rotate(src.rotate % 360, expand=True)
             img.thumbnail(CROP_MAX)
             img.save(crop, "WEBP", quality=WEBP_QUALITY, method=6)
             made += 1
@@ -196,7 +202,7 @@ def search_data(ix: BrowseIndex, lk: StaticLinks) -> dict[str, object]:
             "v": r.vessel_class, "p": [p.value for p in r.part_types], "o": r.origin or "",
             "a": r.archetype_ids, "d0": r.date_start, "d1": r.date_end,
             "c": int(bool(r.corrections)), "dt": _dates(r), "ci": _cite(r),
-            "th": lk.thumb(r.id), "x": search_text(hay),
+            "th": lk.thumb(r.id), "m": int(r.id in ix.shapes), "x": search_text(hay),
         })
     return {"sources": {k: s.title for k, s in ix.sources.items()}, "records": recs}
 
@@ -234,11 +240,13 @@ def build(
             d = (pages.Drawing("ok", im.form) if im
                  else pages.Drawing("none" if drawings else "disabled"))
             _write(lk_path(out, lk.record(r.id)), pages.record_page(ix, r, d))
+        _write(out / "models.html", pages.models_page(ix))
         _write(out / "search.html", pages.search_page(ix, Query(), None, thumbs=drawings))
         _write(out / "404.html", pages.not_found("No such page in the catalogue."))
     _write(out / "search.json",
            json.dumps(search_data(ix, lk), ensure_ascii=False, separators=(",", ":")))
-    shutil.copy(Path(__file__).with_name("search.js"), out / "search.js")
+    for js in ("search.js", "shape3d.js"):
+        shutil.copy(Path(__file__).with_name(js), out / js)
     # Cloudflare Pages headers: keep the site out of search engines
     _write(out / "_headers", "/*\n  X-Robots-Tag: noindex, nofollow\n")
     n_files = sum(1 for p in out.rglob("*") if p.is_file())

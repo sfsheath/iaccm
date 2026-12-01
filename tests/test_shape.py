@@ -1,0 +1,144 @@
+"""Shape extraction on a synthetic drawing (no PDFs, no network): a filled bowl section left of
+a thin axis, an exterior outline on the right — the publishing convention extract() expects."""
+
+from __future__ import annotations
+
+import pytest
+
+np = pytest.importorskip("numpy")
+pytest.importorskip("skimage")
+
+
+def _bowl_drawing() -> tuple[object, float]:
+    """A hemispherical-ish bowl, outer radius 200 px, height 160 px, wall 14 px; returns the
+    image and the true max-diameter / height ratio."""
+    from PIL import Image, ImageDraw
+
+    w, h, ax, top = 700, 400, 350, 100
+    im = Image.new("L", (w, h), 255)
+    d = ImageDraw.Draw(im)
+    outer = [(ax - 200 * np.cos(t), top + 160 * np.sin(t)) for t in np.linspace(0, np.pi / 2, 40)]
+    inner = [(ax - 186 * np.cos(t), top + 146 * np.sin(t)) for t in np.linspace(0, np.pi / 2, 40)]
+    d.polygon(outer + inner[::-1], fill=0)  # filled section, left of the axis
+    d.line([(ax, top - 20), (ax, top + 180)], fill=0, width=2)  # axis
+    d.line([(ax, top), (ax - 200, top)], fill=0, width=1)  # rim line across the interior
+    ext = [(ax + 200 * np.cos(t), top + 160 * np.sin(t)) for t in np.linspace(0, np.pi / 2, 40)]
+    d.line(ext, fill=0, width=2)  # exterior view, right of the axis
+    return np.asarray(im), 2 * 200 / 160
+
+
+def test_extract_and_normalise_bowl() -> None:
+    from iaccm.shape.extract import extract, normalise
+
+    img, aspect = _bowl_drawing()
+    ex = extract(img)
+    assert ex.ok, ex.reason
+    assert ex.method == "section" and not ex.mirrored
+    assert abs(ex.axis_x - 350) <= 3
+    n = normalise(ex)
+    zs = [z for _, z in n["polygon"]]  # type: ignore[union-attr]
+    assert min(zs) == pytest.approx(0, abs=1e-6) and max(zs) == pytest.approx(1, abs=1e-6)
+    assert n["aspect"] == pytest.approx(aspect, rel=0.08)
+
+
+def test_extract_mirrored() -> None:
+    from iaccm.shape.extract import extract
+
+    img, _ = _bowl_drawing()
+    ex = extract(img[:, ::-1].copy())
+    assert ex.ok and ex.mirrored and "mirrored" in ex.flags
+
+
+def test_revolve_topology() -> None:
+    from iaccm.shape.revolve import revolve
+
+    square = [(0.4, 0.0), (0.5, 0.0), (0.5, 1.0), (0.4, 1.0)]
+    v, q = revolve(square, segments=12)
+    assert v.shape == (4 * 12, 3) and q.shape == (4 * 12, 4)
+    radii = np.hypot(v[:, 0], v[:, 1])
+    assert radii.min() == pytest.approx(0.4) and radii.max() == pytest.approx(0.5)
+    # closed surface: every edge is shared by exactly two quads
+    edges: dict[tuple[int, int], int] = {}
+    for a, b, c, d in q:
+        for e in ((a, b), (b, c), (c, d), (d, a)):
+            k = (min(e), max(e))
+            edges[k] = edges.get(k, 0) + 1
+    assert set(edges.values()) == {2}
+
+
+def test_sample_from_grades(tmp_path) -> None:
+    from iaccm.shape.pipeline import sample_from_grades
+
+    sheet = tmp_path / "grades.csv"
+    rows = ["n,source,id,grade,note"] + [
+        f"{i},{'S' + str(i % 3)},f{i},{'A' if i % 4 else 'C'}," for i in range(1, 25)
+    ]
+    sheet.write_text("\n".join(rows), encoding="utf-8")
+    ids = sample_from_grades(sheet, 5)
+    assert len(ids) == 5 and len(set(ids)) == 5
+    assert {i % 3 for i in (int(x[1:]) for x in ids[:3])} == {0, 1, 2}  # one per source first
+    assert all(int(x[1:]) % 4 for x in ids)  # grade A only
+
+
+def test_section_side_can_be_fixed_per_source() -> None:
+    from iaccm.shape.extract import extract
+
+    img, _ = _bowl_drawing()
+    assert not extract(img, section_side="left").mirrored
+    assert extract(img[:, ::-1].copy(), section_side="right").mirrored
+
+
+def test_rotate_is_stored_only_when_set(tmp_path) -> None:
+    from iaccm.catalog.models import FormRecord, SourcePointer
+    from iaccm.catalog.store import CatalogStore
+
+    def rec(i: str, rotate: int) -> FormRecord:
+        return FormRecord(id=i, ware="W", vessel_class="plate", source=SourcePointer(
+            short_title="T", page_printed=1, bbox=[0.1, 0.1, 0.5, 0.5], rotate=rotate))
+
+    store = CatalogStore(tmp_path / "catalog.jsonl")
+    store.save([rec("a", 0), rec("b", 270)])
+    lines = (tmp_path / "catalog.jsonl").read_text().splitlines()
+    assert '"rotate"' not in lines[0] and '"rotate":270' in lines[1]
+    assert [r.source.rotate for r in store if r.source] == [0, 270]
+
+
+def _amphora_with_handle() -> object:
+    """A closed jar: filled half-section left of the axis, a filled handle loop from neck to
+    shoulder (leaving an eye), its cross-section drawn beside it, an exterior outline right."""
+    from PIL import Image, ImageDraw
+
+    w, h, ax = 600, 700, 300
+    im = Image.new("L", (w, h), 255)
+    d = ImageDraw.Draw(im)
+    outer = [(ax - 40, 60), (ax - 40, 200), (ax - 150, 330), (ax - 150, 520), (ax - 20, 640),
+             (ax, 640)]
+    inner = [(ax, 626), (ax - 14, 626), (ax - 136, 515), (ax - 136, 335), (ax - 26, 205),
+             (ax - 26, 60)]
+    d.polygon(outer + inner, fill=0)
+    d.line([(ax - 40, 100), (ax - 110, 100), (ax - 110, 260)], fill=0, width=16, joint="curve")
+    d.ellipse([(ax - 230, 150), (ax - 200, 165)], fill=0)  # the handle's cross-section
+    d.line([(ax, 40), (ax, 660)], fill=0, width=2)
+    d.line([(ax + 40, 60), (ax + 40, 200), (ax + 150, 330), (ax + 150, 520), (ax + 20, 640)],
+           fill=0, width=2)
+    return np.asarray(im)
+
+
+def test_handles_are_traced_and_meshed() -> None:
+    from iaccm.shape.extract import extract, normalise
+    from iaccm.shape.models import Handle
+    from iaccm.shape.revolve import revolve, vessel_mesh
+
+    ex = extract(_amphora_with_handle())
+    assert ex.ok, ex.reason
+    assert len(ex.handles) == 1 and "handles_modelled" in ex.flags
+    n = normalise(ex)
+    (hd,) = n["handles"]  # type: ignore[misc]
+    rs = [r for r, _ in hd["path"]]
+    assert max(rs) > 0.15  # the handle stands out from the neck
+    assert hd["width_measured"] and hd["width"] > hd["thickness"]  # from the drawn oval
+    handle = Handle.model_validate(hd)
+    v_body, _ = revolve(n["polygon"])  # type: ignore[arg-type]
+    v, q = vessel_mesh(n["polygon"], [handle])  # type: ignore[arg-type]
+    assert len(v) > len(v_body) and q.max() < len(v)
+    assert (np.abs(v[len(v_body):, 1]) <= hd["width"] / 2 + 1e-6).all()  # tubes lie in the plane

@@ -49,6 +49,9 @@ class SourcePointer(BaseModel):
     figure_label: str | None = None  # printed plate/figure label, e.g. "Pl. CLAIR-C, fig. 9"
     item_label: str | None = None  # item number within the plate, e.g. "11"
     bbox: list[float] | None = None  # normalized [x0, y0, x1, y1] on the page; None → whole page
+    # degrees counter-clockwise (0/90/180/270) to turn the crop so the drawing stands upright,
+    # for plates the book prints sideways; set in review (corrections.yaml: source.rotate)
+    rotate: int = 0
 
     def cite(self) -> str:
         """One compact, paste-friendly provenance line for a shown page/drawing, so a wrong page is

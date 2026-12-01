@@ -18,6 +18,8 @@ from ..catalog.store import CatalogStore
 from ..ingest.profiles import PROFILES, SourceProfile
 from ..report import natural_key
 from ..retrieve.search import _norm, _roman
+from ..shape.models import Profile
+from ..shape.store import load_shapes
 
 UNKNOWN_SOURCE = "unknown"
 
@@ -131,6 +133,7 @@ class BrowseIndex:
         records: Iterable[FormRecord],
         profiles: Mapping[str, SourceProfile],
         corrections: Mapping[str, CorrectionsFile | None] | None = None,
+        shapes: Mapping[str, Profile] | None = None,
     ) -> None:
         corrections = corrections or {}
         by_title = {p.short_title: p for p in profiles.values()}
@@ -155,6 +158,10 @@ class BrowseIndex:
         self.records: list[FormRecord] = [r for s in self.sources.values() for r in s.records]
         self.by_id: dict[str, FormRecord] = {r.id: r for r in self.records}
         self._pos = {r.id: i for i, r in enumerate(self.records)}
+        # automatically generated 3D shapes (iaccm shapes), keyed by record id
+        self.shapes: dict[str, Profile] = {
+            k: v for k, v in (shapes or {}).items() if k in self.by_id
+        }
 
         self.wares: dict[str, list[FormRecord]] = defaultdict(list)
         self._families: dict[tuple[str, str, str], list[FormRecord]] = defaultdict(list)
@@ -185,7 +192,8 @@ class BrowseIndex:
     @classmethod
     def load(cls, store: CatalogStore | None = None) -> BrowseIndex:
         return cls(
-            store or CatalogStore(), PROFILES, {slug: load_corrections(slug) for slug in PROFILES}
+            store or CatalogStore(), PROFILES, {slug: load_corrections(slug) for slug in PROFILES},
+            load_shapes(),
         )
 
     # --- names -------------------------------------------------------------------------------
