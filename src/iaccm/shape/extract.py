@@ -27,6 +27,11 @@ FLAGS = {
     "mirrored": "section drawn right of the axis; mirrored before extraction",
     "outline": "wall drawn as a single line (no filled section); thickness is the line width",
     "mouth_lowered": "mouth line had to be lowered to stop a leak; rim tip may be clipped",
+    "level_line_crossed": "a short line drawn across the interior (neck/shoulder join) was crossed "
+    "to reach the neck and rim above it",
+    "interior_line_dropped": "a line drawn across the interior (rim edge, level line) was not "
+    "taken as wall",
+    "rim_extended": "filled rim reaching beyond the usual wall band (a broad flange) kept",
     "handle_removed": "a handle joined to the wall was cut away from the body (beside its eye)",
     "handles_modelled": "handles traced from the drawing and added as tubes on opposite sides",
     "hairlines_removed": "thin strokes joined to the filled section (stamps, tool marks) dropped",
@@ -269,6 +274,58 @@ def _handle(
     return {"path": xy, "thickness": thick, "width": width, "width_measured": measured}
 
 
+def _join_above(
+    cavity: np.ndarray, barrier: np.ndarray, y_mouth: int, xr: int, radius: int,
+    filled: np.ndarray,
+) -> tuple[np.ndarray, bool]:
+    """Join interior that a short line drawn across it cut off. A line across the neck where it
+    meets the shoulder (too short for the horizontal-line filter) stops the flood: the body is
+    found, the neck and rim above it are not. A closed region of the interior directly above the
+    cavity, beside the axis, separated from it by no more than a thin stroke, and not leaking to
+    the outside, is interior too — unless the stroke between them is filled ink: that is a wall
+    (the closed top of a flask), not a line drawn across the interior. Repeated, for more than
+    one such line."""
+    import numpy as np
+    from scipy import ndimage as ndi
+
+    free = np.zeros_like(barrier)
+    free[y_mouth + 1 :] = ~barrier[y_mouth + 1 :]  # the mouth stays closed at the rim, as above
+    lab, _ = ndi.label(free)
+    crossed = False
+    for _ in range(4):
+        rows = np.nonzero(cavity.any(1))[0]
+        top = int(rows.min())
+        joined = False
+        for dx in (4, 8, 14):
+            x = xr - dx
+            if x < 1:
+                break
+            col = np.nonzero(free[:top, x])[0]
+            if col.size == 0:
+                continue
+            yb = int(col.max())  # the lowest free pixel above the cavity in this column
+            if top - yb > 2 * radius + 8:
+                continue  # more than a thin stroke between them
+            reg = lab == lab[yb, x]
+            if reg[:, 0].any() or reg[-1].any() or reg.sum() < 50 or (reg & cavity).any():
+                continue  # leaks to the outside, too small, or already interior
+            bridge = np.zeros_like(cavity)
+            for c in np.nonzero(reg.any(0) & cavity.any(0))[0]:  # the stroke itself
+                y1 = int(np.nonzero(reg[:, c])[0].max())
+                y2 = int(np.nonzero(cavity[:, c])[0].min())
+                if y1 < y2:
+                    bridge[y1:y2, c] = True
+            x0 = max(0, xr - 24)  # beside the axis, where a line across the interior runs
+            near_axis = bridge[:, x0:]
+            if (near_axis & filled[:, x0:]).sum() > 0.2 * max(1, int(near_axis.sum())):
+                continue  # a filled wall, not a hairline: the interior really ends here
+            cavity, joined, crossed = cavity | reg | bridge, True, True
+            break
+        if not joined:
+            break
+    return cavity, crossed
+
+
 def extract(gray: np.ndarray, section_side: str | None = None) -> Extraction:
     """Extract the half-section from a grayscale crop (float 0-1 or uint8, ink dark).
 
@@ -378,6 +435,9 @@ def extract(gray: np.ndarray, section_side: str | None = None) -> Extraction:
                           mirrored=mirrored)
     if y_mouth - ytop > 6:
         flags.append("mouth_lowered")
+    cavity, crossed = _join_above(cavity, barrier, y_mouth, xr, radius, solid[:, :xr])
+    if crossed:
+        flags.append("level_line_crossed")
 
     # wall thickness band: twice the deepest point of the filled section touching the cavity,
     # else a thin-line default
@@ -409,7 +469,10 @@ def extract(gray: np.ndarray, section_side: str | None = None) -> Extraction:
         cav_x = np.nonzero(cav_rows.any(0))[0]
         if cav_x.size == 0 or np.median(hx) >= cav_x.min():
             continue  # not outside the wall
-        m = (hy.max() - hy.min()) // 2 + radius
+        # above and below the eye only the handle's own arcs: a quarter of the eye's height (a
+        # handle often joins just under the rim and on the shoulder; a wider cut takes the lip
+        # and the shoulder wall with it)
+        m = max(radius + 6, (hy.max() - hy.min()) // 4)
         rows_ = slice(max(0, hy.min() - m), hy.max() + m + 1)
         cut = np.zeros_like(cavity)
         cut[rows_] = True
@@ -434,6 +497,33 @@ def extract(gray: np.ndarray, section_side: str | None = None) -> Extraction:
     below = comp.copy()
     below[: cav_bottom + 1] = False
     wall |= below
+    # a filled rim can reach far from the interior (a broad flange): filled ink joined to the
+    # section in the rim zone belongs to the vessel however far it reaches, like toes below
+    cav_top = int(np.nonzero(cavity.any(1))[0].min())
+    rim = comp.copy()
+    rim[cav_top + int(0.15 * (cav_bottom - cav_top)) + 1 :] = False
+    if (rim & ~wall).sum() > 20:
+        flags.append("rim_extended")
+    wall |= rim
+    # a line drawn across the interior (the rim's inner edge, a level line) has interior just
+    # above and just below it: it is a drawing convention, not clay
+    k = radius + 4
+    up, down = np.zeros_like(cavity), np.zeros_like(cavity)
+    for sh in range(1, k + 1):
+        up[sh:] |= cavity[:-sh]
+        down[:-sh] |= cavity[sh:]
+    across = wall & up & down
+    # in a filled section, a thin pen line at the top of the interior with interior below it is
+    # the same convention (the line across the mouth at the rim's inner edge): the rim itself is
+    # filled ink, the line is not
+    if (solid[:, :xr] & wall).sum() > 0.4 * max(1, int(wall.sum())):
+        pen = wall & ~ndi.binary_dilation(solid[:, :xr], iterations=2)
+        pen[cav_top + 2 * k :] = False
+        across |= pen & down
+    if across.sum() > 20:
+        flags.append("interior_line_dropped")
+        wall &= ~across
+        cavity = cavity | across
     section = ndi.binary_fill_holes(wall & ~cavity)
     section[: y_mouth + 1] = False
     lab, n = ndi.label(section)
@@ -461,6 +551,15 @@ def extract(gray: np.ndarray, section_side: str | None = None) -> Extraction:
         if n:
             biggest = lab == (1 + int(np.argmax(ndi.sum(opened, lab, range(1, n + 1)))))
             if biggest.sum() > 0.8 * section.sum():
+                # a thin stroke that runs up to the rim zone over a good part of the vessel's
+                # height is wall drawn in a finer line (a neck in outline above a body in
+                # solid), not a hairline: keep it. Lines on a floor never reach the rim zone.
+                thin_parts, m = ndi.label(section & ~biggest)
+                tall, rim_zone = 0.1 * (ybot - ytop), ytop + 0.1 * (ybot - ytop)
+                for k, sl in enumerate(ndi.find_objects(thin_parts), 1):
+                    if (sl is not None and sl[0].stop - sl[0].start > tall
+                            and sl[0].start <= rim_zone and sl[1].stop < xr - 6):  # not on axis
+                        biggest |= thin_parts == k
                 if biggest.sum() < 0.98 * section.sum():
                     flags.append("hairlines_removed")
                 section = ndi.binary_fill_holes(biggest)
@@ -481,7 +580,9 @@ def extract(gray: np.ndarray, section_side: str | None = None) -> Extraction:
     padded = np.pad(section, 1)
     contours = measure.find_contours(padded.astype(float), 0.5)
     c = max(contours, key=len) - 1  # (row, col), undo pad
-    c = measure.approximate_polygon(c, tolerance=0.7)[:-1]
+    # keep the full contour: it is smoothed later, corner by corner (shape.smooth); thinning it
+    # here would lock the pixel staircase into the profile
+    c = measure.approximate_polygon(c, tolerance=0.05)[:-1]
     poly = np.stack([c[:, 1], c[:, 0]], axis=1)  # (x, y)
 
     full_sec = np.zeros(main.shape, bool)
@@ -504,28 +605,32 @@ def extract(gray: np.ndarray, section_side: str | None = None) -> Extraction:
 
 
 def normalise(ex: Extraction) -> dict[str, object]:
-    """Pixel polygon → scale-independent (r, z) polygon (height = 1) and summary metrics."""
+    """Pixel polygon → smoothed, scale-independent (r, z) polygon (height = 1), its corner
+    points, and summary metrics. Smoothing keeps corners (``shape.smooth``)."""
     import numpy as np
+
+    from .smooth import smooth_section
 
     assert ex.polygon_px is not None
     p = ex.polygon_px.astype(float)
     r = np.abs(p[:, 0] - ex.axis_x)
     r = np.where(r < 2.5, 0.0, r)  # snap the axis-side edge onto the axis
     y = p[:, 1]
-    h = max(float(y.max() - y.min()), 1.0)
-    z = (y.max() - y) / h
-    r = r / h
-    pts = np.stack([r, z], axis=1)
-    area = 0.5 * np.sum(pts[:, 0] * np.roll(pts[:, 1], -1) - np.roll(pts[:, 0], -1) * pts[:, 1])
+    rz = np.stack([r, y.max() - y], axis=1)  # drawing pixels, z up
+    area = 0.5 * np.sum(rz[:, 0] * np.roll(rz[:, 1], -1) - np.roll(rz[:, 0], -1) * rz[:, 1])
     if area < 0:
-        pts = pts[::-1]
+        rz = rz[::-1]  # counter-clockwise
+    rz, corners = smooth_section(rz)
+    z0 = float(rz[:, 1].min())
+    h = max(float(rz[:, 1].max()) - z0, 1.0)
+    pts = np.stack([rz[:, 0] / h, (rz[:, 1] - z0) / h], axis=1)
     top = pts[:, 1] >= 0.97
     handles = []
     for hd in ex.handles:
         hp = np.asarray(hd["path"], float)
         handles.append({
-            "path": [(round(float(abs(x - ex.axis_x) / h), 5), round(float((y.max() - yy) / h), 5))
-                     for x, yy in hp],
+            "path": [(round(float(abs(x - ex.axis_x) / h), 5),
+                      round(float((y.max() - yy - z0) / h), 5)) for x, yy in hp],
             "thickness": round(float(hd["thickness"]) / h, 5),  # type: ignore[arg-type]
             "width": round(float(hd["width"]) / h, 5),  # type: ignore[arg-type]
             "width_measured": bool(hd["width_measured"]),
@@ -533,6 +638,7 @@ def normalise(ex: Extraction) -> dict[str, object]:
     return {
         "handles": handles,
         "polygon": [(round(float(a), 5), round(float(b), 5)) for a, b in pts],
+        "corners": corners,
         "rim_radius": round(float(pts[top, 0].max()), 5),
         "max_radius": round(float(pts[:, 0].max()), 5),
         "aspect": round(float(2 * pts[:, 0].max()), 5),

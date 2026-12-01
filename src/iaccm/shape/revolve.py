@@ -92,16 +92,133 @@ def vessel_mesh(
     return np.vstack(parts_v), np.vstack(parts_q)
 
 
-def write_obj(path: Path, verts: np.ndarray, quads: np.ndarray, comment: str = "") -> None:
-    """Wavefront OBJ (1-based indices); opens in Blender, MeshLab, macOS Preview/Quick Look."""
+def _profile_rings(
+    polygon: Sequence[tuple[float, float]], corners: Sequence[int]
+) -> tuple[list[tuple[float, float]], list[tuple[float, float]], list[int], list[int]]:
+    """Rings of the smooth-shaded body: one per profile point, two at a corner (same place, each
+    lit from its own side). Returns ring positions, ring (r, z) outward normals, and for each
+    profile point its incoming and outgoing ring index."""
+    import numpy as np
+
+    p = np.asarray(polygon, float)
+    n = len(p)
+    d = np.roll(p, -1, axis=0) - p
+    d /= np.linalg.norm(d, axis=1, keepdims=True) + 1e-12
+    area = 0.5 * np.sum(p[:, 0] * np.roll(p[:, 1], -1) - np.roll(p[:, 0], -1) * p[:, 1])
+    sgn = 1.0 if area >= 0 else -1.0
+    seg_n = np.stack([sgn * d[:, 1], -sgn * d[:, 0]], axis=1)  # outward, per segment i → i+1
+    axis_seg = (p[:, 0] <= 1e-9) & (np.roll(p[:, 0], -1) <= 1e-9)  # inside the solid
+    cset = set(corners)
+    pos: list[tuple[float, float]] = []
+    nrm: list[tuple[float, float]] = []
+    r_in: list[int] = []
+    r_out: list[int] = []
+
+    def unit(v: np.ndarray) -> tuple[float, float]:
+        v = v / (np.linalg.norm(v) + 1e-12)
+        return float(v[0]), float(v[1])
+
+    for i in range(n):
+        before, after = seg_n[i - 1], seg_n[i]
+        if axis_seg[i - 1]:
+            before = after
+        if axis_seg[i]:
+            after = before
+        xy = (float(p[i, 0]), float(p[i, 1]))
+        if i in cset:
+            r_in.append(len(pos)); pos.append(xy); nrm.append(unit(before))  # noqa: E702
+            r_out.append(len(pos)); pos.append(xy); nrm.append(unit(after))  # noqa: E702
+        else:
+            r_in.append(len(pos)); r_out.append(len(pos))  # noqa: E702
+            pos.append(xy); nrm.append(unit(before + after))  # noqa: E702
+    return pos, nrm, r_in, r_out
+
+
+def smooth_body(
+    polygon: Sequence[tuple[float, float]], corners: Sequence[int], segments: int = 96
+) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
+    """The revolved body with per-vertex normals: smooth along the profile, split at its corners
+    (rim edges, feet, carinations stay crisp). Returns ``(vertices, quads, normals)``."""
+    import numpy as np
+
+    pos, nrm, r_in, r_out = _profile_rings(polygon, corners)
+    rp, rn = np.asarray(pos), np.asarray(nrm)
+    t = np.linspace(0.0, 2 * np.pi, segments, endpoint=False)
+    c, s = np.cos(t), np.sin(t)
+    r = np.clip(rp[:, 0], 0.0, None)
+    verts = np.stack([np.outer(r, c), np.outer(r, s), np.repeat(rp[:, 1:2], segments, 1)],
+                     axis=-1).reshape(-1, 3)
+    normals = np.stack([np.outer(rn[:, 0], c), np.outer(rn[:, 0], s),
+                        np.repeat(rn[:, 1:2], segments, 1)], axis=-1).reshape(-1, 3)
+    n = len(r_in)
+    j = np.arange(segments)
+    quads = []
+    for i in range(n):  # from point i's outgoing ring to point i+1's incoming ring
+        a, b = r_out[i], r_in[(i + 1) % n]
+        quads.append(np.stack([a * segments + j, b * segments + j,
+                               b * segments + (j + 1) % segments,
+                               a * segments + (j + 1) % segments], axis=1))
+    return verts, np.vstack(quads), normals
+
+
+def tube_normals(
+    path: list[tuple[float, float]], thickness: float, width: float, side: int = 1,
+    segments: int = 12,
+) -> np.ndarray:
+    """Outward normals for ``handle_tube``'s vertices (the oval's own normal at each point)."""
+    import numpy as np
+
+    c = np.asarray(path, float)
+    c = np.stack([side * c[:, 0], np.zeros(len(c)), c[:, 1]], axis=1)
+    tan = np.gradient(c, axis=0)
+    tan /= np.linalg.norm(tan, axis=1, keepdims=True) + 1e-12
+    across = np.array([0.0, 1.0, 0.0])
+    inplane = np.cross(across, tan)
+    phi = np.linspace(0, 2 * np.pi, segments, endpoint=False)
+    a, b = thickness / 2, width / 2
+    nv = (np.cos(phi)[None, :, None] / a * inplane[:, None, :]
+          + np.sin(phi)[None, :, None] / b * across[None, None, :]).reshape(-1, 3)
+    return nv / (np.linalg.norm(nv, axis=1, keepdims=True) + 1e-12)
+
+
+def vessel_mesh_smooth(
+    polygon: Sequence[tuple[float, float]], corners: Sequence[int],
+    handles: Sequence[Handle] | None = None, segments: int = 96,
+) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
+    """``vessel_mesh`` with per-vertex normals (smooth body, crisp corners, oval handles)."""
+    import numpy as np
+
+    verts, quads, normals = smooth_body(polygon, corners, segments)
+    pv, pq, pn, off = [verts], [quads], [normals], len(verts)
+    for h in handles or []:
+        for side in (1, -1):
+            v, q = handle_tube(h.path, h.thickness, h.width, side)
+            pv.append(v); pq.append(q + off)  # noqa: E702
+            pn.append(tube_normals(h.path, h.thickness, h.width, side))
+            off += len(v)
+    return np.vstack(pv), np.vstack(pq), np.vstack(pn)
+
+
+def write_obj(
+    path: Path, verts: np.ndarray, quads: np.ndarray, comment: str = "",
+    normals: np.ndarray | None = None,
+) -> None:
+    """Wavefront OBJ (1-based indices); opens in Blender, MeshLab, macOS Preview/Quick Look.
+    With ``normals`` (one per vertex) the faces reference them (``f v//vn``): smooth shading."""
     path.parent.mkdir(parents=True, exist_ok=True)
     with path.open("w", encoding="utf-8") as fh:
         for line in comment.splitlines():
             fh.write(f"# {line}\n")
         for x, y, z in verts:
             fh.write(f"v {x:.5f} {y:.5f} {z:.5f}\n")
-        for q in quads + 1:
-            fh.write(f"f {q[0]} {q[1]} {q[2]} {q[3]}\n")
+        if normals is not None:
+            for x, y, z in normals:
+                fh.write(f"vn {x:.4f} {y:.4f} {z:.4f}\n")
+            for q in quads + 1:
+                fh.write(f"f {q[0]}//{q[0]} {q[1]}//{q[1]} {q[2]}//{q[2]} {q[3]}//{q[3]}\n")
+        else:
+            for q in quads + 1:
+                fh.write(f"f {q[0]} {q[1]} {q[2]} {q[3]}\n")
 
 
 def write_preview(

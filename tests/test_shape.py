@@ -142,3 +142,44 @@ def test_handles_are_traced_and_meshed() -> None:
     v, q = vessel_mesh(n["polygon"], [handle])  # type: ignore[arg-type]
     assert len(v) > len(v_body) and q.max() < len(v)
     assert (np.abs(v[len(v_body):, 1]) <= hd["width"] / 2 + 1e-6).all()  # tubes lie in the plane
+
+
+def _jar_with_neck_line(top_wall: bool = False) -> object:
+    """A jar drawn in outline: neck (60 px wide) on a wide body, a thin line drawn across the
+    neck where it meets the shoulder (as many amphora drawings have). With ``top_wall`` that
+    line is instead a filled wall: a closed top, as on a flask."""
+    from PIL import Image, ImageDraw
+
+    w, h, ax = 600, 700, 300
+    im = Image.new("L", (w, h), 255)
+    d = ImageDraw.Draw(im)
+    left = [(ax - 30, 60), (ax - 30, 200), (ax - 150, 330), (ax - 150, 520), (ax - 20, 640),
+            (ax, 640)]
+    d.line(left, fill=0, width=10, joint="curve")  # the wall, a heavy line
+    d.line([(ax - 40, 60), (ax - 20, 60)], fill=0, width=10)  # lip
+    if top_wall:
+        d.rectangle([(ax - 30, 196), (ax, 210)], fill=0)
+    else:
+        d.line([(ax - 30, 200), (ax, 200)], fill=0, width=2)  # the neck line
+    d.line([(ax, 40), (ax, 660)], fill=0, width=2)  # axis
+    d.line([(ax + 30, 60), (ax + 30, 200), (ax + 150, 330), (ax + 150, 520), (ax + 20, 640)],
+           fill=0, width=2)  # exterior view
+    return np.asarray(im)
+
+
+def test_a_line_across_the_neck_does_not_end_the_interior() -> None:
+    from iaccm.shape.extract import extract
+
+    ex = extract(_jar_with_neck_line())
+    assert ex.ok, ex.reason
+    assert "level_line_crossed" in ex.flags
+    assert ex.cavity is not None
+    assert np.nonzero(ex.cavity.any(1))[0].min() < 120  # the interior reaches up the neck
+
+
+def test_a_filled_top_wall_still_closes_the_interior() -> None:
+    from iaccm.shape.extract import extract
+
+    ex = extract(_jar_with_neck_line(top_wall=True))
+    assert ex.ok, ex.reason
+    assert "level_line_crossed" not in ex.flags

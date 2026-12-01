@@ -180,13 +180,16 @@ def model_canvas(r: FormRecord, prof: Profile, size: str = "small", cid: str = "
     poly = json.dumps([[round(a, 4), round(b, 4)] for a, b in prof.polygon],
                       separators=(",", ":"))
     ident = f" id='{esc(cid)}'" if cid else ""
+    # a version-2 profile is already smoothed and lists its corners: the viewer uses it as is
+    cn = f" data-c='{json.dumps(prof.corners)}'" if prof.version >= 2 else ""
     hd = ""
     if prof.handles:
         hs = [[round(h.thickness, 4), round(h.width, 4),
                [[round(a, 4), round(b, 4)] for a, b in h.path]] for h in prof.handles]
         hd = f" data-h='{esc(json.dumps(hs, separators=(',', ':')))}'"
     return (f"<canvas class=m3d{ident} data-size='{'big' if size == 'big' else 'small'}' "
-            f"data-name='{esc(r.id)}' data-p='{esc(poly)}'{hd} width={w} height={w} "
+            f"data-name='{esc(r.id)}' data-p='{esc(poly)}' data-px='{prof.px_height}'{cn}{hd} "
+            f"width={w} height={w} "
             f"style='width:{w}px;height:{w}px' title='{esc(AUTO_NOTE)}'></canvas>")
 
 
@@ -503,7 +506,7 @@ def models_page(ix: BrowseIndex) -> str:
         if r.id in ix.shapes:
             by_src.setdefault(ix.slug_of(r), []).append(r)
     for slug, recs in by_src.items():
-        cards = []
+        cards: list[str] = []
         for r in recs:
             cid = f"m3d-c{len(out)}-{len(cards)}"  # unique on the page, for its reset button
             prof = ix.shapes[r.id]

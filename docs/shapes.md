@@ -26,22 +26,33 @@ one.
    - **section side** = the side with more filled ink (mirror if it is on the right);
    - **interior**: drop long thin horizontals (rim/level lines), flood from beside the axis,
      closing the mouth with a line lowered until the flood stops leaking; widen the barrier for
-     dotted outlines;
+     dotted outlines; a short **line drawn across the interior** (often where the neck meets the
+     shoulder) is crossed to reach the neck and rim above it, unless it is filled ink (the
+     closed top of a flask): flag `level_line_crossed`;
    - **wall** = ink within a thickness band of the interior; **handles** are cut away beside the
      hole (eye) they enclose; filled **toes and feet** below the interior are kept however far
      they reach;
-   - the largest closed region is the section; its contour is the polygon;
+   - the largest closed region is the section; its full pixel contour is the polygon;
    - **handles** (`extract._handle`): each eye (a hole in the closed drawing beside the wall)
      gives one handle. Its centreline is the longest path of the skeleton of the ink round the
      eye, extended to meet the wall; thickness = 2 × median distance-to-edge along it; width from
      a separately drawn oval handle section if there is one (`width_measured`), else 1.25 ×
      thickness. Normalised with the profile into `Profile.handles`.
-5. **Normalise** (`extract.normalise`): r = distance from the axis, z = height above the lowest
+5. **Smooth, keeping corners** (`shape.smooth`). A traced contour steps one pixel at a time, and
+   on a shallow wall those steps become rings on the model. The contour is resampled every pixel;
+   **corners** are points where it turns by more than 35° within ±6 px (a pixel staircase never
+   does), plus where it meets the axis; each stretch between corners is smoothed on its own
+   (Gaussian, σ = 4 px) and corner points do not move; straight runs are then thinned
+   (Douglas-Peucker, 0.25 px). The result stays within ~1–2 drawing-pixels of the trace (median
+   under 1 px), and `Profile.corners` lists the corner points.
+6. **Normalise** (`extract.normalise`): r = distance from the axis, z = height above the lowest
    point, both ÷ height → z ∈ [0, 1]; counter-clockwise; `aspect` = max diameter / height.
-6. **Revolve** (`shape.revolve`): spin the closed polygon about z (96 segments) → a closed solid
-   with real wall thickness. Each handle is swept as an oval tube along its centreline and
+7. **Revolve** (`shape.revolve`): spin the closed polygon about z (96 segments) → a closed solid
+   with real wall thickness, with per-vertex normals: smooth along the profile, split at its
+   corners (a corner ring is doubled), so the OBJ shades smooth with crisp rims, feet and
+   carinations (`revolve.vessel_mesh_smooth`). Each handle is swept as an oval tube along its centreline and
    mirrored to the opposite side (two handles, `revolve.vessel_mesh`). Written as OBJ (Blender, MeshLab, macOS Quick Look).
-7. **QA**: every misfire-prone step raises a flag; an overlay of the crop (interior blue, section
+8. **QA**: every misfire-prone step raises a flag; an overlay of the crop (interior blue, section
    red, axis green) goes to `.cache/shapes/` for review.
 
 ## Outputs
@@ -50,8 +61,8 @@ one.
 
 | file | content |
 |---|---|
-| `<form>.profile.json` | `shape.models.Profile`: polygon, rim/max radius, aspect, method, flags, provenance (source, page, bbox) |
-| `<form>.obj` | revolved solid, height 1, axis = z |
+| `<form>.profile.json` | `shape.models.Profile` (version 2): smoothed polygon, its corners, rim/max radius, aspect, method, flags, provenance (source, page, bbox) |
+| `<form>.obj` | revolved solid, height 1, axis = z, with vertex normals (`vn`) |
 | `<form>.png` | normalised section + shaded render, drawn from the geometry only |
 | `manifest.jsonl` | one line per attempted form: status (ok / failed / skipped), reason, flags, files |
 

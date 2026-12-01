@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from pydantic import BaseModel, Field
 
-PROFILE_VERSION = 1
+PROFILE_VERSION = 2  # 2: smoothed polygon with corner points (shape.smooth)
 
 
 class Handle(BaseModel):
@@ -35,6 +35,9 @@ class Profile(BaseModel):
     method: str  # "section" (filled section) | "outline" (single-line wall)
     mirrored: bool = False  # section was drawn right of the axis
     polygon: list[tuple[float, float]]  # closed (r, z), counter-clockwise, first != last
+    # indices into ``polygon`` of the outline's real corners (rim edges, feet, carinations, where
+    # it meets the axis): kept exactly by the smoothing, and where shading breaks (version 2)
+    corners: list[int] = Field(default_factory=list)
     rim_radius: float  # r at the top of the section (normalised)
     max_radius: float
     aspect: float  # max diameter / height

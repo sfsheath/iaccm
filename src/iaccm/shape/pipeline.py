@@ -170,7 +170,7 @@ def build(
     import numpy as np
 
     from .extract import extract, normalise
-    from .revolve import vessel_mesh, write_obj, write_preview
+    from .revolve import vessel_mesh_smooth, write_obj, write_preview
 
     s = get_settings()
     out = Path(out_dir) if out_dir else s.shapes_path
@@ -215,9 +215,10 @@ def build(
         d.mkdir(parents=True, exist_ok=True)
         pj, obj, png = d / f"{stem}.profile.json", d / f"{stem}.obj", d / f"{stem}.png"
         pj.write_text(prof.model_dump_json(indent=1), encoding="utf-8")
-        verts, quads = vessel_mesh(prof.polygon, prof.handles, segments=segments)
+        verts, quads, normals = vessel_mesh_smooth(prof.polygon, prof.corners, prof.handles,
+                                                   segments=segments)
         write_obj(obj, verts, quads, comment=f"IACCM shape v{prof.version}: {fid} "
-                  f"({prof.source}). Height normalised to 1; axis = z.")
+                  f"({prof.source}). Height normalised to 1; axis = z.", normals=normals)
         write_preview(png, prof.polygon, title=f"{fid} — {prof.source}", handles=prof.handles)
         files = [str(p.relative_to(s.root)) if p.is_relative_to(s.root) else str(p)
                  for p in (pj, obj, png)]
