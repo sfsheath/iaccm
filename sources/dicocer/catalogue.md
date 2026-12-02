@@ -1,16 +1,16 @@
 # DICOCER (Lattara 6) — corrected catalogue
 
-_Generated 2026-11-30 by `iaccm report dicocer` from `bundle/catalog.jsonl`. Do not edit by hand: corrections go in `sources/dicocer/corrections.yaml`; then `iaccm apply-rules dicocer` and re-run this report._
+_Generated 2026-12-02 by `iaccm report dicocer` from `bundle/catalog.jsonl`. Do not edit by hand: corrections go in `sources/dicocer/corrections.yaml`; then `iaccm apply-rules dicocer` and re-run this report._
 
 ## Summary
 
 - **Source file**: `Lattara_6_Dicocer_dictionnaire_des_ceram.pdf`
 - **Records**: 4171
 - **Extracted by**: `vllm:Qwen/Qwen3.5-122B-A10B` (3807), `(not recorded)` (364)
-- **Corrected after review**: 1 records, 1 field changes; reviewed by Claude (chat review, 2026-11-30), for Sebastian Heath
+- **Corrected after review**: 1 records, 2 field changes; reviewed by Claude (chat review, 2026-11-30), for Sebastian Heath
 - **Wares**: CL-REC (191), CNT-LOC (169), CL-MAS (156), CNT-PRO (153), SIG-IT (134), CNT-LOR (130), AT-VN (124), AT-FR (109), IB-PEINTE (107), CNT-EMP (105), AT-FN (99), KAOL (98), SIG-SG (96), PAR-FIN (92), CORINT (91), A-GRE (84), CLAIR-B (83), GREC-OR (83), DOLIUM (79), D-S-P (75), CLAIR-D (74), GR-MONO (71), IB-LANG (70), COT-CAT (61), CNT-ALP (56), COM-IB (54), CL-ENG (53), COM-GRE (52), B-NERO (51), CELT (51), LUIS (51), SABL-OR (46), COM-IT (45), PISO (44), CLAIR-A (42), A-AFR (39), ETRU-COR (39), CLAIR-C (38), GLA-RO (37), COM-PUN (36), GR-PRO (35), CAMP-A (33), PRE-SIGGA (31), UNGUENT (30), A-IBE (29), COM-MEDIT (29), A-ORI (28), COM-PHE (28), CNT-MAS (25), A-BET (24), A-PUN (24), ETRU-PEINTE (23), CNT-ROP (21), COM-EB (21), A-GAUL (20), A-MAS (20), B-O-B (19), R-POMP (19), INDIK (18), PSEUDO-AT (18), A-ITA (17), A-PE (17), P-CHAUX (17), CL-ROS (16), PUN-VN (16), COM-E-M (15), AF-CUI (14), CAMP-B (14), COM-O-M (14), PET-EST (14), ROSES (14), A-MGR (13), LATE-C (13), CCT-LOC (12), CL-HERAULT (12), A-M-I (11), B-H-R (11), DER-A (11), A-GR-ITA (10), CAMP-C (10), DER-C (10), FUMIGEE (10), CAT-ENG (9), CNT-BER (9), GR-SAV (9), CCT-LOR (8), COM-ETR (8), A-ETR (7), A-ITI (7), A-LUS (7), A-ROM (7), A-TAR (7), CALES (7), LACON (7), CAMP-GR (6), CNT-ROL (6), CL-ULL (5), CNT-BI (4), GR-PEINTE (4)
 - **Dated**: 4115 of 4171 (99%)
-- **Drawing located**: 3863 of 4171 (93%)
+- **Drawing located**: 3817 of 4171 (92%)
 - **Cross-references**: 3784 of 4171 (91%)
 
 ## How this catalogue was reviewed
@@ -23,7 +23,7 @@ Extraction: the seed (amphorae, CLAIR-C) by Claude; every other category by Qwen
 - Printed twice with different dates, so the model's date is kept: CL-MAS 712 (p.221), GREC-OR Am4 (p.436).
 - Descriptions are the model's paraphrase and have not been reviewed.
 - 33 entries whose dates differ from Hayes 1972 for the form they cite (kept; see evidence/hayes-concordance.yaml). Extreme, for a look: CLAIR-D 58B1 (p.191) and CLAIR-D 95 (p.194); see README.md.
-- Drawing boxes (source.bbox) were located by the model and have not been audited; some cut off the drawing (A-AFR 2c was found from the browser).
+- Drawing boxes now come from the PDF (drawings.py, 2026-12-01): 3,813 located exactly. The model's boxes had cut off about half the drawings and put 761 records a page early. Still the model's box (8 records, on pages where a frame went unclaimed): see evidence/drawings.yaml unclaimed (18 frames, e.g. A-AFR 27a, AT-VN 434-561, DOLIUM 22, LUIS 80, PUN-VN 4242, UNGUENT B3a: headings not matched; three drawings at a column foot).
 
 ## Records
 
@@ -82,6 +82,7 @@ Cylindrical amphora with a convex band rim; care needed not to confuse with form
 **Corrections**
 
 - source.bbox: [0.07, 0.57, 0.33, 0.85] → [0.07, 0.48, 0.33, 0.86] — box started at 0.57, below the drawing's rim (drawing runs 0.485-0.75, caption to 0.86) [DICOCER p.17 (PDF 19), ink profile of the page]
+- source.bbox: [0.1504, 0.4931, 0.2487, 0.7095] → [0.07, 0.48, 0.33, 0.86] — box started at 0.57, below the drawing's rim (drawing runs 0.485-0.75, caption to 0.86) [DICOCER p.17 (PDF 19), ink profile of the page]
 
 ### A-AFR 2d
 
@@ -111,7 +112,7 @@ Amphora with low neck often decorated with striations; massive rounded bead rim 
 
 Large cylindrical amphora with a high neck; thin band rim pinched off; everted flattened lip; short ribbed foot.
 
-**Cross-references** Keay 1984; Murialdo 1988, 237, 6
+**Cross-references** Keay 1984; Murialdo 1988, 237, 6; Keay VIII
 
 ### A-AFR 25/1
 
@@ -121,7 +122,7 @@ Large cylindrical amphora with a high neck; thin band rim pinched off; everted f
 
 Medium cylindrical amphora; low neck with straight flaring rim; tapered lip (var.A-B) sometimes with an external projection (var.C).
 
-**Cross-references** Keay 1984 var. A à C; Beltrán 1970 formes 64, 65A; Ostia IV, 116; Keay 29; Keay 31
+**Cross-references** Keay 1984 var. A à C; Beltrán 1970 formes 64, 65A; Ostia IV, 116; Keay 29; Keay 31; Keay XXV
 
 ### A-AFR 25/2
 
@@ -131,7 +132,7 @@ Medium cylindrical amphora; low neck with straight flaring rim; tapered lip (var
 
 Medium cylindrical amphora with tall neck, collar-type rim and outward-projecting lip.
 
-**Cross-references** Keay 1984 var. D-I; Beltrán 1970 formes 64, 65A; Ostia IV 116
+**Cross-references** Keay 1984 var. D-I; Beltrán 1970 formes 64, 65A; Ostia IV 116; Keay XXV
 
 ### A-AFR 25/3
 
@@ -141,7 +142,7 @@ Medium cylindrical amphora with tall neck, collar-type rim and outward-projectin
 
 Medium cylindrical amphora with tall neck and rounded concave rim, lip tapering/projecting (var. J-O), sometimes heavier or forming a horizontal listel (var. S).
 
-**Cross-references** Keay 1984 var. J-W; Beltrán 1970 formes 64, 65A; Ostia IV 116
+**Cross-references** Keay 1984 var. J-W; Beltrán 1970 formes 64, 65A; Ostia IV 116; Keay XXV
 
 ### A-AFR 25x
 
@@ -151,7 +152,7 @@ Medium cylindrical amphora with tall neck and rounded concave rim, lip tapering/
 
 Medium cylindrical amphora with varied rims (beaded or collar), poorly defined variants.
 
-**Cross-references** Keay 1984 var. X et suiv., type 28
+**Cross-references** Keay 1984 var. X et suiv., type 28; Keay XXV
 
 ### A-AFR 26/1
 
@@ -179,7 +180,7 @@ Amphora form (spatheion type) shown by small profile and handle detail.
 
 Medium cylindrical amphora with flaring neck and thin rim with rounded, sometimes tapered lip.
 
-**Cross-references** Keay 1984
+**Cross-references** Keay 1984; Keay XXVII
 
 ### A-AFR 30
 
@@ -189,7 +190,7 @@ Medium cylindrical amphora with flaring neck and thin rim with rounded, sometime
 
 Large cylindrical amphora, close to type A-AFR 35a in shape.
 
-**Cross-references** Keay 1984
+**Cross-references** Keay 1984; Keay XXX
 
 ### A-AFR 32
 
@@ -199,7 +200,7 @@ Large cylindrical amphora, close to type A-AFR 35a in shape.
 
 Large cylindrical amphora with low neck and rim having a flat outer face underlined by a step; Keay 33 may be a variant.
 
-**Cross-references** Keay 1984; Beltrán 1970 forme 59
+**Cross-references** Keay 1984; Beltrán 1970 forme 59; Keay XXXII
 
 ### A-AFR 34
 
@@ -209,7 +210,7 @@ Large cylindrical amphora with low neck and rim having a flat outer face underli
 
 Large cylindrical amphora with high neck; collar rim with flat outer face; incised wavy line on the neck.
 
-**Cross-references** Keay 1984; Almagro 1955 fig.292; Beltrán 1970 forme 62
+**Cross-references** Keay 1984; Almagro 1955 fig.292; Beltrán 1970 forme 62; Keay XXXIV
 
 ### A-AFR 35a
 
@@ -219,7 +220,7 @@ Large cylindrical amphora with high neck; collar rim with flat outer face; incis
 
 Large cylindrical amphora with high neck and rounded collar rim.
 
-**Cross-references** Keay 1984
+**Cross-references** Keay 1984; Keay XXXV
 
 ### A-AFR 35b
 
@@ -229,7 +230,7 @@ Large cylindrical amphora with high neck and rounded collar rim.
 
 Large cylindrical amphora with high neck; collar rim with flattened lip.
 
-**Cross-references** Keay 1984
+**Cross-references** Keay 1984; Keay XXXV
 
 ### A-AFR 36
 
@@ -239,7 +240,7 @@ Large cylindrical amphora with high neck; collar rim with flattened lip.
 
 Large cylindrical amphora with low neck; thin rim with external step (var.A) or almond-shaped rim (var.B).
 
-**Cross-references** Keay 1984; Beltrán 1970 forme 63
+**Cross-references** Keay 1984; Beltrán 1970 forme 63; Keay XXXVI
 
 ### A-AFR 55
 
@@ -249,7 +250,7 @@ Large cylindrical amphora with low neck; thin rim with external step (var.A) or 
 
 Large cylindrical amphora with a cylindrical neck bearing an internal ridge, frequently comb-decorated.
 
-**Cross-references** Keay 1984
+**Cross-references** Keay 1984; Keay LV
 
 ### A-AFR 56
 
@@ -259,7 +260,7 @@ Large cylindrical amphora with a cylindrical neck bearing an internal ridge, fre
 
 Large cylindrical amphora with a truncated-conical neck showing a striated band and a thin banded rim.
 
-**Cross-references** Keay 1984
+**Cross-references** Keay 1984; Keay LVI
 
 ### A-AFR 57
 
@@ -269,7 +270,7 @@ Large cylindrical amphora with a truncated-conical neck showing a striated band 
 
 Large cylindrical amphora with a tall neck, almond-shaped rim sometimes with a groove or internal flat, and short ringed foot.
 
-**Cross-references** Keay 1984
+**Cross-references** Keay 1984; Keay LVII
 
 ### A-AFR 59
 
@@ -279,7 +280,7 @@ Large cylindrical amphora with a tall neck, almond-shaped rim sometimes with a g
 
 Large cylindrical amphora with cylindrical neck and a marli (flat-flange) rim.
 
-**Cross-references** Keay 1984
+**Cross-references** Keay 1984; Keay LIX
 
 ### A-AFR 60
 
@@ -289,7 +290,7 @@ Large cylindrical amphora with cylindrical neck and a marli (flat-flange) rim.
 
 Large cylindrical amphora with tall neck, triangular rim, and short ringed foot.
 
-**Cross-references** Keay 1984
+**Cross-references** Keay 1984; Keay LX
 
 ### A-AFR 61a
 
@@ -299,7 +300,7 @@ Large cylindrical amphora with tall neck, triangular rim, and short ringed foot.
 
 Large cylindrical amphora with tall neck, banded rim underlined by an external gutter, and short ringed foot.
 
-**Cross-references** Keay 1984 var. A et B; Beltrán 1970, forme 60
+**Cross-references** Keay 1984 var. A et B; Beltrán 1970, forme 60; Keay LXI
 
 ### A-AFR 61c
 
@@ -309,7 +310,7 @@ Large cylindrical amphora with tall neck, banded rim underlined by an external g
 
 Large cylindrical amphora with tall neck and triangular band rim; short ringed foot.
 
-**Cross-references** Keay 1984; Beltrán 1970, forme 60
+**Cross-references** Keay 1984; Beltrán 1970, forme 60; Keay LXI
 
 ### A-AFR 61d
 
@@ -319,7 +320,7 @@ Large cylindrical amphora with tall neck and triangular band rim; short ringed f
 
 Large cylindrical amphora with tall neck and band rim accented by a pinch at the neck; short ringed foot.
 
-**Cross-references** Keay 1984; Beltrán 1970, forme 60
+**Cross-references** Keay 1984; Beltrán 1970, forme 60; Keay LXI
 
 ### A-AFR 62a
 
@@ -329,7 +330,7 @@ Large cylindrical amphora with tall neck and band rim accented by a pinch at the
 
 Large cylindrical amphora with tall neck having a median flexure and a triangular rim; short ringed foot.
 
-**Cross-references** Keay 1984, var. A à E; Beltrán 1970, forme 59
+**Cross-references** Keay 1984, var. A à E; Beltrán 1970, forme 59; Keay LXII
 
 ### A-AFR 62q
 
@@ -339,7 +340,7 @@ Large cylindrical amphora with tall neck having a median flexure and a triangula
 
 Large cylindrical amphora with tall neck having a median flexure and a curved collar rim; short ringed foot, similar to A-AFR Tr3b.
 
-**Cross-references** Keay 1984, var. F à Q
+**Cross-references** Keay 1984, var. F à Q; Keay LXII
 
 ### A-AFR 64
 
@@ -349,7 +350,7 @@ Large cylindrical amphora with tall neck having a median flexure and a curved co
 
 Amphora with a truncated-cone neck bearing a striated band and an oval bead rim.
 
-**Cross-references** Keay 1984
+**Cross-references** Keay 1984; Keay LXIV
 
 ### A-AFR Dr30
 
@@ -1021,7 +1022,7 @@ Greco-Italic amphora variant equated with the Laubenheim type (description trunc
 
 **Ware** A-GRE · **Origin** — · **Date** 700 BC–500 BC · **Shape** amphora (complete)
 
-**Cited** p. 35 (PDF 37) · A-GRE Att0 no. 1 : 20 · drawing located
+**Cited** p. 35 (PDF 37) · A-GRE Att0 no. 1 : 20
 
 General series header for Attic transport amphorae; covers all Attic transport amphora types.
 
@@ -1061,7 +1062,7 @@ Attic 'SOS' amphora, 'Late II' variant; evolution of preceding types with a less
 
 **Ware** A-GRE · **Origin** — · **Date** 600 BC–500 BC · **Shape** amphora (complete)
 
-**Cited** p. 35 (PDF 37) · A-GRE Att2A
+**Cited** p. 35 (PDF 37) · A-GRE Att2A · drawing located
 
 Brush-painted Attic amphora; ovoid body, almond-shaped rim, oval-section handles, unmarked neck-body junction, ring foot with diverging walls; rim and body covered with brown-to-black paint applied with a brush in horizontal strokes on the wheel.
 
@@ -1487,7 +1488,7 @@ Series grouping all amphorae from Lesbos or related types.
 
 **Ware** A-GRE · **Origin** — · **Date** 650 BC–575 BC · **Shape** amphora (complete)
 
-**Cited** p. 41 (PDF 43)
+**Cited** p. 41 (PDF 43) · drawing located
 
 Lesbian amphora with spherical body, short cylindrical neck topped by a thick rounded rim without listel; neck-body junction marked by a groove; narrow flat base.
 
@@ -1497,7 +1498,7 @@ Lesbian amphora with spherical body, short cylindrical neck topped by a thick ro
 
 **Ware** A-GRE · **Origin** — · **Date** 650 BC–575 BC · **Shape** amphora (complete)
 
-**Cited** p. 41 (PDF 43)
+**Cited** p. 41 (PDF 43) · drawing located
 
 Lesbian amphora with wide ovoid body, cylindrical neck topped by a thick rounded rim without listel; neck-body junction marked by a groove; fairly wide flat base.
 
@@ -3843,7 +3844,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** AT-FN · **Origin** Attica · **Date** 600 BC–475 BC · **Shape** alabastron (complete)
 
-**Cited** p. 90 (PDF 92) · AT-FN Al0 no. 1/5 · drawing located
+**Cited** p. 90 (PDF 92) · AT-FN Al0 no. 1/5
 
 Small elongated vessel with cylindrical neck and rounded body; used for conditioning. General series entry for alabastra. Features a concave base, marked cylindrical neck, and divergent flat rim.
 
@@ -3855,7 +3856,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** AT-FN · **Origin** Attica · **Date** 600 BC–475 BC · **Shape** alabastron (complete)
 
-**Cited** p. 90 (PDF 92) · AT-FN Al1 no. 1/5 · drawing located
+**Cited** p. 91 (PDF 93) · AT-FN Al1 no. 1/5 · drawing located
 
 Alabastron with concave base, marked neck, almost cylindrical body, and divergent flat rim. Alabaster with concave base, marked almost cylindrical neck, and divergent flat rim.
 
@@ -3867,7 +3868,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** AT-FN · **Origin** Attica · **Date** 625 BC–480 BC · **Shape** amphora (complete)
 
-**Cited** p. 90 (PDF 92) · AT-FN Am0 no. 1/8 · drawing located
+**Cited** p. 90 (PDF 92) · AT-FN Am0 no. 1/8
 
 General type of amphora; covers all variants of the form. General series entry for amphorae. Includes references to various types and lids.
 
@@ -3879,7 +3880,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** AT-FN · **Origin** Attica · **Date** 550 BC–480 BC · **Shape** amphora (complete)
 
-**Cited** p. 90 (PDF 92) · AT-FN Am1a no. 1/8 · drawing located
+**Cited** p. 91 (PDF 93) · AT-FN Am1a no. 1/8 · drawing located
 
 Amphora with continuous profile curve, concave everted rim, round-section handles, and convex conical foot. Continuous profile amphora (continuous curve) with everted concave rim, round section handles, and convex conical foot.
 
@@ -3891,7 +3892,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** AT-FN · **Origin** Attica · **Date** 625 BC–500 BC · **Shape** amphora (complete)
 
-**Cited** p. 90 (PDF 92) · AT-FN Am1b no. 1/8 · drawing located
+**Cited** p. 91 (PDF 93) · AT-FN Am1b no. 1/8 · drawing located
 
 Continuous profile amphora ('one-piece' or 'belly-amphora'); straight everted rim, square-section handles, two-degree conical foot. Continuous profile amphora ('one-piece', 'belly-amphora', or 'psykter-amphora') with straight everted rim, square section handles, and two-stepped conical foot.
 
@@ -3903,7 +3904,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** AT-FN · **Origin** Attica · **Date** 600 BC–500 BC · **Shape** amphora (complete)
 
-**Cited** p. 90 (PDF 92) · AT-FN Am1c no. 1/5 · drawing located
+**Cited** p. 91 (PDF 93) · AT-FN Am1c no. 1/5 · drawing located
 
 Continuous profile amphora with round or torus rim and conical foot. Continuous profile amphora with round or torus rim and conical foot.
 
@@ -3915,7 +3916,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** AT-FN · **Origin** Attica · **Date** 600 BC–500 BC · **Shape** amphora (complete)
 
-**Cited** p. 90 (PDF 92) · AT-FN Am2a no. 1/6 · drawing located
+**Cited** p. 91 (PDF 93) · AT-FN Am2a no. 1/6 · drawing located
 
 Marked-neck amphora; quarter-circle rim, torus foot; slenderer than Am2b. Neck-amphora with marked neck, quarter-circle rim, and torus foot. Slenderer than type Am2b.
 
@@ -3927,7 +3928,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** AT-FN · **Origin** Attica · **Date** 575 BC–475 BC · **Shape** amphora (complete)
 
-**Cited** p. 90 (PDF 92) · AT-FN Am2b no. 1/8 · drawing located
+**Cited** p. 91 (PDF 93) · AT-FN Am2b no. 1/8 · drawing located
 
 Ovoid neck-amphora; same form as Am2a but more slender. Ovoid neck-amphora, same form as Am2a but more slender.
 
@@ -4447,7 +4448,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** AT-FN · **Origin** Attic · **Date** 600 BC–500 BC · **Shape** lebes (lid, handle, complete)
 
-**Cited** p. 97 (PDF 99) · drawing located
+**Cited** p. 97 (PDF 99)
 
 Deep vase with two handles on the shoulder, marked neck, and diverging rim; accompanied by a separate high foot and a lid.
 
@@ -4497,7 +4498,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** AT-FN · **Origin** Attic · **Date** 580 BC–500 BC · **Shape** lekane (complete)
 
-**Cited** p. 97 (PDF 99) · drawing located
+**Cited** p. 97 (PDF 99)
 
 Low cup with two horizontal handles, Y-shaped rim to receive a lid, ring foot.
 
@@ -5039,7 +5040,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** AT-FR · **Origin** Athens · **Date** 500 BC–400 BC · **Shape** alabastron (complete)
 
-**Cited** p. 103 (PDF 105) · AT-FR Al0 · drawing located
+**Cited** p. 103 (PDF 105) · AT-FR Al0
 
 General series entry for all alabastra types. Used for storage/conditioning. General entry for alabastra series. Features a concave base, marked neck, almost cylindrical body, and flat diverging rim.
 
@@ -5051,7 +5052,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** AT-FR · **Origin** Athens · **Date** 500 BC–420 BC · **Shape** alabastron (complete)
 
-**Cited** p. 103 (PDF 105) · AT-FR Al1 · drawing located
+**Cited** p. 104 (PDF 106) · AT-FR Al1 · drawing located
 
 Alabastron with concave base, marked cylindrical neck, and divergent flat rim. Alabastron with concave base, marked cylindrical neck, and flat diverging rim.
 
@@ -5063,7 +5064,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** AT-FR · **Origin** Athens · **Date** 475 BC–450 BC · **Shape** alabastron (complete)
 
-**Cited** p. 103 (PDF 105) · AT-FR Al2 · drawing located
+**Cited** p. 104 (PDF 106) · AT-FR Al2 · drawing located
 
 Columbus alabastron with wide basin, flat base, marked neck, and divergent flat rim. Columbus alabastron type with a widened belly, flat base, marked neck, and flat diverging rim.
 
@@ -5087,7 +5088,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** AT-FR · **Origin** Athens · **Date** 510 BC–400 BC · **Shape** amphora (complete, rim, base, handle)
 
-**Cited** p. 103 (PDF 105) · AT-FR Am1a · drawing located
+**Cited** p. 104 (PDF 106) · AT-FR Am1a · drawing located
 
 Continuous profile amphora (one-piece) with straight flared rim, square-section handles, and two-step conical foot. Continuous profile amphora ('one-piece'). Features a straight flaring rim, square-section handles, and a two-tiered conical foot.
 
@@ -5099,7 +5100,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** AT-FR · **Origin** Athens · **Date** 500 BC–440 BC · **Shape** amphora (complete, rim, base, handle)
 
-**Cited** p. 103 (PDF 105) · AT-FR Am1b · drawing located
+**Cited** p. 104 (PDF 106) · AT-FR Am1b · drawing located
 
 Continuous profile amphora with concave flared rim, round-section handles, and convex profile conical foot. Continuous profile amphora with concave flaring rim, round-section handles, and a convex profile conical foot.
 
@@ -5111,7 +5112,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** AT-FR · **Origin** Athens · **Date** 520 BC–460 BC · **Shape** amphora (complete, rim, base, handle)
 
-**Cited** p. 103 (PDF 105) · AT-FR Am1c · drawing located
+**Cited** p. 104 (PDF 106) · AT-FR Am1c · drawing located
 
 Continuous profile amphora with round rim and conical foot. Continuous profile amphora with round rim and conical foot.
 
@@ -5123,7 +5124,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** AT-FR · **Origin** Athens · **Date** 500 BC–420 BC · **Shape** amphora (complete, rim, base, handle)
 
-**Cited** p. 103 (PDF 105) · AT-FR Am2a · drawing located
+**Cited** p. 104 (PDF 106) · AT-FR Am2a · drawing located
 
 Nolan amphora with marked neck, quarter-circle rim, and torus foot. Neck amphora ('Nolan amphora') with marked neck, quarter-circle rim, and torus foot.
 
@@ -6353,7 +6354,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** AT-VN · **Origin** Athènes · **Date** 575 BC–475 BC · **Shape** amphora (complete)
 
-**Cited** p. 117 (PDF 119) · AT-VN 1-4 · drawing located
+**Cited** p. 118 (PDF 120) · AT-VN 1-4 · drawing located
 
 Bulbous vase with two handles; maximum diameter in upper or middle body; marked neck with concave profile; low ring foot base. Globular vase with two handles; maximum diameter in upper part or middle; marked concave neck; low divergent annular foot.
 
@@ -6365,7 +6366,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** AT-VN · **Origin** Athènes · **Date** 525 BC–450 BC · **Shape** amphora (complete)
 
-**Cited** p. 117 (PDF 119) · AT-VN 5-9 · drawing located
+**Cited** p. 118 (PDF 120) · AT-VN 5-9 · drawing located
 
 Continuous S-profile amphora; convex neck; torus rim; conical ring foot; maximum diameter in upper body. Continuous S-profile amphora; convex neck; torus rim; conical annular foot; maximum diameter in upper body.
 
@@ -6377,7 +6378,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** AT-VN · **Origin** Athènes · **Date** 525 BC–300 BC · **Shape** lid (lid)
 
-**Cited** p. 117 (PDF 119) · AT-VN 10-12 · drawing located
+**Cited** p. 118 (PDF 120) · AT-VN 10-12 · drawing located
 
 Amphora lid with Y-shaped rim. Amphora lid with Y-shaped lip.
 
@@ -6389,7 +6390,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** AT-VN · **Origin** Athènes · **Date** 575 BC–475 BC · **Shape** pelike (complete)
 
-**Cited** p. 117 (PDF 119) · AT-VN 13-23 · drawing located
+**Cited** p. 118 (PDF 120) · AT-VN 13-23 · drawing located
 
 Deep vase with two handles; unmarked neck with concave profile; piriform body with maximum diameter in lower part; low ring foot base. Deep two-handled vase; unmarked concave neck; piriform body with maximum diameter in lower part; low divergent annular foot.
 
@@ -6401,7 +6402,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** AT-VN · **Origin** Athènes · **Date** 525 BC–500 BC · **Shape** pelike (complete)
 
-**Cited** p. 117 (PDF 119) · AT-VN 24 · drawing located
+**Cited** p. 118 (PDF 120) · AT-VN 24 · drawing located
 
 Neck-pelike form. Neck-pelike with two handles.
 
@@ -6413,7 +6414,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** AT-VN · **Origin** Athènes · **Date** 525 BC–350 BC · **Shape** pelike (complete)
 
-**Cited** p. 117 (PDF 119) · AT-VN 25-31 · drawing located
+**Cited** p. 118 (PDF 120) · AT-VN 25-31 · drawing located
 
 Lidded pelike variant with external rim ledge designed to receive a lid. Closed vase with two vertical handles; globular body; annular foot; marked cylindrical neck; divergent rim sometimes hanging down; variant with external ledge rim to receive a lid.
 
@@ -6425,7 +6426,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** AT-VN · **Origin** Athènes · **Date** 500 BC–475 BC · **Shape** psykter (complete)
 
-**Cited** p. 117 (PDF 119) · AT-VN 35-44 · drawing located
+**Cited** p. 118 (PDF 120) · AT-VN 35-44 · drawing located
 
 Deep closed vase with complex profile; cylindrical lower body; large piriform body; marked neck; molded rim; two pierced handles applied on the shoulder. Deep closed vase with complex profile; cylindrical lower part; large piriform body; marked neck; molded rim; two pierced handles applied on the shoulder.
 
@@ -8037,7 +8038,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** B-NERO · **Origin** Campania · **Date** 675 BC–550 BC · **Shape** amphora (complete, handle, rim, base, wall)
 
-**Cited** p. 134 (PDF 136) · B-NERO Am1 · drawing located
+**Cited** p. 135 (PDF 137) · B-NERO Am1 · drawing located
 
 Amphora with high flaring neck, ovoid body, ribbon handles, and ring or conical base. Amphora with high everted neck, ovoid body, ribbon handles, and ring or conical base.
 
@@ -8049,7 +8050,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** B-NERO · **Origin** Etruria · **Date** 550 BC–500 BC · **Shape** amphora (complete, handle, rim, base, wall)
 
-**Cited** p. 134 (PDF 136) · B-NERO Am2 · drawing located
+**Cited** p. 135 (PDF 137) · B-NERO Am2 · drawing located
 
 Amphora imitating Attic type with cylindrical neck, gutter rim, ovoid body, and high ring foot. Amphora imitating Attic type, with cylindrical neck, gutter rim, ovoid body, and high ring foot.
 
@@ -8061,7 +8062,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** B-NERO · **Origin** — · **Date** 600 BC–550 BC · **Shape** bowl (complete, rim, base, wall)
 
-**Cited** p. 134 (PDF 136) · B-NERO Bo1 · drawing located
+**Cited** p. 135 (PDF 137) · B-NERO Bo1 · drawing located
 
 Low bowl with carinated profile, rim folded outward, and low ring base. Low carinated cup with outwardly folded rim and low ring foot.
 
@@ -8073,7 +8074,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** B-NERO · **Origin** — · **Date** 610 BC–500 BC · **Shape** bowl (complete, rim, base, wall)
 
-**Cited** p. 134 (PDF 136) · B-NERO Bo2 · drawing located
+**Cited** p. 135 (PDF 137) · B-NERO Bo2 · drawing located
 
 Low bowl with carinated profile, vertical rim with flattened and widened lip, and low ring base. Low carinated cup with vertical rim featuring a flattened and widened lip, and low ring foot.
 
@@ -8085,7 +8086,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** B-NERO · **Origin** — · **Date** 525 BC–400 BC · **Shape** bowl (complete, rim, base, wall)
 
-**Cited** p. 134 (PDF 136) · B-NERO Bo3 · drawing located
+**Cited** p. 135 (PDF 137) · B-NERO Bo3 · drawing located
 
 Low bowl with rounded profile, thickened rounded rim, and low ring base. Low cup with rounded profile, thick rounded rim, and low ring foot.
 
@@ -8097,7 +8098,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** B-NERO · **Origin** — · **Date** 525 BC–475 BC · **Shape** bowl (complete, rim, base, wall)
 
-**Cited** p. 134 (PDF 136) · B-NERO Bo4 · drawing located
+**Cited** p. 135 (PDF 137) · B-NERO Bo4 · drawing located
 
 Low bowl with continuous curved wall, vertical or slightly inward rim with rounded-thinned lip, and low ring base with molded exterior profile. Low cup with continuous curved wall, vertical or slightly inward rim with rounded-thinned lip, and low ring foot with sometimes molded exterior profile.
 
@@ -8109,7 +8110,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** B-NERO · **Origin** — · **Date** 600 BC–400 BC · **Shape** bowl (complete, rim, base, wall)
 
-**Cited** p. 134 (PDF 136) · B-NERO Bo5 · drawing located
+**Cited** p. 135 (PDF 137) · B-NERO Bo5 · drawing located
 
 Miniature variant of the previous form. Miniature version of the previous form.
 
@@ -8121,7 +8122,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** B-NERO · **Origin** — · **Date** 600 BC–400 BC · **Shape** bowl (complete, rim, base, wall)
 
-**Cited** p. 134 (PDF 136) · B-NERO Bo6 · drawing located
+**Cited** p. 135 (PDF 137) · B-NERO Bo6 · drawing located
 
 Miniature bowl with almond-shaped rim and ring base. Miniature bowl with almond-shaped rim and ring foot.
 
@@ -8133,7 +8134,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** B-NERO · **Origin** — · **Date** 600 BC–400 BC · **Shape** bowl (complete, rim, base, wall)
 
-**Cited** p. 134 (PDF 136) · B-NERO Bo7 · drawing located
+**Cited** p. 135 (PDF 137) · B-NERO Bo7 · drawing located
 
 Miniature bowl with thickened rim and flat base. Miniature bowl with thickened rim and flat base.
 
@@ -8145,7 +8146,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** B-NERO · **Origin** — · **Date** 600 BC–550 BC · **Shape** bowl (complete, rim, base, wall, foot)
 
-**Cited** p. 134 (PDF 136) · B-NERO Bo8 · drawing located
+**Cited** p. 135 (PDF 137) · B-NERO Bo8 · drawing located
 
 Small bowl or cup with continuous body or vertical rim. Small bowl or cup with continuous or carinated body and high trumpet-shaped foot.
 
@@ -8665,7 +8666,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** B-O-B · **Origin** — · **Date** AD 75–300 · **Shape** jar (complete)
 
-**Cited** p. 141 (PDF 143) · 142 no. B-O-B A1 · drawing located
+**Cited** p. 142 (PDF 144) · 142 no. B-O-B A1 · drawing located
 
 Ovoid urn with a short neck and a triangular everted rim. Ovoid urn with short neck and triangular everted rim.
 
@@ -8677,7 +8678,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** B-O-B · **Origin** — · **Date** AD 75–300 · **Shape** jar (rim)
 
-**Cited** p. 141 (PDF 143) · 142 no. B-O-B A2 · drawing located
+**Cited** p. 142 (PDF 144) · 142 no. B-O-B A2 · drawing located
 
 Urn with an everted neck and a bead rim. Urn with flared neck and torus rim.
 
@@ -8689,7 +8690,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** B-O-B · **Origin** — · **Date** AD 75–300 · **Shape** cooking pot (rim, base)
 
-**Cited** p. 141 (PDF 143) · 142 no. B-O-B B1 · drawing located
+**Cited** p. 142 (PDF 144) · 142 no. B-O-B B1 · drawing located
 
 Carinated cooking pot with a groove rim and a rounded, striated base. Carinated cooking pot with grooved rim and striated convex base.
 
@@ -8701,7 +8702,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** B-O-B · **Origin** — · **Date** AD 75–300 · **Shape** deep bowl (rim)
 
-**Cited** p. 141 (PDF 143) · 142 no. B-O-B B2 · drawing located
+**Cited** p. 142 (PDF 144) · 142 no. B-O-B B2 · drawing located
 
 Bowl with a thin, beveled rim turned inwards. Bowl with thin beveled rim turned inward.
 
@@ -8713,7 +8714,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** B-O-B · **Origin** — · **Date** AD 75–300 · **Shape** carinated bowl (rim)
 
-**Cited** p. 141 (PDF 143) · 142 no. B-O-B B3 · drawing located
+**Cited** p. 142 (PDF 144) · 142 no. B-O-B B3 · drawing located
 
 Thin-walled carinated bowl with a rounded folded rim. Thin-walled carinated bowl with rounded folded rim.
 
@@ -8725,7 +8726,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** B-O-B · **Origin** — · **Date** AD 75–300 · **Shape** cooking pot (rim)
 
-**Cited** p. 141 (PDF 143) · 142 no. B-O-B B4 · drawing located
+**Cited** p. 142 (PDF 144) · 142 no. B-O-B B4 · drawing located
 
 Cooking pot with a rounded body and a round rim. Cooking pot with rounded body and round rim.
 
@@ -8737,7 +8738,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** B-O-B · **Origin** — · **Date** AD 75–300 · **Shape** lid (lid)
 
-**Cited** p. 141 (PDF 143) · 142 no. B-O-B C1 · drawing located
+**Cited** p. 142 (PDF 144) · 142 no. B-O-B C1 · drawing located
 
 Conical lid with an almond-shaped rim projecting outwards or a thickened rim. Conical lid cover with almond-shaped rim projecting outward or thickened rim.
 
@@ -8749,7 +8750,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** B-O-B · **Origin** — · **Date** AD 75–300 · **Shape** dish (rim)
 
-**Cited** p. 141 (PDF 143) · 142 no. B-O-B C2 · drawing located
+**Cited** p. 142 (PDF 144) · 142 no. B-O-B C2 · drawing located
 
 Plate with a convex wall and an incurving rim. Plate with convex wall and inward turning rim.
 
@@ -8761,7 +8762,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** B-O-B · **Origin** — · **Date** AD 75–300 · **Shape** dish (base, rim)
 
-**Cited** p. 141 (PDF 143) · 142 no. B-O-B C3 · drawing located
+**Cited** p. 142 (PDF 144) · 142 no. B-O-B C3 · drawing located
 
 Plate with a flaring wall and a convex striated base; rim is either almond-shaped or straight and folded inwards. Plate with flared wall, striated convex base, and almond-shaped rim or straight rim folded inward.
 
@@ -8773,7 +8774,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** B-O-B · **Origin** — · **Date** AD 75–300 · **Shape** lid (lid)
 
-**Cited** p. 141 (PDF 143) · 142 no. B-O-B E1 · drawing located
+**Cited** p. 142 (PDF 144) · 142 no. B-O-B E1 · drawing located
 
 Lid with a thickened fluted rim and a cylindrical handle. Lid with thickened grooved rim and cylindrical grip knob.
 
@@ -8785,7 +8786,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** B-O-B · **Origin** — · **Date** AD 75–300 · **Shape** jug (rim)
 
-**Cited** p. 141 (PDF 143) · 142 no. B-O-B F1 · drawing located
+**Cited** p. 142 (PDF 144) · 142 no. B-O-B F1 · drawing located
 
 Jug with a narrow neck and a band rim. Jug with narrow neck and band rim.
 
@@ -8797,7 +8798,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** B-O-B · **Origin** — · **Date** AD 75–300 · **Shape** jug (rim, handle)
 
-**Cited** p. 141 (PDF 143) · 142 no. B-O-B F2 · drawing located
+**Cited** p. 142 (PDF 144) · 142 no. B-O-B F2 · drawing located
 
 Jug with a narrow neck, a horizontal rim ledge, and a handle. Jug with narrow neck, horizontal flange rim, and handle.
 
@@ -8885,7 +8886,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** CALES · **Origin** — · **Date** 250 BC–175 BC · **Shape** small bowl (rim, base, foot, complete)
 
-**Cited** p. 144 (PDF 146) · CALES 1153 · drawing located
+**Cited** p. 145 (PDF 147) · CALES 1153 · drawing located
 
 Cup with a drooping rim, conical body, internal knob or applied relief, and a high ring foot. Cup with a drooping rim, conical body, and a high ring foot. It features an internal umbilicus that is either a smooth knob or has applied relief decoration.
 
@@ -8897,7 +8898,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** CALES · **Origin** — · **Date** 250 BC–150 BC · **Shape** bowl (rim, base, foot, complete)
 
-**Cited** p. 144 (PDF 146) · CALES 2132 · drawing located
+**Cited** p. 145 (PDF 147) · CALES 2132 · drawing located
 
 Deep bowl with a divergent rim and three feet decorated with masks or shells. Deep bowl with a divergent rim. The exterior features three feet decorated with masks or shells.
 
@@ -8909,7 +8910,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** CALES · **Origin** — · **Date** 250 BC–175 BC · **Shape** bowl (rim, base, foot, complete)
 
-**Cited** p. 144 (PDF 146) · CALES 2151 · drawing located
+**Cited** p. 145 (PDF 147) · CALES 2151 · drawing located
 
 Bowl (possibly Campanian production). Bowl with a conical profile and a ring foot. The interior base features a stamped central medallion.
 
@@ -8921,7 +8922,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** CALES · **Origin** — · **Date** 250 BC–175 BC · **Shape** phiale (rim, base, foot, complete)
 
-**Cited** p. 144 (PDF 146) · CALES 2170 · drawing located
+**Cited** p. 145 (PDF 147) · CALES 2170 · drawing located
 
 Phiale with a hollow umbilicus, rounded profile body, nearly vertical rim, and rounded lip. Phiale with a hollow umbilicus and a rounded profile. The rim is nearly vertical, and the lip is rounded.
 
@@ -8933,7 +8934,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** CALES · **Origin** — · **Date** 250 BC–175 BC · **Shape** bowl (rim, base, foot, complete)
 
-**Cited** p. 144 (PDF 146) · CALES 2972 · drawing located
+**Cited** p. 145 (PDF 147) · CALES 2972 · drawing located
 
 Bowl with a narrow foot, truncated or slightly convex profile, divergent straight rim with rounded lip, ring foot with groove under the floor, and a high-relief applied medallion in the center. Bowl with a narrow foot and a truncated cone or slightly convex profile. It has a rectilinear divergent rim with a rounded lip. The foot is a ring foot with a groove underneath. A relief medallion is present in the center of the interior.
 
@@ -8945,7 +8946,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** CALES · **Origin** Calenian or Etruscan · **Date** 150 BC–100 BC · **Shape** cup (rim, base, foot, complete)
 
-**Cited** p. 144 (PDF 146) · CALES 4750 · drawing located
+**Cited** p. 145 (PDF 147) · CALES 4750 · drawing located
 
 Cup with a high ring foot, conical body, and an internal applied medallion. Crateroid cup with a flared rim and an enlarged lip featuring applied relief egg-shaped decorations. The body is hemispherical with applied relief handles. The base is a high molded ring foot.
 
@@ -8957,7 +8958,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** CALES · **Origin** — · **Date** 250 BC–175 BC · **Shape** guttus (rim, base, foot, complete)
 
-**Cited** p. 144 (PDF 146) · CALES 8142 · drawing located
+**Cited** p. 145 (PDF 147) · CALES 8142 · drawing located
 
 Reservoir vase with a low ovoid body, very curved profile, tubular spout with triangular lip, and high conical foot. Reservoir vase with a flattened ovoid body and a highly curved profile. It features a tubular spout with a triangular lip and a high conical foot.
 
@@ -8969,7 +8970,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** CAMP-A · **Origin** — · **Date** 175 BC–50 BC · **Shape** plate (rim, base, wall)
 
-**Cited** p. 146 (PDF 148) · drawing located
+**Cited** p. 147 (PDF 149) · drawing located
 
 Plate, more or less deep with an everted or vertical rim and an annular base. Rarely decorated other than with concentric circles. Diameters vary greatly (16 to 37 cm). Plate or shallow dish with flared or vertical rim; annular base; rarely decorated except with concentric circles; diameters vary widely (16-37 cm), predominantly 25/26 cm.
 
@@ -8981,7 +8982,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** CAMP-A · **Origin** — · **Date** 125 BC–25 BC · **Shape** plate (rim, base, wall)
 
-**Cited** p. 146 (PDF 148) · drawing located
+**Cited** p. 147 (PDF 149) · drawing located
 
 Plate, shallow with an everted rim forming a more or less obtuse angle with the body. Annular base. Usually decorated with concentric circles. Shallow plate or dish with flared rim forming a more or less marked obtuse angle with the body; annular base; most often decorated with concentric circles; diameters mainly 22/30 cm.
 
@@ -8993,7 +8994,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** CAMP-A · **Origin** — · **Date** 150 BC–25 BC · **Shape** plate (rim, base, wall)
 
-**Cited** p. 146 (PDF 148) · drawing located
+**Cited** p. 147 (PDF 149) · drawing located
 
 Plate or shallow dish with a horizontal or outwardly inclined everted rim. Variants include double undulation or horizontal surface. Annular base. Diameters 18 to 35 cm. Possible concentric circle decoration. Plate with drooping rim ('fish plate'); rectilinear bowl; central cup; annular base; some examples have a groove near the rim; diameters between 19 and 26 cm, mainly around 23/24 cm.
 
@@ -9005,7 +9006,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** CAMP-A · **Origin** — · **Date** 150 BC–100 BC · **Shape** cup (rim, base, wall)
 
-**Cited** p. 146 (PDF 148) · drawing located
+**Cited** p. 147 (PDF 149) · drawing located
 
 Shallow cup or bowl with a nearly straight everted rim. Annular base. Diameters 16 to 28 cm. Possible palmette decoration. Shallow cup or small bowl with flared and almost straight rim; annular base; diameters 16 to 28 cm, notably around 16/18 and 23/26 cm; possible decoration of palmettes.
 
@@ -9017,7 +9018,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** CAMP-A · **Origin** — · **Date** 300 BC–175 BC · **Shape** fish plate (rim, base, wall)
 
-**Cited** p. 146 (PDF 148) · drawing located
+**Cited** p. 147 (PDF 149) · drawing located
 
 Fish plate with a drooping rim. Rectilinear body, central cupule, annular base. Some examples have a groove near the rim. Plate with drooping lip ('fish plate'); rectilinear bowl; central cup; annular base; some examples have a groove near the rim; diameters between 19 and 26 cm, mainly around 23/24 cm.
 
@@ -9029,7 +9030,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** CAMP-A · **Origin** — · **Date** 200 BC–100 BC · **Shape** small bowl (rim, base, wall)
 
-**Cited** p. 146 (PDF 148) · drawing located
+**Cited** p. 147 (PDF 149) · drawing located
 
 Small cup with a vertical or everted rim. Uniform profile, low annular base. Undecorated. Small bowl with vertical or flared rim; uniform profile bowl; low annular base; undecorated; diameter around 9/12 cm.
 
@@ -9041,7 +9042,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** CAMP-A · **Origin** — · **Date** 300 BC–50 BC · **Shape** bowl (rim, base, wall)
 
-**Cited** p. 146 (PDF 148) · drawing located
+**Cited** p. 147 (PDF 149) · drawing located
 
 Bowl with a uniform curved profile and a slightly everted to converging rim. Annular base. Diameter 12 to 20 cm. Frequent central rosette decoration. Bowl with diameter 12 to 20 cm, especially between 13 and 17 cm; annular base; uniform curvature bowl; slightly flared to slightly converging rim; frequent central rosette decoration.
 
@@ -9861,7 +9862,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** CCT-LOC · **Origin** — · **Date** 550 BC–450 BC · **Shape** jar (complete)
 
-**Cited** p. 158 (PDF 160) · CCT-LOC 1a · drawing located
+**Cited** p. 159 (PDF 161) · CCT-LOC 1a · drawing located
 
 Globular body with a short, everted rim attached to the shoulder by a softened angle. The lip is rounded and often thickened or flattened-thickened. Flat base. Globular body with a short everted rim attached to the shoulder by a softened angle; the lip is rounded and usually thickened, sometimes flattened-thickened; flat base.
 
@@ -9873,7 +9874,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** CCT-LOC · **Origin** — · **Date** 475 BC–400 BC · **Shape** jar (complete)
 
-**Cited** p. 158 (PDF 160) · CCT-LOC 1b · drawing located
+**Cited** p. 159 (PDF 161) · CCT-LOC 1b · drawing located
 
 Globular body with a short, everted rim featuring an internal angular facet, attached directly to the shoulder. The lip is rounded-thickened or flattened-thickened. Flat base. Globular body with a short everted rim featuring an internal angular facet, attached directly to the shoulder; the lip is rounded-thickened or flattened-thickened; flat base.
 
@@ -9885,7 +9886,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** CCT-LOC · **Origin** — · **Date** 550 BC–450 BC · **Shape** jar (complete)
 
-**Cited** p. 158 (PDF 160) · CCT-LOC 2a · drawing located
+**Cited** p. 159 (PDF 161) · CCT-LOC 2a · drawing located
 
 Globular body with a short, everted rim with an S-profile. The neck-body junction is marked by a raised ridge (listel). The lip is rounded or rounded-thickened. Flat base. Globular body with a short everted rim in an S-profile; the junction between neck and body is marked by a raised rib; the lip is rounded or rounded-thickened; flat base.
 
@@ -9897,7 +9898,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** CCT-LOC · **Origin** — · **Date** 550 BC–425 BC · **Shape** jar (complete)
 
-**Cited** p. 158 (PDF 160) · CCT-LOC 2b · drawing located
+**Cited** p. 159 (PDF 161) · CCT-LOC 2b · drawing located
 
 Ovoid body with a convergent neck extending the body. The rim has an S-profile. The lip is rounded or rounded-thickened. Flat base. Ovoid body with a converging neck extending the body; the rim has an S-profile; the lip is rounded or rounded-thickened; flat base.
 
@@ -9909,7 +9910,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** CCT-LOC · **Origin** — · **Date** 550 BC–425 BC · **Shape** jar (complete)
 
-**Cited** p. 158 (PDF 160) · CCT-LOC 2c · drawing located
+**Cited** p. 159 (PDF 161) · CCT-LOC 2c · drawing located
 
 High body with a convergent neck extending the body. The rim has an S-profile. The lip is rounded or rounded-thickened. Flat base. Raised body with a converging neck extending the body; the rim has an S-profile; the lip is rounded or rounded-thickened; flat base.
 
@@ -9921,7 +9922,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** CCT-LOC · **Origin** — · **Date** 550 BC–425 BC · **Shape** jar (rim)
 
-**Cited** p. 158 (PDF 160) · CCT-LOC 3a · drawing located
+**Cited** p. 159 (PDF 161) · CCT-LOC 3a · drawing located
 
 Variant with a small vertical neck. The neck-body contact is marked by an angle or a groove. Vertical rim with a rounded or flattened lip. Variant with a small vertical neck; the junction between neck and body is marked by an angle or a hollow groove; vertical rim with a rounded or flattened lip.
 
@@ -9933,7 +9934,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** CCT-LOC · **Origin** — · **Date** 550 BC–425 BC · **Shape** neckless jar (rim)
 
-**Cited** p. 158 (PDF 160) · CCT-LOC 4a · drawing located
+**Cited** p. 159 (PDF 161) · CCT-LOC 4a · drawing located
 
 Urn without a neck. Neckless urn; the rim extends the body, slightly converging; rounded lip.
 
@@ -10101,7 +10102,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** CELT · **Origin** — · **Date** 400 BC–1 BC · **Shape** jar (complete)
 
-**Cited** p. 164 (PDF 166) · CELT 1 · drawing located
+**Cited** p. 164 (PDF 166) · CELT 1
 
 General series entry for all urns with annular or conical foot. Used for storage. Series of urns with annular or conical foot. Used for storage. Date range -400/1.
 
@@ -10111,7 +10112,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** CELT · **Origin** — · **Date** 400 BC–100 BC · **Shape** jar (complete)
 
-**Cited** p. 163 (PDF 165) · CELT 1a · drawing located
+**Cited** p. 164 (PDF 166) · CELT 1a · drawing located
 
 Urn with a marked neck positioned relatively high on the vessel, featuring an ovoid body. High marked neck, ovoid body. Equivalent to Rancoule 1970 type 11. Cf. Ensérune tomb 33. Date range -400/-100.
 
@@ -10123,7 +10124,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** CELT · **Origin** — · **Date** 400 BC–200 BC · **Shape** jar (complete)
 
-**Cited** p. 163 (PDF 165) · CELT 1b · drawing located
+**Cited** p. 164 (PDF 166) · CELT 1b · drawing located
 
 Urn with an S-shaped, unmarked neck and a globular body, decorated with horizontal bands. Unmarked S-shaped neck, globular body. Cf. Ensérune tomb 52. Date range -400/-200.
 
@@ -10135,7 +10136,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** CELT · **Origin** — · **Date** 400 BC–200 BC · **Shape** jar (complete)
 
-**Cited** p. 163 (PDF 165) · CELT 1c · drawing located
+**Cited** p. 164 (PDF 166) · CELT 1c · drawing located
 
 Urn with a slightly marked neck and a large ovoid body, featuring grooves on the neck and/or foot. Slightly marked neck, large ovoid body, grooves on neck and/or foot. Cf. Ensérune tomb 30. Date range -400/-200.
 
@@ -10147,7 +10148,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** CELT · **Origin** — · **Date** 400 BC–200 BC · **Shape** jar (complete)
 
-**Cited** p. 163 (PDF 165) · CELT 1d · drawing located
+**Cited** p. 164 (PDF 166) · CELT 1d · drawing located
 
 A variant of the previous form (1c) characterized by a more fusiform (spindle-shaped) body. Variant of previous with more fusiform body. Equivalent to Périchon 1977 type 3a. Cf. Ensérune tomb 73. Date range -400/-200.
 
@@ -10159,7 +10160,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** CELT · **Origin** — · **Date** 400 BC–100 BC · **Shape** jar (complete)
 
-**Cited** p. 163 (PDF 165) · CELT 1e · drawing located
+**Cited** p. 164 (PDF 166) · CELT 1e · drawing located
 
 Urn with an S-shaped, unmarked neck and a faceted body, decorated with geometric patterns. Unmarked S-shaped neck, faceted body. Cf. Ensérune tomb 43. Date range -400/-100.
 
@@ -10171,7 +10172,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** CELT · **Origin** — · **Date** 400 BC–1 BC · **Shape** jar (complete)
 
-**Cited** p. 163 (PDF 165) · CELT 1f · drawing located
+**Cited** p. 164 (PDF 166) · CELT 1f · drawing located
 
 Urn with an S-shaped, unmarked neck and a body featuring large, convex grooves. Unmarked S-shaped neck, body with large convex grooves. Equivalent to Rancoule 1970 type 15. Cf. Mouret 1928. Date range -400/-1.
 
@@ -10183,7 +10184,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** CELT · **Origin** — · **Date** 100 BC–1 BC · **Shape** jar (complete)
 
-**Cited** p. 163 (PDF 165) · CELT 1g · drawing located
+**Cited** p. 164 (PDF 166) · CELT 1g · drawing located
 
 A low variant of the previous form (1f), characterized by a flattened or compressed body. Low variant of previous with compressed body. Equivalent to Rancoule 1970 type 60. Date range -100/-1.
 
@@ -10299,7 +10300,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** CELT · **Origin** — · **Date** 150 BC–25 BC · **Shape** baluster jar (complete)
 
-**Cited** p. 165 (PDF 167) · drawing located
+**Cited** p. 166 (PDF 168) · drawing located
 
 Slender baluster vase with red slip or red bands on white background. Slender baluster-shaped vase with a high, slightly inward-curving neck. Features painted decoration, generally rich and varied. Used for storage.
 
@@ -10311,7 +10312,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** CELT · **Origin** — · **Date** 200 BC–25 BC · **Shape** baluster jar (complete)
 
-**Cited** p. 165 (PDF 167) · drawing located
+**Cited** p. 166 (PDF 168) · drawing located
 
 Slender baluster vase with relatively high inward neck; painted decoration, generally rich and varied. Slender baluster vase with a high, slightly inward-curving neck. Decorated with red slip or red bands on a white background. Used for storage.
 
@@ -10323,7 +10324,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** CELT · **Origin** — · **Date** 200 BC–25 BC · **Shape** baluster jar (complete)
 
-**Cited** p. 165 (PDF 167) · drawing located
+**Cited** p. 166 (PDF 168) · drawing located
 
 Slender baluster vase, undecorated or with burnished decoration. Slender baluster vase, undecorated or featuring burnished decoration. Used for storage.
 
@@ -10345,7 +10346,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** CELT · **Origin** — · **Date** 50 BC–1 BC · **Shape** jug (complete)
 
-**Cited** p. 165 (PDF 167) · drawing located
+**Cited** p. 166 (PDF 168) · drawing located
 
 Jug with wide mouth; everted rim; handle joining rim to shoulder; flat or annular base. Jug with a wide mouth, folded rim, and a handle connecting the rim to the shoulder. Base is flat or low annular. Used for pouring.
 
@@ -10367,7 +10368,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** CELT · **Origin** — · **Date** 250 BC–100 BC · **Shape** deep bowl (complete)
 
-**Cited** p. 165 (PDF 167) · drawing located
+**Cited** p. 166 (PDF 168) · drawing located
 
 Everted rim, vertical side, flat base. Bowls with a flared rim, vertical wall, and flat base. Used for cooking, simmering, and mixing.
 
@@ -10379,7 +10380,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** CELT · **Origin** — · **Date** 250 BC–100 BC · **Shape** deep bowl (complete)
 
-**Cited** p. 165 (PDF 167) · drawing located
+**Cited** p. 166 (PDF 168) · drawing located
 
 Everted rim, convex side (S-profile), flat base. Bowls with a flared rim and a swollen wall (S-profile) ending in a flat base. Used for cooking, simmering, and mixing.
 
@@ -10391,7 +10392,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** CELT · **Origin** — · **Date** 300 BC–200 BC · **Shape** deep bowl (complete)
 
-**Cited** p. 166 (PDF 168) · CELT 5c · drawing located
+**Cited** p. 167 (PDF 169) · CELT 5c · drawing located
 
 Variant with a high pedestal foot and disc. Used for serving. High pedestal foot with a disc base; variant of a serving bowl.
 
@@ -10403,7 +10404,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** CELT · **Origin** — · **Date** 200 BC–1 BC · **Shape** deep bowl (complete)
 
-**Cited** p. 166 (PDF 168) · CELT 5d · drawing located
+**Cited** p. 167 (PDF 169) · CELT 5d · drawing located
 
 Truncated bowl with straight walls, occasional fluting decoration, and a flat or slightly hollowed base. Used for drinking. Truncated conical basin with rectilinear walls, flat or slightly concave bottom, potential groove decoration.
 
@@ -10425,7 +10426,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** CELT · **Origin** — · **Date** 200 BC–25 BC · **Shape** deep bowl (complete)
 
-**Cited** p. 166 (PDF 168) · CELT 6a · drawing located
+**Cited** p. 167 (PDF 169) · CELT 6a · drawing located
 
 Bowls with a marked neck, flared or pendant lip, low body with smooth shoulder, and low ring base. Used for cooking, simmering, and mixing. Marked neck with everted or pendant rim; low body with smooth shoulder and annular base.
 
@@ -10437,7 +10438,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** CELT · **Origin** — · **Date** 200 BC–1 BC · **Shape** deep bowl (complete)
 
-**Cited** p. 166 (PDF 168) · CELT 6b · drawing located
+**Cited** p. 167 (PDF 169) · CELT 6b · drawing located
 
 Variant of the previous form with a flat base. Used for cooking, simmering, and mixing. Variant of previous form (6a) with a flat bottom instead of an annular base.
 
@@ -10459,7 +10460,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** CELT · **Origin** — · **Date** 400 BC–1 BC · **Shape** beaker (complete)
 
-**Cited** p. 166 (PDF 168) · CELT 7a · drawing located
+**Cited** p. 167 (PDF 169) · CELT 7a · drawing located
 
 Cups with a straight diverging rim, flat base, with or without a small foot. Used for drinking. Straight divergent rim; flat bottom with or without a small foot.
 
@@ -10471,7 +10472,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** CELT · **Origin** — · **Date** 100 BC–1 BC · **Shape** beaker (complete)
 
-**Cited** p. 166 (PDF 168) · CELT 7b · drawing located
+**Cited** p. 167 (PDF 169) · CELT 7b · drawing located
 
 Cups with a marked neck, sometimes emphasized by fluting, a truncated conical body, and a flat base. Used for storage. Marked neck sometimes highlighted by grooves; truncated conical body; flat bottom.
 
@@ -10483,7 +10484,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** CELT · **Origin** — · **Date** 100 BC–1 BC · **Shape** beaker (complete)
 
-**Cited** p. 166 (PDF 168) · CELT 7c · drawing located
+**Cited** p. 167 (PDF 169) · CELT 7c · drawing located
 
 Tall cylindrical cup with a slightly flared rim and a flat base. Used for drinking. Cylindrical or barrel-shaped body without a neck; rim everted outwards; flat bottom.
 
@@ -10689,7 +10690,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** CL-ENG · **Origin** — · **Date** AD 300–350 · **Shape** jar (complete)
 
-**Cited** p. 198 (PDF 200) · drawing located
+**Cited** p. 199 (PDF 201) · drawing located
 
 Small ovoid urn or beaker with a band rim; non-adherent matte brown slip. Small ovoid urn or beaker with a band-rim; dull brown slip, slightly adherent.
 
@@ -10699,7 +10700,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** CL-ENG · **Origin** — · **Date** AD 100–300 · **Shape** jar (rim, wall)
 
-**Cited** p. 198 (PDF 200) · drawing located
+**Cited** p. 199 (PDF 201) · drawing located
 
 Ovoid urn with a low neck and torus rim; adherent shiny brown-orange slip. Ovoid urn with low neck and a thickened collar rim; brownish-orange slip, brilliant, adherent.
 
@@ -10711,7 +10712,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** CL-ENG · **Origin** — · **Date** AD 200–400 · **Shape** jar (rim, wall)
 
-**Cited** p. 198 (PDF 200) · drawing located
+**Cited** p. 199 (PDF 201) · drawing located
 
 Globular urn with a short curved neck and thin rim; adherent shiny orange slip. Globular urn with a short incurved neck and a thinned rim; brilliant orange slip, adherent.
 
@@ -10723,7 +10724,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** CL-ENG · **Origin** — · **Date** AD 350–400 · **Shape** jar (rim, wall)
 
-**Cited** p. 198 (PDF 200) · drawing located
+**Cited** p. 199 (PDF 201) · drawing located
 
 Urn or jar with a wide neck and torus rim; orange slip. Urn or jar with a wide neck and a thickened collar rim; orange slip.
 
@@ -10735,7 +10736,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** CL-ENG · **Origin** — · **Date** AD 50–150 · **Shape** bowl (complete, base, wall, rim)
 
-**Cited** p. 198 (PDF 200) · drawing located
+**Cited** p. 199 (PDF 201) · drawing located
 
 Hemispherical bowl with gray paste; adherent shiny dark gray to brown slip. Hemispherical bowl with grey fabric; brown-grey slip, brilliant, adherent.
 
@@ -10747,7 +10748,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** CL-ENG · **Origin** — · **Date** AD 250–450 · **Shape** bowl (complete, base, wall, rim)
 
-**Cited** p. 198 (PDF 200) · drawing located
+**Cited** p. 199 (PDF 201) · drawing located
 
 Hemispherical bowl with a thickened rim highlighted by a molding, sometimes with a slight groove; non-adherent brown-orange slip. Hemispherical bowl with a thickened rim highlighted by a molding, sometimes a slight groove; brownish-orange slip, slightly adherent.
 
@@ -10759,7 +10760,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** CL-ENG · **Origin** — · **Date** AD 150–200 · **Shape** bowl (complete, base, wall, rim)
 
-**Cited** p. 198 (PDF 200) · drawing located
+**Cited** p. 199 (PDF 201) · drawing located
 
 Hemispherical bowl with a thickened rim highlighted by a slight groove; orange slip. Hemispherical bowl with a thickened rim highlighted by a slight groove; Lorgues workshop; orange slip.
 
@@ -10771,7 +10772,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** CL-ENG · **Origin** — · **Date** 15 BC–AD 25 · **Shape** bowl (complete, base, wall, rim)
 
-**Cited** p. 198 (PDF 200) · drawing located
+**Cited** p. 199 (PDF 201) · drawing located
 
 Hemispherical bowl with a thickened rim highlighted by a slight groove; orange slip. Hemispherical bowl with a thickened rim highlighted by a slight groove; orange slip.
 
@@ -10783,7 +10784,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** CL-ENG · **Origin** — · **Date** AD 300–350 · **Shape** bowl (complete, base, wall, rim)
 
-**Cited** p. 198 (PDF 200) · drawing located
+**Cited** p. 199 (PDF 201) · drawing located
 
 Hemispherical bowl with divergent rim and flattened lip; adherent shiny brown-orange slip. Hemispherical bowl with a divergent rim and flattened lip; brilliant brownish-orange slip, adherent.
 
@@ -10793,7 +10794,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** CL-ENG · **Origin** — · **Date** AD 250–400 · **Shape** bowl (complete, base, wall, rim)
 
-**Cited** p. 198 (PDF 200) · drawing located
+**Cited** p. 199 (PDF 201) · drawing located
 
 Small bowl with rounded carination (var.A) or angular carination (var.B) and rounded or flattened lip; non-adherent shiny brown-orange slip. Small bowl with a rounded (var.A) or angular (var.B) carination and a rounded or flattened lip; brilliant brownish-orange slip, slightly adherent.
 
@@ -10805,7 +10806,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** CL-ENG · **Origin** — · **Date** AD 280–400 · **Shape** bowl (complete, base, wall, rim)
 
-**Cited** p. 198 (PDF 200) · drawing located
+**Cited** p. 199 (PDF 201) · drawing located
 
 High carinated bowl; brown to orange or gray slip of very variable quality. High carinated bowl; brown to orange or grey slip, very variable quality.
 
@@ -11179,7 +11180,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** CL-ENG · **Origin** — · **Date** AD 300–400 · **Shape** amphora (complete)
 
-**Cited** p. 203 (PDF 205) · drawing located
+**Cited** p. 203 (PDF 205)
 
 Globular amphorette with short neck and torus rim; brown-orange slip. Used for pouring and conditioning. Globular small amphora with a short neck, everted rim with a bead, and a brown-orange slip.
 
@@ -11455,7 +11456,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** CL-MAS · **Origin** Massaliote production · **Date** 125 BC–50 BC · **Shape** plate (rim, base, wall)
 
-**Cited** p. 206 (PDF 208) · CL-MAS 110 · drawing located
+**Cited** p. 206 (PDF 208) · CL-MAS 110
 
 Plate with straightened rim and ring foot. Plate with an upright rim and an annular foot.
 
@@ -11465,7 +11466,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** CL-MAS · **Origin** Massaliote production · **Date** 125 BC–50 BC · **Shape** plate (rim, base, wall)
 
-**Cited** p. 206 (PDF 208) · CL-MAS 111
+**Cited** p. 207 (PDF 209) · CL-MAS 111 · drawing located
 
 Small plate with slightly flaring rim and flat or nearly flat interior floor. Plate with a slightly flaring rim and a flat or nearly flat interior base.
 
@@ -11477,7 +11478,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** CL-MAS · **Origin** Massaliote production · **Date** 375 BC–175 BC · **Shape** plate (rim, base, wall)
 
-**Cited** p. 206 (PDF 208) · CL-MAS 120 · drawing located
+**Cited** p. 206 (PDF 208) · CL-MAS 120
 
 Plate or dish with rim folded outward. Plate with a rim folded outward.
 
@@ -11487,7 +11488,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** CL-MAS · **Origin** Massaliote production · **Date** 375 BC–175 BC · **Shape** fish plate (rim, base, wall)
 
-**Cited** p. 206 (PDF 208) · CL-MAS 121 · drawing located
+**Cited** p. 207 (PDF 209) · CL-MAS 121 · drawing located
 
 Fish plate with pendant rim and central cupule; straight profile. Fish plate with a hanging rim and a central cup. The profile is straight or taut.
 
@@ -11499,7 +11500,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** CL-MAS · **Origin** Massaliote production · **Date** 225 BC–175 BC · **Shape** plate (rim, base, wall)
 
-**Cited** p. 206 (PDF 208) · CL-MAS 122
+**Cited** p. 207 (PDF 209) · CL-MAS 122 · drawing located
 
 Plate with convex rim separated from the body by a shoulder. Plate with a rounded, convex rim separated from the body by a taut profile or an inflection. It has an annular foot.
 
@@ -11511,7 +11512,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** CL-MAS · **Origin** Massaliote production · **Date** 250 BC–175 BC · **Shape** plate (rim, base, wall)
 
-**Cited** p. 206 (PDF 208) · CL-MAS 130 · drawing located
+**Cited** p. 206 (PDF 208) · CL-MAS 130
 
 Plate with thickened rim and ring foot. Plate with a thickened rim.
 
@@ -11521,7 +11522,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** CL-MAS · **Origin** Massaliote production · **Date** 250 BC–175 BC · **Shape** plate (rim, base, wall)
 
-**Cited** p. 206 (PDF 208) · CL-MAS 131
+**Cited** p. 207 (PDF 209) · CL-MAS 131 · drawing located
 
 Plate with straight profile, small thickened rim, and inward fold. Plate with a taut profile and a small, thickened, inward-turning rim.
 
@@ -11533,7 +11534,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** CL-MAS · **Origin** Massaliote production · **Date** 525 BC–150 BC · **Shape** cup (rim, base, wall)
 
-**Cited** p. 206 (PDF 208) · CL-MAS 210 · drawing located
+**Cited** p. 206 (PDF 208) · CL-MAS 210
 
 Cup or bowl with rounded or straight profile and rim folded outward. Cup or bowl with a rounded or straight profile and a rim folded outward.
 
@@ -11543,7 +11544,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** CL-MAS · **Origin** Massaliote production · **Date** 575 BC–475 BC · **Shape** cup (rim, base, wall)
 
-**Cited** p. 206 (PDF 208) · CL-MAS 211 · drawing located
+**Cited** p. 207 (PDF 209) · CL-MAS 211 · drawing located
 
 Cup with horizontal flat ledge (marli). Cup with a flat horizontal flange below the rim.
 
@@ -11555,7 +11556,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** CL-MAS · **Origin** Massaliote production · **Date** 575 BC–475 BC · **Shape** cup (rim, base, wall)
 
-**Cited** p. 206 (PDF 208) · CL-MAS 212
+**Cited** p. 207 (PDF 209) · CL-MAS 212 · drawing located
 
 Cup with ledge inclined inward. Cup with a flange inclined inward.
 
@@ -11565,7 +11566,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** CL-MAS · **Origin** Massaliote production · **Date** 425 BC–175 BC · **Shape** cup (rim, base, wall)
 
-**Cited** p. 206 (PDF 208) · CL-MAS 220 · drawing located
+**Cited** p. 206 (PDF 208) · CL-MAS 220
 
 Cup or bowl with rounded or straight profile and flared rim. Cup or bowl with a rounded or straight profile and a flaring rim.
 
@@ -11575,7 +11576,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** CL-MAS · **Origin** Massaliote production · **Date** 350 BC–175 BC · **Shape** cup (rim, base, wall)
 
-**Cited** p. 206 (PDF 208) · CL-MAS 221 · drawing located
+**Cited** p. 207 (PDF 209) · CL-MAS 221 · drawing located
 
 Cup with inflection in the upper third and slightly curved or straight wall. Cup with an inflection in the upper third of the wall, which is slightly curved or straight.
 
@@ -11765,7 +11766,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** CL-MAS · **Origin** — · **Date** 575 BC–150 BC · **Shape** cup (rim, wall, base)
 
-**Cited** p. 209 (PDF 211) · drawing located
+**Cited** p. 209 (PDF 211)
 
 Series of cups or bowls with curved and counter-curved walls. Cups or bowls with a curved and counter-curved wall profile.
 
@@ -11813,7 +11814,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** CL-MAS · **Origin** — · **Date** 200 BC–50 BC · **Shape** bowl (rim, wall, base)
 
-**Cited** p. 209 (PDF 211) · drawing located
+**Cited** p. 209 (PDF 211)
 
 Series of bowls with straight or slightly rounded walls and flaring rim. Bowls with a straight or slightly rounded wall and a flared rim.
 
@@ -11837,7 +11838,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** CL-MAS · **Origin** — · **Date** 525 BC–125 BC · **Shape** bowl (rim, wall, base)
 
-**Cited** p. 209 (PDF 211) · drawing located
+**Cited** p. 209 (PDF 211)
 
 Series of bowls with rounded or straight profile and parallel or convergent rim. Bowl with a rounded or straight profile and a parallel or convergent rim. The text continues on the next page.
 
@@ -12109,7 +12110,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** CL-MAS · **Origin** — · **Date** 550 BC–500 BC · **Shape** handled cup (rim, wall, base, handle)
 
-**Cited** p. 210 (PDF 212) · CL-MAS 424 · drawing located
+**Cited** p. 211 (PDF 213) · CL-MAS 424 · drawing located
 
 Close to Ionic cup type B3, drinking vessel. Close to Ionian cups type B3. Two handles.
 
@@ -12309,7 +12310,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** CL-MAS · **Origin** — · **Date** 550 BC–300 BC · **Shape** cup (complete, handle)
 
-**Cited** p. 213 (PDF 215) · CL-MAS 440 · drawing located
+**Cited** p. 213 (PDF 215) · CL-MAS 440
 
 Vase with two vertical or horizontal handles straightened vertically. Used for drinking or various purposes.
 
@@ -12343,7 +12344,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** CL-MAS · **Origin** — · **Date** 550 BC–450 BC · **Shape** handled cup (complete, handle)
 
-**Cited** p. 213 (PDF 215)
+**Cited** p. 213 (PDF 215) · drawing located
 
 Cup with horizontal handles terminating in a vertical upright.
 
@@ -12355,7 +12356,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** CL-MAS · **Origin** — · **Date** 575 BC–325 BC · **Shape** one-handled beaker (complete, handle)
 
-**Cited** p. 213 (PDF 215) · CL-MAS 450 · drawing located
+**Cited** p. 213 (PDF 215) · CL-MAS 450
 
 One-handled beaker with a vertical handle.
 
@@ -12389,7 +12390,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** CL-MAS · **Origin** — · **Date** 475 BC–375 BC · **Shape** one-handled beaker (complete, handle)
 
-**Cited** p. 213 (PDF 215)
+**Cited** p. 213 (PDF 215) · drawing located
 
 One-handled beaker with high carination, vertical rim, and raised handle.
 
@@ -12425,7 +12426,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** CL-MAS · **Origin** — · **Date** 550 BC–175 BC · **Shape** handled open vessel (complete, handle)
 
-**Cited** p. 213 (PDF 215) · CL-MAS 460 · drawing located
+**Cited** p. 213 (PDF 215) · CL-MAS 460
 
 Open vase with two vertical handles. Used for drinking or mixing.
 
@@ -12583,7 +12584,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** CL-MAS · **Origin** — · **Date** 600 BC–50 BC · **Shape** jug (complete)
 
-**Cited** p. 215 (PDF 217) · drawing located
+**Cited** p. 215 (PDF 217)
 
 Jug with a rounded mouth and an elevated handle.
 
@@ -12899,7 +12900,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** CL-MAS · **Origin** — · **Date** 575 BC–200 BC · **Shape** handled closed vessel (complete)
 
-**Cited** p. 218 (PDF 220) · CL-MAS 570 · drawing located
+**Cited** p. 218 (PDF 220) · CL-MAS 570
 
 Closed vessel with two handles, depicted with a long curved neck and body.
 
@@ -12955,7 +12956,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** CL-MAS · **Origin** — · **Date** 575 BC–300 BC · **Shape** amphora (complete, handle)
 
-**Cited** p. 218 (PDF 220) · CL-MAS 575 · drawing located
+**Cited** p. 219 (PDF 221) · CL-MAS 575 · drawing located
 
 Amphora with a short indistinct flaring neck, triangular rim, internal rim ledge, and globular body. Globular body with short, indistinct, flared neck and internal band rim; oblique handles.
 
@@ -12967,7 +12968,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** CL-MAS · **Origin** — · **Date** 525 BC–400 BC · **Shape** amphora (complete, handle)
 
-**Cited** p. 218 (PDF 220) · CL-MAS 576 · drawing located
+**Cited** p. 219 (PDF 221) · CL-MAS 576 · drawing located
 
 Amphora with a distinct vertical neck, rim band with internal ledge, and vertical handles. Vertical distinct neck with internal band rim; vertical handles.
 
@@ -12979,7 +12980,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** CL-MAS · **Origin** — · **Date** 450 BC–200 BC · **Shape** amphora (rim, handle)
 
-**Cited** p. 218 (PDF 220) · CL-MAS 577 · drawing located
+**Cited** p. 219 (PDF 221) · CL-MAS 577 · drawing located
 
 Amphora rim fragment. Fragments of neck and rim.
 
@@ -13001,7 +13002,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** CL-MAS · **Origin** — · **Date** 300 BC–175 BC · **Shape** deep bowl (complete, rim, handle)
 
-**Cited** p. 218 (PDF 220) · CL-MAS 611 · drawing located
+**Cited** p. 219 (PDF 221) · CL-MAS 611 · drawing located
 
 Bowl with a rim folded outward and horizontal handles attached to the upper body. Dish with rim folded outwards; horizontal handles applied to the upper part of the body.
 
@@ -13023,7 +13024,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** CL-MAS · **Origin** — · **Date** 500 BC–300 BC · **Shape** mortar (complete)
 
-**Cited** p. 218 (PDF 220) · CL-MAS 621 · drawing located
+**Cited** p. 219 (PDF 221) · CL-MAS 621 · drawing located
 
 Mortar with a continuous wall-rim profile and a beveled rim with a flat or convex upper face. Continuous profile body-rim with beveled rim having a flat or convex upper face.
 
@@ -13035,7 +13036,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** CL-MAS · **Origin** — · **Date** 450 BC–100 BC · **Shape** mortar (complete)
 
-**Cited** p. 218 (PDF 220) · CL-MAS 622 · drawing located
+**Cited** p. 219 (PDF 221) · CL-MAS 622 · drawing located
 
 Mortar with a triangular rim profile. Mortar with triangular rim.
 
@@ -13047,7 +13048,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** CL-MAS · **Origin** — · **Date** 500 BC–200 BC · **Shape** mortar (complete)
 
-**Cited** p. 218 (PDF 220) · CL-MAS 623a · drawing located
+**Cited** p. 219 (PDF 221) · CL-MAS 623a · drawing located
 
 Mortar with an external bead rim. Mortar with external torus rim.
 
@@ -13059,7 +13060,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** CL-MAS · **Origin** — · **Date** 500 BC–350 BC · **Shape** mortar (complete, rim)
 
-**Cited** p. 218 (PDF 220) · CL-MAS 623b · drawing located
+**Cited** p. 219 (PDF 221) · CL-MAS 623b · drawing located
 
 Mortar with an almond-shaped rim, sometimes painted red. Mortar with almond-shaped rim, sometimes painted red.
 
@@ -13119,7 +13120,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** CL-MAS · **Origin** — · **Date** 500 BC–100 BC · **Shape** mortar (rim, wall, base, complete)
 
-**Cited** p. 220 (PDF 222) · drawing located
+**Cited** p. 220 (PDF 222)
 
 Massaliote mortar with flange rim. Massaliote mortar with a flange rim. Used for grinding.
 
@@ -13179,7 +13180,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** CL-MAS · **Origin** — · **Date** 500 BC–100 BC · **Shape** lid (lid, complete)
 
-**Cited** p. 220 (PDF 222) · drawing located
+**Cited** p. 220 (PDF 222)
 
 Lids with simple rim. Lid with a simple rim. Used for covering.
 
@@ -13325,7 +13326,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** CL-REC · **Origin** — · **Date** 200 BC–100 BC · **Shape** jug (rim, wall, handle, complete)
 
-**Cited** p. 222 (PDF 224) · drawing located
+**Cited** p. 223 (PDF 225) · drawing located
 
 Jug with a simple everted rim, large round mouth, and a handle rising above the rim. Jug with simple everted rim, round and large mouth, handle rising above the rim.
 
@@ -13337,7 +13338,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** CL-REC · **Origin** — · **Date** 100 BC–1 BC · **Shape** jug (rim, wall, handle, complete)
 
-**Cited** p. 222 (PDF 224) · drawing located
+**Cited** p. 223 (PDF 225) · drawing located
 
 Jug with a simple everted rim, large round mouth, and a handle attached below the rim. Jug with simple everted rim, large round mouth, handle attached below the rim.
 
@@ -13349,7 +13350,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** CL-REC · **Origin** — · **Date** 200 BC–75 BC · **Shape** jug (rim, wall, handle, complete)
 
-**Cited** p. 222 (PDF 224) · drawing located
+**Cited** p. 223 (PDF 225) · drawing located
 
 Jug with a simple everted rim, large mouth, unmarked high neck, and a vertical handle attached below the rim. Jug with simple everted rim, large mouth, unmarked high neck, vertical handle attached below the rim.
 
@@ -13361,7 +13362,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** CL-REC · **Origin** — · **Date** 200 BC–100 BC · **Shape** jug (rim, wall, handle, complete)
 
-**Cited** p. 222 (PDF 224) · drawing located
+**Cited** p. 223 (PDF 225) · drawing located
 
 Jug with a simple everted rim, narrow mouth, high neck, and a vertical handle attached below the rim. Jug with simple everted rim, narrow mouth, high neck, vertical handle attached below the rim.
 
@@ -13373,7 +13374,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** CL-REC · **Origin** — · **Date** 150 BC–AD 50 · **Shape** jug (rim, wall, handle, complete)
 
-**Cited** p. 222 (PDF 224) · drawing located
+**Cited** p. 223 (PDF 225) · drawing located
 
 Jug with a simple everted rim, narrow mouth, high neck, carinated body, and a handle attached below the rim. Jug with simple everted rim, narrow mouth, high neck, carinated body, handle attached below the rim.
 
@@ -13385,7 +13386,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** CL-REC · **Origin** — · **Date** AD 50–250 · **Shape** jug (rim, wall, handle, complete)
 
-**Cited** p. 222 (PDF 224) · drawing located
+**Cited** p. 223 (PDF 225) · drawing located
 
 Jug with a simple everted rim, narrow mouth, horizontal collar below the rim, globular body, and a handle attached below the rim. Jug with simple everted rim, narrow mouth, horizontal collar rim, globular body, handle attached below the rim.
 
@@ -13397,7 +13398,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** CL-REC · **Origin** — · **Date** AD 25–300 · **Shape** jug (rim, wall, handle, complete)
 
-**Cited** p. 222 (PDF 224) · drawing located
+**Cited** p. 223 (PDF 225) · drawing located
 
 Jug with a simple everted rim, narrow neck, and a handle attached below the rim. A variant of the preceding form. Jug with simple everted rim, variant of the previous form with a narrow neck.
 
@@ -13457,7 +13458,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** CL-REC · **Origin** — · **Date** AD 25–150 · **Shape** jug (complete)
 
-**Cited** p. 223 (PDF 225) · drawing located
+**Cited** p. 224 (PDF 226) · drawing located
 
 Jug with simple everted rim, narrow mouth, double carinated body, low ring foot.
 
@@ -14297,7 +14298,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** CL-REC · **Origin** — · **Date** 100 BC–AD 200 · **Shape** amphora (complete, handle)
 
-**Cited** p. 233 (PDF 235) · CL-REC 9 · drawing located
+**Cited** p. 233 (PDF 235) · CL-REC 9
 
 Series of all small amphorae with two vertical handles. Series of small amphorae with two vertical handles, ovoid body, everted rim. Used for pouring and carrying.
 
@@ -14379,7 +14380,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** CL-REC · **Origin** — · **Date** 50 BC–AD 100 · **Shape** amphora (complete, handle)
 
-**Cited** p. 233 (PDF 235) · CL-REC 9f · drawing located
+**Cited** p. 234 (PDF 236) · CL-REC 9f · drawing located
 
 Closed vessel with two vertical handles, wide neck, molded rim, globular body, low ring base, generally large size. Closed vessel with two vertical handles, wide neck, moulded rim, globular body, and low ring foot. Generally large size.
 
@@ -14391,7 +14392,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** CL-REC · **Origin** — · **Date** 100 BC–1 BC · **Shape** amphora (complete, handle)
 
-**Cited** p. 233 (PDF 235) · CL-REC 9g · drawing located
+**Cited** p. 234 (PDF 236) · CL-REC 9g · drawing located
 
 Closed vessel with two vertical handles, molded rim, ovoid narrow body, flat base. Closed vessel with two vertical handles, moulded rim, narrow ovoid body, and flat base.
 
@@ -14403,7 +14404,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** CL-REC · **Origin** — · **Date** 100 BC–1 BC · **Shape** amphora (complete, handle)
 
-**Cited** p. 233 (PDF 235) · CL-REC 9h · drawing located
+**Cited** p. 234 (PDF 236) · CL-REC 9h · drawing located
 
 Closed vessel with two vertical handles, rim on a vertical band, ovoid narrow body, flat base. Closed vessel with two vertical handles, rim in a vertical band, narrow ovoid body, and flat base.
 
@@ -14415,7 +14416,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** CL-REC · **Origin** — · **Date** AD 25–100 · **Shape** amphora (complete, handle)
 
-**Cited** p. 233 (PDF 235) · CL-REC 9i · drawing located
+**Cited** p. 234 (PDF 236) · CL-REC 9i · drawing located
 
 Closed vessel with two vertical handles, narrow neck, molded rim on a concave vertical band, globular body, low ring base, exists in several sizes. Closed vessel with two vertical handles, narrow neck, concave vertical band moulded rim, globular body, and low ring foot. Available in several sizes.
 
@@ -14427,7 +14428,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** CL-REC · **Origin** — · **Date** AD 25–100 · **Shape** amphora (complete, handle)
 
-**Cited** p. 233 (PDF 235) · CL-REC 9j · drawing located
+**Cited** p. 234 (PDF 236) · CL-REC 9j · drawing located
 
 Closed vessel with two vertical handles, narrow neck, rim in a gutter, ovoid narrow body, flat base. Closed vessel with two vertical handles, narrow neck, rim in a vertical band, and ovoid body. (Note: Text continues on next page).
 
@@ -14439,7 +14440,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** CL-REC · **Origin** — · **Date** AD 300–400 · **Shape** amphora (complete, handle)
 
-**Cited** p. 233 (PDF 235) · CL-REC 9k · drawing located
+**Cited** p. 234 (PDF 236) · CL-REC 9k · drawing located
 
 Closed vessel with two vertical handles, narrow neck, rim on a concave molded band, body with double carination, low ring base. Closed vessel with two vertical handles, narrow neck, concave moulded band rim, double carination body, and low ring foot.
 
@@ -14451,7 +14452,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** CL-REC · **Origin** — · **Date** AD 200–250 · **Shape** amphora (complete, handle)
 
-**Cited** p. 233 (PDF 235) · CL-REC 9l · drawing located
+**Cited** p. 234 (PDF 236) · CL-REC 9l · drawing located
 
 Narrow mouth without distinct neck, piriform body with narrow ring base, thickened rim, two vertical handles under the rim. Narrow mouth without distinct neck, piriform body with narrow ring foot, thickened rim, and two vertical handles under the rim.
 
@@ -14463,7 +14464,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** CL-REC · **Origin** — · **Date** AD 250–380 · **Shape** amphora (complete, handle)
 
-**Cited** p. 233 (PDF 235) · CL-REC 9m · drawing located
+**Cited** p. 234 (PDF 236) · CL-REC 9m · drawing located
 
 Closed vessel with two vertical handles, narrow neck, rim on a vertical band, ovoid narrow body, flat base. Closed vessel with two vertical handles, narrow neck, and ovoid body. (Note: Text continues on next page).
 
@@ -14557,7 +14558,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** CL-REC · **Origin** — · **Date** 25 BC–1 BC · **Shape** two-handled jar (rim, wall, handle, base, complete)
 
-**Cited** p. 224 (PDF 226) · CL-REC 11 · drawing located
+**Cited** p. 224 (PDF 226) · CL-REC 11
 
 Everted rim with simple lip; narrow mouth; double carination on body; ring base. Series of urns with attached handles. Series of urns with applied handles.
 
@@ -14943,7 +14944,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** CL-REC · **Origin** — · **Date** AD 25–100 · **Shape** handled cup (rim, wall, base, foot, handle, complete)
 
-**Cited** p. 238 (PDF 240) · CL-REC 14e · drawing located
+**Cited** p. 239 (PDF 241) · CL-REC 14e · drawing located
 
 Carinated cup with two handles at the carination. Carinated cup with two handles. Equivalents: Laubenheimer 1990A, type A25.
 
@@ -14965,7 +14966,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** CL-REC · **Origin** — · **Date** AD 150–250 · **Shape** lid (rim, wall, foot, lid)
 
-**Cited** p. 238 (PDF 240) · CL-REC 15a · drawing located
+**Cited** p. 239 (PDF 241) · CL-REC 15a · drawing located
 
 Conical lid with an external beaded rim. Conical lid with an external bead rim. Equivalents: Raynaud 1990, 172, no.31; Casas 1990, no.458.
 
@@ -14977,7 +14978,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** CL-REC · **Origin** — · **Date** AD 25–100 · **Shape** lid (rim, wall, lid)
 
-**Cited** p. 238 (PDF 240) · CL-REC 15b · drawing located
+**Cited** p. 239 (PDF 241) · CL-REC 15b · drawing located
 
 Deep conical lid with a simple rim. Deep conical lid with a simple rim. Equivalents: Vegas 1973, type 17/1.
 
@@ -14989,7 +14990,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** CL-REC · **Origin** — · **Date** AD 75–180 · **Shape** lid (rim, wall, lid)
 
-**Cited** p. 238 (PDF 240) · CL-REC 15c · drawing located
+**Cited** p. 239 (PDF 241) · CL-REC 15c · drawing located
 
 Conical lid with an internal beaded rim. Conical lid with an internal bead rim. Equivalents: Vegas 1973, type 17/7; Fiches 1989, 118, no.19.
 
@@ -15001,7 +15002,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** CL-REC · **Origin** — · **Date** AD 50–225 · **Shape** lid (rim, wall, lid)
 
-**Cited** p. 238 (PDF 240) · CL-REC 15d · drawing located
+**Cited** p. 239 (PDF 241) · CL-REC 15d · drawing located
 
 Conical lid with a rim that curls inwards. Conical lid with an internal rolled rim. Equivalents: Raynaud 1990, 148, nos.1547-1542.
 
@@ -15013,7 +15014,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** CL-REC · **Origin** — · **Date** AD 75–180 · **Shape** lid (rim, wall, lid)
 
-**Cited** p. 238 (PDF 240) · CL-REC 15e · drawing located
+**Cited** p. 239 (PDF 241) · CL-REC 15e · drawing located
 
 Conical lid with a thinned rim sometimes forming a ledge. Conical lid with a thinned rim sometimes forming a ledge. Equivalents: Fiches 1989, 118, no.20.
 
@@ -15025,7 +15026,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** CL-REC · **Origin** — · **Date** AD 50–100 · **Shape** lid (Y-shaped) (rim, wall, lid)
 
-**Cited** p. 238 (PDF 240) · CL-REC 15f · drawing located
+**Cited** p. 239 (PDF 241) · CL-REC 15f · drawing located
 
 Conical lid with a grooved rim. Conical lid with a groove at the rim (Y-shape). Equivalents: Vegas 1973, type 17/6; Fiches 1986, fig.69,9.
 
@@ -15037,7 +15038,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** CL-REC · **Origin** — · **Date** AD 75–200 · **Shape** lid (rim, wall, foot, lid)
 
-**Cited** p. 238 (PDF 240) · CL-REC 15g · drawing located
+**Cited** p. 239 (PDF 241) · CL-REC 15g · drawing located
 
 Lid with a foot, concave rounded body, and conical foot. Lid with a foot; concave rounded bowl and conical foot. Equivalents: Pollino 1987, type 7.
 
@@ -15049,7 +15050,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** CL-REC · **Origin** — · **Date** AD 75–200 · **Shape** lid (rim, wall, foot, lid)
 
-**Cited** p. 238 (PDF 240) · CL-REC 15h · drawing located
+**Cited** p. 239 (PDF 241) · CL-REC 15h · drawing located
 
 Lid with a molded foot, straight body, and a high flaring foot highlighted by a molding at the contact with the body. Lid with a molded foot; straight bowl and high flaring foot outlined by a molding. Equivalents: Pollino 1987, type 7; Vegas 1973, type 63.
 
@@ -15071,7 +15072,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** CL-REC · **Origin** — · **Date** 100 BC–AD 200 · **Shape** amphora stopper (complete, lid)
 
-**Cited** p. 238 (PDF 240) · CL-REC 16a · drawing located
+**Cited** p. 239 (PDF 241) · CL-REC 16a · drawing located
 
 Discoidal amphora stopper often with a central hole. Discoidal amphora stopper often with a central hole. Equivalents: Vegas 1973, type 62; Casas 1990, no.1, 618.
 
@@ -15083,7 +15084,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** CL-REC · **Origin** — · **Date** 100 BC–AD 200 · **Shape** amphora stopper (complete, lid)
 
-**Cited** p. 238 (PDF 240) · CL-REC 16b · drawing located
+**Cited** p. 239 (PDF 241) · CL-REC 16b · drawing located
 
 Flat discoidal amphora stopper with a small grip knob and a rounded or flattened rim. Flat discoidal amphora stopper with a small grip button and rounded or flattened rim. Equivalents: Vegas 1973, type 62; Cols 1977, 38.
 
@@ -15201,7 +15202,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** CL-REC · **Origin** — · **Date** 75 BC–1 BC · **Shape** mortar (rim, base, wall, complete)
 
-**Cited** p. 240 (PDF 242) · CL-REC 17c · drawing located
+**Cited** p. 241 (PDF 243) · CL-REC 17c · drawing located
 
 Variant of the preceding form with a converging rim. Variation of the preceding form featuring a converging rim. Used for preparing and grinding.
 
@@ -15223,7 +15224,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** CL-REC · **Origin** — · **Date** 75 BC–AD 200 · **Shape** mortar (rim, base, wall, complete)
 
-**Cited** p. 240 (PDF 242) · CL-REC 18a · drawing located
+**Cited** p. 241 (PDF 243) · CL-REC 18a · drawing located
 
 Mortar with a slightly molded vertical band rim, conical body, and flat, discoidal or slightly concave base. Features a vertical, slightly molded rim band; conical vessel body; flat, discoid, or slightly hollowed base. Includes a spout.
 
@@ -15235,7 +15236,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** CL-REC · **Origin** — · **Date** 75 BC–AD 200 · **Shape** mortar (rim, base, wall, complete)
 
-**Cited** p. 240 (PDF 242) · CL-REC 18b · drawing located
+**Cited** p. 241 (PDF 243) · CL-REC 18b · drawing located
 
 Variant with an outwardly inclined, slightly molded band, straight body profile, and flat, discoidal or slightly concave base. Variation of the preceding form with a rim band inclined outward, slightly molded; taut profile vessel body; flat, discoid, or slightly hollowed base. Includes a spout.
 
@@ -15247,7 +15248,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** CL-REC · **Origin** — · **Date** AD 1–100 · **Shape** mortar (rim, base, wall, complete)
 
-**Cited** p. 240 (PDF 242) · CL-REC 18c · drawing located
+**Cited** p. 241 (PDF 243) · CL-REC 18c · drawing located
 
 Variant with an outwardly inclined molded band and slightly converging lip, straight body profile, and flat or concave base. Variation of preceding forms with a molded rim band inclined outward and a slightly converging lip; taut profile vessel body; flat or hollowed base. Includes a spout.
 
@@ -15269,7 +15270,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** CL-REC · **Origin** — · **Date** 50 BC–AD 50 · **Shape** mortar (rim, base, wall)
 
-**Cited** p. 240 (PDF 242) · CL-REC 19a · drawing located
+**Cited** p. 241 (PDF 243) · CL-REC 19a · drawing located
 
 Mortar with a short, convex band rim. Features a short, convex rim band.
 
@@ -15281,7 +15282,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** CL-REC · **Origin** — · **Date** AD 50–200 · **Shape** mortar (rim, base, wall, complete)
 
-**Cited** p. 240 (PDF 242) · CL-REC 19b · drawing located
+**Cited** p. 241 (PDF 243) · CL-REC 19b · drawing located
 
 Mortar with a long, straight, divergent band rim, rounded body, and flat or slightly concave base. Features a long, rectilinear rim band that diverges noticeably; rounded vessel body; flat or slightly hollowed base. Used for preparing and grinding.
 
@@ -15293,7 +15294,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** CL-REC · **Origin** — · **Date** AD 70–180 · **Shape** mortar (rim, base, wall, complete)
 
-**Cited** p. 240 (PDF 242) · CL-REC 19c · drawing located
+**Cited** p. 241 (PDF 243) · CL-REC 19c · drawing located
 
 Mortar with a convergent rounded band rim, inwardly folded lip, conical body, and flat or concave base. Features a converging rim in a rounded band; lip folded inward; conical vessel body; flat or hollowed base. Includes a spout.
 
@@ -15315,7 +15316,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** CL-REC · **Origin** — · **Date** AD 130–220 · **Shape** mortar (rim, base, wall, complete)
 
-**Cited** p. 240 (PDF 242) · CL-REC 20a · drawing located
+**Cited** p. 241 (PDF 243) · CL-REC 20a · drawing located
 
 Mortar with a rim in the extension of the body and a lip slightly folded inward. Features a rim continuing the curve of the vessel body with a lip slightly folded inward; rounded vessel body with a taut profile; flat or hollowed base. Includes a spout.
 
@@ -15361,7 +15362,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** CL-REC · **Origin** — · **Date** AD 50–300 · **Shape** mortar (rim, wall, base, handle)
 
-**Cited** p. 241 (PDF 243) · CL-REC 21c · drawing located
+**Cited** p. 242 (PDF 244) · CL-REC 21c · drawing located
 
 Features a vertical rim band with a hanging base; conical vessel body with a rectilinear or concave profile; flat or hollowed base. Includes a spout. Vertical band rim with falling base; truncated-conical body, straight or rounded profile; flat or hollow base.
 
@@ -15443,7 +15444,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** CL-REC · **Origin** — · **Date** 25 BC–AD 50 · **Shape** mortar (rim, wall, base)
 
-**Cited** p. 241 (PDF 243) · CL-REC 22c · drawing located
+**Cited** p. 242 (PDF 244) · CL-REC 22c · drawing located
 
 Features a horizontal rim shelf (marli); rounded lip; rounded vessel body with a taut profile; flat or hollowed base. Includes a spout. Horizontal shelf rim; rounded lip; rounded or carinated body; annular base.
 
@@ -15455,7 +15456,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** CL-REC · **Origin** — · **Date** AD 200–500 · **Shape** funnel (complete, rim, wall, base)
 
-**Cited** p. 243 (PDF 245) · CL-REC 23 · drawing located
+**Cited** p. 243 (PDF 245) · CL-REC 23
 
 Conical funnel with internal filter. General series entry for funnels. No specific shape details provided.
 
@@ -15503,7 +15504,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** CL-REC · **Origin** — · **Date** AD 50–200 · **Shape** flask (complete, rim, wall, base, handle)
 
-**Cited** p. 243 (PDF 245) · CL-REC 24 · drawing located
+**Cited** p. 243 (PDF 245) · CL-REC 24
 
 Discoidal body flask; narrow neck; internal groove rim; two vertical handles. General series entry for flask types.
 
@@ -15527,7 +15528,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** CL-REC · **Origin** — · **Date** AD 75–350 · **Shape** basin (complete, rim, wall, base)
 
-**Cited** p. 243 (PDF 245) · CL-REC 25 · drawing located
+**Cited** p. 243 (PDF 245) · CL-REC 25
 
 Oval basin with shelf rim; truncated-conical body; flat base. General series entry for basins or pots with a shelf rim.
 
@@ -15587,7 +15588,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** CL-ROS · **Origin** — · **Date** 310 BC–275 BC · **Shape** amphora (rim, handle, wall)
 
-**Cited** p. 244 (PDF 246) · drawing located
+**Cited** p. 245 (PDF 247) · drawing located
 
 High-necked amphora with a divergent rim featuring a gutter-shaped lip. Decorated with brown-orange paint. Used for conditioning and carrying. Tall-necked amphora with divergent rim featuring a gutter-like lip. Painted with brown-orange decoration.
 
@@ -15599,7 +15600,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** CL-ROS · **Origin** — · **Date** 300 BC–225 BC · **Shape** one-handled cup (rim, handle, wall)
 
-**Cited** p. 244 (PDF 246) · drawing located
+**Cited** p. 245 (PDF 247) · drawing located
 
 Angular bowl with a thickened rim and a horizontal handle situated below the rim. Used for eating and serving. Angular bowl with a thickened rim and a horizontal handle situated below the rim.
 
@@ -15611,7 +15612,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** CL-ROS · **Origin** — · **Date** 300 BC–225 BC · **Shape** one-handled cup (rim, handle, wall)
 
-**Cited** p. 244 (PDF 246) · drawing located
+**Cited** p. 245 (PDF 247) · drawing located
 
 Angular bowl with a thickened rim and a horizontal handle below the rim, sometimes two handles. Entirely covered in brown-orange paint. Used for drinking. Angular cup with a thickened rim and a horizontal handle below the rim (rarely two). Fully covered in brown-orange paint.
 
@@ -15623,7 +15624,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** CL-ROS · **Origin** — · **Date** 300 BC–225 BC · **Shape** cup (rim, wall)
 
-**Cited** p. 244 (PDF 246) · drawing located
+**Cited** p. 245 (PDF 247) · drawing located
 
 Bowl with a rounded body featuring continuous curvature. The rim is vertical or slightly convergent. Entirely covered in brown-orange paint. Used for drinking. Open cup form with continuous curved wall, vertical or slightly convergent rim. Entirely covered in brown-orange paint.
 
@@ -15635,7 +15636,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** CL-ROS · **Origin** — · **Date** 310 BC–275 BC · **Shape** cup (rim, wall, base)
 
-**Cited** p. 244 (PDF 246) · drawing located
+**Cited** p. 245 (PDF 247) · drawing located
 
 Flaring bowl with a small horizontal rim ledge. Decoration combines black-orange paint, a white stripe, and circles of striations. Used for eating and serving. Flaring cup with a small horizontal rim ledge. Decoration combines black-orange paint, a white stripe, and striated circles.
 
@@ -15647,7 +15648,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** CL-ROS · **Origin** — · **Date** 300 BC–225 BC · **Shape** small bowl (rim, base, wall)
 
-**Cited** p. 244 (PDF 246) · drawing located
+**Cited** p. 245 (PDF 247) · drawing located
 
 Small bowl with a vertical rim and a hemispherical body on an annular base. Painted brown-orange over the entire surface. Used for drinking. Small cup with vertical rim and hemispherical body. Ring foot. Painted brown-orange over the entire surface.
 
@@ -15659,7 +15660,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** CL-ROS · **Origin** — · **Date** 300 BC–225 BC · **Shape** cup (base, foot, rim, wall)
 
-**Cited** p. 244 (PDF 246) · drawing located
+**Cited** p. 245 (PDF 247) · drawing located
 
 Base of a bowl with a high foot. Decorated with brown-orange paint. Used for drinking. Base of a cup with a high foot. Painted with brown-orange decoration.
 
@@ -15669,7 +15670,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** CL-ROS · **Origin** — · **Date** 300 BC–225 BC · **Shape** kraterisk (rim, handle)
 
-**Cited** p. 244 (PDF 246) · drawing located
+**Cited** p. 245 (PDF 247) · drawing located
 
 Vertical rim with a short neck and vertical handles under the rim. Features fine grooves at the base of the neck and brown-orange painted decoration. Used for mixing. Vertical rim, short neck, vertical handles below the rim. Fine grooves at the base of the neck. Painted brown-orange decoration.
 
@@ -15681,7 +15682,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** CL-ROS · **Origin** — · **Date** 310 BC–275 BC · **Shape** one-handled beaker (rim, handle, base, wall)
 
-**Cited** p. 244 (PDF 246) · drawing located
+**Cited** p. 245 (PDF 247) · drawing located
 
 Goblet with a vertical handle and a slightly flaring rim. The body has a softened low carination and an annular base. Painted brown-orange. Used for drinking. Single-handled goblet with a slightly flaring rim. Body has a softened low carination. Ring foot. Painted brown-orange decoration.
 
@@ -15693,7 +15694,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** CL-ROS · **Origin** — · **Date** 300 BC–225 BC · **Shape** one-handled beaker (rim, handle, wall)
 
-**Cited** p. 244 (PDF 246) · drawing located
+**Cited** p. 245 (PDF 247) · drawing located
 
 Goblet with a divergent rim, short concave neck, and painted brown-orange decoration. Used for conditioning. Divergent rim, short concave neck. Painted brown-orange decoration.
 
@@ -15703,7 +15704,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** CL-ROS · **Origin** — · **Date** 310 BC–275 BC · **Shape** beaker (base, foot, rim, wall)
 
-**Cited** p. 244 (PDF 246) · drawing located
+**Cited** p. 245 (PDF 247) · drawing located
 
 Base of a goblet supported by distinct feet (probably three) with a cylindrical body. Goblet base supported by distinct feet (likely three); cylindrical body, slightly divergent. Painted brown-orange decoration.
 
@@ -16333,7 +16334,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** CLAIR-B · **Origin** — · **Date** AD 130–320 · **Shape** plate (rim, base, wall, foot)
 
-**Cited** p. 175 (PDF 177) · CLAIR-B 1a · drawing located
+**Cited** p. 176 (PDF 178) · CLAIR-B 1a · drawing located
 
 Plate with guilloche decoration on the rim and an annular foot. Imitation of SIG-GA Dr36. Plate with a guilloche (spiral/wave) decorated rim and an annular foot ring.
 
@@ -16345,7 +16346,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** CLAIR-B · **Origin** Saint-Péray (Ardèche) · **Date** AD 200–300 · **Shape** plate (rim, base, wall, foot)
 
-**Cited** p. 175 (PDF 177) · CLAIR-B 1b · drawing located
+**Cited** p. 176 (PDF 178) · CLAIR-B 1b · drawing located
 
 Plate with a thickened rim. Plate with a thickened rim and an annular foot ring.
 
@@ -16357,7 +16358,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** CLAIR-B · **Origin** Saint-Péray (Ardèche) · **Date** AD 200–300 · **Shape** plate (rim, base, wall, foot)
 
-**Cited** p. 175 (PDF 177) · CLAIR-B 1c · drawing located
+**Cited** p. 176 (PDF 178) · CLAIR-B 1c · drawing located
 
 Plate with an incurved rim. Plate with an incurved rim and an annular foot ring.
 
@@ -16369,7 +16370,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** CLAIR-B · **Origin** Saint-Péray (Ardèche) · **Date** AD 200–300 · **Shape** plate (rim, base, wall, foot)
 
-**Cited** p. 175 (PDF 177) · CLAIR-B 1d · drawing located
+**Cited** p. 176 (PDF 178) · CLAIR-B 1d · drawing located
 
 Plate with a concave rim. Plate with a concave rim and an annular foot ring.
 
@@ -16381,7 +16382,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** CLAIR-B · **Origin** — · **Date** AD 160–300 · **Shape** plate (rim, base, wall, foot)
 
-**Cited** p. 175 (PDF 177) · CLAIR-B 2 · drawing located
+**Cited** p. 176 (PDF 178) · CLAIR-B 2 · drawing located
 
 Plate or dish with a convex rounded body and an annular foot. Plate or shallow dish with a convex rounded body and an annular foot ring.
 
@@ -16393,7 +16394,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** CLAIR-B · **Origin** — · **Date** AD 170–300 · **Shape** plate (rim, base, wall)
 
-**Cited** p. 175 (PDF 177) · CLAIR-B 3 · drawing located
+**Cited** p. 176 (PDF 178) · CLAIR-B 3 · drawing located
 
 Plate or dish with a rounded conical profile and a flat or slightly hollowed base. Plate or shallow dish with a rounded truncated conical profile and a flat or slightly concave base.
 
@@ -18655,7 +18656,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** CNT-ALP · **Origin** — · **Date** 100 BC–40 BC · **Shape** jar (complete, rim, base)
 
-**Cited** p. 248 (PDF 250) · CNT-ALP 1a1 · drawing located
+**Cited** p. 249 (PDF 251) · CNT-ALP 1a1 · drawing located
 
 Primitive variant with large divergent rim. Polished neck and body with multidirectional combing; single row of impressions at the shoulder. Reddish-brown paste, majority dark brown surfaces. Primitive variant with wide divergent rim. Polished neck and multidirectional combed body. Row of unidirectional impressions at the shoulder. Reddish-brown clay, mostly brown-dark surfaces.
 
@@ -18667,7 +18668,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** CNT-ALP · **Origin** — · **Date** 100 BC–40 BC · **Shape** jar (complete, rim, base)
 
-**Cited** p. 248 (PDF 250) · CNT-ALP 1a2 · drawing located
+**Cited** p. 249 (PDF 251) · CNT-ALP 1a2 · drawing located
 
 Large volume variant of 1a1. Thick walls and more complex decoration at the shoulder. Large volume variant of 1a1. Thick walls and complex decoration at the shoulder.
 
@@ -18679,7 +18680,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** CNT-ALP · **Origin** — · **Date** 75 BC–AD 1 · **Shape** jar (complete, rim, base)
 
-**Cited** p. 248 (PDF 250) · CNT-ALP 1a3 · drawing located
+**Cited** p. 249 (PDF 251) · CNT-ALP 1a3 · drawing located
 
 Most produced variant; squat form with nearly horizontal rim. Polished exterior neck, body with nearly horizontal combing; alternating bidirectional impression rows at shoulder. Reddish or brown paste, majority dark brown surfaces. Large volume capacity (0.5 to 50 l). Most produced variant. Compact shape with nearly horizontal rim. Polished exterior neck, horizontally combed body with alternating bidirectional impressions at the shoulder. Reddish or brown clay, mostly brown-dark surfaces. Large capacity.
 
@@ -18691,7 +18692,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** CNT-ALP · **Origin** région des Alpilles · **Date** 50 BC–AD 1 · **Shape** jar (complete, rim, base)
 
-**Cited** p. 249 (PDF 251) · CNT-ALP 1a4 · drawing located
+**Cited** p. 250 (PDF 252) · CNT-ALP 1a4 · drawing located
 
 Variant of 1a3 distinguished by a concave groove on the rim. Variant of form 1a3, characterized by a concave groove on the rim. Features a concave groove on the rim.
 
@@ -18703,7 +18704,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** CNT-ALP · **Origin** région des Alpilles (Provence occidentale secondairement) · **Date** 40 BC–AD 1 · **Shape** jar (complete, rim, base)
 
-**Cited** p. 249 (PDF 251) · CNT-ALP 1a5 · drawing located
+**Cited** p. 250 (PDF 252) · CNT-ALP 1a5 · drawing located
 
 Characterized by a low neck and short rim forming a triangular protrusion. Row of unidirectional impressions. Polished neck and horizontally combed body in the upper half. Reddish clay, brown-red surfaces. Characterized by a low neck and short rim forming a triangular projection; row of unidirectional impressions; polished neck and horizontally combed upper body; reddish paste; brownish-red surfaces.
 
@@ -18715,7 +18716,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** CNT-ALP · **Origin** Provence occidentale · **Date** 30 BC–AD 20 · **Shape** jar (complete, rim, base)
 
-**Cited** p. 249 (PDF 251) · CNT-ALP 1a6 · drawing located
+**Cited** p. 250 (PDF 252) · CNT-ALP 1a6 · drawing located
 
 Variant of 1a. Characterized by a strictly horizontal rim, specific treatment of exterior surfaces (finely polished neck and horizontally combed body), absence of shoulder decoration, and presence of a thin added cord at the lower body. Reddish clay and surfaces. Widely distributed variant of form 1a. Characterized by a strictly horizontal rim, particular surface treatment (finely smoothed and horizontally combed body), absence of shoulder decoration, and presence of a thin added cordon at the lower body. Reddish paste and surfaces.
 
@@ -18727,7 +18728,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** CNT-ALP · **Origin** région des Alpilles · **Date** 30 BC–AD 20 · **Shape** jar (rim)
 
-**Cited** p. 249 (PDF 251) · CNT-ALP 1a7 · drawing located
+**Cited** p. 250 (PDF 252) · CNT-ALP 1a7 · drawing located
 
 Variant of 1a6, distinguished by a concave groove on the rim. Variant of form 1a6, individualized by a concave groove on the rim.
 
@@ -18739,7 +18740,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** CNT-ALP · **Origin** région des Alpilles (Provence occidentale secondairement) · **Date** 25 BC–AD 1 · **Shape** jar (complete, rim, base)
 
-**Cited** p. 249 (PDF 251) · CNT-ALP 1a8 · drawing located
+**Cited** p. 250 (PDF 252) · CNT-ALP 1a8 · drawing located
 
 Very close to 1a6. More accentuated shoulder, very low neck, smaller and triangular rim. Undecorated. Same other characteristics. Variant very close to form 1a6. More accentuated shoulder; very low neck; smaller, triangular rim. Undecorated; same other characteristics. Production likely from the same potter.
 
@@ -18751,7 +18752,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** CNT-ALP · **Origin** — · **Date** 25 BC–AD 1 · **Shape** jar (complete, rim, base)
 
-**Cited** p. 249 (PDF 251) · CNT-ALP 1a9 · drawing located
+**Cited** p. 250 (PDF 252) · CNT-ALP 1a9 · drawing located
 
 Variant of 1a8. Additional feature: a groove towards the middle of the body. Variant of form 1a8. Additional feature: a groove towards the middle of the body.
 
@@ -18763,7 +18764,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** CNT-ALP · **Origin** région des Alpilles (secondairement Provence occidentale) · **Date** 15 BC–AD 20 · **Shape** jar (complete, rim, base)
 
-**Cited** p. 249 (PDF 251) · CNT-ALP 1a10 · drawing located
+**Cited** p. 250 (PDF 252) · CNT-ALP 1a10 · drawing located
 
 Characterized by a low convergent neck tending to integrate the divergent rim for a generally concave aspect. Neck poorly polished on the outside; body horizontally combed in its upper half; undecorated; reddish clay; brown-red surfaces. Characterized by a low convergent neck tending to integrate a divergent rim for a general concave aspect. Neck polished carelessly on the outside; body horizontally combed in its upper half; undecorated; reddish paste; brownish-red surfaces.
 
@@ -18967,7 +18968,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** CNT-ALP · **Origin** Région des Alpilles · **Date** 50 BC–AD 1 · **Shape** amphora (complete, handle)
 
-**Cited** p. 252 (PDF 254) · CNT-ALP 2d1 · drawing located
+**Cited** p. 253 (PDF 255) · CNT-ALP 2d1 · drawing located
 
 Original creation, compromise between the amphora (body and bottom), the regional urn (upper part) and the memory of metal containers (riveting of handles). Production close to the workshop of forms 2b4, 2b5 and 2b6 or 2c1 by the quality of the finishes (exterior surfaces carefully polished). Pseudo-bifid or trifid handles. Imitations of rivets (b). Brown or reddish paste; brown-dark surfaces. Original creation compromising between amphora and regional urn forms with metalwork influence (riveted handles). Features pseudo-bifid or trifid handles imitating rivets. Brown to reddish paste, dark brown polished surfaces.
 
@@ -18991,7 +18992,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** CNT-ALP · **Origin** Région des Alpilles · **Date** 100 BC–AD 1 · **Shape** lid (complete, lid)
 
-**Cited** p. 252 (PDF 254) · CNT-ALP 3.1 · drawing located
+**Cited** p. 253 (PDF 255) · CNT-ALP 3.1 · drawing located
 
 High variant with divergent walls, almost rectilinear. Polished surfaces, dark tint. High variant with diverging, almost straight walls. Polished dark surfaces.
 
@@ -19003,7 +19004,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** CNT-ALP · **Origin** Orgon (Alpilles) · **Date** 75 BC–AD 1 · **Shape** lid (complete, lid)
 
-**Cited** p. 252 (PDF 254) · CNT-ALP 3.2 · drawing located
+**Cited** p. 253 (PDF 255) · CNT-ALP 3.2 · drawing located
 
 Occasional very flattened variant of the preceding (3.1). Polished, blackish surfaces. Inspiration from a turned Italic form. Very flattened punctual variant of the previous form. Polished blackish surfaces. Inspiration from an Italian turned form.
 
@@ -19015,7 +19016,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** CNT-ALP · **Origin** Provence occidentale · **Date** 50 BC–AD 10 · **Shape** lid (complete, lid)
 
-**Cited** p. 252 (PDF 254) · CNT-ALP 3.3 · drawing located
+**Cited** p. 253 (PDF 255) · CNT-ALP 3.3 · drawing located
 
 Most widespread variant of the lids of these workshops. Rectilinear or slightly curved walls. Lip frequently rounded. Smoothed surfaces. Diameters between 15 and 21 cm essentially. Primary destination: cover urns (some ventilation holes). Reddish paste; reddish to brown-dark surfaces. Most widespread variant of the workshops. Rectilinear or slightly curved walls. Frequently rounded rim. Polished surfaces. Diameters 15-21 cm. Primary destination: covering urns (some ventilation holes). Reddish paste, reddish to dark brown surfaces.
 
@@ -19027,7 +19028,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** CNT-ALP · **Origin** — · **Date** 50 BC–AD 10 · **Shape** lid (complete, lid)
 
-**Cited** p. 252 (PDF 254) · CNT-ALP 3.4 · drawing located
+**Cited** p. 253 (PDF 255) · CNT-ALP 3.4 · drawing located
 
 Rarer variant of form 3.3, with horizontal rim. Same characteristics. Rarer variant of form 3.3, with horizontal rim. Same characteristics.
 
@@ -19051,7 +19052,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** CNT-ALP · **Origin** Région des Alpilles · **Date** 100 BC–40 BC · **Shape** deep bowl (rim, wall)
 
-**Cited** p. 252 (PDF 254) · CNT-ALP 4a1 · drawing located
+**Cited** p. 253 (PDF 255) · CNT-ALP 4a1 · drawing located
 
 Rather deep variant with divergent sides, almost rectilinear. Medium and large dimensions (30 to 60 cm opening). Thick walls. Rounded or flattened lip, often decorated with bidirectional comb impressions. Polished or smoothed surfaces; combed at the bottom of exterior sides. Primitive pouring spout by simple crushing of the lip with the finger. Probable 'ear' prehensions on sides. Reddish paste; brown-dark surfaces. Fairly deep variant with diverging, almost straight sides. Medium and large dimensions (30 to 60 cm opening). Thick walls. Rounded or flattened rim, often decorated with bidirectional comb impressions. Polished or smoothed surfaces; combed on lower exterior sides. Primitive pouring spout by simple finger crushing of the rim. Probable 'ear' handles on sides. Reddish paste, dark brown surfaces.
 
@@ -19063,7 +19064,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** CNT-ALP · **Origin** Provence occidentale · **Date** 75 BC–AD 1 · **Shape** deep bowl (rim, base, wall)
 
-**Cited** p. 253 (PDF 255) · 4a2 no. a, b · drawing located
+**Cited** p. 254 (PDF 256) · 4a2 no. a, b · drawing located
 
 Variant of form 4a1. Individualized by a flattened rim and interior surface treatment. Brown-red to dark brown aspect. Same other characteristics. A variant of form 4a1 featuring a flattened lip and smoothed interior surface treatment. The fabric is brown-red to brown-black.
 
@@ -19075,7 +19076,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** CNT-ALP · **Origin** Provence occidentale · **Date** 50 BC–AD 10 · **Shape** deep bowl (rim, wall, base, handle)
 
-**Cited** p. 253 (PDF 255) · 4a3 no. a, b, c · drawing located
+**Cited** p. 254 (PDF 256) · 4a3 no. a, b, c · drawing located
 
 Variant individualized by the shaping of the rim which determines an exterior groove, integrated by surface treatments. Desire to facilitate handling, in addition to 'ear' handles. Same characteristics and distribution as form 4a2. Variant characterized by a rim shaping that creates an external groove, often with 'ear' handles added to facilitate grasping. Surface treatments vary.
 
@@ -19087,7 +19088,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** CNT-ALP · **Origin** Provence occidentale · **Date** 50 BC–AD 10 · **Shape** deep bowl (rim, wall, base)
 
-**Cited** p. 253 (PDF 255) · 4a4 no. a, b · drawing located
+**Cited** p. 254 (PDF 256) · 4a4 no. a, b · drawing located
 
 Variant of forms 4a2 and 4a3, individualized by the shaping of the rim. Addition of a band on the exterior to reinforce the solidity of the vessel, or the handle. Stylistic influence of contemporary Italian mortars. Same other characteristics and distribution as the two previous variants. A variant of forms 4a2 and 4a3 distinguished by a rim profile with a reinforcing band or ridge on the exterior. The wall is convex.
 
@@ -19099,7 +19100,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** CNT-ALP · **Origin** région des Alpilles · **Date** 75 BC–AD 20 · **Shape** dish (complete, rim, wall, base)
 
-**Cited** p. 253 (PDF 255) · 4b1 no. a, b · drawing located
+**Cited** p. 254 (PDF 256) · 4b1 no. a, b · drawing located
 
 Vessel with large flat bottom and rectilinear, slightly diverging sides. Rounded or flattened rim. Few known examples: occasional copies of the Italian patina (one with the groove of the prototype on the rim). Varied surface treatments (polishing, smoothing, combing). Same for superficial colorimetry. Opening diameters between 20 and 40 cm. A vessel with a large flat bottom and slightly diverging rectilinear sides. The rim is rounded or flattened. Surface treatments include polishing, smoothing, or combing.
 
@@ -19111,7 +19112,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** CNT-ALP · **Origin** Glanum (Alpilles) · **Date** 100 BC–50 BC · **Shape** deep bowl (complete, rim, wall, base, handle)
 
-**Cited** p. 253 (PDF 255) · 4c1 · drawing located
+**Cited** p. 254 (PDF 256) · 4c1 · drawing located
 
 Low form with convex bottom and diverging rim, also convex. Two handles applied to the exterior (a certain one). Polished surfaces inside; rapidly smoothed outside. Brown-red paste; brown to black surfaces. Punctual creation. Imitation of a type of Greco-Italian lopas. A low form with a convex bottom and diverging convex rim. It features applied external handles (at least one). Surfaces are polished internally and smoothed externally.
 
@@ -19123,7 +19124,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** CNT-ALP · **Origin** Glanum (Alpilles) · **Date** 100 BC–50 BC · **Shape** deep bowl (complete, rim, wall, base, handle)
 
-**Cited** p. 253 (PDF 255) · 4c2 · drawing located
+**Cited** p. 254 (PDF 256) · 4c2 · drawing located
 
 Variant close to form 4c1. Exterior surfaces combed and 'tongue' handles. Brown-red paste; black-brown surfaces. A variant close to form 4c1. The exterior surfaces are combed, and handles are 'tongue' shaped. Fabric is brown-red with brown-black surfaces.
 
@@ -19195,7 +19196,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** CNT-ALP · **Origin** région des Alpilles · **Date** 40 BC–AD 20 · **Shape** dish (rim, wall, base)
 
-**Cited** p. 255 (PDF 257) · 1:8 no. a, b, c · drawing located
+**Cited** p. 255 (PDF 257) · 1:8 no. a, b, c
 
 A very low form with a large flat bottom. Influenced by Italian turned prototypes. Very low form with a large flat bottom, showing influence from Italian prototypes.
 
@@ -19219,7 +19220,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** CNT-ALP · **Origin** région des Alpilles · **Date** 40 BC–AD 20 · **Shape** dish (rim, wall, base)
 
-**Cited** p. 254 (PDF 256) · CNT-ALP 7.2 · drawing located
+**Cited** p. 255 (PDF 257) · CNT-ALP 7.2 · drawing located
 
 A variant slightly deeper than 7.1. Variant slightly deeper than 7.1, with diverging sides, flat or rounded lips, and external handles.
 
@@ -19231,7 +19232,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** CNT-ALP · **Origin** région des Alpilles · **Date** 100 BC–AD 1 · **Shape** cup (rim, wall, base, foot)
 
-**Cited** p. 256 (PDF 258) · a, b, c, d, e · drawing located
+**Cited** p. 256 (PDF 258) · a, b, c, d, e
 
 Open vessel with a low foot and diverging sides ending in a straight or vertical rim. Low production. Open vessel with low foot and diverging walls ending in a straight, divergent, or vertical rim. Likely influenced by black-gloss Italian wares (CAMP-A 27Ba/b). Low production, little diffusion. Used for eating and covering.
 
@@ -19255,7 +19256,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** CNT-ALP · **Origin** région des Alpilles · **Date** 100 BC–AD 1 · **Shape** cup (rim, wall, base, foot)
 
-**Cited** p. 256 (PDF 258)
+**Cited** p. 256 (PDF 258) · drawing located
 
 Variant of form 8 with a carinated side-to-rim junction. Less frequent variation of form 8.1, individualized by a squared wall-rim junction. Same other characteristics as 8.1.
 
@@ -19315,7 +19316,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** CNT-BER · **Origin** — · **Date** 475 BC–375 BC · **Shape** cup (rim, base, wall)
 
-**Cited** p. 257 (PDF 259) · CNT-BER A1 · drawing located
+**Cited** p. 258 (PDF 260) · CNT-BER A1 · drawing located
 
 Imitation of a turned form in gray monochrome technique with a turned-back lip. Features a straightened rim and a short diverging edge. The floor is essentially depressed, though low or slightly truncated feet exist. Surfaces are totally polished and undecorated. Imitation of a turned form in gray monochrome technique with a turned-back rim. Features a straight rim with a short diverging flange. The base is essentially depressed, though low or slightly truncated conical feet exist. Surfaces are totally polished and undecorated.
 
@@ -19327,7 +19328,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** CNT-BER · **Origin** — · **Date** 475 BC–425 BC · **Shape** handled cup (rim, base, handle, wall, foot)
 
-**Cited** p. 257 (PDF 259) · CNT-BER A2 · drawing located
+**Cited** p. 258 (PDF 260) · CNT-BER A2 · drawing located
 
 Faithless imitation of several types of turned kylix imported from the Greek world. A two-handled cup with rounded handles; the lip is more or less individualized, high and concave. It has a medium-height stem foot with a support crown of variable width. Surfaces are totally polished and undecorated except for rare grooves. Imitation of Greek imported kylix types (e.g., Bloesch C). A two-handled cup with rounded handles, a more or less individualized, high, and concave rim. The foot consists of a medium-height stem with a more or less wide supporting collar. Surfaces are totally polished and generally undecorated.
 
@@ -19339,7 +19340,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** CNT-BER · **Origin** Martigues · **Date** 400 BC–350 BC · **Shape** jug (rim, base, handle, wall)
 
-**Cited** p. 257 (PDF 259) · CNT-BER A3 · drawing located
+**Cited** p. 258 (PDF 260) · CNT-BER A3 · drawing located
 
 A closed form with a pseudo-bifid handle, resulting from a compromise between the urn (U1) and the turned jug. Surfaces are totally polished and undecorated. A closed form resulting from a compromise between the urn (U1) and the turned jug. It features a pseudo-bifid handle, totally polished surfaces, and is undecorated.
 
@@ -19477,7 +19478,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** CNT-EMP · **Origin** — · **Date** 600 BC–500 BC · **Shape** stand (base, foot, wall)
 
-**Cited** p. 261 (PDF 263) · CNT-EMP A1 · drawing located
+**Cited** p. 262 (PDF 264) · CNT-EMP A1 · drawing located
 
 Vase support (thymiaterion) shaped like a double cup with divergent rim, convex profile, flattened lip facing outward, and decoration. Vase support shaped like a double bowl with diverging rim and convex profile; flattened rim directed outwards and decorated.
 
@@ -19499,7 +19500,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** CNT-EMP · **Origin** — · **Date** 700 BC–200 BC · **Shape** cup (rim, wall, base, complete)
 
-**Cited** p. 261 (PDF 263) · CNT-EMP C1a · drawing located
+**Cited** p. 262 (PDF 264) · CNT-EMP C1a · drawing located
 
 Bowls or cups with convex body, divergent rim, and flat base. Convex bowl or cup with diverging rim and flat base.
 
@@ -19511,7 +19512,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** CNT-EMP · **Origin** — · **Date** 550 BC–500 BC · **Shape** cup (rim, wall, base, complete)
 
-**Cited** p. 261 (PDF 263) · CNT-EMP C1b · drawing located
+**Cited** p. 262 (PDF 264) · CNT-EMP C1b · drawing located
 
 Bowls or small cups with stretched convex profile, divergent rim, and hollow base. Convex bowl or cup with taut profile, diverging rim and hollow base.
 
@@ -19523,7 +19524,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** CNT-EMP · **Origin** — · **Date** 450 BC–300 BC · **Shape** cup (rim, wall, base, complete)
 
-**Cited** p. 261 (PDF 263) · CNT-EMP C1b1 · drawing located
+**Cited** p. 262 (PDF 264) · CNT-EMP C1b1 · drawing located
 
 Variant of the preceding form with narrow base. Variation of the previous form with a narrow base.
 
@@ -19535,7 +19536,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** CNT-EMP · **Origin** — · **Date** 450 BC–300 BC · **Shape** cup (rim, wall, base, knob, complete)
 
-**Cited** p. 261 (PDF 263) · CNT-EMP C1b2 · drawing located
+**Cited** p. 262 (PDF 264) · CNT-EMP C1b2 · drawing located
 
 Variant of the preceding form with perforated grip knobs. Variation of the previous form with perforated knobs for gripping.
 
@@ -19547,7 +19548,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** CNT-EMP · **Origin** — · **Date** 450 BC–300 BC · **Shape** cup (rim, wall, base, knob, complete)
 
-**Cited** p. 261 (PDF 263) · CNT-EMP C1b3 · drawing located
+**Cited** p. 262 (PDF 264) · CNT-EMP C1b3 · drawing located
 
 Variant of the preceding form with more rounded body; perforated button near the rim. Variation of the previous form with a more rounded body and a perforated button near the rim.
 
@@ -19569,7 +19570,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** CNT-EMP · **Origin** — · **Date** 450 BC–300 BC · **Shape** cup (rim, wall, base, knob, complete)
 
-**Cited** p. 261 (PDF 263) · CNT-EMP C2a · drawing located
+**Cited** p. 262 (PDF 264) · CNT-EMP C2a · drawing located
 
 Bowls with rounded-convex body, convergent rim, and hollow base; two perforated grip knobs. Convex rounded bowl with converging rim and hollow base, featuring two perforated gripping buttons.
 
@@ -20527,7 +20528,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** CNT-EMP · **Origin** — · **Date** 650 BC–500 BC · **Shape** lid (complete, lid)
 
-**Cited** p. 271 (PDF 273) · drawing located
+**Cited** p. 271 (PDF 273)
 
 Series of all faceted rim lid types. Series of all types of faceted rim lids. Used for covering.
 
@@ -20549,7 +20550,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** CNT-EMP · **Origin** — · **Date** 425 BC–100 BC · **Shape** lid (complete, lid)
 
-**Cited** p. 271 (PDF 273) · drawing located
+**Cited** p. 271 (PDF 273)
 
 Series of all continuous rim lid types. Series of all continuous rim lid types. Used for covering.
 
@@ -20701,7 +20702,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** CNT-LOC · **Origin** — · **Date** 650 BC–550 BC · **Shape** strainer (rim, base, wall, handle, complete)
 
-**Cited** p. 273 (PDF 275) · CNT-LOC A1a1 · drawing located
+**Cited** p. 274 (PDF 276) · CNT-LOC A1a1 · drawing located
 
 Oval plan sieve with vertical walls and two opposing tenon handles. Oval plan strainer with vertical walls and two opposing gripping tenons.
 
@@ -20713,7 +20714,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** CNT-LOC · **Origin** — · **Date** 100 BC–50 BC · **Shape** strainer (rim, wall, complete)
 
-**Cited** p. 273 (PDF 275) · CNT-LOC A1a2 · drawing located
+**Cited** p. 274 (PDF 276) · CNT-LOC A1a2 · drawing located
 
 Truncated conical sieve with a slightly straightened rim. Truncated conical strainer with a slightly straightened rim.
 
@@ -20725,7 +20726,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** CNT-LOC · **Origin** — · **Date** 650 BC–550 BC · **Shape** funnel (rim, base, wall, complete)
 
-**Cited** p. 273 (PDF 275) · CNT-LOC A1b1 · drawing located
+**Cited** p. 274 (PDF 276) · CNT-LOC A1b1 · drawing located
 
 Funnel with convex walls, annular foot, and perforated base. Funnel with convex walls, an annular foot, and a pierced base.
 
@@ -20737,7 +20738,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** CNT-LOC · **Origin** — · **Date** 650 BC–550 BC · **Shape** funnel (rim, base, wall, handle, complete)
 
-**Cited** p. 273 (PDF 275) · CNT-LOC A1b2 · drawing located
+**Cited** p. 274 (PDF 276) · CNT-LOC A1b2 · drawing located
 
 Funnel with convex walls and tubular base; features four suspension holes on the wall. Funnel with convex walls and a tubular base, featuring four suspension holes on the wall.
 
@@ -20749,7 +20750,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** CNT-LOC · **Origin** — · **Date** 650 BC–550 BC · **Shape** stand (base, wall, complete)
 
-**Cited** p. 273 (PDF 275) · CNT-LOC A1c1 · drawing located
+**Cited** p. 274 (PDF 276) · CNT-LOC A1c1 · drawing located
 
 Cup on a foot with a round section stem; possibly an incense burner. Cup on a round-section stem support, possibly for burning incense.
 
@@ -20761,7 +20762,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** CNT-LOC · **Origin** — · **Date** 600 BC–500 BC · **Shape** stand (base, wall, complete)
 
-**Cited** p. 273 (PDF 275) · CNT-LOC A1c2 · drawing located
+**Cited** p. 274 (PDF 276) · CNT-LOC A1c2 · drawing located
 
 Support composed of two cups connected by a hollow foot of hexagonal section. Support composed of two cups joined by a hollow hexagonal section foot.
 
@@ -20783,7 +20784,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** CNT-LOC · **Origin** — · **Date** 700 BC–600 BC · **Shape** jar (rim, base, wall, complete)
 
-**Cited** p. 273 (PDF 275) · CNT-LOC A2a · drawing located
+**Cited** p. 274 (PDF 276) · CNT-LOC A2a · drawing located
 
 Urn with a straight, everted neck and cylindrical body. Urn with a straight, everted neck and cylindrical body.
 
@@ -21735,7 +21736,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** CNT-LOC · **Origin** — · **Date** 700 BC–600 BC · **Shape** jar (rim, base, wall, complete)
 
-**Cited** p. 282 (PDF 284) · drawing located
+**Cited** p. 283 (PDF 285) · drawing located
 
 Urne with concave wall; low carination; medium ring foot. Urn with concave wall, low carination, and medium annular foot.
 
@@ -21757,7 +21758,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** CNT-LOC · **Origin** — · **Date** 700 BC–600 BC · **Shape** jar (rim, base, wall, complete)
 
-**Cited** p. 282 (PDF 284) · drawing located
+**Cited** p. 283 (PDF 285) · drawing located
 
 Urne with large slightly everted, straight neck; raised body; rim with angular inner face. Urn with a large, slightly flared, straight neck and raised body; angular inner rim face.
 
@@ -21769,7 +21770,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** CNT-LOC · **Origin** — · **Date** 700 BC–600 BC · **Shape** jar (rim, base, wall, complete)
 
-**Cited** p. 282 (PDF 284) · drawing located
+**Cited** p. 283 (PDF 285) · drawing located
 
 Urne with large vertical neck; shoulder marked by flat facets. Urn with a large vertical neck and a shoulder marked by flat facets (méplats).
 
@@ -21781,7 +21782,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** CNT-LOC · **Origin** — · **Date** 625 BC–500 BC · **Shape** jar (rim, base, wall, complete)
 
-**Cited** p. 282 (PDF 284) · drawing located
+**Cited** p. 283 (PDF 285) · drawing located
 
 Urne with large vertical, straight neck; ovoid body; flat base. Urn with a large vertical, straight neck, ovoid body, and flat base.
 
@@ -21793,7 +21794,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** CNT-LOC · **Origin** — · **Date** 700 BC–475 BC · **Shape** jar (rim, base, wall, complete)
 
-**Cited** p. 282 (PDF 284) · drawing located
+**Cited** p. 283 (PDF 285) · drawing located
 
 Urne with large everted neck; shoulder marked by a cordon. Urn with a large, slightly flared, straight neck; shoulder marked by a digitated cord.
 
@@ -21805,7 +21806,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** CNT-LOC · **Origin** — · **Date** 700 BC–575 BC · **Shape** jar (rim, base, wall, complete)
 
-**Cited** p. 282 (PDF 284) · drawing located
+**Cited** p. 283 (PDF 285) · drawing located
 
 Urne with large everted neck; slightly prominent rim; shoulder marked by a digitate cord. Urn with a large flared neck, slightly protruding rim, and shoulder marked by a digitated cord.
 
@@ -21817,7 +21818,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** CNT-LOC · **Origin** — · **Date** 625 BC–575 BC · **Shape** jar (rim, base, wall, complete)
 
-**Cited** p. 282 (PDF 284) · drawing located
+**Cited** p. 283 (PDF 285) · drawing located
 
 Urne with large straight, divergent neck; slightly prominent rim; horizontal tenons under the shoulder. Urn with a large straight, divergent neck, slightly protruding rim, and horizontal tenons under the shoulder.
 
@@ -21829,7 +21830,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** CNT-LOC · **Origin** — · **Date** 700 BC–600 BC · **Shape** jar (complete)
 
-**Cited** p. 283 (PDF 285) · CNT-LOC U2c · drawing located
+**Cited** p. 284 (PDF 286) · CNT-LOC U2c · drawing located
 
 Urn with a large concave neck, ovoid body, and low, divergent annular foot. Urn with large concave neck; ovoid body; low divergent ring foot.
 
@@ -21841,7 +21842,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** CNT-LOC · **Origin** — · **Date** 600 BC–500 BC · **Shape** jar (complete)
 
-**Cited** p. 283 (PDF 285) · CNT-LOC U2d · drawing located
+**Cited** p. 284 (PDF 286) · CNT-LOC U2d · drawing located
 
 Low urn with divergent rim, curved shoulder, flat or hollow base, and excised decoration. Low urn with divergent rim; curved shoulder; flat or hollow base; excised decoration.
 
@@ -21863,7 +21864,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** CNT-LOC · **Origin** — · **Date** 700 BC–450 BC · **Shape** jar (complete)
 
-**Cited** p. 283 (PDF 285) · CNT-LOC U3a1 · drawing located
+**Cited** p. 284 (PDF 286) · CNT-LOC U3a1 · drawing located
 
 Urn with a convergent or high sub-vertical neck continuing the body. Urn with convergent or sub-vertical high neck continuing from the body.
 
@@ -21875,7 +21876,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** CNT-LOC · **Origin** — · **Date** 625 BC–450 BC · **Shape** jar (complete)
 
-**Cited** p. 283 (PDF 285) · CNT-LOC U3a2 · drawing located
+**Cited** p. 284 (PDF 286) · CNT-LOC U3a2 · drawing located
 
 Urn with a convergent or high sub-vertical neck continuing the body, ovoid body, flat base, and digitated cord. Urn with convergent or sub-vertical high neck continuing from the body; ovoid body; flat base; digitated cord.
 
@@ -21887,7 +21888,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** CNT-LOC · **Origin** — · **Date** 625 BC–450 BC · **Shape** jar (complete)
 
-**Cited** p. 283 (PDF 285) · CNT-LOC U3a3 · drawing located
+**Cited** p. 284 (PDF 286) · CNT-LOC U3a3 · drawing located
 
 Urn with a convergent or high sub-vertical neck continuing the body, featuring two or four gripping tenons. Urn with convergent or sub-vertical high neck continuing from the body; two or four gripping lugs.
 
@@ -21899,7 +21900,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** CNT-LOC · **Origin** — · **Date** 525 BC–475 BC · **Shape** jar (complete)
 
-**Cited** p. 283 (PDF 285) · CNT-LOC U3a4 · drawing located
+**Cited** p. 284 (PDF 286) · CNT-LOC U3a4 · drawing located
 
 Urn with a slightly convergent, very open neck continuing the body. Urn with slightly convergent, very open neck continuing from the body.
 
@@ -21911,7 +21912,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** CNT-LOC · **Origin** — · **Date** 700 BC–600 BC · **Shape** jar (complete)
 
-**Cited** p. 283 (PDF 285) · CNT-LOC U3b · drawing located
+**Cited** p. 284 (PDF 286) · CNT-LOC U3b · drawing located
 
 Urn with a convergent neck continuing the body, ovoid body, flat base, and digitated cord. Urn with concave neck continuing from the body; flat base; flat facets on the shoulder.
 
@@ -21923,7 +21924,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** CNT-LOC · **Origin** — · **Date** 450 BC–125 BC · **Shape** jar (complete, rim, base, wall, handle)
 
-**Cited** p. 284 (PDF 286) · CNT-LOC U3c · drawing located
+**Cited** p. 285 (PDF 287) · CNT-LOC U3c · drawing located
 
 Urn with globular body; short convergent neck; flat base; gripping lugs. Globular body urn with a short converging neck, flat base, and grasping tenons.
 
@@ -21935,7 +21936,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** CNT-LOC · **Origin** — · **Date** 575 BC–400 BC · **Shape** jar (complete, rim, wall)
 
-**Cited** p. 284 (PDF 286) · CNT-LOC U3d1 · drawing located
+**Cited** p. 285 (PDF 287) · CNT-LOC U3d1 · drawing located
 
 Urn with convergent concave neck forming a sharp carination with the body. Urn with a converging concave neck forming a sharp carination with the body.
 
@@ -21947,7 +21948,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** CNT-LOC · **Origin** — · **Date** 525 BC–475 BC · **Shape** jar (complete, rim, wall)
 
-**Cited** p. 284 (PDF 286) · CNT-LOC U3d2 · drawing located
+**Cited** p. 285 (PDF 287) · CNT-LOC U3d2 · drawing located
 
 Urn with convergent, slightly concave neck forming a sharp edge with the body, which is combed. Urn with a slightly concave converging neck forming a sharp angle with the body, which is decorated.
 
@@ -21969,7 +21970,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** CNT-LOC · **Origin** — · **Date** 625 BC–500 BC · **Shape** jar (complete, rim, base, wall)
 
-**Cited** p. 284 (PDF 286) · CNT-LOC U4a1 · drawing located
+**Cited** p. 285 (PDF 287) · CNT-LOC U4a1 · drawing located
 
 Urn with concave neck continuing from the body; flat base. Urn with concave neck in line with the body and a flat base.
 
@@ -21981,7 +21982,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** CNT-LOC · **Origin** — · **Date** 625 BC–575 BC · **Shape** jar (complete, rim, base, wall)
 
-**Cited** p. 284 (PDF 286) · CNT-LOC U4a2 · drawing located
+**Cited** p. 285 (PDF 287) · CNT-LOC U4a2 · drawing located
 
 Urn with concave neck continuing from the body; attenuated S-profile. Urn with concave neck in line with the body, featuring a zigzag decoration on the shoulder.
 
@@ -21993,7 +21994,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** CNT-LOC · **Origin** — · **Date** 625 BC–125 BC · **Shape** jar (complete, rim, base, wall)
 
-**Cited** p. 284 (PDF 286) · CNT-LOC U4a3 · drawing located
+**Cited** p. 285 (PDF 287) · CNT-LOC U4a3 · drawing located
 
 Urn with concave neck continuing from the body; flat base; digitated cord. Urn with concave neck in line with the body, flat base, flat facets on the shoulder, and a digitated cord.
 
@@ -22005,7 +22006,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** CNT-LOC · **Origin** — · **Date** 125 BC–1 BC · **Shape** jar (complete, rim, wall)
 
-**Cited** p. 284 (PDF 286) · CNT-LOC U4a4 · drawing located
+**Cited** p. 285 (PDF 287) · CNT-LOC U4a4 · drawing located
 
 Urn with concave neck continuing from the body; attenuated S-profile. Urn with concave neck in line with the body and an attenuated S-profile.
 
@@ -22245,7 +22246,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** CNT-LOC · **Origin** — · **Date** 150 BC–50 BC · **Shape** jar (rim, wall, complete, base)
 
-**Cited** p. 288 (PDF 290) · drawing located
+**Cited** p. 288 (PDF 290)
 
 Recent urns with short concave neck, rounded everted rim, and generally combed or rugose ovoid body. Recent urns with a short concave neck and an everted rounded rim; ovoid body usually combed or rugose.
 
@@ -22339,7 +22340,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** CNT-LOC · **Origin** — · **Date** 100 BC–50 BC · **Shape** jar (rim, wall, complete, base)
 
-**Cited** p. 287 (PDF 289) · drawing located
+**Cited** p. 288 (PDF 290) · drawing located
 
 Urn with low concave neck ending in a thinned rounded rim; ovoid body; angular neck-body junction. Urn with a low concave neck ending in a thin rounded rim; ovoid body; angular junction between neck and body.
 
@@ -22619,7 +22620,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** CNT-LOC · **Origin** — · **Date** 500 BC–400 BC · **Shape** lid (lid)
 
-**Cited** p. 291 (PDF 293) · drawing located
+**Cited** p. 291 (PDF 293)
 
 Series of all types of conical lids. Series of trunconical lids.
 
@@ -22665,7 +22666,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** CNT-LOC · **Origin** — · **Date** 600 BC–500 BC · **Shape** lid (lid)
 
-**Cited** p. 291 (PDF 293) · drawing located
+**Cited** p. 291 (PDF 293)
 
 Series of all types of discoid lids. Series of discoidal lids.
 
@@ -22699,7 +22700,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** CNT-LOR · **Origin** — · **Date** 700 BC–500 BC · **Shape** cheese strainer (complete, wall)
 
-**Cited** p. 292 (PDF 294) · CNT-LOR A1a · drawing located
+**Cited** p. 293 (PDF 295) · CNT-LOR A1a · drawing located
 
 High vessel body; flaring or slightly incurving rim; open base; ovoid or truncated conical basin pierced with numerous holes. High vessel body; everted or slightly inward rim; open base; ovoid or conical body pierced with numerous holes.
 
@@ -22711,7 +22712,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** CNT-LOR · **Origin** — · **Date** 625 BC–100 BC · **Shape** cheese strainer (rim, base, wall)
 
-**Cited** p. 292 (PDF 294) · CNT-LOR A1b · drawing located
+**Cited** p. 293 (PDF 295) · CNT-LOR A1b · drawing located
 
 Open cup form with hemispherical body. Perforated at the base with numerous small holes. Found with a convex base in the 6th century BC and an annular base in the 2nd century BC. Open bowl shape with hemispherical body; base pierced with numerous small holes; attested with domed base in 6th c. BC and ring base in 2nd c. BC.
 
@@ -22723,7 +22724,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** CNT-LOR · **Origin** — · **Date** 575 BC–425 BC · **Shape** handled cup (rim, handle, base, wall)
 
-**Cited** p. 292 (PDF 294) · CNT-LOR A2 · drawing located
+**Cited** p. 293 (PDF 295) · CNT-LOR A2 · drawing located
 
 Imitation of a cup with a round, more or less diverging rim and a hemispherical body. Usage: drinking. Copy of Greek Ionian cup with rounded everted rim and hemispherical body.
 
@@ -22735,7 +22736,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** CNT-LOR · **Origin** — · **Date** 575 BC–200 BC · **Shape** jug (rim, handle, wall)
 
-**Cited** p. 292 (PDF 294) · CNT-LOR A3 · drawing located
+**Cited** p. 293 (PDF 295) · CNT-LOR A3 · drawing located
 
 Jug with a trilobed mouth; handle often bifid; relief fillet possibly under the neck. Imitation of a light oenochoe (CLAIRE 532, 533, 561) or grey (GR-MONO 8). Usage: pouring. Jug with trilobed mouth; often bifid handle; relief fillet possibly under the neck.
 
@@ -22747,7 +22748,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** CNT-LOR · **Origin** — · **Date** 400 BC–150 BC · **Shape** fish plate (rim, base, wall)
 
-**Cited** p. 292 (PDF 294) · CNT-LOR A4 · drawing located
+**Cited** p. 293 (PDF 295) · CNT-LOR A4 · drawing located
 
 Fish plate with a drooping rim; annular base with or without an internal cupule. Imitation of Attic or Italian fish plates. Fish plate with drooping rim; ring base with or without internal cup.
 
@@ -22759,7 +22760,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** CNT-LOR · **Origin** — · **Date** 400 BC–100 BC · **Shape** mortar (rim, base, wall)
 
-**Cited** p. 292 (PDF 294) · CNT-LOR A5 · drawing located
+**Cited** p. 293 (PDF 295) · CNT-LOR A5 · drawing located
 
 Mortar form inspired by recent Massaliote mortars. Open cup with a convex rounded body, flat or slightly hollow/annular base. Drooping rim, often with a pouring spout. Possible presence of embedded calcite grains in the base. Usage: grinding, mixing. Open bowl with convex rounded body; flat, slightly hollow or low ring base; drooping rim often with spout; possibly containing calcite grains.
 
@@ -22771,7 +22772,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** CNT-LOR · **Origin** — · **Date** 400 BC–100 BC · **Shape** lopas (rim, handle, wall, complete)
 
-**Cited** p. 293 (PDF 295) · drawing located
+**Cited** p. 294 (PDF 296) · drawing located
 
 Deep vessel with gutter rim; handle attached under the rim. Deep vessel with a spout-like rim and a flattened handle applied below the rim. Inspired by Greco-Italic forms.
 
@@ -22783,7 +22784,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** CNT-LOR · **Origin** — · **Date** 100 BC–1 BC · **Shape** jug (rim, handle, wall, base, complete)
 
-**Cited** p. 293 (PDF 295) · drawing located
+**Cited** p. 294 (PDF 296) · drawing located
 
 Deep vessel with everted rim; vertical handle under the rim; ovoid or carinated body; ring base. Deep vessel with an everted rim, a vertical handle under the rim, and an ovoid or carinated body. Features a ring base.
 
@@ -22795,7 +22796,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** CNT-LOR · **Origin** — · **Date** 200 BC–150 BC · **Shape** jar (rim, base, wall, complete)
 
-**Cited** p. 293 (PDF 295) · drawing located
+**Cited** p. 294 (PDF 296) · drawing located
 
 Urn with everted rim, high unmarked neck, ovoid body, and high base emphasized by a fillet. Imitation of a Celtic vase. Deep ovoid body with a distinct pedestal foot.
 
@@ -22807,7 +22808,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** CNT-LOR · **Origin** — · **Date** 200 BC–100 BC · **Shape** jar (rim, base, wall, complete)
 
-**Cited** p. 293 (PDF 295) · drawing located
+**Cited** p. 294 (PDF 296) · drawing located
 
 Simplified version of the previous form; low ring base without fillet. Simplified version of the preceding form. Ovoid body with a low ring base lacking a torus molding.
 
@@ -22819,7 +22820,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** CNT-LOR · **Origin** — · **Date** 200 BC–100 BC · **Shape** jar (rim, base, wall, complete)
 
-**Cited** p. 293 (PDF 295) · drawing located
+**Cited** p. 294 (PDF 296) · drawing located
 
 Urn with ovoid body, conical base, and curved shoulder; hollow base. Imitation of a Celtic baluster vase. Ovoid body with a conical base and a rounded shoulder.
 
@@ -22841,7 +22842,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** CNT-LOR · **Origin** — · **Date** 700 BC–1 BC · **Shape** cup (rim, base, wall, complete)
 
-**Cited** p. 293 (PDF 295) · drawing located
+**Cited** p. 294 (PDF 296) · drawing located
 
 Bowl with rounded-convex body, everted or parallel rim, and flat base. Cup with a rounded-convex bowl, divergent or parallel rim, and a flat base.
 
@@ -22853,7 +22854,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** CNT-LOR · **Origin** — · **Date** 700 BC–1 BC · **Shape** cup (rim, base, wall, complete)
 
-**Cited** p. 293 (PDF 295) · drawing located
+**Cited** p. 294 (PDF 296) · drawing located
 
 Bowl with rounded-convex body, everted or parallel rim, and hollow base. Cup with a rounded-convex bowl, divergent or parallel rim, and a hollow base.
 
@@ -22865,7 +22866,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** CNT-LOR · **Origin** — · **Date** 700 BC–1 BC · **Shape** cup (rim, base, wall, complete)
 
-**Cited** p. 293 (PDF 295) · drawing located
+**Cited** p. 294 (PDF 296) · drawing located
 
 Bowl with rounded-convex body, everted or parallel rim, and hollow base. Cup with a rounded-convex bowl, divergent or parallel rim, and a ring base.
 
@@ -23029,7 +23030,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** CNT-LOR · **Origin** — · **Date** 700 BC–1 BC · **Shape** cup (rim, wall, base)
 
-**Cited** p. 296 (PDF 298)
+**Cited** p. 296 (PDF 298) · drawing located
 
 Truncated conical bowl with divergent rim and hollow base. Equivalences include Dedet 1975, F.312, 322; Py 1984, série G2; Prades 1985, série K2.
 
@@ -23041,7 +23042,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** CNT-LOR · **Origin** — · **Date** 700 BC–1 BC · **Shape** cup (rim, wall, base)
 
-**Cited** p. 296 (PDF 298) · drawing located
+**Cited** p. 296 (PDF 298)
 
 Carinated cup with flat base. Used for serving and eating. Dated -700 to -1.
 
@@ -23063,7 +23064,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** CNT-LOR · **Origin** — · **Date** 700 BC–1 BC · **Shape** cup (rim, wall, base)
 
-**Cited** p. 296 (PDF 298)
+**Cited** p. 296 (PDF 298) · drawing located
 
 Carinated bowl with convergent rim and hollow base. Equivalences: Dedet 1975, F.312, 322; Py 1984, série M; Prades 1985, série K3; Gasco 1984, type C.T.
 
@@ -23087,7 +23088,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** CNT-LOR · **Origin** — · **Date** 700 BC–100 BC · **Shape** small bowl (rim, wall, base)
 
-**Cited** p. 296 (PDF 298) · drawing located
+**Cited** p. 296 (PDF 298)
 
 Hemispherical cup, used for drinking. Dated -700 to -100.
 
@@ -23109,7 +23110,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** CNT-LOR · **Origin** — · **Date** 700 BC–1 BC · **Shape** small bowl (rim, wall, base)
 
-**Cited** p. 296 (PDF 298)
+**Cited** p. 296 (PDF 298) · drawing located
 
 Small cup with convex-rounded bowl, convergent rim, and flat base. Equivalences: Dedet 1975, F.421; Dedet 1987, fig.79.
 
@@ -24247,7 +24248,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** CNT-MAS · **Origin** Marseille region · **Date** 175 BC–100 BC · **Shape** jar (complete, rim, wall, base)
 
-**Cited** p. 307 (PDF 309) · drawing located
+**Cited** p. 308 (PDF 310) · drawing located
 
 Large variant with thick walls; polished neck and shoulder, comb-decorated body. Large variant with thick walls, polished neck and shoulder, comb-decorated body. Specific distribution in the Marseille region.
 
@@ -24259,7 +24260,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** CNT-MAS · **Origin** — · **Date** 150 BC–100 BC · **Shape** jar (complete, rim, wall, base)
 
-**Cited** p. 307 (PDF 309) · drawing located
+**Cited** p. 308 (PDF 310) · drawing located
 
 Variant with a straight rim; low and squat profile with comb decoration and an undulating line at the shoulder. Variant with out-turned lip, comb-decorated body with a wavy line at the shoulder, rectilinear rim.
 
@@ -24271,7 +24272,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** CNT-MAS · **Origin** — · **Date** 150 BC–50 BC · **Shape** jar (complete, rim, wall, base)
 
-**Cited** p. 307 (PDF 309) · drawing located
+**Cited** p. 308 (PDF 310) · drawing located
 
 Low and squat variant with a straight rim; walls smoothed entirely and undecorated. Low and squat variant with rectilinear rim, totally smoothed and plain walls.
 
@@ -24283,7 +24284,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** CNT-MAS · **Origin** — · **Date** 150 BC–50 BC · **Shape** jar (complete, rim, wall, base)
 
-**Cited** p. 307 (PDF 309)
+**Cited** p. 308 (PDF 310) · drawing located
 
 Small variant with a convex rim; decorated with an undulating line and a slightly roughened exterior body. Small variant with convex rim, wavy line decoration, and slightly roughened exterior body.
 
@@ -24295,7 +24296,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** CNT-MAS · **Origin** Marseille region · **Date** 175 BC–100 BC · **Shape** two-handled jar (complete, rim, wall, base, handle)
 
-**Cited** p. 307 (PDF 309) · drawing located
+**Cited** p. 308 (PDF 310) · drawing located
 
 Two-handled urn with bean-shaped or trifid handles; annular base; convex rim; polished exterior walls; undecorated. Two-handled urn with bean-shaped or trifid handles, ring foot, convex rim, and polished exterior walls. Specific distribution in the Marseille region.
 
@@ -24319,7 +24320,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** CNT-MAS · **Origin** — · **Date** 150 BC–50 BC · **Shape** oinochoe (rim, wall, handle)
 
-**Cited** p. 307 (PDF 309) · drawing located
+**Cited** p. 308 (PDF 310) · drawing located
 
 Fragmentary rim and handle section of an oinochoe. Oenochoe variant with a rounded body, pseudo-bifid handle, and added spout.
 
@@ -24331,7 +24332,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** CNT-MAS · **Origin** — · **Date** 150 BC–50 BC · **Shape** oinochoe (complete, handle, spout)
 
-**Cited** p. 308 (PDF 310) · drawing located
+**Cited** p. 309 (PDF 311) · drawing located
 
 Globular variant with a low neck, rectangular pseudo-bifid handle, added spout, and a trilobed opening aspect. Globular body with a low, indistinct neck and an added spout. Features a quadrangular pseudo-bifid handle. The exterior walls are smoothed entirely. The rim opening appears almost trilobed.
 
@@ -24345,7 +24346,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** CNT-MAS · **Origin** — · **Date** 150 BC–50 BC · **Shape** jug (complete, handle)
 
-**Cited** p. 308 (PDF 310) · drawing located
+**Cited** p. 309 (PDF 311) · drawing located
 
 Form intermediate between an urn and a jug, with a round mouth, single pseudo-bifid handle, and polished exterior walls. A form intermediate between an urn and a jug. Features a round mouth and a single assured pseudo-bifid handle. The exterior walls are polished completely and decorated.
 
@@ -24357,7 +24358,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** CNT-MAS · **Origin** — · **Date** 150 BC–50 BC · **Shape** lid (lid, complete)
 
-**Cited** p. 308 (PDF 310) · drawing located
+**Cited** p. 308 (PDF 310)
 
 Any flattened form intended for closing containers. A flattened form designed to close containers.
 
@@ -24371,7 +24372,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** CNT-MAS · **Origin** — · **Date** 150 BC–50 BC · **Shape** lid (lid, complete)
 
-**Cited** p. 308 (PDF 310) · drawing located
+**Cited** p. 309 (PDF 311) · drawing located
 
 Variant with diverging, concave rim, smoothed walls, and possible vent holes. Variant with a divergent, concave rim and smoothed walls. Vent holes may be present.
 
@@ -24385,7 +24386,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** CNT-MAS · **Origin** — · **Date** 150 BC–50 BC · **Shape** lid (lid, complete)
 
-**Cited** p. 308 (PDF 310) · drawing located
+**Cited** p. 309 (PDF 311) · drawing located
 
 Variant with diverging, almost horizontal rims and possible vent holes. Variant with divergent, practically horizontal rims. Vent holes may be present.
 
@@ -24399,7 +24400,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** CNT-MAS · **Origin** région de Marseille · **Date** 150 BC–50 BC · **Shape** deep bowl (complete)
 
-**Cited** p. 308 (PDF 310)
+**Cited** p. 309 (PDF 311) · drawing located
 
 Bowl with a flat base and nearly rectilinear, diverging walls. Exterior walls are comb-decorated with impressions on the rim. Specific distribution in the Marseille region. Shallow bowl with a flat bottom and nearly straight, diverging walls. Exterior walls are combed with impressions on the lip.
 
@@ -24413,7 +24414,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** CNT-MAS · **Origin** — · **Date** 175 BC–50 BC · **Shape** deep bowl (complete)
 
-**Cited** p. 309 (PDF 311) · drawing located
+**Cited** p. 309 (PDF 311)
 
 Shallow open vessel with parallel or slightly diverging walls and a convex diverging rim. Finely smoothed surfaces. Influence of Graeco-Italian lopades of the 2nd c. BC. Shallow open vessel with parallel or slightly diverging sides and a convex diverging rim. Surfaces are finely smoothed. No known decoration. Influence of Greco-Italic lopades.
 
@@ -24427,7 +24428,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** CNT-MAS · **Origin** — · **Date** 175 BC–50 BC · **Shape** deep bowl (complete, handle)
 
-**Cited** p. 308 (PDF 310) · drawing located
+**Cited** p. 309 (PDF 311) · drawing located
 
 Variant with a convex base, finely smoothed surfaces, and usually two diametrically opposite handles attached to the outside of the rim. Influence of Graeco-Italian lopades. Variant with a convex bottom. Finely smoothed surfaces. Often features two diametrically opposed handles applied to the exterior of the rim, though examples without handles exist.
 
@@ -24441,7 +24442,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** CNT-MAS · **Origin** — · **Date** 175 BC–50 BC · **Shape** deep bowl (complete, handle)
 
-**Cited** p. 308 (PDF 310) · drawing located
+**Cited** p. 309 (PDF 311) · drawing located
 
 Variant with a flat base, finely smoothed surfaces, and usually two diametrically opposite handles attached to the outside of the rim. Influence of Graeco-Italian lopades. Variant with a flat bottom. Finely smoothed surfaces. Often features two diametrically opposed handles applied to the exterior of the rim.
 
@@ -24567,7 +24568,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** CNT-PRO · **Origin** — · **Date** 700 BC–450 BC · **Shape** cheese strainer (wall, base, rim)
 
-**Cited** p. 311 (PDF 313) · a, b · drawing located
+**Cited** p. 312 (PDF 314) · a, b · drawing located
 
 Conical or truncated-conical forms with a rounded or flat bottom. The vessel body is pierced with numerous holes along almost the entire height of the walls. The bottom is open or pierced with a large hole. Walls are polished or smoothed. Conical or truncated cone forms with rounded or flat bottoms. The body is perforated with numerous holes across almost the entire height of the walls. The base is either open or pierced with a large hole. Walls are polished or smoothed.
 
@@ -24579,7 +24580,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** CNT-PRO · **Origin** — · **Date** 700 BC–500 BC · **Shape** strainer (wall, base, rim)
 
-**Cited** p. 311 (PDF 313) · a, b · drawing located
+**Cited** p. 312 (PDF 314) · a, b · drawing located
 
 Vessel with a flattened bottom or foot, pierced in its center by a series of small holes on a limited surface. Vessel with a flattened bottom or a foot, pierced in its center by a series of small holes over a limited surface area.
 
@@ -24591,7 +24592,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** CNT-PRO · **Origin** — · **Date** 550 BC–50 BC · **Shape** cup (rim, base, wall)
 
-**Cited** p. 311 (PDF 313) · a, b · drawing located
+**Cited** p. 312 (PDF 314) · a, b · drawing located
 
 Open vessel with a flat bottom or low foot and a short, upright rim. It is a variant of form C1b. Walls are polished inside and out. Generally undecorated. Open vessel with a flat bottom or low foot and a short, upright rim. A variant of form C1b. Walls are polished on the interior and exterior. Generally undecorated.
 
@@ -24603,7 +24604,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** CNT-PRO · **Origin** — · **Date** 225 BC–50 BC · **Shape** cup (rim, base, wall)
 
-**Cited** p. 311 (PDF 313) · a, b · drawing located
+**Cited** p. 312 (PDF 314) · a, b · drawing located
 
 Variant of form C1, but strongly inspired by Campanian A turned examples. Form with diverging sides and an upright rim, more or less well individualized. Generally, presence of a low, well-individualized foot with a diverging profile. Walls are polished inside and out. Undecorated. Variant of form C1, but strongly inspired by Campanian A examples. Form with diverging sides and a straight rim, more or less well individualized. Generally features a well-individualized low foot with a diverging profile. Walls are polished inside and out. Undecorated.
 
@@ -24615,7 +24616,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** CNT-PRO · **Origin** — · **Date** 225 BC–50 BC · **Shape** cup (rim, base, wall)
 
-**Cited** p. 311 (PDF 313) · drawing located
+**Cited** p. 312 (PDF 314) · drawing located
 
 Variant of form C1, but directly inspired by a Campanian A type. Form with diverging sides and a flared rim, more or less well individualized. Low foot well individualized. Walls are polished inside and out. Undecorated. Variant of form C1, but directly inspired by a type of Campanian A. Form with diverging sides and a flared rim, more or less well individualized. Low foot well individualized. Walls polished inside and out. Undecorated.
 
@@ -24627,7 +24628,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** CNT-PRO · **Origin** — · **Date** 225 BC–100 BC · **Shape** small bowl (rim, base, wall)
 
-**Cited** p. 311 (PDF 313) · drawing located
+**Cited** p. 312 (PDF 314) · drawing located
 
 Form inspired by Campanian A ceramics. Form with diverging sides, then upright with a flared rim. Low foot well individualized, flared. Walls are polished inside and out. Form inspired by Campanian A ceramics. Form with diverging sides, then straightened with a flared rim. Low foot well individualized, flared. Walls polished inside and out.
 
@@ -24639,7 +24640,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** CNT-PRO · **Origin** — · **Date** 100 BC–75 BC · **Shape** small bowl (rim, wall, base, foot)
 
-**Cited** p. 312 (PDF 314) no. 1:5 · drawing located
+**Cited** p. 313 (PDF 315) no. 1:5 · drawing located
 
 Small diameter form with diverging sides. Presence of a well-individualized low foot. Walls polished or smoothed inside and out. Undecorated. Small diameter form with diverging sides and a distinct low foot. Inspired by Campanian A ceramic. Polished walls.
 
@@ -24651,7 +24652,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** CNT-PRO · **Origin** — · **Date** 225 BC–100 BC · **Shape** small bowl (rim, wall, base, foot)
 
-**Cited** p. 312 (PDF 314) · a, b, c, d no. 1:5 · drawing located
+**Cited** p. 313 (PDF 315) · a, b, c, d no. 1:5 · drawing located
 
 Small diameter form (less than 10 cm) with diverging sides and converging rims. Low foot, well individualized. Walls polished inside and out. Undecorated. Small diameter form (under 10 cm) with diverging sides and converging rim. Low foot. Inspired by Campanian A.
 
@@ -24663,7 +24664,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** CNT-PRO · **Origin** — · **Date** 175 BC–100 BC · **Shape** small bowl (rim, wall, base, foot)
 
-**Cited** p. 312 (PDF 314) no. 1:5 · drawing located
+**Cited** p. 313 (PDF 315) no. 1:5 · drawing located
 
 Small diameter form (less than 10 cm) with diverging sides and straightened rims. Low foot, well individualized. Walls polished inside and out. Undecorated. Small diameter form (under 10 cm) with diverging sides and upright rim. Low foot. Inspired by Campanian A.
 
@@ -24675,7 +24676,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** CNT-PRO · **Origin** — · **Date** 175 BC–100 BC · **Shape** small bowl (rim, wall, base, foot)
 
-**Cited** p. 312 (PDF 314) no. 1:5 · drawing located
+**Cited** p. 313 (PDF 315) no. 1:5 · drawing located
 
 Deeper variant of form A9. Low foot well individualized. Walls polished inside and out. Undecorated. Deeper variant of form A9. Low foot. Inspired by Campanian A. Polished walls.
 
@@ -24687,7 +24688,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** CNT-PRO · **Origin** — · **Date** 225 BC–150 BC · **Shape** handled cup (rim, wall, base, handle, foot)
 
-**Cited** p. 312 (PDF 314) no. 1:5 · drawing located
+**Cited** p. 313 (PDF 315) no. 1:5 · drawing located
 
 Bowl with two handles and rectilinear diverging sides. Foot widely flared. Walls polished inside and out. Inside, an imitation of a rosette of points. Two-handled cup with diverging straight sides and wide flaring foot. Interior has imitation of rosette of points. Inspired by Campanian A.
 
@@ -24699,7 +24700,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** CNT-PRO · **Origin** — · **Date** 100 BC–50 BC · **Shape** handled cup (rim, wall, base, handle)
 
-**Cited** p. 312 (PDF 314) no. 1:5 · drawing located
+**Cited** p. 313 (PDF 315) no. 1:5 · drawing located
 
 Open form, quite deep, with a strongly folded (or carinated) belly, a small neck with a parallel profile and a diverging rim. Small low foot or bottom with a slight concave depression. Walls polished or smoothed inside and out. Undecorated. One example with small rouletting marks on the neck. Two-handled cup inspired by Campanian B. Thin walls. Simple handles.
 
@@ -24711,7 +24712,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** CNT-PRO · **Origin** — · **Date** 100 BC–25 BC · **Shape** dish (rim, wall, base, foot)
 
-**Cited** p. 312 (PDF 314) no. 1:5 · drawing located
+**Cited** p. 313 (PDF 315) no. 1:5 · drawing located
 
 Open form with two strong symmetrical handles, with imitation of riveting at the connection with the lip. Small low foot. Walls smoothed inside and out. Undecorated. Open form with diverging sides and everted rim with upper groove. Low foot. Inspired by Campanian C.
 
@@ -24723,7 +24724,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** CNT-PRO · **Origin** Massif Central, moyenne vallée du Rhône, Languedoc occidental · **Date** 150 BC–25 BC · **Shape** cup (rim, wall, base, foot)
 
-**Cited** p. 312 (PDF 314) · a, b no. 1:5 · drawing located
+**Cited** p. 313 (PDF 315) · a, b no. 1:5 · drawing located
 
 Open form, quite deep, with a strongly folded (or carinated) belly, a small neck with a parallel profile and a diverging rim. Small low foot or bottom with a slight concave depression. Walls polished or smoothed inside and out. Undecorated. One example with small rouletting marks on the neck. Open, deep form with strongly folded (carinated) body, small parallel neck, and diverging rim. Low foot or concave base. Some examples show small ridges on the neck. Inspired by Northern Celtic types.
 
@@ -24735,7 +24736,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** CNT-PRO · **Origin** — · **Date** 150 BC–25 BC · **Shape** cup (rim, wall, foot, base)
 
-**Cited** p. 313 (PDF 315) · 1:5 no. 1:5 · drawing located
+**Cited** p. 314 (PDF 316) · 1:5 no. 1:5 · drawing located
 
 Large variant of A14 with strongly umbilicated base. Open, deep form with curved body, parallel rim profile, diverging rim, and strongly concave base. Decorated with impressed zigzag lines. Large variant of A14 with a strongly umbilicated base. Open form with a curvilinear body, parallel rim profile, and a diverging rim. The base has a strong concave depression. Walls are polished or smoothed inside and out. Decorated with impressed broken lines.
 
@@ -24747,7 +24748,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** CNT-PRO · **Origin** — · **Date** 175 BC–25 BC · **Shape** deep bowl (rim, wall, foot, base)
 
-**Cited** p. 313 (PDF 315) · 1:8 no. 1:8 · drawing located
+**Cited** p. 314 (PDF 316) · 1:8 no. 1:8 · drawing located
 
 Open, deep form with curved body, parallel rim profile, and diverging rim. Flat base. Polished walls. Applied spout. Open, fairly deep form with a curvilinear body, parallel rim profile, and diverging rim. Flat base. Walls are polished or smoothed inside and out. Undecorated. Has a separate applied spout.
 
@@ -24759,7 +24760,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** CNT-PRO · **Origin** — · **Date** 100 BC–50 BC · **Shape** lekane (rim, wall, handle, base)
 
-**Cited** p. 313 (PDF 315) · 1:8 no. 1:8 · drawing located
+**Cited** p. 314 (PDF 316) · 1:8 no. 1:8 · drawing located
 
 Open form with curved body and diverging rim. Inspired by contemporary turned examples. Freely inspired by turned contemporary examples. Open form with a folded upper body and everted rim. Walls are smoothed. Likely has two symmetric handles.
 
@@ -24771,7 +24772,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** CNT-PRO · **Origin** — · **Date** 175 BC–50 BC · **Shape** lopas (rim, wall, base)
 
-**Cited** p. 313 (PDF 315) · 1:6 no. 1:6 · drawing located
+**Cited** p. 314 (PDF 316) · 1:6 no. 1:6 · drawing located
 
 Open form with folded upper body and everted rim. Smooth walls. Likely two symmetrical handles. Copy of Greco-Italic lopas. Faithful copy of a 3rd-century BC Greco-Italic turned lopas. Open form with a folded upper body and everted rim. Walls are smoothed. Undecorated.
 
@@ -24783,7 +24784,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** CNT-PRO · **Origin** — · **Date** 150 BC–1 BC · **Shape** caccabus (rim, wall, base)
 
-**Cited** p. 313 (PDF 315) · 1:5 no. 1:5 · drawing located
+**Cited** p. 314 (PDF 316) · 1:5 no. 1:5 · drawing located
 
 Open form with folded upper body and everted rim. Smooth inside, rough or combed outside. Copy of Italian caccabus. Faithful copy of a 2nd-1st century BC Italian turned caccabus. Open form with a folded upper body and everted rim. Walls are smoothed inside and out, or combed/roughened outside. Undecorated.
 
@@ -24795,7 +24796,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** CNT-PRO · **Origin** — · **Date** 150 BC–75 BC · **Shape** caccabus (rim, wall, base)
 
-**Cited** p. 313 (PDF 315) · 1:5 no. 1:5 · drawing located
+**Cited** p. 314 (PDF 316) · 1:5 no. 1:5 · drawing located
 
 Semi-closed form with strongly carinated body and short neck. Smooth walls. Convex base. Original form inspired by contemporary turned caccabé. Original form inspired by a contemporary turned caccabé. Semi-closed form with a strongly carinated body and short neck. Walls are finely smoothed. Base has a slight convex depression. Undecorated.
 
@@ -24807,7 +24808,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** CNT-PRO · **Origin** — · **Date** 150 BC–1 BC · **Shape** patina (rim, wall, base)
 
-**Cited** p. 313 (PDF 315) · 1:8 no. 1:8 · drawing located
+**Cited** p. 314 (PDF 316) · 1:8 no. 1:8 · drawing located
 
 Faithful copy of Italian turned patina (baking plate or flat cake plate). Faithful copy of an Italian turned patina, used as a baking or pastry plate. Open form with a folded upper body and everted rim. Walls are smoothed. Undecorated.
 
@@ -24819,7 +24820,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** CNT-PRO · **Origin** — · **Date** 450 BC–1 BC · **Shape** patina (rim, wall, base, handle)
 
-**Cited** p. 313 (PDF 315) · 1:5 no. 1:5 · drawing located
+**Cited** p. 314 (PDF 316) · 1:5 no. 1:5 · drawing located
 
 Faithful copy of Italian turned patina (baking plate or flat cake plate). Exists in Greek world from 5th c. BC. Variant with oblique handles on rim. Faithful copy of an Italian turned patina, used as a baking or pastry plate. Exists in the Greek world from the 5th century BC. Variant with oblique handles on the rim. Open form with a folded upper body and everted rim. Walls are smoothed. Undecorated.
 
@@ -24831,7 +24832,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** CNT-PRO · **Origin** — · **Date** 450 BC–1 BC · **Shape** dish (rim, wall, base)
 
-**Cited** p. 313 (PDF 315) · 1:5 no. 1:5 · drawing located
+**Cited** p. 314 (PDF 316) · 1:5 no. 1:5 · drawing located
 
 Copy of Greco-Italic turned plates or pans. First examples in 5th c. BC, especially 1st c. BC. Copy of turned Greco-Italian plates or pans. First examples from the 5th century BC, especially 1st century BC. Open form with a folded upper body and everted rim. Walls are smoothed. Undecorated.
 
@@ -24843,7 +24844,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** CNT-PRO · **Origin** — · **Date** 375 BC–100 BC · **Shape** mortar (rim, base, wall)
 
-**Cited** p. 314 (PDF 316) · CNT-PRO A23 · drawing located
+**Cited** p. 315 (PDF 317) · CNT-PRO A23 · drawing located
 
 Copy of a turned mortar with a diverging and overhanging rim. Walls are smoothed or polished inside and out. Undecorated. Copy of a turned mortar with a divergent and overhanging rim. Interior and exterior walls are smoothed or polished. Undecorated.
 
@@ -24855,7 +24856,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** CNT-PRO · **Origin** — · **Date** 150 BC–25 BC · **Shape** mortar (rim, base, wall)
 
-**Cited** p. 314 (PDF 316) · CNT-PRO A24 · drawing located
+**Cited** p. 315 (PDF 317) · CNT-PRO A24 · drawing located
 
 Form inspired by a 2nd century BC Italian mortar with a small triangular rim. A small, slightly protruding pouring spout. Undecorated. Form inspired by an Italian mortar of the 2nd century BC with a small triangular rim. A small, slightly protruding pouring spout is present.
 
@@ -24867,7 +24868,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** CNT-PRO · **Origin** — · **Date** 75 BC–1 BC · **Shape** mortar (rim, base, wall)
 
-**Cited** p. 314 (PDF 316) · CNT-PRO A25 · drawing located
+**Cited** p. 315 (PDF 317) · CNT-PRO A25 · drawing located
 
 Copy of a 1st century BC Italian mortar with a high, applied, and slightly protruding rim. Fine smoothing inside; outside, the rim is smoothed and the body is combed. Undecorated. Copy of an Italian mortar of the 1st century BC with a high rim, applied and slightly prominent. Fine smoothing inside; smoothed lip and combed body outside.
 
@@ -24879,7 +24880,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** CNT-PRO · **Origin** — · **Date** 450 BC–350 BC · **Shape** olpe (rim, base, wall, handle)
 
-**Cited** p. 314 (PDF 316) · CNT-PRO A26 · drawing located
+**Cited** p. 315 (PDF 317) · CNT-PRO A26 · drawing located
 
 Closed vessel with one handle and an oblique foot, strongly inspired by 5th century BC Massaliote limestone olpés. External surfaces are polished. The handle is bifid. Undecorated. Closed vessel with a single handle and an oblique foot, strongly inspired by turned olpés in Massaliote limestone paste of the 5th century BC. External surfaces polished. The handle is bifid. Undecorated.
 
@@ -24891,7 +24892,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** CNT-PRO · **Origin** — · **Date** 100 BC–50 BC · **Shape** olpe (rim, base, wall, handle)
 
-**Cited** p. 314 (PDF 316) · CNT-PRO A27 · drawing located
+**Cited** p. 315 (PDF 317) · CNT-PRO A27 · drawing located
 
 Imitation of a small Massaliote limestone turned olpé. The rim is in line with the vessel body and the handle is less ascending than on the original. Surfaces are smoothed. Undecorated. Imitation of a small turned olpé in Massaliote limestone paste. Rim in the continuation of the vase body and handle less rising than on the original. Surfaces smoothed.
 
@@ -24903,7 +24904,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** CNT-PRO · **Origin** — · **Date** 150 BC–50 BC · **Shape** guttus (rim, base, wall, handle)
 
-**Cited** p. 314 (PDF 316) · CNT-PRO A28 · drawing located
+**Cited** p. 315 (PDF 317) · CNT-PRO A28 · drawing located
 
 Form inspired by a Hellenistic turned guttus. Closed form with a low foot and a small spout (broken). External walls are polished. Undecorated. Form inspired by a Hellenistic turned guttus. Small closed form with a low foot and presence of a small neck (broken). External walls polished. Undecorated.
 
@@ -24915,7 +24916,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** CNT-PRO · **Origin** — · **Date** 700 BC–1 BC · **Shape** cup (rim, base, wall)
 
-**Cited** p. 314 (PDF 316) · CNT-PRO C1 · drawing located
+**Cited** p. 314 (PDF 316) · CNT-PRO C1
 
 Series. All types of cups with diverging, rectilinear or slightly curvilinear sides. Walls are often polished inside and out. Very few decorated examples. Undecorated. All types of cups with divergent walls, rectilinear or slightly curved. Walls very often polished inside and outside. Very few decorated specimens.
 
@@ -24927,7 +24928,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** CNT-PRO · **Origin** — · **Date** 700 BC–1 BC · **Shape** cup (rim, base, wall)
 
-**Cited** p. 314 (PDF 316) · CNT-PRO C1a · drawing located
+**Cited** p. 315 (PDF 317) · CNT-PRO C1a · drawing located
 
 Cup with a flat base. Vessel generally undecorated. Cup with a flat bottom. Vessel generally undecorated.
 
@@ -24939,7 +24940,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** CNT-PRO · **Origin** — · **Date** 700 BC–500 BC · **Shape** cup (rim, base, wall)
 
-**Cited** p. 314 (PDF 316) · CNT-PRO C1b · drawing located
+**Cited** p. 315 (PDF 317) · CNT-PRO C1b · drawing located
 
 Cup with a flat base. Vessel generally undecorated. Cup with a distinctly concave bottom. Vessel generally undecorated.
 
@@ -25071,7 +25072,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** CNT-PRO · **Origin** — · **Date** 700 BC–1 BC · **Shape** small bowl (rim, wall)
 
-**Cited** p. 317 (PDF 319) · drawing located
+**Cited** p. 317 (PDF 319)
 
 A series of small diameter bowls (less than 13 cm) with diverging, straight or slightly curved walls. Walls are often polished inside and out, though many examples are simply smoothed or roughly modeled.
 
@@ -25131,7 +25132,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** CNT-PRO · **Origin** — · **Date** 700 BC–1 BC · **Shape** small bowl (rim, wall)
 
-**Cited** p. 317 (PDF 319) · drawing located
+**Cited** p. 317 (PDF 319)
 
 A series of small diameter bowls (less than 13 cm) with diverging walls that have a vertical or converging rim. Walls are often polished inside and out, though many examples are simply smoothed or roughly modeled.
 
@@ -25191,7 +25192,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** CNT-PRO · **Origin** — · **Date** 700 BC–550 BC · **Shape** cup (rim, base, wall)
 
-**Cited** p. 318 (PDF 320) · drawing located
+**Cited** p. 318 (PDF 320)
 
 Series of cups with divergent rims featuring facets. Used for serving and eating.
 
@@ -25239,7 +25240,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** CNT-PRO · **Origin** — · **Date** 700 BC–550 BC · **Shape** carinated cup (rim, base, wall)
 
-**Cited** p. 318 (PDF 320) · drawing located
+**Cited** p. 318 (PDF 320)
 
 Series of carinated body cups with a vertical or divergent neck and a divergent rim. Almost always of very high technical quality (finely polished walls) and often decorated on the shoulder or rim. Used for eating and drinking.
 
@@ -25371,7 +25372,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** CNT-PRO · **Origin** — · **Date** 150 BC–1 BC · **Shape** deep bowl (rim, wall, base, complete)
 
-**Cited** p. 319 (PDF 321) · drawing located
+**Cited** p. 320 (PDF 322) · drawing located
 
 Variant derived from type J1, with upright flanks and thickened rim. Variant derived from type J1, featuring a straightened side wall and a thickened rim.
 
@@ -25383,7 +25384,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** CNT-PRO · **Origin** — · **Date** 400 BC–25 BC · **Shape** deep bowl (rim, wall, base, complete)
 
-**Cited** p. 319 (PDF 321) · drawing located
+**Cited** p. 320 (PDF 322) · drawing located
 
 Deep variant with slightly curved flank and very thickened rim. Deep variant with a slightly curved wall and a very thickened rim.
 
@@ -25395,7 +25396,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** CNT-PRO · **Origin** — · **Date** 150 BC–1 BC · **Shape** deep bowl (rim, wall, base, complete)
 
-**Cited** p. 319 (PDF 321) · drawing located
+**Cited** p. 320 (PDF 322) · drawing located
 
 Low variant with large flat base, inspired by Italian patina. Low variant with a large flat base, inspired by the Italian patina.
 
@@ -25407,7 +25408,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** CNT-PRO · **Origin** — · **Date** 400 BC–1 BC · **Shape** deep bowl (rim, wall, base, handle)
 
-**Cited** p. 320 (PDF 322) · CNT-PRO J3 · drawing located
+**Cited** p. 320 (PDF 322) · CNT-PRO J3
 
 Series influenced by Greek-Italic kitchen wares (caccabai and lopadés). Open forms of low or medium depth, with upper walls straightened or convergent. Frequent convergent or divergent rim. Large flat or slightly convex base. Applied or strap handles and a spout may be present. Exterior and interior often polished; external walls roughened or combed. Diameter varies 13 to 35 cm. Series of open forms of low or medium depth with straightened or converging upper walls, often featuring a converging or diverging rim. Flat or slightly convex base. Often equipped with applied handles, lugs, or a neck.
 
@@ -25419,7 +25420,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** CNT-PRO · **Origin** — · **Date** 400 BC–150 BC · **Shape** deep bowl (rim, wall, base)
 
-**Cited** p. 319 (PDF 321) · drawing located
+**Cited** p. 320 (PDF 322) · drawing located
 
 Medium depth vessel, upper flank convergent and concave rim also convergent. Inspired by Greek caccabai. Medium depth vase inspired by Greek caccabai, featuring a converging upper wall and a concave converging rim.
 
@@ -25431,7 +25432,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** CNT-PRO · **Origin** — · **Date** 250 BC–150 BC · **Shape** deep bowl (rim, wall, base)
 
-**Cited** p. 319 (PDF 321) · drawing located
+**Cited** p. 320 (PDF 322) · drawing located
 
 Medium depth vessel, upper flank vertical and rim almost straight also convergent. Inspired by Greek caccabai. Medium depth vase inspired by Greek caccabai, with a vertical upper wall and a nearly straight converging rim.
 
@@ -25443,7 +25444,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** CNT-PRO · **Origin** — · **Date** 350 BC–50 BC · **Shape** deep bowl (rim, wall, base)
 
-**Cited** p. 319 (PDF 321) · drawing located
+**Cited** p. 320 (PDF 322) · drawing located
 
 Shallow vessel, flaring flank then straightened or convergent in upper part. Small concave convergent rim. Large flat base. Inspired by Greek lopadés. Shallow vase inspired by Greek lopades, with a flaring wall followed by a straightened or converging upper part. Small concave converging rim and large flat base.
 
@@ -25455,7 +25456,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** CNT-PRO · **Origin** — · **Date** 250 BC–50 BC · **Shape** deep bowl (rim, wall, base)
 
-**Cited** p. 319 (PDF 321) · drawing located
+**Cited** p. 320 (PDF 322) · drawing located
 
 Shallow vessel, flaring flank prolonged by... Shallow vase inspired by Greek lopades, with a flaring wall prolonged by a converging, very slightly concave rim and a large flat base.
 
@@ -25467,7 +25468,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** CNT-PRO · **Origin** — · **Date** 200 BC–50 BC · **Shape** deep bowl (rim, wall, base)
 
-**Cited** p. 320 (PDF 322) · CNT-PRO J3b2 · drawing located
+**Cited** p. 321 (PDF 323) · CNT-PRO J3b2 · drawing located
 
 Shallow vase inspired by Greek lopades, with a flaring wall prolonged by a converging, almost straight rim and a large flat base. Shallow bowl with flaring walls transitioning to a converging, almost straight rim. Flat base. Inspired by Greek lopades.
 
@@ -25479,7 +25480,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** CNT-PRO · **Origin** — · **Date** 300 BC–150 BC · **Shape** deep bowl (rim, wall, base)
 
-**Cited** p. 320 (PDF 322) · CNT-PRO J3c · drawing located
+**Cited** p. 321 (PDF 323) · CNT-PRO J3c · drawing located
 
 Medium depth vase inspired by Greek caccabai, with a converging upper wall and diverging rim. Carinated body and rounded base. Medium depth bowl with carinated body and rounded base. Upper wall converges, rim diverges. Inspired by Greek caccabai.
 
@@ -25491,7 +25492,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** CNT-PRO · **Origin** — · **Date** 250 BC–50 BC · **Shape** deep bowl (rim, wall, base)
 
-**Cited** p. 320 (PDF 322) · CNT-PRO J3c1 · drawing located
+**Cited** p. 321 (PDF 323) · CNT-PRO J3c1 · drawing located
 
 Medium depth vase inspired by Greek caccabai, with a converging upper wall and diverging rim. Variant with rounded body and base. Medium depth bowl with rounded body and base. Upper wall converges, rim diverges. Inspired by Greek caccabai.
 
@@ -25503,7 +25504,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** CNT-PRO · **Origin** — · **Date** 200 BC–50 BC · **Shape** deep bowl (rim, wall, base)
 
-**Cited** p. 320 (PDF 322) · CNT-PRO J3c2 · drawing located
+**Cited** p. 321 (PDF 323) · CNT-PRO J3c2 · drawing located
 
 Medium depth vase inspired by Greek caccabai but shaped like an urn, with a converging upper wall and diverging rim. Strongly carinated body and flat base. Medium depth bowl with strongly carinated body and flat base. Upper wall converges, rim diverges. Inspired by Greek caccabai, modified to resemble an urn.
 
@@ -25515,7 +25516,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** CNT-PRO · **Origin** — · **Date** 200 BC–50 BC · **Shape** deep bowl (rim, wall, base, handle, spout)
 
-**Cited** p. 320 (PDF 322) · CNT-PRO J3c3 · drawing located
+**Cited** p. 321 (PDF 323) · CNT-PRO J3c3 · drawing located
 
 Medium depth vase inspired by Greek caccabai, featuring a flat base, two ear handles, and a neck. Medium depth bowl with carinated body and rounded base. Upper wall converges, rim diverges. Features a handle and a spout. Inspired by Greek caccabai.
 
@@ -25527,7 +25528,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** CNT-PRO · **Origin** — · **Date** 200 BC–50 BC · **Shape** deep bowl (rim, wall, base, handle, spout)
 
-**Cited** p. 320 (PDF 322) · CNT-PRO J3c4 · drawing located
+**Cited** p. 321 (PDF 323) · CNT-PRO J3c4 · drawing located
 
 Medium depth vase inspired by Greek caccabai, with a converging upper wall and diverging rim. Variant with a flat base, two ear handles, and a neck. Medium depth bowl with flat base, two handle attachments (ear-shaped), and a spout. Upper wall converges, rim diverges. Inspired by Greek caccabai.
 
@@ -25539,7 +25540,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** CNT-PRO · **Origin** — · **Date** 300 BC–150 BC · **Shape** deep bowl (rim, wall, base)
 
-**Cited** p. 320 (PDF 322) · CNT-PRO J3d · drawing located
+**Cited** p. 321 (PDF 323) · CNT-PRO J3d · drawing located
 
 Shallow vase inspired by Greek caccabai, with a flaring wall followed by a straightened or slightly converging upper part. Small concave diverging rim and rounded base. Shallow bowl with rounded base. Flaring wall transitions to straight or slightly converging upper section. Small concave, diverging rim. Inspired by Greek caccabai.
 
@@ -25551,7 +25552,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** CNT-PRO · **Origin** — · **Date** 200 BC–50 BC · **Shape** deep bowl (rim, wall, base)
 
-**Cited** p. 321 (PDF 323) · CNT-PRO J3e no. 1:5 · drawing located
+**Cited** p. 322 (PDF 324) · CNT-PRO J3e no. 1:5 · drawing located
 
 Shallow bowl with rounded or flattened base. Slightly diverging or vertical upper wall. Concave, diverging rim. Inspired by Greco-Italic lopades. Shallow vessel inspired by Greco-Italic lopades. Upper wall is slightly divergent or vertical. Rim is concave and divergent. Base is rounded or flattened. Used for cooking or serving.
 
@@ -25563,7 +25564,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** CNT-PRO · **Origin** — · **Date** 200 BC–50 BC · **Shape** deep bowl (rim, wall, base)
 
-**Cited** p. 321 (PDF 323) · CNT-PRO J3e1 no. 1:5 · drawing located
+**Cited** p. 322 (PDF 324) · CNT-PRO J3e1 no. 1:5 · drawing located
 
 Very low variant of form J3e with a large flat base. Inspired by Greco-Italic lopades. Very low variant of form J3e. Features a large flat base, resembling Italian patina. Used for frying or baking.
 
@@ -25575,7 +25576,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** CNT-PRO · **Origin** — · **Date** 700 BC–600 BC · **Shape** jar (rim, wall, base)
 
-**Cited** p. 321 (PDF 323) · CNT-PRO U1a no. 1:5 · drawing located
+**Cited** p. 322 (PDF 324) · CNT-PRO U1a no. 1:5 · drawing located
 
 Deep closed vessel with rounded shoulder emphasized by flat facets and impressed/incised motifs. Diverging neck with lip sometimes highlighted by an internal facet. Flat base or small low foot. Closed vase with rounded shoulder emphasized by flat facets and a row of impressed or incised motifs. Divergent neck with lip sometimes marked by an internal facet. Flat base or low foot. Used for conditioning.
 
@@ -25587,7 +25588,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** CNT-PRO · **Origin** — · **Date** 625 BC–575 BC · **Shape** jar (rim, wall, base)
 
-**Cited** p. 321 (PDF 323) · CNT-PRO U1b no. 1:5 · drawing located
+**Cited** p. 322 (PDF 324) · CNT-PRO U1b no. 1:5 · drawing located
 
 Closed vessel with shoulder emphasized by flat facets and impressed/incised motifs. Small vertical or slightly inturned neck. Closed vase with shoulder not emphasized except by facets and a row of impressed or incised motifs. Small vertical or slightly inward neck. Used for conditioning.
 
@@ -25611,7 +25612,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** CNT-PRO · **Origin** — · **Date** 700 BC–600 BC · **Shape** jar (rim, wall, base)
 
-**Cited** p. 321 (PDF 323) · CNT-PRO U2a no. 1:10 · drawing located
+**Cited** p. 322 (PDF 324) · CNT-PRO U2a no. 1:10 · drawing located
 
 Form with relatively thin walls, developed vertical neck, and very angular body. Variant of type suspendien. Form with relatively thin walls, developed vertical neck, and very angular body. Used for conditioning.
 
@@ -25623,7 +25624,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** CNT-PRO · **Origin** — · **Date** 625 BC–575 BC · **Shape** jar (rim, wall, base)
 
-**Cited** p. 321 (PDF 323) · CNT-PRO U2a1 no. 1:5 · drawing located
+**Cited** p. 322 (PDF 324) · CNT-PRO U2a1 no. 1:5 · drawing located
 
 Simplified variant with softened profile of form U2a. Close to suspendien facies. Simplified variant of form U2a with softened profile. Used for conditioning.
 
@@ -25635,7 +25636,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** CNT-PRO · **Origin** — · **Date** 625 BC–575 BC · **Shape** jar (rim, base, wall, complete)
 
-**Cited** p. 322 (PDF 324) · drawing located
+**Cited** p. 323 (PDF 325) · drawing located
 
 Variant of form U2a with rounded body. Used for conditioning. Variante with rounded body of form U2a. Used for conditioning.
 
@@ -25647,7 +25648,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** CNT-PRO · **Origin** — · **Date** 700 BC–600 BC · **Shape** jar (rim, base, wall, handle)
 
-**Cited** p. 322 (PDF 324) · drawing located
+**Cited** p. 323 (PDF 325) · drawing located
 
 Form with relatively thin walls, developed divergent neck, and well-marked shoulder with facets. Body is polished, combed, or shows clay stretches. Used for conditioning. Form with relatively thin walls, developed divergent neck, and well-marked shoulder with flat facets. Body polished, combed, or with clay striations.
 
@@ -25659,7 +25660,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** CNT-PRO · **Origin** — · **Date** 700 BC–600 BC · **Shape** jar (rim, base, wall)
 
-**Cited** p. 322 (PDF 324) · drawing located
+**Cited** p. 323 (PDF 325) · drawing located
 
 Vertical or slightly divergent neck, less developed than in form U2a. Very angular body. Examples can be decorated or not (incisions, excisions). Concave bases, low or high foot. Used for conditioning. Vertical or slightly divergent neck, less developed than in form U2a. Very angular body. Concave bottoms, low or high foot. May be decorated with incisions or excisions.
 
@@ -25683,7 +25684,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** CNT-PRO · **Origin** — · **Date** 650 BC–500 BC · **Shape** jar (rim, base, wall)
 
-**Cited** p. 322 (PDF 324) · drawing located
+**Cited** p. 323 (PDF 325) · drawing located
 
 Variant with short convergent neck. Used for cooking/boiling or conditioning. Variant with short convergent neck. Used for cooking/boiling and conditioning.
 
@@ -25695,7 +25696,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** CNT-PRO · **Origin** — · **Date** 650 BC–350 BC · **Shape** jar (rim, base, wall, complete)
 
-**Cited** p. 322 (PDF 324) · drawing located
+**Cited** p. 323 (PDF 325) · drawing located
 
 Variant with vertical neck. Used for cooking/boiling or conditioning. Variant with vertical neck. Used for cooking/boiling and conditioning.
 
@@ -25899,7 +25900,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** CNT-PRO · **Origin** — · **Date** 250 BC–75 BC · **Shape** jar (rim, wall, base, complete)
 
-**Cited** p. 325 (PDF 327) · 1:8 · drawing located
+**Cited** p. 326 (PDF 328) · 1:8 · drawing located
 
 Variant with a swollen body and carefully polished external walls. Vessel with a swollen belly and carefully polished exterior walls. The rim is slightly everted with a distinct neck.
 
@@ -25911,7 +25912,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** CNT-PRO · **Origin** — · **Date** 250 BC–75 BC · **Shape** jar (rim, wall, base, complete)
 
-**Cited** p. 325 (PDF 327) · 1:10 · drawing located
+**Cited** p. 326 (PDF 328) · 1:10 · drawing located
 
 Variant of large capacity. A large capacity variant of the urn type. Features a swollen belly and a distinct neck leading to an everted rim.
 
@@ -25923,7 +25924,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** CNT-PRO · **Origin** — · **Date** 200 BC–75 BC · **Shape** two-handled jar (rim, wall, handle, base, complete)
 
-**Cited** p. 325 (PDF 327) · 1:8 · drawing located
+**Cited** p. 326 (PDF 328) · 1:8 · drawing located
 
 Variant with two symmetric handles. A two-handled urn variant with symmetrical handles. The body is globular with a short neck.
 
@@ -25935,7 +25936,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** CNT-PRO · **Origin** — · **Date** 525 BC–1 BC · **Shape** jar (rim, wall, base)
 
-**Cited** p. 326 (PDF 328) · drawing located
+**Cited** p. 326 (PDF 328)
 
 Series of closed vessels with an unmarked shoulder (only suggested by incised decoration). The body has a bitronconic aspect, prolonged by a divergent rim. The base is almost always flat. The form evolves towards a squat aspect. The lower body is combed or rugose, while the upper part is smoothed or polished. Some examples are totally polished. A series of closed vessels with an unmarked shoulder, often suggested by incised decoration. The body is biconical and evolves to a stouter form. The base is nearly always flat. The lower body is roughened or combed, while the upper part is smoothed or polished.
 
@@ -25947,7 +25948,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** CNT-PRO · **Origin** — · **Date** 525 BC–300 BC · **Shape** jar (rim, wall, base, complete)
 
-**Cited** p. 325 (PDF 327) · 1:8 · drawing located
+**Cited** p. 326 (PDF 328) · 1:8 · drawing located
 
 Ancient variant: elongated form with a slightly marked body fold. An old variant characterized by an elongated form with a slightly marked belly fold.
 
@@ -25959,7 +25960,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** CNT-PRO · **Origin** — · **Date** 500 BC–300 BC · **Shape** jar (rim, wall, base, complete)
 
-**Cited** p. 325 (PDF 327) · 1:8 · drawing located
+**Cited** p. 326 (PDF 328) · 1:8 · drawing located
 
 Variant of form U6a with a folded body. A variant of form U6a with a folded belly. The profile shows a distinct shoulder angle.
 
@@ -25971,7 +25972,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** CNT-PRO · **Origin** — · **Date** 300 BC–50 BC · **Shape** jar (rim, wall, base, complete)
 
-**Cited** p. 325 (PDF 327) · 1:8 · drawing located
+**Cited** p. 326 (PDF 328) · 1:8 · drawing located
 
 Recent variant, more squat with a rounded body. A recent variant that is stouter with a rounded belly. Decorated with a zigzag band.
 
@@ -25983,7 +25984,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** CNT-PRO · **Origin** — · **Date** 300 BC–50 BC · **Shape** jar (rim, wall, base)
 
-**Cited** p. 326 (PDF 328) · drawing located
+**Cited** p. 327 (PDF 329) · drawing located
 
 A recent variant that is stouter with a carinated belly. Features a zigzag decoration band. Recent variant, stockier form with a carinated belly.
 
@@ -25995,7 +25996,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** CNT-PRO · **Origin** — · **Date** 100 BC–25 BC · **Shape** jar (rim, wall, base)
 
-**Cited** p. 326 (PDF 328) · drawing located
+**Cited** p. 327 (PDF 329) · drawing located
 
 A late, tall variant of form U6c. The profile is elongated with a distinct shoulder. Late high variant of form U6c.
 
@@ -26007,7 +26008,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** CNT-PRO · **Origin** — · **Date** 100 BC–1 BC · **Shape** jar (rim, wall, base)
 
-**Cited** p. 326 (PDF 328) · drawing located
+**Cited** p. 327 (PDF 329) · drawing located
 
 A late variant that is very stout with a developed rim. Shows influence from Marseille workshops. Late variant, very stocky with a developed rim.
 
@@ -26019,7 +26020,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** CNT-PRO · **Origin** — · **Date** 250 BC–100 BC · **Shape** jar (rim, wall, base)
 
-**Cited** p. 326 (PDF 328) · drawing located
+**Cited** p. 327 (PDF 329) · drawing located
 
 A variant with a grooved rim, showing influence from Italian turned pots. Variant with a groove at the rim, influenced by Italian turned pots.
 
@@ -26031,7 +26032,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** CNT-PRO · **Origin** — · **Date** 125 BC–1 BC · **Shape** jar (rim, wall, base)
 
-**Cited** p. 326 (PDF 328) · drawing located
+**Cited** p. 326 (PDF 328)
 
 A series of closed vessels with a marked shoulder, emphasized by incised or impressed decoration. The neck is rectilinear and converges to a well-characterized rim that often flares out. The base is nearly always flat. The body is often combed or roughened, while the neck is smoothed. Series of closed vessels with a marked shoulder, straight neck converging low, and a distinct rim with a strong divergent pouring lip. Often combed or roughened body with a flattened or polished neck. Very stocky form.
 
@@ -26043,7 +26044,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** CNT-PRO · **Origin** — · **Date** 125 BC–1 BC · **Shape** jar (rim, wall, base)
 
-**Cited** p. 326 (PDF 328) · drawing located
+**Cited** p. 327 (PDF 329) · drawing located
 
 Forms with a roughened or combed belly, sometimes decorated. This entry groups variants a, b, and c. Forms with a roughened or combed body, decorated or not.
 
@@ -26055,7 +26056,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** CNT-PRO · **Origin** — · **Date** 75 BC–1 BC · **Shape** jar (rim, wall, base)
 
-**Cited** p. 326 (PDF 328) · drawing located
+**Cited** p. 327 (PDF 329) · drawing located
 
 A variant with a nearly horizontal rim. Influenced by productions from the Alpilles workshops. Variant with a nearly horizontal rim, influenced by workshops of the Alpilles.
 
@@ -26067,7 +26068,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** CNT-PRO · **Origin** — · **Date** 125 BC–1 BC · **Shape** jar (rim, wall, base)
 
-**Cited** p. 326 (PDF 328) · drawing located
+**Cited** p. 327 (PDF 329) · drawing located
 
 A variant where the exterior walls are completely polished. The profile shows a distinct shoulder and everted rim. Variant with the entire exterior walls polished.
 
@@ -26079,7 +26080,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** CNT-PRO · **Origin** — · **Date** 100 BC–1 BC · **Shape** jar (rim, wall, base)
 
-**Cited** p. 327 (PDF 329) · CNT-PRO U7c · drawing located
+**Cited** p. 328 (PDF 330) · CNT-PRO U7c · drawing located
 
 Variant of form U7a with a concave groove on the inner face of the rim. Variant of form U7a, featuring a concave groove on the interior face of the rim.
 
@@ -26091,7 +26092,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** CNT-PRO · **Origin** — · **Date** 125 BC–1 BC · **Shape** one-handled jar (rim, wall, base, handle)
 
-**Cited** p. 327 (PDF 329) · CNT-PRO U7d · drawing located
+**Cited** p. 328 (PDF 330) · CNT-PRO U7d · drawing located
 
 Variant with a single oval handle. Variant featuring a single ovalized handle.
 
@@ -26103,7 +26104,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** CNT-PRO · **Origin** — · **Date** 200 BC–100 BC · **Shape** jar (rim, wall, base)
 
-**Cited** p. 327 (PDF 329) · CNT-PRO U7e · drawing located
+**Cited** p. 328 (PDF 330) · CNT-PRO U7e · drawing located
 
 Coarsely modeled variant. Coarsely modeled variant.
 
@@ -26127,7 +26128,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** CNT-PRO · **Origin** — · **Date** 250 BC–1 BC · **Shape** oinochoe (rim, wall, base, handle)
 
-**Cited** p. 327 (PDF 329) · CNT-PRO U8a · drawing located
+**Cited** p. 328 (PDF 330) · CNT-PRO U8a · drawing located
 
 Jug with a pouring spout and a single handle. Flat bottom. Jug with a pouring spout and a single handle. Flat bottom. Great variety of capacity.
 
@@ -26139,7 +26140,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** CNT-PRO · **Origin** — · **Date** 250 BC–1 BC · **Shape** oinochoe (rim, wall, base, handle)
 
-**Cited** p. 327 (PDF 329) · CNT-PRO U8a1 · drawing located
+**Cited** p. 328 (PDF 330) · CNT-PRO U8a1 · drawing located
 
 Variant of jug form. Jug with pouring spout and single handle, flat bottom.
 
@@ -26151,7 +26152,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** CNT-PRO · **Origin** — · **Date** 200 BC–1 BC · **Shape** jug (rim, wall, base, handle)
 
-**Cited** p. 327 (PDF 329) · CNT-PRO U8b · drawing located
+**Cited** p. 328 (PDF 330) · CNT-PRO U8b · drawing located
 
 Variant with a round mouth, small capacity, and a single handle. Variant with a round mouth, small capacity, and a single handle.
 
@@ -26163,7 +26164,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** CNT-PRO · **Origin** — · **Date** 100 BC–1 BC · **Shape** beaker (rim, wall, base)
 
-**Cited** p. 327 (PDF 329) · CNT-PRO U8b1 · drawing located
+**Cited** p. 328 (PDF 330) · CNT-PRO U8b1 · drawing located
 
 Morphological variant of form U8b but without a handle. Low foot. Morphological variant of form U8b, but without a handle and with a low foot.
 
@@ -26175,7 +26176,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** CNT-PRO · **Origin** — · **Date** 150 BC–1 BC · **Shape** jug (rim, wall, base, handle)
 
-**Cited** p. 327 (PDF 329) · CNT-PRO U8c · drawing located
+**Cited** p. 328 (PDF 330) · CNT-PRO U8c · drawing located
 
 Variant with a low flared foot. Variant with a round mouth, small capacity, and two symmetric handles (rivets suggested).
 
@@ -26403,7 +26404,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** CNT-ROL · **Origin** — · **Date** AD 250–350 · **Shape** jar (complete, rim, base, wall, handle)
 
-**Cited** p. 331 (PDF 333) · CNT-ROL A1 no. A, B · drawing located
+**Cited** p. 332 (PDF 334) · CNT-ROL A1 no. A, B · drawing located
 
 Simple everted rim urn with flat base. Includes ovoid variant without handle and variant with handle. Urn with simple out-turned rim and flat base. Variation A is ovoid without a handle. Variation B includes a handle.
 
@@ -26415,7 +26416,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** CNT-ROL · **Origin** — · **Date** AD 300–350 · **Shape** one-handled jar (complete, rim, base, wall, handle)
 
-**Cited** p. 331 (PDF 333) · CNT-ROL A2 · drawing located
+**Cited** p. 332 (PDF 334) · CNT-ROL A2 · drawing located
 
 One-handled urn with everted rim and ovoid body. Marked transition between neck and belly, flat base, and single vertical handle. Urn with flaring neck, simple out-turned rim, and marked shoulder. Ovoid body with a flat base and a single vertical handle.
 
@@ -26427,7 +26428,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** CNT-ROL · **Origin** — · **Date** AD 270–400 · **Shape** dish (rim, base, wall)
 
-**Cited** p. 331 (PDF 333) · CNT-ROL C1 · drawing located
+**Cited** p. 332 (PDF 334) · CNT-ROL C1 · drawing located
 
 Plate or shallow bowl depending on diameter. Rounded or flattened rim, rounded wall profile, flat base. Plate or shallow bowl depending on diameter. Rounded or flattened rim, rounded profile body, and flat base.
 
@@ -26439,7 +26440,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** CNT-ROL · **Origin** — · **Date** AD 250–350 · **Shape** dish (rim, base, wall)
 
-**Cited** p. 331 (PDF 333) · CNT-ROL C2 · drawing located
+**Cited** p. 332 (PDF 334) · CNT-ROL C2 · drawing located
 
 Plate with truncated conical body and rectilinear wall. Rounded rim and flat base. Plate with a truncated conical body featuring straight walls, a rounded rim, and a flat base.
 
@@ -26451,7 +26452,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** CNT-ROL · **Origin** — · **Date** AD 300–400 · **Shape** dish (rim, base, wall)
 
-**Cited** p. 331 (PDF 333) · CNT-ROL C3 · drawing located
+**Cited** p. 332 (PDF 334) · CNT-ROL C3 · drawing located
 
 Variant of the previous form with converging rim. Flat base. Plate with a converging rim, representing a variant of the previous form (C2).
 
@@ -26463,7 +26464,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** CNT-ROL · **Origin** — · **Date** AD 270–350 · **Shape** beaker (complete, rim, base, wall, handle)
 
-**Cited** p. 331 (PDF 333) · CNT-ROL G1 no. A, B, C · drawing located
+**Cited** p. 332 (PDF 334) · CNT-ROL G1 no. A, B, C · drawing located
 
 Goblet with flared neck and rounded belly, flat base. Variants include one handle, two handles, or handling knobs. Goblet with a flaring neck, rounded body, and flat base. Variation A has one handle, B has two handles, and C has thumb grips.
 
@@ -26475,7 +26476,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** CNT-ROP · **Origin** — · **Date** AD 20–100 · **Shape** dish (rim, wall, base, handle)
 
-**Cited** p. 333 (PDF 335) · drawing located
+**Cited** p. 334 (PDF 336) · drawing located
 
 A flat, trapezoidal plate with a flattened rim and two handles. Truncated conical plate with flattened rim and two horizontal handles. Used for frying or oven baking.
 
@@ -26487,7 +26488,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** CNT-ROP · **Origin** — · **Date** AD 25–100 · **Shape** dish (rim, wall, base, handle)
 
-**Cited** p. 333 (PDF 335) · drawing located
+**Cited** p. 334 (PDF 336) · drawing located
 
 A flat plate with a rounded body and rim, featuring two handles. Plate with rounded body, round rim, and two horizontal handles. Used for oven baking or stewing.
 
@@ -26499,7 +26500,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** CNT-ROP · **Origin** — · **Date** AD 25–100 · **Shape** dish (rim, wall, base, handle)
 
-**Cited** p. 333 (PDF 335) · drawing located
+**Cited** p. 334 (PDF 336) · drawing located
 
 A flat, trapezoidal plate with a flattened rim and handles. Truncated conical plate with flattened rim and horizontal handles. Used for frying or oven baking.
 
@@ -26511,7 +26512,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** CNT-ROP · **Origin** — · **Date** AD 20–100 · **Shape** dish (rim, wall, base, handle)
 
-**Cited** p. 333 (PDF 335) · drawing located
+**Cited** p. 334 (PDF 336) · drawing located
 
 A flat plate with a rounded body, featuring handles. Plate with rounded body, horizontal handles, and flattened rim. Used for frying or oven baking.
 
@@ -26523,7 +26524,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** CNT-ROP · **Origin** — · **Date** AD 20–100 · **Shape** dish (rim, wall, base, handle)
 
-**Cited** p. 333 (PDF 335) · drawing located
+**Cited** p. 334 (PDF 336) · drawing located
 
 A flat plate with a rounded body, flattened rim, and handles. Plate with rounded body, flattened rim, and horizontal handles. Used for frying or oven baking.
 
@@ -26535,7 +26536,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** CNT-ROP · **Origin** — · **Date** AD 25–50 · **Shape** dish (rim, wall, base, handle)
 
-**Cited** p. 333 (PDF 335) · drawing located
+**Cited** p. 334 (PDF 336) · drawing located
 
 A flat plate with a rounded body and handles. Plate with rounded body and horizontal handles. Used for frying or oven baking.
 
@@ -26547,7 +26548,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** CNT-ROP · **Origin** — · **Date** AD 30–50 · **Shape** dish (rim, wall, base, handle)
 
-**Cited** p. 333 (PDF 335) · drawing located
+**Cited** p. 334 (PDF 336) · drawing located
 
 A flat plate with a rounded body and handles. Plate with rounded body and horizontal handles. Used for frying or oven baking.
 
@@ -26559,7 +26560,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** CNT-ROP · **Origin** — · **Date** AD 30–50 · **Shape** deep bowl (rim, wall, base, handle)
 
-**Cited** p. 333 (PDF 335) · drawing located
+**Cited** p. 334 (PDF 336) · drawing located
 
 A bowl with a rounded body, rounded rim, and handles. Bowl with rounded body, round rim, and horizontal handles. Used for frying or oven baking.
 
@@ -26571,7 +26572,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** CNT-ROP · **Origin** — · **Date** AD 30–50 · **Shape** cooking pot (rim, wall, base, handle)
 
-**Cited** p. 333 (PDF 335) · drawing located
+**Cited** p. 334 (PDF 336) · drawing located
 
 A low cooking pot with a rounded body, thin rim, and handles. Low cooking pot with rounded body, thin rim, and horizontal handles. Used for stewing or oven baking.
 
@@ -26583,7 +26584,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** CNT-ROP · **Origin** — · **Date** AD 20–50 · **Shape** dish (rim, wall, base)
 
-**Cited** p. 333 (PDF 335) · drawing located
+**Cited** p. 334 (PDF 336) · drawing located
 
 A flat plate with a narrowed opening, rounded base, and flat bottom. Plate with narrowed opening, rounded base, and flat bottom. Used for frying or oven baking.
 
@@ -26595,7 +26596,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** CNT-ROP · **Origin** — · **Date** AD 30–100 · **Shape** deep bowl (rim, wall, base, handle)
 
-**Cited** p. 333 (PDF 335) · drawing located
+**Cited** p. 334 (PDF 336) · drawing located
 
 A bowl with a carinated body, flared rim, and two handles. Bowl with carinated body, flared rim, and two horizontal handles. Used for frying or oven baking.
 
@@ -26727,7 +26728,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** COM-E-M · **Origin** — · **Date** AD 150–250 · **Shape** jar (complete)
 
-**Cited** p. 340 (PDF 342) · A1 · drawing located
+**Cited** p. 341 (PDF 343) · A1 · drawing located
 
 Ovoid urn with short neck and divergent rim; features almond-shaped lip (var. A) or rolled rim (var. B). Ovoid urn with short neck and diverging rim featuring an almond-shaped lip (var. A) or a bead rim (var. B).
 
@@ -26739,7 +26740,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** COM-E-M · **Origin** — · **Date** AD 200–300 · **Shape** jar (rim)
 
-**Cited** p. 340 (PDF 342) · A2 · drawing located
+**Cited** p. 341 (PDF 343) · A2 · drawing located
 
 Urn characterized by a thin, recurved rim. Urn characterized by a thin, recurved rim.
 
@@ -26751,7 +26752,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** COM-E-M · **Origin** — · **Date** AD 330–400 · **Shape** jar (rim)
 
-**Cited** p. 340 (PDF 342) · A3 · drawing located
+**Cited** p. 341 (PDF 343) · A3 · drawing located
 
 Urn with short neck and vertical rim featuring an internal groove; rim is thin (var. A) or almond-shaped (var. B). Urn with a short neck and vertical rim featuring an internal groove; the lip is either thin (var. A) or almond-shaped (var. B).
 
@@ -26763,7 +26764,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** COM-E-M · **Origin** — · **Date** AD 130–220 · **Shape** jar (complete)
 
-**Cited** p. 340 (PDF 342) · A4 · drawing located
+**Cited** p. 341 (PDF 343) · A4 · drawing located
 
 Globular urn with a short neck highlighted by a ledge; triangular rolled rim. Globular urn with a short neck emphasized by a ledge; the rim is triangular in section.
 
@@ -26775,7 +26776,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** COM-E-M · **Origin** — · **Date** AD 190–230 · **Shape** cooking pot (rim)
 
-**Cited** p. 340 (PDF 342) · B1 · drawing located
+**Cited** p. 341 (PDF 343) · B1 · drawing located
 
 Cauldron with rounded body and flared neck featuring a rounded rolled rim. Cauldron with a rounded body and an everted neck featuring a rounded bead rim.
 
@@ -26787,7 +26788,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** COM-E-M · **Origin** — · **Date** AD 320–420 · **Shape** cooking pot (complete)
 
-**Cited** p. 340 (PDF 342) · B2 · drawing located
+**Cited** p. 341 (PDF 343) · B2 · drawing located
 
 Cauldron with rounded body and low ring foot; almond-shaped rim. Available in small (var. A) or large (var. B) modules. Cauldron with a rounded body and a low ring foot; the rim is almond-shaped, appearing in small (var. A) or large (var. B) modules.
 
@@ -26799,7 +26800,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** COM-E-M · **Origin** — · **Date** AD 150–200 · **Shape** cooking pot (complete)
 
-**Cited** p. 340 (PDF 342) · B3 · drawing located
+**Cited** p. 341 (PDF 343) · B3 · drawing located
 
 Cauldron with hemispherical body and convex tripod base (var. A) or base without feet (var. B). Cauldron with a hemispherical body and a convex tripod base (var. A) or a base without a foot (var. B).
 
@@ -26811,7 +26812,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** COM-E-M · **Origin** — · **Date** AD 320–360 · **Shape** cup (complete)
 
-**Cited** p. 340 (PDF 342) · B4 · drawing located
+**Cited** p. 341 (PDF 343) · B4 · drawing located
 
 Carinated cup with a thin divergent rim. Carinated bowl with a thin, diverging rim.
 
@@ -26823,7 +26824,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** COM-E-M · **Origin** — · **Date** AD 320–360 · **Shape** dish (complete)
 
-**Cited** p. 340 (PDF 342) · C1 · drawing located
+**Cited** p. 341 (PDF 343) · C1 · drawing located
 
 Truncated conical plate or dish with an inturned rim and rounded lip. Plate or shallow dish with a truncated conical shape, an inturned rim, and a rounded lip.
 
@@ -26907,7 +26908,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** COM-EB · **Origin** Ibiza · **Date** 400 BC–300 BC · **Shape** oinochoe (complete, handle)
 
-**Cited** p. 336 (PDF 338) · COM-EB 1 · drawing located
+**Cited** p. 337 (PDF 339) · COM-EB 1 · drawing located
 
 Vessel with a single vertical handle, trilobed mouth, cylindrical body, and flat base. Decorated with horizontal bands. Vessel with a single vertical handle, trilobed mouth, cylindrical body, and flat base.
 
@@ -26919,7 +26920,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** COM-EB · **Origin** Ibiza · **Date** 400 BC–300 BC · **Shape** jug (complete, handle)
 
-**Cited** p. 336 (PDF 338) · COM-EB 2 · drawing located
+**Cited** p. 337 (PDF 339) · COM-EB 2 · drawing located
 
 Vessel with a single vertical handle, trilobed mouth, globular body, and flat base. Decorated with horizontal bands. Vessel with a single vertical handle, trilobed mouth, globular body, and flat base.
 
@@ -26931,7 +26932,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** COM-EB · **Origin** Ibiza · **Date** 600 BC–450 BC · **Shape** jug (complete, handle)
 
-**Cited** p. 336 (PDF 338) · COM-EB 5 · drawing located
+**Cited** p. 337 (PDF 339) · COM-EB 5 · drawing located
 
 Vessel with a single vertical handle, trilobed mouth, piriform body, marked conical neck, and flat base. Vessel with a single vertical handle, trilobed mouth, piriform body, marked conical neck, and flat base.
 
@@ -26943,7 +26944,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** COM-EB · **Origin** Ibiza · **Date** 700 BC–500 BC · **Shape** olpe (complete, handle)
 
-**Cited** p. 336 (PDF 338) · COM-EB 12 · drawing located
+**Cited** p. 337 (PDF 339) · COM-EB 12 · drawing located
 
 Small vessel with a single vertical handle, round mouth, globular body, and flat or pointed base. Small vessel with a single vertical handle, round mouth, globular body, and either a flat or pointed base.
 
@@ -26955,7 +26956,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** COM-EB · **Origin** Ibiza · **Date** 400 BC–100 BC · **Shape** jug (complete, handle)
 
-**Cited** p. 336 (PDF 338) · COM-EB 13 · drawing located
+**Cited** p. 337 (PDF 339) · COM-EB 13 · drawing located
 
 Vessel with a single vertical handle, round mouth, and fusiform body. Vessel with a single vertical handle, tall concave neck, round lip, and truncated conical body on a low ring base.
 
@@ -26967,7 +26968,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** COM-EB · **Origin** Ibiza · **Date** 300 BC–100 BC · **Shape** jug (complete, handle)
 
-**Cited** p. 336 (PDF 338) · COM-EB 14 · drawing located
+**Cited** p. 337 (PDF 339) · COM-EB 14 · drawing located
 
 Vessel with a single vertical handle, round mouth, narrow cylindrical neck, fusiform body, and annular base. Vessel with a single vertical handle, round mouth, narrow cylindrical neck, fusiform body, and ring base.
 
@@ -26979,7 +26980,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** COM-EB · **Origin** Ibiza · **Date** 300 BC–200 BC · **Shape** jug (complete, handle)
 
-**Cited** p. 336 (PDF 338) · COM-EB 21 · drawing located
+**Cited** p. 337 (PDF 339) · COM-EB 21 · drawing located
 
 Vessel with a single vertical handle, high concave neck, rounded lip, body with a truncated-cone profile, and low annular base. Vessel with a single vertical handle, tall concave neck, round lip, truncated conical body, and low ring base.
 
@@ -27265,7 +27266,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** COM-GRE · **Origin** — · **Date** 600 BC–200 BC · **Shape** chytra (complete, handle)
 
-**Cited** p. 345 (PDF 347) · COM-GRE 1a · drawing located
+**Cited** p. 346 (PDF 348) · COM-GRE 1a · drawing located
 
 Closed vessel with globular body; continuous flared rim equipped with a single vertical handle. Closed globular vessel with a continuous flared rim and a single vertical handle.
 
@@ -27277,7 +27278,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** COM-GRE · **Origin** — · **Date** 600 BC–200 BC · **Shape** chytra (complete, handle)
 
-**Cited** p. 345 (PDF 347) · COM-GRE 1a1 · drawing located
+**Cited** p. 346 (PDF 348) · COM-GRE 1a1 · drawing located
 
 Variant of the preceding form (1a) featuring two opposed vertical handles. Variant of the previous form featuring two opposed vertical handles.
 
@@ -27289,7 +27290,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** COM-GRE · **Origin** — · **Date** 200 BC–1 BC · **Shape** chytra (complete, handle)
 
-**Cited** p. 345 (PDF 347) · COM-GRE 1b · drawing located
+**Cited** p. 346 (PDF 348) · COM-GRE 1b · drawing located
 
 Elongated body; continuous flared rim equipped with a single vertical handle. Elongated body with a continuous flared rim and a single vertical handle.
 
@@ -27301,7 +27302,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** COM-GRE · **Origin** — · **Date** 600 BC–200 BC · **Shape** chytra (complete, handle)
 
-**Cited** p. 345 (PDF 347) · COM-GRE 1c · drawing located
+**Cited** p. 346 (PDF 348) · COM-GRE 1c · drawing located
 
 Rounded or elongated body; continuous flared rim, with or without a marked neck; two opposed vertical handles. Rounded or elongated body with a continuous flared rim, with or without a marked neck, featuring two opposed vertical handles.
 
@@ -27313,7 +27314,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** COM-GRE · **Origin** — · **Date** 200 BC–1 BC · **Shape** chytra (complete, handle)
 
-**Cited** p. 345 (PDF 347) · COM-GRE 1d · drawing located
+**Cited** p. 346 (PDF 348) · COM-GRE 1d · drawing located
 
 Rounded or elongated body; vertical rim with internal ledge equipped with a single vertical handle. Form with a rounded body, vertical rim, and a single vertical handle.
 
@@ -27325,7 +27326,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** COM-GRE · **Origin** — · **Date** 525 BC–475 BC · **Shape** chytra (complete, handle)
 
-**Cited** p. 345 (PDF 347) · COM-GRE 1e · drawing located
+**Cited** p. 346 (PDF 348) · COM-GRE 1e · drawing located
 
 Raised rounded body; vertical rim; vertical handle surmounting the rim; rounded bottom. Raised rounded body with a vertical rim; the vertical handle sits atop the rim, and the base is rounded.
 
@@ -27347,7 +27348,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** COM-GRE · **Origin** — · **Date** 550 BC–475 BC · **Shape** caccabus (complete, handle)
 
-**Cited** p. 345 (PDF 347) · COM-GRE 2a · drawing located
+**Cited** p. 346 (PDF 348) · COM-GRE 2a · drawing located
 
 Wide-mouthed pot with a rim in the shape of a gutter or vertical with an internal ledge for a lid; two opposed vertical handles. Large-mouthed cooking pot with a gutter-like or vertical rim featuring an internal ledge for a lid, and two opposed vertical handles.
 
@@ -27865,7 +27866,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** COM-IB · **Origin** — · **Date** 350 BC–200 BC · **Shape** amphora (complete)
 
-**Cited** p. 351 (PDF 353) · drawing located
+**Cited** p. 351 (PDF 353)
 
 General series entry for all amphora types used for storage and transport. Series entry for all types of amphorae; used for conditioning and transport.
 
@@ -27875,7 +27876,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** COM-IB · **Origin** — · **Date** 350 BC–225 BC · **Shape** amphora (complete)
 
-**Cited** p. 351 (PDF 353) · drawing located
+**Cited** p. 352 (PDF 354) · drawing located
 
 Cylindrical body, thickened converging rim, and concave base. Cylindrical body; thickened converging rim; concave base.
 
@@ -27887,7 +27888,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** COM-IB · **Origin** — · **Date** 350 BC–225 BC · **Shape** amphora (complete, rim, handle, wall)
 
-**Cited** p. 351 (PDF 353) · drawing located
+**Cited** p. 352 (PDF 354) · drawing located
 
 Flat rim with a listel (ridge), cylindrical body, and bi- or trifid handles. Flat rim with a listel; cylindrical body; bi- or trifid handles.
 
@@ -27899,7 +27900,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** COM-IB · **Origin** — · **Date** 350 BC–200 BC · **Shape** amphora (complete)
 
-**Cited** p. 351 (PDF 353) · drawing located
+**Cited** p. 352 (PDF 354) · drawing located
 
 Two-handled vessel with a tall neck, piriform (pear-shaped) body, and concave base. Two handles; high neck; piriform body and concave base.
 
@@ -27911,7 +27912,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** COM-IB · **Origin** — · **Date** 350 BC–225 BC · **Shape** amphora (complete)
 
-**Cited** p. 351 (PDF 353) · drawing located
+**Cited** p. 352 (PDF 354) · drawing located
 
 Globular body, relatively short neck, and concave base. Globular body; relatively short neck and concave base.
 
@@ -27933,7 +27934,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** COM-IB · **Origin** — · **Date** 350 BC–200 BC · **Shape** bottle (complete)
 
-**Cited** p. 351 (PDF 353) · drawing located
+**Cited** p. 352 (PDF 354) · drawing located
 
 Vessel with a long neck and a pendant (drooping) rim. Vessel with a long neck and a pendant rim.
 
@@ -27955,7 +27956,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** COM-IB · **Origin** — · **Date** 350 BC–250 BC · **Shape** jug (complete, rim, handle, wall, base)
 
-**Cited** p. 351 (PDF 353) · drawing located
+**Cited** p. 352 (PDF 354) · drawing located
 
 Jug with a single smooth or twisted handle, variable neck width, biconical body, and hollow base. Jug with a single smooth or twisted handle; neck of varying width; biconical body; hollow base.
 
@@ -27967,7 +27968,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** COM-IB · **Origin** — · **Date** 300 BC–200 BC · **Shape** jug (complete)
 
-**Cited** p. 351 (PDF 353) · drawing located
+**Cited** p. 352 (PDF 354) · drawing located
 
 Low ovoid body, vertical strap handle, no distinct neck, and hollow base. Ovoid body, slightly raised; vertical strap handle; distinct neck; hollow base.
 
@@ -28245,7 +28246,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** COM-IB · **Origin** — · **Date** 550 BC–75 BC · **Shape** storage jar (complete, handle)
 
-**Cited** p. 355 (PDF 357) · drawing located
+**Cited** p. 355 (PDF 357)
 
 General series for all jar types. Used for conditioning and storage.
 
@@ -28487,7 +28488,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** COM-IT · **Origin** — · **Date** 500 BC–AD 100 · **Shape** olla (complete)
 
-**Cited** p. 357 (PDF 359) · drawing located
+**Cited** p. 357 (PDF 359)
 
 Closed vessel ('pot') with ovoid body, short flared neck, and flat base. Used for cooking/boiling. Closed vessel with ovoid body, short flared neck, and flat base.
 
@@ -28497,7 +28498,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** COM-IT · **Origin** — · **Date** 500 BC–AD 100 · **Shape** olla (complete)
 
-**Cited** p. 357 (PDF 359) · drawing located
+**Cited** p. 358 (PDF 360) · drawing located
 
 Variant with flared rim having a straight or thickened lip, either rolled or almond-shaped. Used for cooking/boiling. Closed vessel with flared rim featuring a straight or thickened lip (bead or almond shape).
 
@@ -28509,7 +28510,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** COM-IT · **Origin** — · **Date** 200 BC–1 BC · **Shape** olla (complete)
 
-**Cited** p. 357 (PDF 359)
+**Cited** p. 358 (PDF 360) · drawing located
 
 Variant with flared rim having a thickened almond-shaped lip, projecting outward with a gutter on the interior. Closed vessel with flared rim featuring a thickened almond-shaped lip on the exterior and a gutter on the interior.
 
@@ -28521,7 +28522,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** COM-IT · **Origin** — · **Date** 200 BC–AD 100 · **Shape** two-handled jar (complete, handle)
 
-**Cited** p. 357 (PDF 359) · drawing located
+**Cited** p. 357 (PDF 359)
 
 Closed vessel ('pot') with one or two handles. Used for cooking/boiling or storage. Closed vessel with one or two handles.
 
@@ -28531,7 +28532,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** COM-IT · **Origin** — · **Date** 200 BC–AD 100 · **Shape** two-handled jar (complete, handle)
 
-**Cited** p. 357 (PDF 359) · drawing located
+**Cited** p. 358 (PDF 360) · drawing located
 
 Variant with divergent rim lip; handles sit above the rim. Body is depressed (widest in lower part) with flat or slightly concave base. Used for cooking/boiling or storage. Closed vessel with divergent rim, handles surmounting the rim, depressed body (widest in lower part), and flat or slightly hollow base.
 
@@ -28543,7 +28544,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** COM-IT · **Origin** — · **Date** 200 BC–AD 100 · **Shape** two-handled jar (complete, handle)
 
-**Cited** p. 357 (PDF 359)
+**Cited** p. 358 (PDF 360) · drawing located
 
 Variant with medium rounded body (widest at mid-height). Used for storage. Closed vessel with rounded middle body (widest at mid-height).
 
@@ -28555,7 +28556,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** COM-IT · **Origin** — · **Date** 200 BC–AD 100 · **Shape** two-handled jar (complete, handle)
 
-**Cited** p. 357 (PDF 359) · drawing located
+**Cited** p. 358 (PDF 360) · drawing located
 
 Variant with rectilinear body profile. Used for storage. Closed vessel with straight-lined body profile.
 
@@ -28567,7 +28568,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** COM-IT · **Origin** — · **Date** 150 BC–50 BC · **Shape** two-handled jar (complete, handle)
 
-**Cited** p. 357 (PDF 359) · drawing located
+**Cited** p. 358 (PDF 360) · drawing located
 
 Cylindrical body with curved shoulder; rim is everted or thickened with concave base. Used for storage. Closed vessel with cylindrical body, curved shoulder, everted or thickened lip, and hollow base.
 
@@ -28579,7 +28580,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** COM-IT · **Origin** — · **Date** 200 BC–AD 100 · **Shape** one-handled jar (complete, handle, rim, wall, base)
 
-**Cited** p. 358 (PDF 360) · COM-IT 2e · drawing located
+**Cited** p. 359 (PDF 361) · COM-IT 2e · drawing located
 
 Closed vessel with rounded thickened rim, unmarked neck, S-profile, and vertical handle joining lip to shoulder. Urn with thickened rounded rim, unmarked neck, S-profile wall, and vertical handle joining lip to shoulder. Flat or low annular base.
 
@@ -28603,7 +28604,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** COM-IT · **Origin** — · **Date** 100 BC–1 BC · **Shape** caccabus (complete, handle, rim, wall, base)
 
-**Cited** p. 358 (PDF 360) · COM-IT 3a · drawing located
+**Cited** p. 359 (PDF 361) · COM-IT 3a · drawing located
 
 Deep vessel with vertical rim, no neck, globular body, and two vertical handles attached to the rim. Cauldron with vertical rim, no neck, and globular body. Two vertical handles attached at the rim.
 
@@ -28615,7 +28616,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** COM-IT · **Origin** — · **Date** 100 BC–1 BC · **Shape** caccabus (complete, handle, rim, wall, base)
 
-**Cited** p. 358 (PDF 360) · COM-IT 3b · drawing located
+**Cited** p. 359 (PDF 361) · COM-IT 3b · drawing located
 
 Deep vessel with divergent rim, no neck, globular body, and two horizontal handles below the rim. Cauldron with divergent rim, no neck, globular body, and domed bottom. Two horizontal handles located below the rim.
 
@@ -28627,7 +28628,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** COM-IT · **Origin** — · **Date** 100 BC–AD 1 · **Shape** caccabus (complete, rim, wall, base)
 
-**Cited** p. 358 (PDF 360) · COM-IT 3c · drawing located
+**Cited** p. 359 (PDF 361) · COM-IT 3c · drawing located
 
 Deep vessel with simple horizontal folded rim and low carination. Cauldron with simple rim folded horizontally and a body featuring a low carination.
 
@@ -28639,7 +28640,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** COM-IT · **Origin** — · **Date** 300 BC–AD 50 · **Shape** caccabus (complete, rim, wall, base)
 
-**Cited** p. 358 (PDF 360) · COM-IT 3d · drawing located
+**Cited** p. 359 (PDF 361) · COM-IT 3d · drawing located
 
 Deep vessel with horizontal or oblique folded rim featuring an internal ledge and low carination. Cauldron with rim folded horizontally or obliquely, featuring an internal ledge and a body with low carination.
 
@@ -28651,7 +28652,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** COM-IT · **Origin** — · **Date** AD 1–100 · **Shape** caccabus (complete, rim, wall, base)
 
-**Cited** p. 358 (PDF 360) · COM-IT 3e · drawing located
+**Cited** p. 359 (PDF 361) · COM-IT 3e · drawing located
 
 Deep vessel with oblique folded rim, straight-lined upper body, and convex or slightly flattened base. Cauldron with rim folded obliquely. Upper body has a straight profile. Bottom is domed or slightly flattened.
 
@@ -28675,7 +28676,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** COM-IT · **Origin** — · **Date** 300 BC–1 BC · **Shape** patella (complete, rim, wall, base)
 
-**Cited** p. 358 (PDF 360) · COM-IT 4a · drawing located
+**Cited** p. 359 (PDF 361) · COM-IT 4a · drawing located
 
 Shallow vessel with convex base and everted rim (marli). Cooking pot with domed bottom and a rim featuring a distinct ledge (marli).
 
@@ -28687,7 +28688,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** COM-IT · **Origin** — · **Date** 300 BC–1 BC · **Shape** patella (complete, rim, wall, base)
 
-**Cited** p. 358 (PDF 360) · COM-IT 4b · drawing located
+**Cited** p. 359 (PDF 361) · COM-IT 4b · drawing located
 
 Shallow vessel with convex base and rim marked by an internal groove (for accommodating a lid). Cooking pot with domed bottom. Rim is marked by an internal groove to accommodate a lid.
 
@@ -28699,7 +28700,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** COM-IT · **Origin** — · **Date** 300 BC–1 BC · **Shape** patella (rim, wall, foot, base)
 
-**Cited** p. 359 (PDF 361) · COM-IT 4c · drawing located
+**Cited** p. 360 (PDF 362) · COM-IT 4c · drawing located
 
 Cooking pot with a ledge rim and domed bottom. Supported by three or four feet. Rim with a projecting ledge (marli), convex bottom, resting on three or four feet.
 
@@ -28723,7 +28724,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** COM-IT · **Origin** — · **Date** 300 BC–1 BC · **Shape** frying pan (rim, wall, handle, base)
 
-**Cited** p. 359 (PDF 361) · COM-IT 5a · drawing located
+**Cited** p. 360 (PDF 362) · COM-IT 5a · drawing located
 
 Frying pan with thickened rim featuring a drooping lip. Cylindrical handle with a terminal button. Thickened rim with a drooping lip; cylindrical handle with a terminal button.
 
@@ -28745,7 +28746,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** COM-IT · **Origin** — · **Date** 200 BC–25 BC · **Shape** patina (rim, wall, base)
 
-**Cited** p. 359 (PDF 361) · COM-IT 6a · drawing located
+**Cited** p. 360 (PDF 362) · COM-IT 6a · drawing located
 
 Frying pan with rounded rim highlighted by a groove. Low curved profile body and flat, hollow, or very low annular base. Rounded rim emphasized by a groove; low rounded body with a flat, hollow, or very low ring base.
 
@@ -28757,7 +28758,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** COM-IT · **Origin** — · **Date** 100 BC–50 BC · **Shape** patina (rim, wall, base)
 
-**Cited** p. 359 (PDF 361) · COM-IT 6b · drawing located
+**Cited** p. 360 (PDF 362) · COM-IT 6b · drawing located
 
 Frying pan with thickened flattened rim and domed body. Flat base. Flattened and thickened rim; convex body; flat base.
 
@@ -28769,7 +28770,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** COM-IT · **Origin** — · **Date** 100 BC–AD 50 · **Shape** patina (rim, wall, base)
 
-**Cited** p. 359 (PDF 361) · COM-IT 6c · drawing located
+**Cited** p. 360 (PDF 362) · COM-IT 6c · drawing located
 
 Frying pan with continuous rim featuring a groove on the upper part. Rounded body and flat base. Continuous rim with a groove on the upper part; rounded body; flat base.
 
@@ -28781,7 +28782,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** COM-IT · **Origin** — · **Date** 200 BC–50 BC · **Shape** patina (rim, wall, base)
 
-**Cited** p. 359 (PDF 361) · COM-IT 6d · drawing located
+**Cited** p. 360 (PDF 362) · COM-IT 6d · drawing located
 
 Frying pan with triangular rim, taut body profile, and flat base. May feature applied grips on the rim. Rim with a groove and small rounded ledge; curved body profile; flat base.
 
@@ -28793,7 +28794,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** COM-IT · **Origin** — · **Date** 200 BC–75 BC · **Shape** patina (rim, wall, base)
 
-**Cited** p. 359 (PDF 361) · COM-IT 6e · drawing located
+**Cited** p. 360 (PDF 362) · COM-IT 6e · drawing located
 
 Frying pan with simple continuous rim. Rectilinear or slightly rounded body and flat base. Simple continuous rim; rectilinear or slightly rounded body; flat base.
 
@@ -28805,7 +28806,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** COM-IT · **Origin** — · **Date** 150 BC–25 BC · **Shape** patina (rim, wall, base)
 
-**Cited** p. 359 (PDF 361) · COM-IT 6f · drawing located
+**Cited** p. 360 (PDF 362) · COM-IT 6f · drawing located
 
 Frying pan with simple continuous rim. Splayed rectilinear side leading to a concave base. Thick walls. Simple continuous rim; straight flaring side with concave base; flat bottom; thick wall.
 
@@ -28817,7 +28818,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** COM-IT · **Origin** — · **Date** 200 BC–50 BC · **Shape** patina (rim, wall, base)
 
-**Cited** p. 359 (PDF 361) · COM-IT 6g · drawing located
+**Cited** p. 360 (PDF 362) · COM-IT 6g · drawing located
 
 Frying pan with triangular rim and taut body profile. Flat base. May feature applied grips on the rim. Triangular rim; taut profile body; flat base; possible presence of applied handles on the rim.
 
@@ -28863,7 +28864,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** COM-IT · **Origin** — · **Date** AD 1–100 · **Shape** lid (lid, knob)
 
-**Cited** p. 360 (PDF 362) · COM-IT 7c · drawing located
+**Cited** p. 361 (PDF 363) · COM-IT 7c · drawing located
 
 Lid with a convex bottom emphasized by a relief ridge. Lid with a domed base emphasized by a raised relief ridge.
 
@@ -29017,7 +29018,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** COM-MEDIT · **Origin** Afrique du Nord · **Date** AD 400–500 · **Shape** mortar (rim, wall, base)
 
-**Cited** p. 363 (PDF 365) · COM-MEDIT 1 · drawing located
+**Cited** p. 364 (PDF 366) · COM-MEDIT 1 · drawing located
 
 Mortar with a projecting collar (collerette) below the rim. Orange paste with a white surface. Mortar with a collar; orange clay with a white surface.
 
@@ -29031,7 +29032,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** COM-MEDIT · **Origin** Afrique du Nord · **Date** AD 400–550 · **Shape** jug (rim, wall, base, handle)
 
-**Cited** p. 363 (PDF 365) · COM-MEDIT 2 · drawing located
+**Cited** p. 364 (PDF 366) · COM-MEDIT 2 · drawing located
 
 Small jug with horizontal ribbing (cannelée). Chamois paste with fine white and black inclusions and a white surface. Small ribbed jug; chamois clay with fine white and black inclusions, white surface.
 
@@ -29045,7 +29046,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** COM-MEDIT · **Origin** Afrique du Nord · **Date** AD 380–500 · **Shape** two-handled jar (rim, wall, handle, base)
 
-**Cited** p. 363 (PDF 365) · COM-MEDIT 3 · drawing located
+**Cited** p. 364 (PDF 366) · COM-MEDIT 3 · drawing located
 
 Cooking pot with horizontal ribbing. Very fired red-orange granular paste with white inclusions and a grey surface. Cooking pot; very fired red-orange clay, granular with white inclusions, grey surface.
 
@@ -29059,7 +29060,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** COM-MEDIT · **Origin** Méditerranée orientale · **Date** AD 400–650 · **Shape** cooking pot (rim, wall, base, handle)
 
-**Cited** p. 363 (PDF 365) · COM-MEDIT 4 · drawing located
+**Cited** p. 364 (PDF 366) · COM-MEDIT 4 · drawing located
 
 Hemispherical casserole or cooking pot with a cut rim and horizontal handles. Generally reddish-orange, hard and sandy paste with a granular surface. Casserole or hemispherical pot with cut rim and horizontal handles; generally reddish-orange, hard and sandy clay, granular surface.
 
@@ -29073,7 +29074,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** COM-MEDIT · **Origin** Méditerranée orientale · **Date** AD 450–600 · **Shape** two-handled jar (rim, wall, handle, base)
 
-**Cited** p. 363 (PDF 365) · COM-MEDIT 5 · drawing located
+**Cited** p. 364 (PDF 366) · COM-MEDIT 5 · drawing located
 
 Urn or cooking pot with an everted rim and an internal step. Brown to grey laminated and micaceous paste with a grey surface. Urn or pot with everted rim and internal step; brown to grey clay, laminated and micaceous, grey surface.
 
@@ -29087,7 +29088,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** COM-MEDIT · **Origin** — · **Date** AD 400–550 · **Shape** jug (rim, wall, base, handle)
 
-**Cited** p. 363 (PDF 365) · COM-MEDIT 6 · drawing located
+**Cited** p. 364 (PDF 366) · COM-MEDIT 6 · drawing located
 
 Jug with a long neck and a twisted strap handle. Jug; clay not fully described on this page, but has a handle.
 
@@ -29099,7 +29100,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** COM-MEDIT · **Origin** Sardaigne, Sicile ou Pantelleria · **Date** AD 400–550 · **Shape** cooking pot (rim, wall, base)
 
-**Cited** p. 363 (PDF 365) · COM-MEDIT 7 · drawing located
+**Cited** p. 364 (PDF 366) · COM-MEDIT 7 · drawing located
 
 Cooking pot with a rounded belly and a thickened, inward-sloping rim. Coarse brown paste, shaped on a slow wheel. Globular pot with cylindrical neck, twisted handle; granular orange clay with white surface.
 
@@ -29113,7 +29114,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** COM-MEDIT · **Origin** Afrique du Nord · **Date** AD 500–600 · **Shape** mortar (rim, wall, base)
 
-**Cited** p. 363 (PDF 365) · COM-MEDIT 8 · drawing located
+**Cited** p. 364 (PDF 366) · COM-MEDIT 8 · drawing located
 
 Mortar with comb decoration (peigne). Granular chamois paste with a whitish surface. Mortar with comb decoration; granular chamois clay with whitish surface.
 
@@ -29127,7 +29128,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** COM-MEDIT · **Origin** — · **Date** AD 300–400 · **Shape** unguentarium (rim, wall, base)
 
-**Cited** p. 363 (PDF 365) · COM-MEDIT 9 · drawing located
+**Cited** p. 364 (PDF 366) · COM-MEDIT 9 · drawing located
 
 Ovoid unguentarium with ribbing on the belly. Ovoid unguentarium with ribbed body; clay described on next page.
 
@@ -29417,7 +29418,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** COM-O-M · **Origin** — · **Date** AD 220–350 · **Shape** jar (rim, wall)
 
-**Cited** p. 367 (PDF 369) · COM-O-M A1 · drawing located
+**Cited** p. 368 (PDF 370) · COM-O-M A1 · drawing located
 
 Urn with a constricted neck and a straight, almond-shaped rim. Urn with a constricted neck and a straight, almond-shaped rim.
 
@@ -29429,7 +29430,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** COM-O-M · **Origin** — · **Date** AD 150–300 · **Shape** jar (rim, wall, knob)
 
-**Cited** p. 367 (PDF 369) · COM-O-M A2 · drawing located
+**Cited** p. 368 (PDF 370) · COM-O-M A2 · drawing located
 
 Low-profile urn with a converging neck and a flattened rim featuring grip knobs (tétons). Low-profile urn with a converging neck, flattened rim, and gripping knobs.
 
@@ -29441,7 +29442,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** COM-O-M · **Origin** — · **Date** AD 200–300 · **Shape** jar (rim, wall)
 
-**Cited** p. 367 (PDF 369) · COM-O-M A3 · drawing located
+**Cited** p. 368 (PDF 370) · COM-O-M A3 · drawing located
 
 Globular urn with a short neck marked by a groove, a combed body, and a rim shaped like a torus (bourrelet). Globular urn with a short neck marked by a groove, combed body, and a rim with a bead.
 
@@ -29453,7 +29454,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** COM-O-M · **Origin** — · **Date** AD 120–200 · **Shape** jar (rim, wall, base)
 
-**Cited** p. 367 (PDF 369) · COM-O-M A4 · drawing located
+**Cited** p. 368 (PDF 370) · COM-O-M A4 · drawing located
 
 Ovoid urn with a neck highlighted by a ridge and a thin, everted rim with a rounded lip. Ovoid urn with a neck highlighted by a step, a thin everted rim, and a rounded lip.
 
@@ -29465,7 +29466,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** COM-O-M · **Origin** — · **Date** AD 200–300 · **Shape** jar (rim, wall, spout, handle)
 
-**Cited** p. 367 (PDF 369) · COM-O-M A5 · drawing located
+**Cited** p. 368 (PDF 370) · COM-O-M A5 · drawing located
 
 Carinated urn with a converging neck, a rim featuring a groove, and a tubular spout on the shoulder. Carinated urn with a converging neck, grooved rim, and a tubular spout on the shoulder.
 
@@ -29477,7 +29478,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** COM-O-M · **Origin** — · **Date** AD 180–250 · **Shape** cooking pot (rim, wall, foot)
 
-**Cited** p. 367 (PDF 369) · COM-O-M B1 · drawing located
+**Cited** p. 368 (PDF 370) · COM-O-M B1 · drawing located
 
 Cauldron with a hemispherical body and a flat tripod base. The rim is everted, appearing either as a shelf (var.A) or a torus (var.B). Cooking pot with a hemispherical body, flat tripod base, and a flaring neck with either a ledge rim (var. A) or a bead rim (var. B).
 
@@ -29489,7 +29490,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** COM-O-M · **Origin** — · **Date** AD 250–350 · **Shape** cooking pot (rim, wall)
 
-**Cited** p. 367 (PDF 369) · COM-O-M B2 · drawing located
+**Cited** p. 368 (PDF 370) · COM-O-M B2 · drawing located
 
 Cauldron with a hemispherical body, a carinated neck, and an almond-shaped rim. Cooking pot with a hemispherical body, carinated neck, and an almond-shaped rim.
 
@@ -29501,7 +29502,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** COM-O-M · **Origin** — · **Date** AD 250–350 · **Shape** cooking pot (rim, wall)
 
-**Cited** p. 367 (PDF 369) · COM-O-M B3 · drawing located
+**Cited** p. 368 (PDF 370) · COM-O-M B3 · drawing located
 
 Carinated cauldron with an everted neck and a triangular torus rim. Carinated cooking pot with a flaring neck and a triangular bead rim.
 
@@ -29513,7 +29514,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** COM-O-M · **Origin** — · **Date** AD 250–350 · **Shape** cooking pot (rim, wall)
 
-**Cited** p. 367 (PDF 369) · COM-O-M B4 · drawing located
+**Cited** p. 368 (PDF 370) · COM-O-M B4 · drawing located
 
 Cauldron (or plate) with a thickened, recurved rim. Cooking pot (or plate) with a thickened, recurved rim.
 
@@ -29525,7 +29526,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** COM-O-M · **Origin** — · **Date** AD 150–300 · **Shape** dish (rim, wall)
 
-**Cited** p. 367 (PDF 369) · COM-O-M C1 · drawing located
+**Cited** p. 368 (PDF 370) · COM-O-M C1 · drawing located
 
 Plate with a simple rim profile. Plate or oven dish with a rounded-convex body and a thin rim.
 
@@ -29585,7 +29586,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** COM-PHE · **Origin** — · **Date** 775 BC–625 BC · **Shape** carinated cup (rim, wall, base)
 
-**Cited** p. 370 (PDF 372) · drawing located
+**Cited** p. 371 (PDF 373) · drawing located
 
 Open vessel with vertical or converging rim; straight thin rim; carination located at the middle or lower third of the body; flat or hollow base. Open vessel with vertical or converging rim, thin right lip, carination at mid-body or lower third, flat or concave base.
 
@@ -29597,7 +29598,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** COM-PHE · **Origin** — · **Date** 775 BC–625 BC · **Shape** carinated cup (rim, wall, base)
 
-**Cited** p. 370 (PDF 372) · drawing located
+**Cited** p. 371 (PDF 373) · drawing located
 
 Open vessel with diverging rim; flattened rim; carination located in the lower third of the body. Open vessel with diverging rim, flattened lip, carination in the lower third of the body.
 
@@ -29609,7 +29610,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** COM-PHE · **Origin** — · **Date** 775 BC–625 BC · **Shape** carinated cup (rim, wall, base)
 
-**Cited** p. 370 (PDF 372) · drawing located
+**Cited** p. 371 (PDF 373) · drawing located
 
 Open vessel with concave diverging rim; carination at the middle or lower part of the body. Open vessel with concave diverging rim, carination at mid-body or lower part.
 
@@ -29621,7 +29622,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** COM-PHE · **Origin** — · **Date** 800 BC–575 BC · **Shape** carinated cup (rim, wall, base)
 
-**Cited** p. 370 (PDF 372) · drawing located
+**Cited** p. 371 (PDF 373) · drawing located
 
 Open vessel with carination in the lower part of the body; parallel or slightly diverging rim; thickened rim with triangular, round, or molded section; flat base with marked heel. Open vessel with carination in the lower body, parallel or slightly diverging rim, thickened triangular, round or molded lip, flat base with marked heel.
 
@@ -29633,7 +29634,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** COM-PHE · **Origin** — · **Date** 775 BC–675 BC · **Shape** carinated small bowl (rim, wall, base)
 
-**Cited** p. 370 (PDF 372) · drawing located
+**Cited** p. 371 (PDF 373) · drawing located
 
 Small open vessel with hanging rim; triangular rim; carination at the base of the body; flat base. Small open vessel with pendant rim, triangular lip, carination at the base of the body, flat base.
 
@@ -29645,7 +29646,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** COM-PHE · **Origin** — · **Date** 750 BC–625 BC · **Shape** cup (rim, wall, base)
 
-**Cited** p. 370 (PDF 372) · drawing located
+**Cited** p. 371 (PDF 373) · drawing located
 
 Open vessel with converging rim; body with soft carination; molding below the rim. Open vessel with converging rim, soft carinated body, moldings below the rim.
 
@@ -29657,7 +29658,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** COM-PHE · **Origin** — · **Date** 750 BC–700 BC · **Shape** deep bowl (rim, wall, base)
 
-**Cited** p. 370 (PDF 372) · drawing located
+**Cited** p. 371 (PDF 373) · drawing located
 
 Vertical rim; carination in the lower part or middle of the body; rim folded outwards. Open vessel with vertical rim, carination in the lower body or middle, folded-out lip.
 
@@ -29669,7 +29670,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** COM-PHE · **Origin** — · **Date** 775 BC–625 BC · **Shape** mortar (rim, wall, base, foot)
 
-**Cited** p. 370 (PDF 372) · drawing located
+**Cited** p. 371 (PDF 373) · drawing located
 
 Very open vessel with thickened triangular section rim; angular base equipped with three square-section feet tapering downwards. Very open vessel with triangular, round or molded thickened rim, angular body, base with three square-section feet tapering downwards; imitation of a stone mortar.
 
@@ -29681,7 +29682,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** COM-PHE · **Origin** — · **Date** 650 BC–575 BC · **Shape** kernos (complete)
 
-**Cited** p. 370 (PDF 372) · drawing located
+**Cited** p. 371 (PDF 373) · drawing located
 
 Piece formed of two superposed cups. Piece formed of two superimposed cups.
 
@@ -29693,7 +29694,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** COM-PHE · **Origin** — · **Date** 750 BC–700 BC · **Shape** bowl (rim, wall, base)
 
-**Cited** p. 370 (PDF 372) · drawing located
+**Cited** p. 371 (PDF 373) · drawing located
 
 Deep bowl with inward turning rim; rim slightly thickened outwards. Deep bowl with inward rim, lip slightly thickened outwards.
 
@@ -29705,7 +29706,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** COM-PHE · **Origin** — · **Date** 800 BC–625 BC · **Shape** cup (rim, wall, base)
 
-**Cited** p. 370 (PDF 372) · drawing located
+**Cited** p. 371 (PDF 373) · drawing located
 
 Open vessel with rim folded inwards; thin rim; flat or slightly hollow base. Open vessel with rim folded inwards, thin lip, flat or slightly concave base.
 
@@ -29717,7 +29718,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** COM-PHE · **Origin** — · **Date** 750 BC–625 BC · **Shape** cup (rim, wall, base)
 
-**Cited** p. 370 (PDF 372) · drawing located
+**Cited** p. 371 (PDF 373) · drawing located
 
 Open vessel with simple rim; flat base. Open vessel with rounded profile, wall thinning upwards, simple lip.
 
@@ -29919,7 +29920,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** COM-PUN · **Origin** — · **Date** 400 BC–200 BC · **Shape** fish plate (rim, base, wall)
 
-**Cited** p. 374 (PDF 376) · drawing located
+**Cited** p. 375 (PDF 377) · drawing located
 
 Shallow plate with a continuous everted rim and a central cupule on the interior floor. Shallow plate with a continuous flaring rim and a central cupule on the interior.
 
@@ -29931,7 +29932,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** COM-PUN · **Origin** — · **Date** 400 BC–150 BC · **Shape** mortar (rim, base, wall)
 
-**Cited** p. 374 (PDF 376) · drawing located
+**Cited** p. 375 (PDF 377) · drawing located
 
 Deep plate with a wavy or undulating rim and a discoidal foot. Deep plate featuring a wavy ledge rim and a discoid foot.
 
@@ -29943,7 +29944,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** COM-PUN · **Origin** — · **Date** 400 BC–100 BC · **Shape** flanged dish (rim, wall)
 
-**Cited** p. 374 (PDF 376) · drawing located
+**Cited** p. 375 (PDF 377) · drawing located
 
 Deep plate featuring a rim with a flange (marli) that has a rounded or flattened lip. Deep plate with a ledge rim featuring a rounded or flattened lip.
 
@@ -29955,7 +29956,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** COM-PUN · **Origin** — · **Date** 400 BC–100 BC · **Shape** mortar (rim, wall, base)
 
-**Cited** p. 374 (PDF 376) · drawing located
+**Cited** p. 375 (PDF 377) · drawing located
 
 Thick-walled vessel with a triangular profile rim and a flat or hollow base. Thick-walled vessel with a triangular inclined band rim and a flat or hollow base.
 
@@ -29967,7 +29968,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** COM-PUN · **Origin** — · **Date** 400 BC–150 BC · **Shape** mortar (rim, wall)
 
-**Cited** p. 374 (PDF 376) · drawing located
+**Cited** p. 375 (PDF 377) · drawing located
 
 Thick-walled vessel with a rounded or almond-shaped rim and a marked groove below the lip. Thick-walled vessel with a rounded or almond-shaped torus rim and a marked groove below.
 
@@ -29979,7 +29980,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** COM-PUN · **Origin** — · **Date** 300 BC–100 BC · **Shape** flanged dish (rim, wall)
 
-**Cited** p. 374 (PDF 376) · drawing located
+**Cited** p. 375 (PDF 377) · drawing located
 
 Truncated cone basin with a flange rim profile that is horizontal or inclined outwards. Conical vessel with a ledge rim that has a complex profile, horizontal or inclined outwards.
 
@@ -29991,7 +29992,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** COM-PUN · **Origin** — · **Date** 400 BC–100 BC · **Shape** flanged dish (rim, wall)
 
-**Cited** p. 374 (PDF 376) · drawing located
+**Cited** p. 375 (PDF 377) · drawing located
 
 Rounded, widely flaring basin with a flange rim profile that is horizontal or inclined inwards. Rounded, highly flaring vessel with a ledge rim featuring a complex profile inclined inwards.
 
@@ -30003,7 +30004,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** COM-PUN · **Origin** — · **Date** 300 BC–100 BC · **Shape** plate (rim, base, wall)
 
-**Cited** p. 374 (PDF 376) · drawing located
+**Cited** p. 375 (PDF 377) · drawing located
 
 Truncated conical, flaring plate with a flat base and a rim highlighted by a raised internal ridge. Conical, flaring plate with a flat base and a rim highlighted by an internal raised ridge.
 
@@ -30015,7 +30016,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** COM-PUN · **Origin** — · **Date** 300 BC–100 BC · **Shape** flanged dish (rim, wall)
 
-**Cited** p. 374 (PDF 376) · drawing located
+**Cited** p. 375 (PDF 377) · drawing located
 
 Deep plate with a truncated conical profile and an inward-inclined flange separated from the body by a prominent edge. Deep plate with a conical profile, featuring an inward-inclined ledge rim separated from the body by a sharp edge.
 
@@ -30027,7 +30028,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** COM-PUN · **Origin** — · **Date** 200 BC–150 BC · **Shape** plate (rim, base, wall)
 
-**Cited** p. 374 (PDF 376) · drawing located
+**Cited** p. 375 (PDF 377) · drawing located
 
 Vertical rim with a rounded lip; carinated basin with a concave base and often hollow discoidal foot. Vertical rim with a rounded lip, carinated body, concave base, and often a hollow discoid bottom.
 
@@ -30039,7 +30040,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** COM-PUN · **Origin** — · **Date** 400 BC–150 BC · **Shape** carinated bowl (rim, wall)
 
-**Cited** p. 374 (PDF 376) · drawing located
+**Cited** p. 375 (PDF 377) · drawing located
 
 Vertical rim, beveled internally; carinated basin. Vertical rim with an internal bevel and a carinated body.
 
@@ -30051,7 +30052,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** COM-PUN · **Origin** — · **Date** 300 BC–100 BC · **Shape** cup (rim, base, wall)
 
-**Cited** p. 374 (PDF 376) · drawing located
+**Cited** p. 375 (PDF 377) · drawing located
 
 Hemispherical cup with a convergent rim and rounded lip, resting on a low ring foot. Hemispherical cup with a convergent rim, rounded lip, and a low annular base.
 
@@ -30391,7 +30392,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** CORINT · **Origin** Corinth · **Date** 625 BC–550 BC · **Shape** amphora (complete, handle)
 
-**Cited** p. 379 (PDF 381) · CORINT Am1 · drawing located
+**Cited** p. 380 (PDF 382) · CORINT Am1 · drawing located
 
 Neck amphora with a flaring rim featuring a pendant band, round or ribbon-section handles, angular neck-body contact, ovoid body, and ring base. Neck amphora with a flared rim, rounded handles, and an ovoid body on a ring foot. The neck and body meet at an angle.
 
@@ -30403,7 +30404,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** CORINT · **Origin** Corinth · **Date** 600 BC–525 BC · **Shape** amphora (complete, handle)
 
-**Cited** p. 379 (PDF 381) · CORINT Am2 · drawing located
+**Cited** p. 380 (PDF 382) · CORINT Am2 · drawing located
 
 Continuous profile amphora with a band rim, round-section handles, and a flared ring base. Continuous profile amphora with a flared rim and rounded handles. The body is ovoid.
 
@@ -30415,7 +30416,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** CORINT · **Origin** Corinth · **Date** 575 BC–550 BC · **Shape** amphora (complete, handle)
 
-**Cited** p. 379 (PDF 381) · CORINT Am3 · drawing located
+**Cited** p. 380 (PDF 382) · CORINT Am3 · drawing located
 
 Variant of the continuous curve amphora featuring a globular body and a straight rim. Variant of the continuous curve amphora with a globular body and straight rim. Equated with 'amphora type B'.
 
@@ -30427,7 +30428,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** CORINT · **Origin** Corinth · **Date** 600 BC–550 BC · **Shape** amphoriskos (complete, handle)
 
-**Cited** p. 379 (PDF 381) · CORINT Am4a · drawing located
+**Cited** p. 380 (PDF 382) · CORINT Am4a · drawing located
 
 Amphoriskos with an ovoid body and a cylindrical mouth. Ovoid amphoriskos with a cylindrical mouth and two handles.
 
@@ -30439,7 +30440,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** CORINT · **Origin** Corinth · **Date** 575 BC–550 BC · **Shape** amphoriskos (complete, handle)
 
-**Cited** p. 379 (PDF 381) · CORINT Am4b · drawing located
+**Cited** p. 380 (PDF 382) · CORINT Am4b · drawing located
 
 Amphoriskos type. Amphoriskos with a globular body and a distinct neck, continuing from the previous entry.
 
@@ -31423,7 +31424,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** COT-CAT · **Origin** — · **Date** 350 BC–200 BC · **Shape** amphora (complete)
 
-**Cited** p. 391 (PDF 393) · drawing located
+**Cited** p. 391 (PDF 393)
 
 General series entry for all amphora types. Used for conditioning and carrying. General category for all amphora types used for conditioning and transport.
 
@@ -31433,7 +31434,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** COT-CAT · **Origin** — · **Date** 350 BC–200 BC · **Shape** amphora (complete)
 
-**Cited** p. 391 (PDF 393) · drawing located
+**Cited** p. 392 (PDF 394) · drawing located
 
 Amphora with a tall neck, diverging rim, globular body, and ring foot. Amphora with a high neck, divergent rim, globular body, and ring foot.
 
@@ -31445,7 +31446,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** COT-CAT · **Origin** — · **Date** 325 BC–275 BC · **Shape** amphora (complete)
 
-**Cited** p. 391 (PDF 393) · drawing located
+**Cited** p. 392 (PDF 394) · drawing located
 
 Amphora with a flared triangular lip, handles overhanging the rim, and a hollow base. Used for mixing and conditioning. Amphora with a flared triangular lip, handles overhanging the rim, and a hollow base.
 
@@ -31467,7 +31468,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** COT-CAT · **Origin** — · **Date** 350 BC–200 BC · **Shape** askos (complete)
 
-**Cited** p. 391 (PDF 393) · drawing located
+**Cited** p. 392 (PDF 394) · drawing located
 
 Askos with a vertical trumpet-shaped mouth. Used for conditioning and pouring. Askos with a vertical spout shaped like a trumpet.
 
@@ -31489,7 +31490,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** COT-CAT · **Origin** — · **Date** 325 BC–200 BC · **Shape** jug (complete)
 
-**Cited** p. 391 (PDF 393) · drawing located
+**Cited** p. 392 (PDF 394) · drawing located
 
 Oenochoe with a globular body, tall neck, and trilobed mouth. Used for pouring and conditioning. Oenochoe with a globular body, high neck, and trilobed mouth.
 
@@ -31501,7 +31502,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** COT-CAT · **Origin** — · **Date** 350 BC–200 BC · **Shape** jug (complete)
 
-**Cited** p. 391 (PDF 393) · drawing located
+**Cited** p. 392 (PDF 394) · drawing located
 
 Jug with an ovoid body, high neck with diverging rim, and low ring foot. Used for pouring and conditioning. Jug with an ovoid body, high neck with a divergent rim, and a low ring foot.
 
@@ -31513,7 +31514,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** COT-CAT · **Origin** — · **Date** 225 BC–150 BC · **Shape** jug (complete)
 
-**Cited** p. 391 (PDF 393) · drawing located
+**Cited** p. 392 (PDF 394) · drawing located
 
 Jug with diverging rim, cylindrical neck, and carinated or ovoid body. Used for pouring and conditioning. Jug with a divergent rim, cylindrical neck, and either a carinated or ovoid body.
 
@@ -31525,7 +31526,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** COT-CAT · **Origin** — · **Date** 225 BC–175 BC · **Shape** jug (complete)
 
-**Cited** p. 391 (PDF 393) · drawing located
+**Cited** p. 392 (PDF 394) · drawing located
 
 Jug with an ovoid body, narrow neck, collared rim, and low ring foot. Jug with an ovoid body, narrow neck, collared rim, and low ring foot.
 
@@ -31609,7 +31610,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** COT-CAT · **Origin** — · **Date** 350 BC–150 BC · **Shape** cup (complete)
 
-**Cited** p. 393 (PDF 395) · COT-CAT Cp0 · drawing located
+**Cited** p. 393 (PDF 395) · COT-CAT Cp0
 
 General category for all cup types. Series of all types of coupe. Used for serving and eating.
 
@@ -31831,7 +31832,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** COT-CAT · **Origin** — · **Date** 200 BC–150 BC · **Shape** one-handled beaker (complete, handle, base, wall)
 
-**Cited** p. 394 (PDF 396) · COT-CAT Gb4 · drawing located
+**Cited** p. 395 (PDF 397) · COT-CAT Gb4 · drawing located
 
 Biconical body decorated with three ridges on the neck; height is almost equal to the maximum diameter. Biconical goblet decorated with three fillets on the neck. Height is nearly equal to maximum diameter.
 
@@ -32131,7 +32132,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** D-S-P · **Origin** — · **Date** AD 400–500 · **Shape** plate (rim, base, wall)
 
-**Cited** p. 410 (PDF 412) · D-S-P 1a · drawing located
+**Cited** p. 411 (PDF 413) · D-S-P 1a · drawing located
 
 Plate with rounded body and horizontal shelf rim. The floor and shelf are frequently decorated with stamps and guilloche patterns, while the lip may feature grooves or regular undulations. Plate or dish with rounded body; horizontal rim. Floor and rim often decorated with punch and guilloche, while the lip sometimes features grooves or regular undulations.
 
@@ -32143,7 +32144,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** D-S-P · **Origin** — · **Date** AD 400–500 · **Shape** plate (rim, base, wall)
 
-**Cited** p. 410 (PDF 412) · D-S-P 1b · drawing located
+**Cited** p. 411 (PDF 413) · D-S-P 1b · drawing located
 
 Plate variant featuring an inclined or curved shelf rim. Plate with inclined or curved rim.
 
@@ -32155,7 +32156,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** D-S-P · **Origin** — · **Date** AD 400–500 · **Shape** plate (rim, base, wall)
 
-**Cited** p. 410 (PDF 412) · D-S-P 1c · drawing located
+**Cited** p. 411 (PDF 413) · D-S-P 1c · drawing located
 
 Plate variant with a short, oblique shelf rim. Plate with rounded body.
 
@@ -32167,7 +32168,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** D-S-P · **Origin** — · **Date** AD 370–500 · **Shape** cup (rim, base, wall)
 
-**Cited** p. 410 (PDF 412) · D-S-P 2 · drawing located
+**Cited** p. 411 (PDF 413) · D-S-P 2 · drawing located
 
 Low cup with an annular foot and a shelf rim. The exterior is frequently decorated with guilloche or occasionally stamps. Low cup with annular foot and rim. Often decorated with guilloche or punch.
 
@@ -32179,7 +32180,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** D-S-P · **Origin** — · **Date** AD 370–500 · **Shape** cup (rim, base, wall)
 
-**Cited** p. 410 (PDF 412) · D-S-P 3a · drawing located
+**Cited** p. 411 (PDF 413) · D-S-P 3a · drawing located
 
 Cup form with a shelf rim and decorated wall. Hemispherical cup with horizontal rim, decorated with punch or guilloche, often bordered by grooves.
 
@@ -32695,7 +32696,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** D-S-P · **Origin** — · **Date** AD 400–600 · **Shape** dish (rim)
 
-**Cited** p. 416 (PDF 418) · D-S-P 39 · drawing located
+**Cited** p. 416 (PDF 418) · D-S-P 39
 
 Low plate with a vertical rim.
 
@@ -33275,7 +33276,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** DOLIUM · **Origin** — · **Date** 525 BC–400 BC · **Shape** storage jar (complete)
 
-**Cited** p. 402 (PDF 404) · DOLIUM 1 · drawing located
+**Cited** p. 403 (PDF 405) · DOLIUM 1 · drawing located
 
 Large urn-shaped jar with an inward-sloping neck, non-flared rim with a rounded lip, thin walls, and a flat base. Large urn-shaped storage jar with an incurved neck, non-everted rim with a rounded lip, thin walls, and a flat base.
 
@@ -33289,7 +33290,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** DOLIUM · **Origin** — · **Date** 525 BC–300 BC · **Shape** storage jar (complete)
 
-**Cited** p. 402 (PDF 404) · DOLIUM 2 · drawing located
+**Cited** p. 403 (PDF 405) · DOLIUM 2 · drawing located
 
 Globular body with a vertical or slightly converging neck, thick often faceted rim, and frequent cords at the shoulder and base. Jar with a globular body, vertical or slightly converging neck, and a thick often faceted rim. Cordons are frequent at the shoulder and base.
 
@@ -33303,7 +33304,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** DOLIUM · **Origin** — · **Date** 450 BC–150 BC · **Shape** storage jar (complete)
 
-**Cited** p. 402 (PDF 404) · DOLIUM 3 · drawing located
+**Cited** p. 403 (PDF 405) · DOLIUM 3 · drawing located
 
 Ovoid body with an incurved vertical neck and a diverging rim that has a thickened, rounded, or faceted lip. Cords may appear at the base or shoulder. Ovoid body with a vertical incurved neck and a divergent rim that is thickened, rounded, or faceted. Cordons may appear at the base or shoulder.
 
@@ -33317,7 +33318,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** DOLIUM · **Origin** — · **Date** 450 BC–100 BC · **Shape** storage jar (complete)
 
-**Cited** p. 402 (PDF 404) · DOLIUM 4 · drawing located
+**Cited** p. 403 (PDF 405) · DOLIUM 4 · drawing located
 
 Ovoid body with a converging neck and a thickened diverging rim of various profiles. Cords are frequent at the base and shoulder. Ovoid body with a converging neck and a thickened, divergent rim of various profiles. Cordons are frequent at the base and shoulder.
 
@@ -33331,7 +33332,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** DOLIUM · **Origin** — · **Date** 450 BC–350 BC · **Shape** storage jar (complete)
 
-**Cited** p. 402 (PDF 404) · DOLIUM 5 · drawing located
+**Cited** p. 403 (PDF 405) · DOLIUM 5 · drawing located
 
 Small flared jar with a truncated conical body. Handles may be present on the body. Small flaring dolium with a conical body and possible handles on the belly.
 
@@ -33345,7 +33346,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** DOLIUM · **Origin** — · **Date** 450 BC–350 BC · **Shape** storage jar (complete)
 
-**Cited** p. 402 (PDF 404) · DOLIUM 6 · drawing located
+**Cited** p. 403 (PDF 405) · DOLIUM 6 · drawing located
 
 Small jar with a truncated conical body, converging neck, and a curved shoulder. The rim diverges and has a flat or rounded lip. Small dolium with a conical body, converging neck, curved shoulder, and a divergent rim with a flattened or rounded lip.
 
@@ -33359,7 +33360,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** DOLIUM · **Origin** — · **Date** 450 BC–350 BC · **Shape** storage jar (complete)
 
-**Cited** p. 402 (PDF 404) · DOLIUM 7 · drawing located
+**Cited** p. 403 (PDF 405) · DOLIUM 7 · drawing located
 
 Small jar with a high ovoid body, straight base, short converging neck, and thick rim. Small dolium with a high ovoid body, straight base, short converging neck, and a thick rim.
 
@@ -33373,7 +33374,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** DOLIUM · **Origin** — · **Date** 450 BC–350 BC · **Shape** storage jar (complete, rim, wall, base)
 
-**Cited** p. 403 (PDF 405) · DOLIUM 8 · drawing located
+**Cited** p. 404 (PDF 406) · DOLIUM 8 · drawing located
 
 Small dolium with an ovoid body, converging neck, and a thick divergent rim. Small storage jar with ovoid body, converging neck, and thick diverging rim.
 
@@ -33385,7 +33386,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** DOLIUM · **Origin** — · **Date** 300 BC–1 BC · **Shape** storage jar (complete, rim, wall, base)
 
-**Cited** p. 403 (PDF 405) · DOLIUM 9 · drawing located
+**Cited** p. 404 (PDF 406) · DOLIUM 9 · drawing located
 
 Small dolium with an ovoid body, converging neck, and a small rim with a horizontal ledge. Cordons are frequent at the base and shoulder. Small storage jar with ovoid body, converging neck, small rim with horizontal ledge, and frequent cords at base and shoulder.
 
@@ -33397,7 +33398,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** DOLIUM · **Origin** — · **Date** 350 BC–200 BC · **Shape** storage jar (complete, rim, wall, base)
 
-**Cited** p. 403 (PDF 405) · DOLIUM 10 · drawing located
+**Cited** p. 404 (PDF 406) · DOLIUM 10 · drawing located
 
 Slender small dolium with an elongated, ovoid or sub-cylindrical body. Neck is slightly distinct and converging. Rim is divergent or tangent, thickened, with various profiles. Cordon or decoration may appear at the top of the body. Small tapered storage jar with elongated ovoid or sub-cylindrical body, slightly defined converging neck, and thick diverging or tangent rim.
 
@@ -33409,7 +33410,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** DOLIUM · **Origin** — · **Date** 300 BC–AD 100 · **Shape** storage jar (complete, rim, wall, base)
 
-**Cited** p. 403 (PDF 405) · DOLIUM 11 · drawing located
+**Cited** p. 404 (PDF 406) · DOLIUM 11 · drawing located
 
 Large carinated dolium with a converging neck and a massive rim of various forms. Large storage jar with carinated profile, converging neck, and massive rim of various forms.
 
@@ -33421,7 +33422,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** DOLIUM · **Origin** — · **Date** 200 BC–1 BC · **Shape** storage jar (complete, rim, wall, base)
 
-**Cited** p. 403 (PDF 405) · DOLIUM 12 · drawing located
+**Cited** p. 404 (PDF 406) · DOLIUM 12 · drawing located
 
 Large dolium with a quarter-circle rim on a converging neck, ovoid body, and flat base. Large storage jar with quarter-circle rim profile on a converging neck, ovoid body, and flat base.
 
@@ -33433,7 +33434,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** DOLIUM · **Origin** — · **Date** 200 BC–1 BC · **Shape** storage jar (complete, rim, wall, base)
 
-**Cited** p. 403 (PDF 405) · DOLIUM 13 · drawing located
+**Cited** p. 404 (PDF 406) · DOLIUM 13 · drawing located
 
 Large dolium with a massive rim, concave converging neck, and curved shoulder. Large storage jar with massive rim, concave converging neck, and curved shoulder.
 
@@ -33445,7 +33446,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** DOLIUM · **Origin** — · **Date** 200 BC–1 BC · **Shape** storage jar (complete, rim, wall, base)
 
-**Cited** p. 403 (PDF 405) · DOLIUM 14 · drawing located
+**Cited** p. 404 (PDF 406) · DOLIUM 14 · drawing located
 
 Large dolium with a globular or ovoid body without a distinct neck, and a massive rim with a quadrangular, triangular, or rounded profile. Large storage jar with globular or ovoid body, undefined neck, and massive rim with square, triangular, or rounded profile.
 
@@ -33457,7 +33458,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** DOLIUM · **Origin** — · **Date** 200 BC–1 BC · **Shape** storage jar (rim, wall, base, complete)
 
-**Cited** p. 404 (PDF 406) · DOLIUM 15 · drawing located
+**Cited** p. 405 (PDF 407) · DOLIUM 15 · drawing located
 
 Storage jar with ovoid body, quarter-circle rim profile, and impressed cord on the shoulder. Ovoid body; rim shaped like a quarter circle; impressed cord decoration on the shoulder.
 
@@ -33469,7 +33470,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** DOLIUM · **Origin** — · **Date** 100 BC–AD 200 · **Shape** storage jar (rim, wall, base, complete)
 
-**Cited** p. 404 (PDF 406) · DOLIUM 16 · drawing located
+**Cited** p. 405 (PDF 407) · DOLIUM 16 · drawing located
 
 Large storage jar with globular body, converging neck, massive rim (usually triangular or quarter-circle), and frequent cords at base and shoulder. Large globular body; converging neck with a massive rim, typically triangular or quarter-circle shape; frequent cordons at the base and top of the body.
 
@@ -33481,7 +33482,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** DOLIUM · **Origin** — · **Date** 200 BC–1 BC · **Shape** storage jar (rim, wall, base, complete)
 
-**Cited** p. 404 (PDF 406) · DOLIUM 17 · drawing located
+**Cited** p. 405 (PDF 407) · DOLIUM 17 · drawing located
 
 Variant of previous form with more cylindrical body and wide base. Variant of the previous form with a more cylindrical body and a wide floor.
 
@@ -33493,7 +33494,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** DOLIUM · **Origin** — · **Date** 150 BC–50 BC · **Shape** storage jar (rim, wall, base, complete)
 
-**Cited** p. 404 (PDF 406) · DOLIUM 18 · drawing located
+**Cited** p. 405 (PDF 407) · DOLIUM 18 · drawing located
 
 Low storage jar without neck, rounded body, massive rim (quadrangular or rounded), occasional cord at base, and often handles. Low dolium without a neck, rounded body; massive rim with quadrangular or rounded lip; possible cordon at the base of the body; often equipped with handling ears on the body.
 
@@ -33505,7 +33506,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** DOLIUM · **Origin** — · **Date** 100 BC–1 BC · **Shape** storage jar (rim, wall, base, complete)
 
-**Cited** p. 404 (PDF 406) · DOLIUM 19 · drawing located
+**Cited** p. 405 (PDF 407) · DOLIUM 19 · drawing located
 
 Storage jar with ovoid body, flat rim, occasional cord at base, sometimes handles or spout. Low dolium without a neck, rounded body; massive rim with quadrangular or rounded lip; possible cordon at the base of the body; often equipped with handling ears on the body.
 
@@ -33517,7 +33518,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** DOLIUM · **Origin** — · **Date** 25 BC–AD 50 · **Shape** storage jar (rim, wall, base, complete)
 
-**Cited** p. 404 (PDF 406) · DOLIUM 20 · drawing located
+**Cited** p. 405 (PDF 407) · DOLIUM 20 · drawing located
 
 Small barrel-shaped storage jar without neck, often turned on a wheel, thin body, slightly thickened converging rim with flat or beveled lip, frequent decoration of incisions or comb impressions. Small barrel-shaped dolium without a neck, often turned on a wheel; thin body; converging rim slightly thickened with flat or beveled lip; frequent decoration on flanks or under the rim formed by incisions or comb impressions.
 
@@ -33529,7 +33530,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** DOLIUM · **Origin** — · **Date** 200 BC–1 BC · **Shape** storage jar (rim, wall, base, complete)
 
-**Cited** p. 404 (PDF 406) · DOLIUM 21 · drawing located
+**Cited** p. 405 (PDF 407) · DOLIUM 21 · drawing located
 
 Storage jar without neck and with flattened-expanded massive rim. Dolium without a neck featuring a massive, flattened and widened rim.
 
@@ -33575,7 +33576,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** DOLIUM · **Origin** — · **Date** — · **Shape** amphora rim (rim)
 
-**Cited** p. 405 (PDF 407) · DOLIUM bd1a · drawing located
+**Cited** p. 406 (PDF 408) · DOLIUM bd1a · drawing located
 
 Convex profile with a rounded lip. Convex rim with rounded lip.
 
@@ -33587,7 +33588,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** DOLIUM · **Origin** — · **Date** — · **Shape** amphora rim (rim)
 
-**Cited** p. 405 (PDF 407) · DOLIUM bd1b · drawing located
+**Cited** p. 406 (PDF 408) · DOLIUM bd1b · drawing located
 
 Convex profile with a flattened lip. Convex rim with flattened lip.
 
@@ -33599,7 +33600,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** DOLIUM · **Origin** — · **Date** — · **Shape** amphora rim (rim)
 
-**Cited** p. 405 (PDF 407) · DOLIUM bd1c · drawing located
+**Cited** p. 406 (PDF 408) · DOLIUM bd1c · drawing located
 
 Concave profile with a rounded lip. Concave rim with rounded lip.
 
@@ -33609,7 +33610,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** DOLIUM · **Origin** — · **Date** — · **Shape** amphora rim (rim)
 
-**Cited** p. 405 (PDF 407) · DOLIUM bd1d · drawing located
+**Cited** p. 406 (PDF 408) · DOLIUM bd1d · drawing located
 
 Concave profile with a molded lip. Concave rim with molded lip.
 
@@ -33621,7 +33622,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** DOLIUM · **Origin** — · **Date** — · **Shape** amphora rim (rim)
 
-**Cited** p. 405 (PDF 407) · DOLIUM bd1e · drawing located
+**Cited** p. 406 (PDF 408) · DOLIUM bd1e · drawing located
 
 Rectilinear profile with a rounded lip. Rectilinear rim with rounded lip.
 
@@ -33631,7 +33632,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** DOLIUM · **Origin** — · **Date** — · **Shape** amphora rim (rim)
 
-**Cited** p. 405 (PDF 407) · DOLIUM bd1f · drawing located
+**Cited** p. 406 (PDF 408) · DOLIUM bd1f · drawing located
 
 Rectilinear profile with a turned-out lip. Rectilinear rim with everted (turned back) lip.
 
@@ -33643,7 +33644,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** DOLIUM · **Origin** — · **Date** — · **Shape** amphora rim (rim)
 
-**Cited** p. 405 (PDF 407) · DOLIUM bd1g · drawing located
+**Cited** p. 406 (PDF 408) · DOLIUM bd1g · drawing located
 
 Rectilinear profile with a flattened lip. Rectilinear rim with flattened lip.
 
@@ -33655,7 +33656,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** DOLIUM · **Origin** — · **Date** — · **Shape** amphora rim (rim)
 
-**Cited** p. 405 (PDF 407) · DOLIUM bd1h · drawing located
+**Cited** p. 406 (PDF 408) · DOLIUM bd1h · drawing located
 
 Rectilinear profile with a flattened lip that widens towards the interior. Rectilinear rim with flattened lip that widens towards the interior.
 
@@ -33667,7 +33668,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** DOLIUM · **Origin** — · **Date** — · **Shape** amphora rim (rim)
 
-**Cited** p. 405 (PDF 407) · DOLIUM bd1i · drawing located
+**Cited** p. 406 (PDF 408) · DOLIUM bd1i · drawing located
 
 Rectilinear profile with a flattened lip widened on both sides. Rectilinear rim with flattened lip widened on both sides.
 
@@ -33679,7 +33680,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** DOLIUM · **Origin** — · **Date** — · **Shape** amphora rim (rim)
 
-**Cited** p. 406 (PDF 408) · DOLIUM bd1j · drawing located
+**Cited** p. 407 (PDF 409) · DOLIUM bd1j · drawing located
 
 Rectilinear rim with flattened, beveled lip on the interior. Rectilinear rim with a flattened, bevelled lip on the interior.
 
@@ -33701,7 +33702,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** DOLIUM · **Origin** — · **Date** — · **Shape** amphora rim (rim)
 
-**Cited** p. 406 (PDF 408) · DOLIUM bd2a · drawing located
+**Cited** p. 407 (PDF 409) · DOLIUM bd2a · drawing located
 
 Rim with rounded lip. Rounded lip.
 
@@ -33711,7 +33712,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** DOLIUM · **Origin** — · **Date** — · **Shape** amphora rim (rim)
 
-**Cited** p. 406 (PDF 408) · DOLIUM bd2b · drawing located
+**Cited** p. 407 (PDF 409) · DOLIUM bd2b · drawing located
 
 Rim with flattened lip. Flattened lip.
 
@@ -33723,7 +33724,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** DOLIUM · **Origin** — · **Date** — · **Shape** amphora rim (rim)
 
-**Cited** p. 406 (PDF 408) · DOLIUM bd2c · drawing located
+**Cited** p. 407 (PDF 409) · DOLIUM bd2c · drawing located
 
 Rim with widened flattened lip. Widened flattened lip.
 
@@ -33743,7 +33744,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** DOLIUM · **Origin** — · **Date** — · **Shape** amphora rim (rim)
 
-**Cited** p. 406 (PDF 408) · DOLIUM bd3a · drawing located
+**Cited** p. 407 (PDF 409) · DOLIUM bd3a · drawing located
 
 Rim with rounded lip. Diverging thin rim of simple form with rounded lip.
 
@@ -33755,7 +33756,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** DOLIUM · **Origin** — · **Date** — · **Shape** amphora rim (rim)
 
-**Cited** p. 406 (PDF 408) · DOLIUM bd3b · drawing located
+**Cited** p. 407 (PDF 409) · DOLIUM bd3b · drawing located
 
 Rim with thickened rounded lip. Rounded thickened lip.
 
@@ -33767,7 +33768,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** DOLIUM · **Origin** — · **Date** — · **Shape** amphora rim (rim)
 
-**Cited** p. 406 (PDF 408) · DOLIUM bd3c · drawing located
+**Cited** p. 407 (PDF 409) · DOLIUM bd3c · drawing located
 
 Rim with flattened lip. Flattened lip.
 
@@ -33779,7 +33780,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** DOLIUM · **Origin** — · **Date** — · **Shape** amphora rim (rim)
 
-**Cited** p. 406 (PDF 408) · DOLIUM bd3d · drawing located
+**Cited** p. 407 (PDF 409) · DOLIUM bd3d · drawing located
 
 Rim with thinned almond-shaped lip. Thinned lip, almond-shaped.
 
@@ -33801,7 +33802,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** DOLIUM · **Origin** — · **Date** — · **Shape** amphora rim (rim)
 
-**Cited** p. 406 (PDF 408) · DOLIUM bd4a · drawing located
+**Cited** p. 407 (PDF 409) · DOLIUM bd4a · drawing located
 
 Rim with rounded lip. Rounded lip.
 
@@ -33813,7 +33814,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** DOLIUM · **Origin** — · **Date** — · **Shape** amphora rim (rim)
 
-**Cited** p. 406 (PDF 408) · DOLIUM bd4b · drawing located
+**Cited** p. 407 (PDF 409) · DOLIUM bd4b · drawing located
 
 Rim with thickened rounded lip. Thickened rounded lip.
 
@@ -33825,7 +33826,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** DOLIUM · **Origin** — · **Date** — · **Shape** amphora rim (rim)
 
-**Cited** p. 406 (PDF 408) · DOLIUM bd4c · drawing located
+**Cited** p. 407 (PDF 409) · DOLIUM bd4c · drawing located
 
 Rim with flattened lip. Flattened lip.
 
@@ -33847,7 +33848,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** DOLIUM · **Origin** — · **Date** — · **Shape** amphora rim (rim)
 
-**Cited** p. 406 (PDF 408) · DOLIUM bd5a · drawing located
+**Cited** p. 407 (PDF 409) · DOLIUM bd5a · drawing located
 
 Rim with rounded lip. Rounded lip.
 
@@ -33859,7 +33860,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** DOLIUM · **Origin** — · **Date** — · **Shape** amphora rim (rim)
 
-**Cited** p. 406 (PDF 408) · DOLIUM bd5b · drawing located
+**Cited** p. 407 (PDF 409) · DOLIUM bd5b · drawing located
 
 Rim with rounded lip. Continuation of the description for bd5 series (thick diverging rims with internal flat).
 
@@ -34203,7 +34204,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** ETRU-COR · **Origin** — · **Date** 625 BC–500 BC · **Shape** alabastron (complete)
 
-**Cited** p. 420 (PDF 422) · drawing located
+**Cited** p. 420 (PDF 422)
 
 General entry for all alabastra types. Used for conditioning. Alabaster vessel with a pear-shaped body, horizontal collar rim, and a small umbilical base.
 
@@ -34213,7 +34214,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** ETRU-COR · **Origin** — · **Date** 625 BC–500 BC · **Shape** alabastron (complete)
 
-**Cited** p. 419 (PDF 421) · ETRUCOR Al1 · drawing located
+**Cited** p. 420 (PDF 422) · ETRUCOR Al1 · drawing located
 
 Medium-sized piriform alabastron with an elongated body, horizontal collar rim, and a rounded base with a small umbilicus. Medium-sized piriform alabaster with an elongated body, horizontal collar rim, and small umbilical base.
 
@@ -34225,7 +34226,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** ETRU-COR · **Origin** — · **Date** 625 BC–500 BC · **Shape** alabastron (complete)
 
-**Cited** p. 419 (PDF 421) · ETRUCOR Al2a · drawing located
+**Cited** p. 420 (PDF 422) · ETRUCOR Al2a · drawing located
 
 A variant of the previous form (Al1) but with a more ventrous (swollen) body. A variant of the previous form with a more bulbous body, inclined collar rim, and small umbilical base.
 
@@ -34237,7 +34238,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** ETRU-COR · **Origin** — · **Date** 625 BC–500 BC · **Shape** alabastron (complete)
 
-**Cited** p. 419 (PDF 421) · ETRUCOR Al2b · drawing located
+**Cited** p. 420 (PDF 422) · ETRUCOR Al2b · drawing located
 
 Large fusiform alabastron with a collar rim inclined inward and a rounded base featuring a small umbilicus. Large fusiform alabaster with an inclined collar rim and a rounded base with a small umbilicus.
 
@@ -34249,7 +34250,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** ETRU-COR · **Origin** — · **Date** 625 BC–550 BC · **Shape** alabastron (complete, handle)
 
-**Cited** p. 419 (PDF 421) · ETRUCOR Al3 · drawing located
+**Cited** p. 420 (PDF 422) · ETRUCOR Al3 · drawing located
 
 Alabastron with a large, raised piriform body, a collar rim, a ribbon handle, and a small ring base. Large piriform alabaster with a raised body, collar rim, ribbon handle, and a small ring base.
 
@@ -34261,7 +34262,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** ETRU-COR · **Origin** — · **Date** 600 BC–550 BC · **Shape** alabastron (complete)
 
-**Cited** p. 419 (PDF 421) · ETRUCOR Al4 · drawing located
+**Cited** p. 420 (PDF 422) · ETRUCOR Al4 · drawing located
 
 Large fusiform alabastron with a collar rim inclined inward, a flat or slightly concave base. Large fusiform alabaster with an inclined collar rim and a flat or slightly concave base.
 
@@ -34283,7 +34284,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** ETRU-COR · **Origin** — · **Date** 625 BC–550 BC · **Shape** amphora (complete, handle)
 
-**Cited** p. 419 (PDF 421) · ETRUCOR Am1 · drawing located
+**Cited** p. 420 (PDF 422) · ETRUCOR Am1 · drawing located
 
 Amphora with a distinct neck, divergent rim, conical neck, ovoid body, and ring base. Amphora with a distinct neck, divergent rim, conical neck, ovoid body, and annular base.
 
@@ -34295,7 +34296,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** ETRU-COR · **Origin** — · **Date** 625 BC–550 BC · **Shape** amphora (complete, handle)
 
-**Cited** p. 419 (PDF 421) · ETRUCOR Am2 · drawing located
+**Cited** p. 420 (PDF 422) · ETRUCOR Am2 · drawing located
 
 Amphora with a distinct neck and handles, decorated with a palmette pattern on the shoulder and vertical stripes on the body. Amphora with a rounded body, divergent rim with an internal groove, bifid handles, and a low annular base.
 
@@ -34561,7 +34562,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** ETRU-COR · **Origin** — · **Date** 625 BC–500 BC · **Shape** dish (rim, wall, base)
 
-**Cited** p. 423 (PDF 425) · drawing located
+**Cited** p. 423 (PDF 425)
 
 General series for all plate types. Used for serving and eating.
 
@@ -34571,7 +34572,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** ETRU-COR · **Origin** — · **Date** 600 BC–550 BC · **Shape** dish (rim, wall, base, handle)
 
-**Cited** p. 423 (PDF 425)
+**Cited** p. 423 (PDF 425) · drawing located
 
 Plate with side handles ('Piatto con presine laterali'). Thick rim, very open bowl, low ring foot. Associated with the 'ciclo dei Rosoni'.
 
@@ -34617,7 +34618,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** ETRU-COR · **Origin** — · **Date** 625 BC–500 BC · **Shape** skyphos (rim, wall, base, handle)
 
-**Cited** p. 423 (PDF 425) · drawing located
+**Cited** p. 423 (PDF 425)
 
 General series for all skyphos types. Used for drinking.
 
@@ -34627,7 +34628,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** ETRU-COR · **Origin** — · **Date** 625 BC–550 BC · **Shape** skyphos (rim, wall, base, handle)
 
-**Cited** p. 423 (PDF 425)
+**Cited** p. 423 (PDF 425) · drawing located
 
 Continuous curve profile. Parallel or divergent rim with thinned lip, low ring foot, horizontal handles with round section.
 
@@ -35047,7 +35048,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** GLA-RO · **Origin** — · **Date** AD 50–250 · **Shape** beaker (rim, wall, base)
 
-**Cited** p. 430 (PDF 432) · GLA-RO 1a · drawing located
+**Cited** p. 431 (PDF 433) · GLA-RO 1a · drawing located
 
 Goblet with convex rim and raised body. Decoration often consists of scales or lunules in barbotine. Goblet with convex rim and raised body. Frequent decoration of scales or crescents in barbotine.
 
@@ -35061,7 +35062,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** GLA-RO · **Origin** — · **Date** AD 50–250 · **Shape** one-handled beaker (rim, wall, base, handle)
 
-**Cited** p. 430 (PDF 432) · GLA-RO 1b · drawing located
+**Cited** p. 431 (PDF 433) · GLA-RO 1b · drawing located
 
 Goblet with ovoid body, concave neck ending in a rounded rim, and a vertical handle. Goblet with ovoid body, concave neck ending in a rounded rim, and a vertical handle.
 
@@ -35075,7 +35076,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** GLA-RO · **Origin** — · **Date** 25 BC–AD 50 · **Shape** handled cup (rim, wall, base, handle, foot)
 
-**Cited** p. 430 (PDF 432) · GLA-RO 2 · drawing located
+**Cited** p. 431 (PDF 433) · GLA-RO 2 · drawing located
 
 Skyphos with volute thumb-rest handles, slightly convex wall, and low ring foot. Decoration is moulded or applied relief (Vienne). Skyphos with volute handles, slightly convex wall, low ring foot, and molded or applied relief decoration (Vienne).
 
@@ -35089,7 +35090,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** GLA-RO · **Origin** — · **Date** 25 BC–AD 250 · **Shape** kantharos (rim, wall, base, handle, foot)
 
-**Cited** p. 430 (PDF 432) · GLA-RO 3a · drawing located
+**Cited** p. 431 (PDF 433) · GLA-RO 3a · drawing located
 
 Deep bowl cantharus with vertical walls, two vertical thumb-rest handles, and a pedestal foot. Decoration is moulded. Cantharus with deep bowl, vertical walls, two vertical thumb-rest handles, pedestal foot, and molded decoration.
 
@@ -35103,7 +35104,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** GLA-RO · **Origin** — · **Date** AD 50–250 · **Shape** kantharos (rim, wall, base, handle, foot)
 
-**Cited** p. 430 (PDF 432) · GLA-RO 3b · drawing located
+**Cited** p. 431 (PDF 433) · GLA-RO 3b · drawing located
 
 Hemispherical body with short, everted rim and two vertical handles with a sinuous profile. Decoration in barbotine. Cantharus with hemispherical bowl, short flaring rim, two vertical sinuous handles, pedestal foot, and barbotine decoration.
 
@@ -35117,7 +35118,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** GLA-RO · **Origin** — · **Date** 25 BC–1 BC · **Shape** handled cup (rim, wall, base, handle, foot)
 
-**Cited** p. 430 (PDF 432) · GLA-RO 4 · drawing located
+**Cited** p. 431 (PDF 433) · GLA-RO 4 · drawing located
 
 Carinated cup with convex rim inscribed between two mouldings, two vertical handles, and low ring foot. Moulded decoration on the body. Atelier d'Aco. Cup with median carination, convex rim inscribed between two moldings, two vertical handles, low ring foot, and molded decoration on the body. Workshop of Aco.
 
@@ -35131,7 +35132,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** GLA-RO · **Origin** — · **Date** AD 15–50 · **Shape** chalice (rim, wall, base, foot)
 
-**Cited** p. 430 (PDF 432) · GLA-RO 5 · drawing located
+**Cited** p. 431 (PDF 433) · GLA-RO 5 · drawing located
 
 Calix with hemispherical body. The wall constricts under the rim, which is vertical and moulded. Pedestal foot. Moulded decoration. Cup with hemispherical body. Wall narrows below the rim, which is vertical and molded; pedestal foot; molded decoration.
 
@@ -35145,7 +35146,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** GLA-RO · **Origin** — · **Date** AD 1–25 · **Shape** one-handled beaker (rim, wall, base, handle)
 
-**Cited** p. 430 (PDF 432) · GLA-RO 6a · drawing located
+**Cited** p. 431 (PDF 433) · GLA-RO 6a · drawing located
 
 Goblet with convex profile ending in a small rounded lip. Flat base. Two grooves on the lower third of the body. Vertical handle. Moulded decoration. Goblet with convex profile ending in a small rounded lip, flat base, two grooves at the lower third of the body, vertical handle, and molded decoration.
 
@@ -35159,7 +35160,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** GLA-RO · **Origin** — · **Date** 20 BC–1 BC · **Shape** beaker (rim, wall, base)
 
-**Cited** p. 430 (PDF 432) · GLA-RO 6b · drawing located
+**Cited** p. 431 (PDF 433) · GLA-RO 6b · drawing located
 
 Tall, truncated-cone goblet with a small rounded rim surmounting a smooth band. Decoration (continuation on next page). Tall, truncated goblet with small rounded rim over a smooth band; molded decoration. Workshop of Chrysippus (Saint-Romain-en-Gal).
 
@@ -35507,7 +35508,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** GR-MONO · **Origin** — · **Date** 575 BC–400 BC · **Shape** cup (complete, rim, base, wall)
 
-**Cited** p. 445 (PDF 447) · drawing located
+**Cited** p. 445 (PDF 447)
 
 Series of flared cups with a straight profile. A series of flaring cups with a straight profile. Used for eating and serving.
 
@@ -35519,7 +35520,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** GR-MONO · **Origin** — · **Date** 575 BC–400 BC · **Shape** cup (rim, wall)
 
-**Cited** p. 445 (PDF 447) · drawing located
+**Cited** p. 446 (PDF 448) · drawing located
 
 Very flared cup with a straight wall and slightly inward rim; lip often thickened. Very flaring cup with a straight wall and a slightly inward rim; the lip is often thickened.
 
@@ -35531,7 +35532,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** GR-MONO · **Origin** — · **Date** 575 BC–400 BC · **Shape** cup (rim, wall)
 
-**Cited** p. 445 (PDF 447) · drawing located
+**Cited** p. 446 (PDF 448) · drawing located
 
 Variant with an angular lip on the exterior. Variant with an angular lip on the exterior.
 
@@ -35543,7 +35544,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** GR-MONO · **Origin** — · **Date** 575 BC–400 BC · **Shape** cup (complete, rim, base, wall)
 
-**Cited** p. 445 (PDF 447) · drawing located
+**Cited** p. 446 (PDF 448) · drawing located
 
 Variant with an almond-shaped lip marked on the outside by a groove. Variant with an almond-shaped lip highlighted on the exterior by a step or offset.
 
@@ -35555,7 +35556,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** GR-MONO · **Origin** — · **Date** 575 BC–400 BC · **Shape** cup (rim, wall)
 
-**Cited** p. 445 (PDF 447) · drawing located
+**Cited** p. 446 (PDF 448) · drawing located
 
 Variant with a molded lip. Variant with a molded lip.
 
@@ -35567,7 +35568,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** GR-MONO · **Origin** — · **Date** 575 BC–400 BC · **Shape** cup (rim, wall, handle)
 
-**Cited** p. 445 (PDF 447) · drawing located
+**Cited** p. 446 (PDF 448) · drawing located
 
 Variant with a handle. Variant with a single handle.
 
@@ -35579,7 +35580,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** GR-MONO · **Origin** — · **Date** 575 BC–400 BC · **Shape** cup (complete, rim, base, wall)
 
-**Cited** p. 445 (PDF 447) · drawing located
+**Cited** p. 445 (PDF 447)
 
 Series of cups or small cups with a rounded profile. A series of cups or small cups with a rounded profile. Used for drinking.
 
@@ -35591,7 +35592,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** GR-MONO · **Origin** — · **Date** 575 BC–400 BC · **Shape** cup (complete, rim, base, wall)
 
-**Cited** p. 445 (PDF 447) · drawing located
+**Cited** p. 446 (PDF 448) · drawing located
 
 Cup or small cup. Flared variant; divergent rim and low ring base. Cup or small cup. Flaring variant with a divergent rim and a low ring base.
 
@@ -35603,7 +35604,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** GR-MONO · **Origin** — · **Date** 575 BC–400 BC · **Shape** cup (complete, rim, base, wall)
 
-**Cited** p. 445 (PDF 447) · drawing located
+**Cited** p. 446 (PDF 448) · drawing located
 
 Cup or small cup. Flared variant; divergent rim and hollow base. Cup or small cup. Flaring variant with a divergent rim and a hollow base.
 
@@ -35615,7 +35616,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** GR-MONO · **Origin** — · **Date** 575 BC–400 BC · **Shape** cup (complete, rim, base, wall)
 
-**Cited** p. 445 (PDF 447) · drawing located
+**Cited** p. 446 (PDF 448) · drawing located
 
 Cup or small cup. Closed variant with a fairly straight body; convergent rim and ring base. Cup or small cup. Closed variant with a fairly straight bowl; convergent rim and ring base.
 
@@ -35627,7 +35628,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** GR-MONO · **Origin** — · **Date** 575 BC–400 BC · **Shape** cup (complete, rim, base, wall)
 
-**Cited** p. 445 (PDF 447) · drawing located
+**Cited** p. 446 (PDF 448) · drawing located
 
 Cup or small cup. Closed variant with a hemispherical body; convergent rim and ring base. Cup or small cup. Closed variant with a hemispherical bowl; convergent rim and ring base. Features wavy decoration.
 
@@ -36915,7 +36916,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** GREC-OR · **Origin** — · **Date** 625 BC–475 BC · **Shape** amphora (complete)
 
-**Cited** p. 435 (PDF 437) · GREC-OR Am0 no. 1:5 · drawing located
+**Cited** p. 435 (PDF 437) · GREC-OR Am0 no. 1:5
 
 General category for all amphora types. Used for storage and transport. General series for all amphora types used for storage and transport. The specific example shown has a small ovoid body, a rim in the form of a roll often highlighted by molding, and a narrow conical base.
 
@@ -36925,7 +36926,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** GREC-OR · **Origin** — · **Date** 625 BC–500 BC · **Shape** amphora (complete)
 
-**Cited** p. 435 (PDF 437) · GREC-OR Am1 no. 1:5 · drawing located
+**Cited** p. 436 (PDF 438) · GREC-OR Am1 no. 1:5 · drawing located
 
 Marked cylindrical neck; vertical oval-section handles; everted rim; globular or ovoid body; ring base. Amphora with a marked cylindrical neck, vertical oval-section handles, a flared rim, a globular or ovoid body, and a ring base.
 
@@ -36937,7 +36938,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** GREC-OR · **Origin** — · **Date** 625 BC–550 BC · **Shape** amphora (complete)
 
-**Cited** p. 435 (PDF 437) · GREC-OR Am2 no. 1:6 · drawing located
+**Cited** p. 436 (PDF 438) · GREC-OR Am2 no. 1:6 · drawing located
 
 Slightly everted neck; vertical oval-section handles; rounded rim with small bead; ovoid body; low ring base. Notably associated with Fikelura style. Amphora, notably from the Fikelura Style. Features a slightly flared neck, vertical oval-section handles, a rounded rim forming a small roll, an ovoid body, and a low ring base.
 
@@ -36949,7 +36950,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** GREC-OR · **Origin** — · **Date** 600 BC–475 BC · **Shape** amphora (complete)
 
-**Cited** p. 435 (PDF 437) · GREC-OR Am3 no. 1:5 · drawing located
+**Cited** p. 436 (PDF 438) · GREC-OR Am3 no. 1:5 · drawing located
 
 Slightly flared neck; rim with bead or gutter profile; vertical round-section handles; discoidal base. Amphora with a slightly flared neck, a rim shaped like a roll or gutter, vertical round-section handles, and a discoidal base.
 
@@ -36961,7 +36962,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** GREC-OR · **Origin** — · **Date** 600 BC–475 BC · **Shape** amphora (complete)
 
-**Cited** p. 435 (PDF 437) · GREC-OR Am4 no. 1:5 · drawing located
+**Cited** p. 436 (PDF 438) · GREC-OR Am4 no. 1:5 · drawing located
 
 Small-sized amphora; ovoid body; rim with bead often highlighted by molding; narrow conical base. Small amphora (amphoriskos). The drawing depicts a small ovoid body, a rim in the form of a roll often highlighted by molding, and a narrow conical base.
 
@@ -36973,7 +36974,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** GREC-OR · **Origin** — · **Date** 600 BC–475 BC · **Shape** aryballos (complete)
 
-**Cited** p. 435 (PDF 437) · GREC-OR Ar0 no. 1:2 · drawing located
+**Cited** p. 435 (PDF 437) · GREC-OR Ar0 no. 1:2
 
 General category for all aryballos types. General series for all aryballos types. The example shown is a small amphoriskos with an ovoid body, a rim in the form of a roll often highlighted by molding, and a narrow conical base.
 
@@ -36985,7 +36986,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** GREC-OR · **Origin** — · **Date** 600 BC–475 BC · **Shape** aryballos (complete)
 
-**Cited** p. 435 (PDF 437) · GREC-OR Ar1 no. 1:2 · drawing located
+**Cited** p. 436 (PDF 438) · GREC-OR Ar1 no. 1:2 · drawing located
 
 Glazed 'Naucratis' type aryballos, also produced at Rhodes. Spherical body with reticulated or fluted decoration; collar rim; domed base. Glazed 'Naucratis' type aryballos, also produced in Rhodes. Features a spherical body with reticulated or fluted decoration, a collar rim, and a rounded base.
 
@@ -36997,7 +36998,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** GREC-OR · **Origin** — · **Date** 600 BC–400 BC · **Shape** askos (complete)
 
-**Cited** p. 435 (PDF 437) · GREC-OR As0 no. 1:5 · drawing located
+**Cited** p. 435 (PDF 437) · GREC-OR As0 no. 1:5
 
 General category for all askos types. General series for all askos types. The example shown is a small amphoriskos with an ovoid body, a rim in the form of a roll often highlighted by molding, and a narrow conical base.
 
@@ -37009,7 +37010,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** GREC-OR · **Origin** — · **Date** 600 BC–500 BC · **Shape** askos (complete)
 
-**Cited** p. 435 (PDF 437) · GREC-OR As1 no. 1:5 · drawing located
+**Cited** p. 436 (PDF 438) · GREC-OR As1 no. 1:5 · drawing located
 
 Body shaped like a ring or crown, hollowed out in the center; spout with collar rim; vertical strap handle. Askos with a body shaped like a crown, hollowed out in the center, a neck with a collar rim, and a vertical ribbon handle.
 
@@ -37533,7 +37534,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** GREC-OR · **Origin** — · **Date** 550 BC–500 BC · **Shape** lydion (complete, rim, wall, base)
 
-**Cited** p. 441 (PDF 443) · drawing located
+**Cited** p. 441 (PDF 443)
 
 Series of vases reputed to be 'Lydian'. Includes all types of lydion. Lydian type vase. General form comparison.
 
@@ -37803,7 +37804,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** GREC-OR · **Origin** — · **Date** 600 BC–500 BC · **Shape** dish (unknown)
 
-**Cited** p. 443 (PDF 445) · GREC-OR Pl0 · drawing located
+**Cited** p. 443 (PDF 445) · GREC-OR Pl0
 
 Series covering all types of plates. Series covering all types of plates.
 
@@ -37919,7 +37920,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** IB-LANG · **Origin** — · **Date** 550 BC–300 BC · **Shape** storage jar (complete, base)
 
-**Cited** p. 461 (PDF 463) · drawing located
+**Cited** p. 461 (PDF 463)
 
 General series of jars with concave bases. The profile shows a globular body tapering to a pointed base with a short neck and everted rim. Decorated with horizontal painted bands. Series covering all jar types with concave bases. Used for conditioning and storage.
 
@@ -37929,7 +37930,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** IB-LANG · **Origin** — · **Date** 550 BC–400 BC · **Shape** storage jar (complete, base)
 
-**Cited** p. 461 (PDF 463) · drawing located
+**Cited** p. 462 (PDF 464) · drawing located
 
 Jar with a flared rounded rim (variants include triangular or profiled rims). The body has a continuous profile, ovoid with a bitronconic tendency. Concave base. Painted geometric decoration. Jar with flared rounded rim (variants include triangular or profiled rims). Continuous ovoid body with bitronconic tendency and concave base. Painted geometric decoration.
 
@@ -37941,7 +37942,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** IB-LANG · **Origin** — · **Date** 550 BC–450 BC · **Shape** storage jar (complete, base)
 
-**Cited** p. 461 (PDF 463) · drawing located
+**Cited** p. 462 (PDF 464) · drawing located
 
 Jar with a triangular rim, short concave neck, and ovoid body. Concave base. Painted geometric decoration. Jar with triangular rim. Short conical neck. Continuous ovoid body with bitronconic tendency, raised profile. Concave base. Painted geometric decoration.
 
@@ -37953,7 +37954,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** IB-LANG · **Origin** — · **Date** 550 BC–400 BC · **Shape** storage jar (complete, base)
 
-**Cited** p. 461 (PDF 463) · drawing located
+**Cited** p. 462 (PDF 464) · drawing located
 
 Pot-bellied jar with a short, thick triangular rim and large mouth. Continuous profile body with bitronconic tendency. Concave base. Painted geometric decoration. Globular jar with short thick triangular rim and wide mouth. Continuous body with bitronconic tendency. Concave base. Painted geometric decoration.
 
@@ -37977,7 +37978,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** IB-LANG · **Origin** — · **Date** 550 BC–450 BC · **Shape** storage jar (complete, base)
 
-**Cited** p. 461 (PDF 463) · drawing located
+**Cited** p. 462 (PDF 464) · drawing located
 
 Jar with a rounded rim folded horizontally (variants: profiled, triangular, straight or slightly everted). Bitronconic raised body. Concave base. Painted geometric decoration. Jar with triangular rim (variants: profiled, straight, or slightly flared). Short neck. Body with bitronconic profile, more or less carinated. Concave base. Painted geometric decoration.
 
@@ -37989,7 +37990,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** IB-LANG · **Origin** — · **Date** 550 BC–400 BC · **Shape** storage jar (complete, base)
 
-**Cited** p. 461 (PDF 463) · drawing located
+**Cited** p. 462 (PDF 464) · drawing located
 
 Jar with a triangular rim (variants: profiled, straight or slightly everted). Short neck. Bitronconic or carinated body. Concave base. Painted geometric decoration. Jar with rounded rim folded horizontally (variants: profiled, triangular, straight, or slightly flared). Raised bitronconic body. Concave base. Painted geometric decoration.
 
@@ -38157,7 +38158,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** IB-LANG · **Origin** Ensérune, tombe 74 · **Date** 500 BC–325 BC · **Shape** jar (complete, rim, base, wall)
 
-**Cited** p. 464 (PDF 466) · IB-LANG 54 · drawing located
+**Cited** p. 465 (PDF 467) · IB-LANG 54 · drawing located
 
 Small urn with rounded flared rim; short trunconical neck with concave profile; slightly marked shoulder; raised ovoid body; annular base; painted geometric decoration. Small urn with rounded, flared rim; short conical neck with concave profile; low shoulder; raised ovoid body; ring foot. Painted geometric decoration.
 
@@ -38169,7 +38170,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** IB-LANG · **Origin** Ensérune MM966 · **Date** 500 BC–325 BC · **Shape** jar (complete, rim, base, wall)
 
-**Cited** p. 464 (PDF 466) · IB-LANG 55 · drawing located
+**Cited** p. 465 (PDF 467) · IB-LANG 55 · drawing located
 
 Urn with thickened band rim, flared; short trunconical neck; marked shoulder; raised biconical body; concave base; painted geometric decoration. Urn with thickened band rim, flared; short conical neck; marked shoulder; raised bitronconical body; concave base. Painted geometric decoration.
 
@@ -38181,7 +38182,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** IB-LANG · **Origin** Ensérune, MM532 · **Date** 500 BC–325 BC · **Shape** jar (complete, rim, base, wall)
 
-**Cited** p. 464 (PDF 466) · IB-LANG 56 · drawing located
+**Cited** p. 465 (PDF 467) · IB-LANG 56 · drawing located
 
 Small urn with rounded flared rim; high trunconical neck; marked shoulder; raised biconical body; concave base; painted geometric decoration. Small urn with rounded, flared rim; high conical neck; marked shoulder; raised bitronconical body; concave base. Painted geometric decoration.
 
@@ -38193,7 +38194,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** IB-LANG · **Origin** — · **Date** 525 BC–400 BC · **Shape** jar (complete, rim, base, wall)
 
-**Cited** p. 464 (PDF 466) · IB-LANG 57 · drawing located
+**Cited** p. 465 (PDF 467) · IB-LANG 57 · drawing located
 
 Urn with short cylindrical neck; projecting rim; raised ovoid body with biconical tendency; concave base; painted geometric decoration. Urn with short cylindrical neck; rim with ledge; raised ovoid body with bitronconical tendency; concave base. Painted geometric decoration.
 
@@ -38215,7 +38216,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** IB-LANG · **Origin** Ensérune, tombe 12 · **Date** 450 BC–300 BC · **Shape** jug (complete, rim, base, wall, handle)
 
-**Cited** p. 464 (PDF 466) · IB-LANG 61 · drawing located
+**Cited** p. 465 (PDF 467) · IB-LANG 61 · drawing located
 
 Jug with rim having convex outer face, concave inner face and summit flat top; round mouth; short neck with concave profile; ribbon handle with internal depression, attached to shoulder and rim; raised biconical body; concave base; painted geometric decoration. Pitcher with convex external rim face, concave internal face and flat summit; round mouth; short concave neck; strap handle with internal depression attached to shoulder and rim; raised bitronconical body; concave base. Painted geometric decoration.
 
@@ -38227,7 +38228,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** IB-LANG · **Origin** Ensérune, tombe 70 · **Date** 450 BC–300 BC · **Shape** jug (complete, rim, base, wall, handle)
 
-**Cited** p. 464 (PDF 466) · IB-LANG 62 · drawing located
+**Cited** p. 465 (PDF 467) · IB-LANG 62 · drawing located
 
 Jug with short profiled rim; round mouth; short neck with concave profile; ovoid body; annular base; painted geometric decoration. Pitcher with short profiled rim; round mouth; short concave neck; ovoid body; ring foot. Painted geometric decoration.
 
@@ -38587,7 +38588,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** IB-LANG · **Origin** — · **Date** 375 BC–250 BC · **Shape** fish plate (rim, wall, base)
 
-**Cited** p. 469 (PDF 471) · 1:4 · drawing located
+**Cited** p. 469 (PDF 471) · 1:4
 
 Plate with pendant rim, rectilinear to slightly concave body, shallow vessel with central cupule, low annular foot; painted geometric and floral decoration.
 
@@ -38599,7 +38600,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** IB-LANG · **Origin** — · **Date** 375 BC–250 BC · **Shape** fish plate (rim, wall, base)
 
-**Cited** p. 469 (PDF 471) · 1:4
+**Cited** p. 469 (PDF 471) · 1:4 · drawing located
 
 Plate with pendant rim, rectilinear to slightly concave body, shallow vessel with central cupule, low annular foot; painted geometric and floral decoration.
 
@@ -38611,7 +38612,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** IB-LANG · **Origin** — · **Date** 575 BC–350 BC · **Shape** lid (lid)
 
-**Cited** p. 469 (PDF 471) · 1:4 · drawing located
+**Cited** p. 469 (PDF 471) · 1:4
 
 Lid series; all types of lid. Conical profile, oblique cut rim, hollow grip button, two opposed pierced lugs near rim.
 
@@ -38623,7 +38624,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** IB-LANG · **Origin** — · **Date** 575 BC–500 BC · **Shape** lid (lid)
 
-**Cited** p. 469 (PDF 471) · 1:4
+**Cited** p. 469 (PDF 471) · 1:4 · drawing located
 
 Lid of urn series IB-LANG 40. Conical profile, oblique cut rim, hollow grip button, two opposed pierced lugs near rim.
 
@@ -38647,7 +38648,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** IB-LANG · **Origin** — · **Date** 500 BC–250 BC · **Shape** mortar (rim, wall, base)
 
-**Cited** p. 469 (PDF 471) · 1:8 · drawing located
+**Cited** p. 469 (PDF 471) · 1:8
 
 Mortar series; all types of mortar. Rounded thickened rim, low vessel, annular foot.
 
@@ -38657,7 +38658,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** IB-LANG · **Origin** — · **Date** 500 BC–250 BC · **Shape** mortar (rim, wall, base)
 
-**Cited** p. 469 (PDF 471) · 1:8
+**Cited** p. 469 (PDF 471) · 1:8 · drawing located
 
 Mortar from Ensérune, unpublished. Rounded thickened rim, low vessel, annular foot.
 
@@ -39429,7 +39430,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** IB-PEINTE · **Origin** — · **Date** 600 BC–100 BC · **Shape** jar (complete)
 
-**Cited** p. 478 (PDF 480) · IB-PEINTE 3421c · drawing located
+**Cited** p. 479 (PDF 481) · IB-PEINTE 3421c · drawing located
 
 Urn with a soft carination profile and an annular base. Variant of the preceding form with a soft carination on the body and an annular base.
 
@@ -39441,7 +39442,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** IB-PEINTE · **Origin** — · **Date** 600 BC–100 BC · **Shape** jar (complete)
 
-**Cited** p. 478 (PDF 480) · IB-PEINTE 3421d · drawing located
+**Cited** p. 479 (PDF 481) · IB-PEINTE 3421d · drawing located
 
 Urn with a slender profile. Variant of the same form with a hollow base.
 
@@ -39453,7 +39454,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** IB-PEINTE · **Origin** — · **Date** 600 BC–200 BC · **Shape** chalice (complete)
 
-**Cited** p. 478 (PDF 480) · IB-PEINTE 3431a · drawing located
+**Cited** p. 479 (PDF 481) · IB-PEINTE 3431a · drawing located
 
 Deep vase with a very high and flared neck, marked neck-body contact, low carinated body, and an annular base. Deep vessel with a very high and flaring neck, a marked neck-body junction, a low carinated body, and an annular base.
 
@@ -39465,7 +39466,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** IB-PEINTE · **Origin** — · **Date** 600 BC–200 BC · **Shape** jar (complete)
 
-**Cited** p. 478 (PDF 480) · IB-PEINTE 3431b · drawing located
+**Cited** p. 479 (PDF 481) · IB-PEINTE 3431b · drawing located
 
 Urn with a continuous profile. Variant of the preceding form with a continuous profile.
 
@@ -39477,7 +39478,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** IB-PEINTE · **Origin** — · **Date** 600 BC–200 BC · **Shape** jar (complete)
 
-**Cited** p. 478 (PDF 480) · IB-PEINTE 3511 · drawing located
+**Cited** p. 479 (PDF 481) · IB-PEINTE 3511 · drawing located
 
 Deep vase with a very high cylindrical neck, horizontally folded rim, ovoid body, and annular base. Deep vessel with a very high cylindrical neck, a horizontally folded rim, an ovoid body, and an annular base.
 
@@ -39489,7 +39490,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** IB-PEINTE · **Origin** — · **Date** 500 BC–200 BC · **Shape** footed cup (complete)
 
-**Cited** p. 478 (PDF 480) · IB-PEINTE 3611 · drawing located
+**Cited** p. 479 (PDF 481) · IB-PEINTE 3611 · drawing located
 
 Open vase with a divergent rim, carinated body, and a high conical foot. Open vessel with a diverging rim, a carinated body, and a high conical foot.
 
@@ -39501,7 +39502,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** IB-PEINTE · **Origin** — · **Date** 600 BC–100 BC · **Shape** one-handled beaker (complete, handle)
 
-**Cited** p. 478 (PDF 480) · IB-PEINTE 3711 · drawing located
+**Cited** p. 479 (PDF 481) · IB-PEINTE 3711 · drawing located
 
 Vase with a vertical handle, divergent rim, carinated body, and an annular foot. Vessel with a single vertical handle, a diverging rim, a carinated body, and an annular foot.
 
@@ -39513,7 +39514,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** IB-PEINTE · **Origin** — · **Date** 650 BC–AD 25 · **Shape** dish (complete)
 
-**Cited** p. 478 (PDF 480) · IB-PEINTE 3811a · drawing located
+**Cited** p. 479 (PDF 481) · IB-PEINTE 3811a · drawing located
 
 Deep bowl with a marli rim, rounded body profile, and an annular base. Deep plate with a marli rim, a body with a stretched rounded profile, and an annular base.
 
@@ -39525,7 +39526,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** IB-PEINTE · **Origin** — · **Date** 450 BC–100 BC · **Shape** fish plate (complete)
 
-**Cited** p. 478 (PDF 480) · IB-PEINTE 3811b · drawing located
+**Cited** p. 479 (PDF 481) · IB-PEINTE 3811b · drawing located
 
 Fish plate with a painted rim and base. Fish plate with a pendant rim, a rectilinear body, and an annular base.
 
@@ -39537,7 +39538,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** IB-PEINTE · **Origin** — · **Date** 650 BC–100 BC · **Shape** dish (complete, rim, wall, base)
 
-**Cited** p. 479 (PDF 481) · IB-PEINTE 3811c · drawing located
+**Cited** p. 480 (PDF 482) · IB-PEINTE 3811c · drawing located
 
 Plate with a diverging rim, a sinuous profile, and an annular base. Carinated bowl with curved and counter-curved profile; simple divergent rim; annular base.
 
@@ -39549,7 +39550,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** IB-PEINTE · **Origin** — · **Date** 600 BC–100 BC · **Shape** dish (complete, rim, wall, base)
 
-**Cited** p. 479 (PDF 481) · IB-PEINTE 3811d · drawing located
+**Cited** p. 480 (PDF 482) · IB-PEINTE 3811d · drawing located
 
 Carinated plate with a curved and counter-curved profile, a simple diverging rim, and an annular base. Plate or dish with divergent rim; sinuous profile; annular base.
 
@@ -39561,7 +39562,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** IB-PEINTE · **Origin** — · **Date** 500 BC–100 BC · **Shape** cup (complete, rim, wall, base)
 
-**Cited** p. 479 (PDF 481) · IB-PEINTE 3811e · drawing located
+**Cited** p. 480 (PDF 482) · IB-PEINTE 3811e · drawing located
 
 Cup with a fairly wide gorge rim forming a marli, a convex profile body, and an annular base. Deep bowl with rounded, taut profile; T-shaped flared rim inclined outwards; annular base.
 
@@ -39573,7 +39574,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** IB-PEINTE · **Origin** — · **Date** 400 BC–50 BC · **Shape** cup (complete, rim, wall, base)
 
-**Cited** p. 479 (PDF 481) · IB-PEINTE 3811f · drawing located
+**Cited** p. 480 (PDF 482) · IB-PEINTE 3811f · drawing located
 
 Deep bowl with a stretched rounded profile, a T-shaped widened rim inclined outwards, and an annular base. Deep bowl with convex profile; horizontal rim forming a ledge; annular base.
 
@@ -39585,7 +39586,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** IB-PEINTE · **Origin** — · **Date** 500 BC–50 BC · **Shape** small bowl (complete, rim, wall, base)
 
-**Cited** p. 479 (PDF 481) · IB-PEINTE 3812a · drawing located
+**Cited** p. 480 (PDF 482) · IB-PEINTE 3812a · drawing located
 
 Deep bowl with a carinated profile and a marli rim. Deep bowl with carinated profile; ledge rim; annular base.
 
@@ -39597,7 +39598,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** IB-PEINTE · **Origin** — · **Date** 500 BC–50 BC · **Shape** small bowl (complete, rim, wall, base)
 
-**Cited** p. 479 (PDF 481) · IB-PEINTE 3812b · drawing located
+**Cited** p. 480 (PDF 482) · IB-PEINTE 3812b · drawing located
 
 Deep bowl with a carinated profile, a marli rim, and an annular base. Deep bowl with carinated profile; ledge rim; annular base.
 
@@ -39609,7 +39610,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** IB-PEINTE · **Origin** — · **Date** 500 BC–50 BC · **Shape** cup (complete, rim, wall, base)
 
-**Cited** p. 479 (PDF 481) · IB-PEINTE 3812c · drawing located
+**Cited** p. 480 (PDF 482) · IB-PEINTE 3812c · drawing located
 
 Deep cup with a diverging, slightly pendant, and curved rim, a high carination, and an annular base. Deep cup with divergent, slightly incurved, pendant rim; high carination; annular base.
 
@@ -39993,7 +39994,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** INDIK · **Origin** — · **Date** 450 BC–400 BC · **Shape** two-handled jar (complete, handle)
 
-**Cited** p. 485 (PDF 487) · drawing located
+**Cited** p. 486 (PDF 488) · drawing located
 
 Ovoid body with concave base. Two handles present. Chronology -450 to -400. Ovoid body with concave base and two handles.
 
@@ -40005,7 +40006,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** INDIK · **Origin** — · **Date** 450 BC–350 BC · **Shape** two-handled jar (complete, handle)
 
-**Cited** p. 485 (PDF 487) · drawing located
+**Cited** p. 486 (PDF 488) · drawing located
 
 High neck with conical body and concave base. Two handles. Chronology -450 to -350. High neck, conical body, concave base, and two handles.
 
@@ -40017,7 +40018,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** INDIK · **Origin** — · **Date** 400 BC–250 BC · **Shape** two-handled jar (handle)
 
-**Cited** p. 485 (PDF 487) · drawing located
+**Cited** p. 486 (PDF 488) · drawing located
 
 Fragmentary handle section. Chronology -400 to -250. Fragment of a strap handle.
 
@@ -40029,7 +40030,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** INDIK · **Origin** — · **Date** 450 BC–350 BC · **Shape** two-handled jar (complete, handle)
 
-**Cited** p. 485 (PDF 487) · drawing located
+**Cited** p. 486 (PDF 488) · drawing located
 
 Wide opening with truncated conical body and concave base. Two handles. Chronology -450 to -350. Large opening, conical body, concave base, and two handles.
 
@@ -40041,7 +40042,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** INDIK · **Origin** — · **Date** 400 BC–300 BC · **Shape** two-handled jar (complete, handle)
 
-**Cited** p. 485 (PDF 487) · drawing located
+**Cited** p. 486 (PDF 488) · drawing located
 
 Welded handles with ovoid body and concave base. Chronology -400 to -300. Soldered handles, ovoid body, concave base.
 
@@ -40053,7 +40054,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** INDIK · **Origin** — · **Date** 400 BC–300 BC · **Shape** jar (complete)
 
-**Cited** p. 485 (PDF 487) · drawing located
+**Cited** p. 486 (PDF 488) · drawing located
 
 Cylindrical neck with biconical body and concave base. Chronology -400 to -300. Cylindrical neck, biconical body, concave base.
 
@@ -40065,7 +40066,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** INDIK · **Origin** — · **Date** 400 BC–300 BC · **Shape** jar (complete)
 
-**Cited** p. 485 (PDF 487) · drawing located
+**Cited** p. 486 (PDF 488) · drawing located
 
 Ovoid body with concave base. Chronology -400 to -300. Ovoid body, concave base.
 
@@ -40077,7 +40078,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** INDIK · **Origin** — · **Date** 400 BC–300 BC · **Shape** one-handled beaker (complete, handle)
 
-**Cited** p. 485 (PDF 487) · drawing located
+**Cited** p. 486 (PDF 488) · drawing located
 
 Converging neck with everted rim, low body, and one vertical handle. Chronology -400 to -300. Convergent neck, everted rim, low belly, single vertical handle.
 
@@ -40209,7 +40210,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** KAOL · **Origin** — · **Date** AD 20–150 · **Shape** jar (complete, rim, wall, base)
 
-**Cited** p. 488 (PDF 490) · KAOL A1 · drawing located
+**Cited** p. 489 (PDF 491) · KAOL A1 · drawing located
 
 Globular body urn with carinated shoulder, short incurved neck, and thin rim with a rounded lip. Globular body urn with carinated shoulder, short incurved neck, and thin rim with rounded lip.
 
@@ -40221,7 +40222,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** KAOL · **Origin** — · **Date** AD 220–320 · **Shape** jar (complete, rim, wall, base)
 
-**Cited** p. 488 (PDF 490) · KAOL A2 · drawing located
+**Cited** p. 489 (PDF 491) · KAOL A2 · drawing located
 
 Ovoid body urn with a short neck and an almond-shaped rim featuring an internal flat and external groove. Ovoid body urn with short neck and almond-shaped lip featuring an internal flat surface and external groove.
 
@@ -40233,7 +40234,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** KAOL · **Origin** — · **Date** AD 50–200 · **Shape** jar (complete, rim, wall, base)
 
-**Cited** p. 488 (PDF 490) · KAOL A3 · drawing located
+**Cited** p. 489 (PDF 491) · KAOL A3 · drawing located
 
 Ovoid body urn with a flat base or annular foot and an almond-shaped rim in a bead profile. Size varies significantly from small cups to large storage vessels. Ovoid body urn with flat base or annular foot; rim features an almond-shaped bead.
 
@@ -40245,7 +40246,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** KAOL · **Origin** — · **Date** AD 200–250 · **Shape** jar (rim, wall)
 
-**Cited** p. 488 (PDF 490) · KAOL A8 · drawing located
+**Cited** p. 489 (PDF 491) · KAOL A8 · drawing located
 
 Profile of a rim with a distinct internal groove and external bead. Profile drawing showing a rim fragment.
 
@@ -40257,7 +40258,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** KAOL · **Origin** — · **Date** AD 150–230 · **Shape** jar (rim, wall)
 
-**Cited** p. 488 (PDF 490) · KAOL A9 · drawing located
+**Cited** p. 489 (PDF 491) · KAOL A9 · drawing located
 
 Globular body urn with a short neck and a rim of triangular section. Variants include a horizontal lip or a grooved lip. Globular body urn with short neck and triangular section rim. Variants include horizontal lip or grooved lip.
 
@@ -40269,7 +40270,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** KAOL · **Origin** — · **Date** AD 1–100 · **Shape** jar (complete, rim, wall, base)
 
-**Cited** p. 488 (PDF 490) · KAOL A10 · drawing located
+**Cited** p. 489 (PDF 491) · KAOL A10 · drawing located
 
 Globular or slightly depressed globular body urn with a short neck and an oblique rim with a flattened edge. Size varies from cup to larger vessel. Globular body urn (or slightly raised globular variant) with short neck and oblique rim ending in a facet.
 
@@ -41631,7 +41632,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** LUIS · **Origin** — · **Date** AD 220–450 · **Shape** dish (rim, wall, base, complete)
 
-**Cited** p. 504 (PDF 506) · drawing located
+**Cited** p. 505 (PDF 507) · drawing located
 
 Conical plate with a flat bottom. Close to CLAIR-B 104. Truncated conical plate or dish with a flat floor.
 
@@ -41643,7 +41644,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** LUIS · **Origin** — · **Date** AD 300–450 · **Shape** dish (rim, wall, base, complete)
 
-**Cited** p. 504 (PDF 506) · drawing located
+**Cited** p. 505 (PDF 507) · drawing located
 
 Conical plate with an inward sloping rim. Decorated with depressions (var.A) or undecorated (var.B). Truncated conical plate with an inward-sloping rim, featuring either depression decoration or plain surfaces.
 
@@ -41655,7 +41656,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** LUIS · **Origin** — · **Date** AD 250–450 · **Shape** flanged dish (rim, wall, base, complete)
 
-**Cited** p. 504 (PDF 506) · drawing located
+**Cited** p. 505 (PDF 507) · drawing located
 
 Plate with a flange. Smooth (var.A) or decorated with impressions (var.B). Close to CLAIR-B 102. Plate with a flange, either plain or decorated with impressions.
 
@@ -41667,7 +41668,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** LUIS · **Origin** — · **Date** AD 350–450 · **Shape** flanged dish (rim, wall, base, complete)
 
-**Cited** p. 504 (PDF 506) · drawing located
+**Cited** p. 505 (PDF 507) · drawing located
 
 Plate with a flange. Imitation of Hayes 67 in Claire D. Plate with a flange, featuring a stepped profile.
 
@@ -41679,7 +41680,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** LUIS · **Origin** — · **Date** AD 260–450 · **Shape** flanged dish (rim, wall, base, complete)
 
-**Cited** p. 504 (PDF 506) · drawing located
+**Cited** p. 505 (PDF 507) · drawing located
 
 Plate with a rounded profile, thick wall (var.A) or thin wall (var.B). Plate with a flange and rounded profile, characterized by either thick or thin walls.
 
@@ -41691,7 +41692,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** LUIS · **Origin** — · **Date** AD 130–350 · **Shape** plate (rim, wall, base, complete)
 
-**Cited** p. 504 (PDF 506) · drawing located
+**Cited** p. 505 (PDF 507) · drawing located
 
 Dish or plate with a flange, depending on diameter (var.A), sometimes tending towards a cup when the body is deep (var.B). Close to CLAIR-B 1a. Dish or plate with a flange, varying from shallow to deep bowl-like forms.
 
@@ -41703,7 +41704,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** LUIS · **Origin** — · **Date** AD 350–450 · **Shape** cup (rim, wall, base, complete)
 
-**Cited** p. 504 (PDF 506) · drawing located
+**Cited** p. 505 (PDF 507) · drawing located
 
 Conical cup with a guilloched rim. Truncated conical cup with a guilloched lip.
 
@@ -41715,7 +41716,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** LUIS · **Origin** — · **Date** AD 350–450 · **Shape** cheese strainer (rim, wall, base, complete)
 
-**Cited** p. 504 (PDF 506) · drawing located
+**Cited** p. 505 (PDF 507) · drawing located
 
 Perforated bowl (cheese mold) with a conical body, smooth (var.A) or decorated with guilloche and incisions (var.B). Perforated cheese pot (faisselle) with a truncated conical body, either plain or decorated with guilloche and incisions.
 
@@ -41727,7 +41728,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** LUIS · **Origin** — · **Date** AD 350–450 · **Shape** cup (rim, wall, base, complete)
 
-**Cited** p. 504 (PDF 506) · drawing located
+**Cited** p. 505 (PDF 507) · drawing located
 
 Cup with a conical body and a hollow bottom. Cup with a truncated conical body and a hollow base.
 
@@ -41739,7 +41740,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** LUIS · **Origin** — · **Date** AD 350–450 · **Shape** mortar (rim, wall, base, complete)
 
-**Cited** p. 504 (PDF 506) · drawing located
+**Cited** p. 505 (PDF 507) · drawing located
 
 Small mortar or cup with a prominent flange rim. Small mortar or cup with a prominent projecting rim band.
 
@@ -42431,7 +42432,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** PAR-FIN · **Origin** — · **Date** 150 BC–50 BC · **Shape** beaker (complete)
 
-**Cited** p. 511 (PDF 513) · PAR-FIN 1 · drawing located
+**Cited** p. 512 (PDF 514) · PAR-FIN 1 · drawing located
 
 Tall fusiform cup with an S-profile wall and a molded rim; features a right-angled ledge under the lip and a slightly overhanging concave base. Fusiform goblet with molded S-profile rim and right-angled ledge below the lip. Features a concave, slightly protruding base.
 
@@ -42445,7 +42446,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** PAR-FIN · **Origin** — · **Date** 150 BC–50 BC · **Shape** beaker (complete)
 
-**Cited** p. 511 (PDF 513) · PAR-FIN 1a · drawing located
+**Cited** p. 512 (PDF 514) · PAR-FIN 1a · drawing located
 
 Variant of the previous form featuring a decoration of beads arranged in a net pattern. Same fusiform shape as PAR-FIN 1, decorated with dotted beads arranged in a net pattern.
 
@@ -42459,7 +42460,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** PAR-FIN · **Origin** — · **Date** 150 BC–50 BC · **Shape** beaker (complete)
 
-**Cited** p. 511 (PDF 513) · PAR-FIN 1b · drawing located
+**Cited** p. 512 (PDF 514) · PAR-FIN 1b · drawing located
 
 Variant characterized by decoration consisting of incised vertical lines. Variant decorated with incised vertical ribs.
 
@@ -42473,7 +42474,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** PAR-FIN · **Origin** — · **Date** 150 BC–50 BC · **Shape** beaker (complete)
 
-**Cited** p. 511 (PDF 513) · PAR-FIN 1c · drawing located
+**Cited** p. 512 (PDF 514) · PAR-FIN 1c · drawing located
 
 Variant reserved for thistle decoration; features the same rim as the main form but with a more ovoid body. Variant reserved for thorny/spiny decoration. Features the same rim as PAR-FIN 1 but with a more ovoid body.
 
@@ -42487,7 +42488,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** PAR-FIN · **Origin** — · **Date** 150 BC–20 BC · **Shape** beaker (complete)
 
-**Cited** p. 511 (PDF 513) · PAR-FIN 2 · drawing located
+**Cited** p. 512 (PDF 514) · PAR-FIN 2 · drawing located
 
 Narrow fusiform or ovoid cup with a constriction under the rim, which is convex or oblique. Fusiform or ovoid, narrow goblet with a constriction below the rim, which is convex or oblique.
 
@@ -42501,7 +42502,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** PAR-FIN · **Origin** — · **Date** 150 BC–20 BC · **Shape** beaker (complete)
 
-**Cited** p. 511 (PDF 513) · PAR-FIN 2.1 · drawing located
+**Cited** p. 512 (PDF 514) · PAR-FIN 2.1 · drawing located
 
 Variant of the preceding form featuring barbotine decoration. Variant of the previous form (PAR-FIN 2) decorated with barbotine (slip) trails.
 
@@ -42515,7 +42516,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** PAR-FIN · **Origin** — · **Date** 150 BC–20 BC · **Shape** beaker (complete)
 
-**Cited** p. 511 (PDF 513) · PAR-FIN 2.2 · drawing located
+**Cited** p. 512 (PDF 514) · PAR-FIN 2.2 · drawing located
 
 A wider and squatter variant of the form. Wider and squatter variant of the previous form.
 
@@ -42529,7 +42530,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** PAR-FIN · **Origin** — · **Date** 100 BC–1 BC · **Shape** beaker (complete)
 
-**Cited** p. 511 (PDF 513) · PAR-FIN 2.3 · drawing located
+**Cited** p. 512 (PDF 514) · PAR-FIN 2.3 · drawing located
 
 Ovoid cup with a diverging lip that is not concave. Ovoid goblet with a non-concave divergent lip.
 
@@ -43707,7 +43708,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** PET-EST · **Origin** — · **Date** 325 BC–250 BC · **Shape** small bowl (rim, base, wall, complete)
 
-**Cited** p. 525 (PDF 527) · PET-EST 1761 · drawing located
+**Cited** p. 526 (PDF 528) · PET-EST 1761 · drawing located
 
 Cup featuring a horizontal flange (marli) and a cylindrical body. Cup with a horizontal shelf-like rim (marli) and a cylindrical body.
 
@@ -43719,7 +43720,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** PET-EST · **Origin** — · **Date** 325 BC–250 BC · **Shape** footed small bowl (rim, base, wall, complete)
 
-**Cited** p. 525 (PDF 527) · PET-EST 2213 · drawing located
+**Cited** p. 526 (PDF 528) · PET-EST 2213 · drawing located
 
 Pedestalled cup with a high foot and a straight rim. Pedestalled cup with a high foot and an upright rim.
 
@@ -43731,7 +43732,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** PET-EST · **Origin** — · **Date** 325 BC–250 BC · **Shape** bowl (rim, base, wall, complete)
 
-**Cited** p. 525 (PDF 527) · PET-EST 2564 · drawing located
+**Cited** p. 526 (PDF 528) · PET-EST 2564 · drawing located
 
 Bowl with a rounded vertical lip accentuated by an external groove. Bowl with a rounded vertical rim accentuated by an external groove or channel.
 
@@ -43743,7 +43744,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** PET-EST · **Origin** — · **Date** 325 BC–250 BC · **Shape** small bowl (rim, base, wall, complete)
 
-**Cited** p. 525 (PDF 527) · PET-EST 2621 · drawing located
+**Cited** p. 526 (PDF 528) · PET-EST 2621 · drawing located
 
 Cup with a diverging rim and a slightly carinated profile. Cup with a diverging rim that is slightly angular or carinated.
 
@@ -43755,7 +43756,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** PET-EST · **Origin** — · **Date** 325 BC–250 BC · **Shape** small bowl (rim, base, wall, complete)
 
-**Cited** p. 525 (PDF 527) · PET-EST 2734 · drawing located
+**Cited** p. 526 (PDF 528) · PET-EST 2734 · drawing located
 
 Cup with a converging rim and a strongly curved, convex profile. Cup with a converging rim and a very curved body profile.
 
@@ -43767,7 +43768,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** PET-EST · **Origin** — · **Date** 325 BC–250 BC · **Shape** cup (rim, base, wall, complete)
 
-**Cited** p. 525 (PDF 527) · PET-EST 2775 · drawing located
+**Cited** p. 526 (PDF 528) · PET-EST 2775 · drawing located
 
 Low cup with a vertical rim. Low cup with a vertical rim.
 
@@ -43779,7 +43780,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** PET-EST · **Origin** — · **Date** 325 BC–250 BC · **Shape** bowl (rim, base, wall, complete)
 
-**Cited** p. 525 (PDF 527) · PET-EST 2783 · drawing located
+**Cited** p. 526 (PDF 528) · PET-EST 2783 · drawing located
 
 Hemispherical bowl with a converging rim. Hemispherical bowl with a converging rim.
 
@@ -43791,7 +43792,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** PET-EST · **Origin** — · **Date** 325 BC–250 BC · **Shape** kylix (rim, base, wall, complete)
 
-**Cited** p. 525 (PDF 527) · PET-EST 4151 · drawing located
+**Cited** p. 526 (PDF 528) · PET-EST 4151 · drawing located
 
 Kylix with a low foot and vertical wall. Kylix (cup) with a low foot and vertical walls.
 
@@ -43803,7 +43804,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** PET-EST · **Origin** — · **Date** 325 BC–250 BC · **Shape** kylix (rim, base, wall, handle, complete)
 
-**Cited** p. 525 (PDF 527) · PET-EST 4250 · drawing located
+**Cited** p. 526 (PDF 528) · PET-EST 4250 · drawing located
 
 Kylix with a low foot, diverging rim, and horizontal elbow-shaped handles. Kylix with a low foot and a diverging rim; features horizontal folded handles.
 
@@ -43815,7 +43816,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** PET-EST · **Origin** — · **Date** 325 BC–250 BC · **Shape** olpe (rim, base, wall, handle, complete)
 
-**Cited** p. 525 (PDF 527) · PET-EST 5226 · drawing located
+**Cited** p. 526 (PDF 528) · PET-EST 5226 · drawing located
 
 Olpé with a diverging rim, ovoid body, and a handle. Olpé (jug) with a diverging rim and an ovoid body.
 
@@ -43827,7 +43828,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** PET-EST · **Origin** — · **Date** 325 BC–250 BC · **Shape** aryballic lekythos (rim, base, wall, handle, complete)
 
-**Cited** p. 525 (PDF 527) · PET-EST 5400 · drawing located
+**Cited** p. 526 (PDF 528) · PET-EST 5400 · drawing located
 
 Aryballic lekythos with a globular body and a handle. Aryballoid lekythos with a globular body.
 
@@ -43839,7 +43840,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** PISO · **Origin** — · **Date** AD 450–500 · **Shape** jar (rim, wall)
 
-**Cited** p. 527 (PDF 529) · drawing located
+**Cited** p. 528 (PDF 530) · drawing located
 
 Ovoid urn with a thin, everted rim. Oxidized firing. Ovoid urn with a thin, out-turned rim. Oxidized fabric. Used for cooking-boiling and storage.
 
@@ -43851,7 +43852,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** PISO · **Origin** — · **Date** AD 450–500 · **Shape** jar (rim, wall)
 
-**Cited** p. 527 (PDF 529) · drawing located
+**Cited** p. 528 (PDF 530) · drawing located
 
 Urn with a high neck and a rim formed by a thickened bead with an internal flat surface. Oxidized firing. Urn with a high neck and a rim formed by a flattened bead with an internal groove. Oxidized fabric.
 
@@ -43863,7 +43864,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** PISO · **Origin** — · **Date** AD 400–450 · **Shape** jar (rim, wall)
 
-**Cited** p. 527 (PDF 529) · drawing located
+**Cited** p. 528 (PDF 530) · drawing located
 
 Globular urn with a high neck and a pinched, rounded bead rim with an internal groove. Oxidized firing. Globular urn with a high neck and a rim formed by a rounded, pinched bead with an internal gutter. Oxidized fabric.
 
@@ -43875,7 +43876,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** PISO · **Origin** — · **Date** AD 450–500 · **Shape** jar (rim, wall)
 
-**Cited** p. 527 (PDF 529) · drawing located
+**Cited** p. 528 (PDF 530) · drawing located
 
 Urn with a low neck and an angular pinched bead rim with an internal groove. Oxidized firing. Urn with a low neck and an angular, pinched bead rim with an internal gutter. Oxidized fabric.
 
@@ -43887,7 +43888,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** PISO · **Origin** — · **Date** AD 450–500 · **Shape** jar (rim, wall)
 
-**Cited** p. 527 (PDF 529) · drawing located
+**Cited** p. 528 (PDF 530) · drawing located
 
 Urn with a flared neck and a massive triangular bead rim. Oxidized firing. Urn with a flared neck and a massive triangular bead rim. Oxidized fabric.
 
@@ -43899,7 +43900,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** PISO · **Origin** — · **Date** AD 450–500 · **Shape** jar (rim, wall)
 
-**Cited** p. 527 (PDF 529) · drawing located
+**Cited** p. 528 (PDF 530) · drawing located
 
 Urn with a flared neck and a hanging triangular rim. Oxidized firing. Urn with a flared neck and a hanging triangular rim. Oxidized fabric.
 
@@ -43911,7 +43912,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** PISO · **Origin** — · **Date** AD 450–520 · **Shape** jar (rim, wall)
 
-**Cited** p. 527 (PDF 529) · drawing located
+**Cited** p. 528 (PDF 530) · drawing located
 
 Urn with a flared neck and a triangular rim with a concave outer face. Oxidized firing. Urn with a flared neck and a triangular rim with a concave external face. Oxidized fabric.
 
@@ -43923,7 +43924,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** PISO · **Origin** — · **Date** AD 360–450 · **Shape** jar (rim, wall)
 
-**Cited** p. 527 (PDF 529) · drawing located
+**Cited** p. 528 (PDF 530) · drawing located
 
 Urn with a high neck and a pulley-shaped rim with an internal groove. Oxidized firing. Urn with a high neck and a pulley-shaped rim with an internal groove. Oxidized fabric.
 
@@ -43935,7 +43936,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** PISO · **Origin** — · **Date** AD 450–500 · **Shape** jar (rim, wall)
 
-**Cited** p. 527 (PDF 529) · drawing located
+**Cited** p. 528 (PDF 530) · drawing located
 
 Globular urn with a high neck and a thin, everted rim with an internal groove. Oxidized firing. Globular urn with a high neck and a thin out-turned rim with an internal groove. Oxidized fabric.
 
@@ -43947,7 +43948,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** PISO · **Origin** — · **Date** AD 370–400 · **Shape** jar (rim, wall)
 
-**Cited** p. 527 (PDF 529) · drawing located
+**Cited** p. 528 (PDF 530) · drawing located
 
 Globular urn with a high neck and a rectangular rim with a groove. Oxidized firing. Globular urn with a high neck and a rectangular rim with a groove. Oxidized fabric.
 
@@ -43959,7 +43960,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** PISO · **Origin** — · **Date** AD 370–420 · **Shape** jar (rim, wall)
 
-**Cited** p. 527 (PDF 529) · drawing located
+**Cited** p. 528 (PDF 530) · drawing located
 
 Ovoid urn with a flared neck and an almond-shaped rim. Oxidized firing. Ovoid urn with a flared neck and an almond-shaped rim. Oxidized fabric.
 
@@ -43971,7 +43972,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** PISO · **Origin** — · **Date** AD 370–400 · **Shape** jar (rim, wall, complete)
 
-**Cited** p. 528 (PDF 530) · drawing located
+**Cited** p. 529 (PDF 531) · drawing located
 
 Globular urn with a flared neck and a pinched almond-shaped rim. Oxidized fabric. Globular urn with flared neck and pinched almond-shaped rim. Oxidized fabric.
 
@@ -43983,7 +43984,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** PISO · **Origin** — · **Date** AD 370–420 · **Shape** jar (rim, wall, complete)
 
-**Cited** p. 528 (PDF 530) · drawing located
+**Cited** p. 529 (PDF 531) · drawing located
 
 Globular urn with a flared neck and an almond-shaped rim with a concave internal face. Oxidized fabric. Globular urn with flared neck and almond-shaped rim with concave inner face. Oxidized fabric.
 
@@ -43995,7 +43996,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** PISO · **Origin** — · **Date** AD 370–400 · **Shape** jar (rim, wall, complete)
 
-**Cited** p. 528 (PDF 530) · drawing located
+**Cited** p. 529 (PDF 531) · drawing located
 
 Globular urn with a low neck and a band rim with an internal groove. Oxidized fabric. Globular urn with low neck and band rim with internal groove. Oxidized fabric.
 
@@ -44007,7 +44008,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** PISO · **Origin** — · **Date** AD 370–450 · **Shape** jar (rim, wall)
 
-**Cited** p. 528 (PDF 530) · drawing located
+**Cited** p. 529 (PDF 531) · drawing located
 
 Urn with a high neck and an almond-shaped rim; flattened lip with an internal gutter. Oxidized fabric. Urn with high neck and almond-shaped rim; flattened lip and internal gutter. Oxidized fabric.
 
@@ -44019,7 +44020,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** PISO · **Origin** — · **Date** AD 450–500 · **Shape** bowl (rim, wall)
 
-**Cited** p. 528 (PDF 530) · drawing located
+**Cited** p. 529 (PDF 531) · drawing located
 
 Hemispherical bowl with an in-turned, thickened rim. Oxidized fabric. Used for drinking. Hemispherical bowl with thickened inward rim. Oxidized fabric.
 
@@ -44031,7 +44032,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** PISO · **Origin** — · **Date** AD 370–420 · **Shape** cooking pot (rim, wall, complete)
 
-**Cited** p. 528 (PDF 530) · drawing located
+**Cited** p. 529 (PDF 531) · drawing located
 
 Carinated cooking pot with a thin out-turned rim with a groove. Oxidized fabric. Carinated cooking pot with thin everted rim at groove. Oxidized fabric.
 
@@ -44043,7 +44044,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** PISO · **Origin** — · **Date** AD 450–500 · **Shape** cooking pot (rim, wall)
 
-**Cited** p. 528 (PDF 530) · drawing located
+**Cited** p. 529 (PDF 531) · drawing located
 
 Cooking pot with a convergent neck and an almond-shaped out-turned rim. Oxidized fabric. Cooking pot with convergent neck and almond-shaped everted rim. Oxidized fabric.
 
@@ -44055,7 +44056,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** PISO · **Origin** — · **Date** AD 450–500 · **Shape** cooking pot (rim, wall)
 
-**Cited** p. 528 (PDF 530) · drawing located
+**Cited** p. 529 (PDF 531) · drawing located
 
 Hemispherical cooking pot with a vertical almond-shaped rim. Reducing fabric. Hemispherical cooking pot with vertical almond-shaped rim. Reducing fabric.
 
@@ -44067,7 +44068,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** PISO · **Origin** — · **Date** AD 370–450 · **Shape** cooking pot (rim, wall, complete)
 
-**Cited** p. 528 (PDF 530) · drawing located
+**Cited** p. 529 (PDF 531) · drawing located
 
 Hemispherical cooking pot with a flared neck and an almond-shaped rim. Oxidized fabric. Hemispherical cooking pot with flared neck and almond-shaped rim. Oxidized fabric.
 
@@ -44079,7 +44080,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** PISO · **Origin** — · **Date** AD 370–450 · **Shape** cooking pot (rim, wall, complete)
 
-**Cited** p. 528 (PDF 530) · drawing located
+**Cited** p. 529 (PDF 531) · drawing located
 
 Hemispherical cooking pot with a flared neck and an almond-shaped rim with an internal groove. Oxidized fabric. Hemispherical cooking pot with flared neck and almond-shaped rim with internal groove. Oxidized fabric.
 
@@ -44091,7 +44092,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** PISO · **Origin** — · **Date** AD 430–480 · **Shape** cooking pot (rim, wall)
 
-**Cited** p. 528 (PDF 530) · drawing located
+**Cited** p. 529 (PDF 531) · drawing located
 
 Cooking pot rim profile shown. Oxidized fabric. Cooking pot with thickened almond-shaped rim, rounded lip with internal ledge. Oxidized fabric.
 
@@ -44361,7 +44362,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** PRE-SIGGA · **Origin** — · **Date** 30 BC–AD 10 · **Shape** plate (rim, foot, base, wall)
 
-**Cited** p. 532 (PDF 534) · drawing located
+**Cited** p. 533 (PDF 535) · drawing located
 
 Plate or dish with straight, diverging wall ending in a rounded rim; ring foot. Plate or dish with straight, diverging walls ending in a rounded rim; ring foot.
 
@@ -44373,7 +44374,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** PRE-SIGGA · **Origin** — · **Date** 30 BC–AD 10 · **Shape** bowl (rim, foot, base, wall)
 
-**Cited** p. 532 (PDF 534) · drawing located
+**Cited** p. 533 (PDF 535) · drawing located
 
 Bowl or cup with straight or concave diverging wall ending in a rounded rim; flat internal floor; ring foot. Bowl or cup with straight or concave diverging walls, ending in a rounded rim; flat internal floor; ring foot.
 
@@ -44385,7 +44386,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** PRE-SIGGA · **Origin** — · **Date** 30 BC–AD 10 · **Shape** small bowl (rim, wall, base)
 
-**Cited** p. 532 (PDF 534) · drawing located
+**Cited** p. 533 (PDF 535) · drawing located
 
 Cup with diverging, straight or convex wall ending in a rounded rim projecting outwards. Cup with diverging, straight or convex walls, ending in a rounded rim projecting outwards.
 
@@ -44397,7 +44398,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** PRE-SIGGA · **Origin** — · **Date** 30 BC–10 BC · **Shape** cup (rim, wall, base)
 
-**Cited** p. 532 (PDF 534) · drawing located
+**Cited** p. 533 (PDF 535) · drawing located
 
 Carinated cup with convex then concave wall ending in a rounded rim projecting outwards. Carinated cup with convex then concave walls, ending in a rounded rim projecting outwards.
 
@@ -44409,7 +44410,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** PRE-SIGGA · **Origin** — · **Date** 30 BC–10 BC · **Shape** plate (rim, wall, base)
 
-**Cited** p. 532 (PDF 534) · drawing located
+**Cited** p. 533 (PDF 535) · drawing located
 
 Plate or dish with concave rim and a pendant lip extending from the rim. Plate or dish with a concave rim and a pendant lip extending from the rim.
 
@@ -44421,7 +44422,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** PRE-SIGGA · **Origin** — · **Date** 30 BC–10 BC · **Shape** small bowl (rim, wall, base)
 
-**Cited** p. 532 (PDF 534) · drawing located
+**Cited** p. 533 (PDF 535) · drawing located
 
 Cup with diverging concave wall ending in a concave rim with a pendant lip extending from it. Cup with diverging, concave walls, ending in a concave rim with a pendant lip extending from it.
 
@@ -44433,7 +44434,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** PRE-SIGGA · **Origin** — · **Date** 30 BC–AD 10 · **Shape** plate (rim, wall, base)
 
-**Cited** p. 532 (PDF 534) · drawing located
+**Cited** p. 533 (PDF 535) · drawing located
 
 Plate or dish with wide concave rim; pendant lip individualized by a ridge on the upper face of the rim. Plate or dish with a wide concave rim; the pendant lip is individualized by a ridge on the upper face of the rim.
 
@@ -44445,7 +44446,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** PRE-SIGGA · **Origin** — · **Date** 30 BC–10 BC · **Shape** small bowl (rim, wall, base)
 
-**Cited** p. 532 (PDF 534) · drawing located
+**Cited** p. 533 (PDF 535) · drawing located
 
 Cup with diverging straight or concave wall; pendant lip individualized from the rim by a ridge. Cup or bowl with diverging, straight or concave walls; the pendant lip is individualized from the rim by a ridge.
 
@@ -44457,7 +44458,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** PRE-SIGGA · **Origin** — · **Date** 15 BC–AD 30 · **Shape** dish (rim, wall, base)
 
-**Cited** p. 532 (PDF 534) · drawing located
+**Cited** p. 533 (PDF 535) · drawing located
 
 Plate or dish with diverging, straight or concave wall ending in a pendant, vertical lip slightly detached from the rim; internal wall division. Plate or dish with diverging, straight or concave walls, ending in a pendant, vertical lip slightly detached from the rim; internal wall division.
 
@@ -44469,7 +44470,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** PRE-SIGGA · **Origin** — · **Date** 10 BC–AD 10 · **Shape** bowl (rim, wall, base)
 
-**Cited** p. 532 (PDF 534) · drawing located
+**Cited** p. 533 (PDF 535) · drawing located
 
 Bowl or cup with diverging straight or concave wall; rim applied to the wall; one or two grooves on the internal face of the rim; angular wall-floor junction. Bowl or cup with diverging, straight or concave walls. Lip applied to the wall. One or two grooves on the internal face of the rim. Angular wall-floor junction.
 
@@ -44481,7 +44482,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** PRE-SIGGA · **Origin** — · **Date** 10 BC–AD 10 · **Shape** plate (rim, wall, base)
 
-**Cited** p. 532 (PDF 534) · drawing located
+**Cited** p. 533 (PDF 535) · drawing located
 
 Plate or dish with convex wall; pendant lip slightly detached from the rim or applied; internal ridge at the wall-floor junction. Plate or dish with convex walls, pendant lip slightly detached from the rim or applied; internal ridge at the wall-floor junction.
 
@@ -44493,7 +44494,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** PRE-SIGGA · **Origin** — · **Date** 15 BC–AD 20 · **Shape** bowl (rim, wall, base)
 
-**Cited** p. 532 (PDF 534) · drawing located
+**Cited** p. 533 (PDF 535) · drawing located
 
 Bowl with convex then concave wall; pendant lip. Bowl with convex then concave walls, pendant lip slightly detached from the wall; ridge at the wall-floor junction.
 
@@ -44715,7 +44716,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** PSEUDO-AT · **Origin** — · **Date** 425 BC–350 BC · **Shape** pelike (handle, base, wall)
 
-**Cited** p. 536 (PDF 538) · 1:6 · drawing located
+**Cited** p. 537 (PDF 539) · 1:6 · drawing located
 
 Deep vase with two handles, unmarked neck with concave profile, and a piriform body where maximum diameter is in the lower part; low divergent ring foot. Deep vessel with two handles, unmarked concave neck, and a piriform body where the maximum diameter is located in the lower section. It features a low, divergent ring foot.
 
@@ -44727,7 +44728,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** PSEUDO-AT · **Origin** — · **Date** 425 BC–350 BC · **Shape** skyphos (handle, base, wall, rim)
 
-**Cited** p. 536 (PDF 538) · 1:5 · drawing located
+**Cited** p. 537 (PDF 539) · 1:5 · drawing located
 
 High open vase with two horizontal handles; continuous profile bowl with a rounded rim extending from the body; very low torus or ring base. Tall open vessel with two horizontal handles. The body has a continuous profile with a rounded rim that extends from the curve of the body. It rests on a very low torus or ring base.
 
@@ -44739,7 +44740,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** PSEUDO-AT · **Origin** — · **Date** 400 BC–325 BC · **Shape** skyphos (handle, base, wall, rim)
 
-**Cited** p. 536 (PDF 538) · 1:5 · drawing located
+**Cited** p. 537 (PDF 539) · 1:5 · drawing located
 
 High open vase with two horizontal handles; S-profile everted rim; wide body with recilinear base and large torus foot; frequent incised vine scroll decoration. Skyphos form characterized by a deep body and horizontal handles.
 
@@ -44751,7 +44752,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** PSEUDO-AT · **Origin** — · **Date** 375 BC–300 BC · **Shape** skyphos (handle, base, wall, rim)
 
-**Cited** p. 536 (PDF 538) · 1:5 · drawing located
+**Cited** p. 537 (PDF 539) · 1:5 · drawing located
 
 High open vase with two horizontal handles; S-profile everted rim; curved and counter-curved bowl with concave base; narrow torus foot; frequent incised vine scroll and white painted leaves. Tall open vessel with two horizontal handles and an S-shaped rim profile. The body features a curve and counter-curve, resting on a concave base with a narrow torus. Decoration often includes incised rinceaux and white-painted leaves on the upper body.
 
@@ -44763,7 +44764,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** PSEUDO-AT · **Origin** — · **Date** 425 BC–350 BC · **Shape** kylix (handle, base, wall, rim)
 
-**Cited** p. 536 (PDF 538) · 1:5 · drawing located
+**Cited** p. 537 (PDF 539) · 1:5 · drawing located
 
 Flaring cup with rounded bowl; thin rim; raised horizontal handles; often molded ring foot; decoration of linked oves and palmettes or incised vine scrolls inside the bowl. Flaring cup with a rounded body and a thin rim. It has raised horizontal handles and a molded ring foot. Decoration typically consists of linked oves and palmettes or incised and painted rinceaux inside the bowl.
 
@@ -44775,7 +44776,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** PSEUDO-AT · **Origin** — · **Date** 425 BC–350 BC · **Shape** kylix (handle, base, wall, rim)
 
-**Cited** p. 536 (PDF 538) · 1:5 · drawing located
+**Cited** p. 537 (PDF 539) · 1:5 · drawing located
 
 Flaring cup with rounded bowl; thin rim; raised horizontal handles; molded ring foot; decoration of linked oves and palmettes or incised vine scrolls inside the bowl. Kylix form characterized by a flaring profile.
 
@@ -44787,7 +44788,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** PSEUDO-AT · **Origin** — · **Date** 425 BC–350 BC · **Shape** stemless cup (handle, base, wall, rim)
 
-**Cited** p. 536 (PDF 538) · 1:5 · drawing located
+**Cited** p. 537 (PDF 539) · 1:5 · drawing located
 
 Flaring cup with rounded bowl; thin rim with internal relief listel; raised handles; molded ring foot; decoration of oves and linked palmettes; often has a red painted circle under the reserved base. Flaring cup with a rounded body and a thin rim featuring a relief listel on the interior. It has raised handles and a molded ring foot. Decoration includes oves and linked palmettes. Often features a red painted circle under the reserved base.
 
@@ -44799,7 +44800,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** PSEUDO-AT · **Origin** — · **Date** 425 BC–300 BC · **Shape** kylix (handle, base, wall, rim)
 
-**Cited** p. 536 (PDF 538) · 1:5 · drawing located
+**Cited** p. 537 (PDF 539) · 1:5 · drawing located
 
 Kylix with vertical rim equipped with a thin lip; horizontal handles; low ring foot. Kylix with a vertical rim featuring a thin lip. It has horizontal handles and a low ring foot.
 
@@ -44811,7 +44812,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** PSEUDO-AT · **Origin** — · **Date** 425 BC–325 BC · **Shape** skyphos-cup (handle, base, wall, rim)
 
-**Cited** p. 536 (PDF 538) · 1:5 · drawing located
+**Cited** p. 537 (PDF 539) · 1:5 · drawing located
 
 Deep and flaring cup; rim emphasized by a thickened lip forming an angle with the body; rectangular plan raised handles; molded ring foot; decoration of oves and linked palmettes; often has a red painted circle under the reserved base. Deep and flaring cup with a rim highlighted by an internal relief angle. It has a thin lip and raised handles with a rectangular plan. The molded ring foot features impressed oves decoration and incised rinceaux with white-painted leaves under the rim on the interior.
 
@@ -45123,7 +45124,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** R-POMP · **Origin** — · **Date** 100 BC–50 BC · **Shape** dish (rim, wall, base, complete)
 
-**Cited** p. 545 (PDF 547) · drawing located
+**Cited** p. 546 (PDF 548) · drawing located
 
 Convex wall bowl or plate with a thickened convex rim. Deep profile. Deep convex-walled bowl with a thickened convex rim.
 
@@ -45135,7 +45136,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** R-POMP · **Origin** — · **Date** 90 BC–30 BC · **Shape** dish (rim, wall, base, complete)
 
-**Cited** p. 545 (PDF 547) · drawing located
+**Cited** p. 546 (PDF 548) · drawing located
 
 Low convex wall plate with a thickened convex rim. The internal face is more or less concave. Low convex-walled plate with a thickened convex rim; internal face is concave.
 
@@ -45147,7 +45148,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** R-POMP · **Origin** — · **Date** 100 BC–1 BC · **Shape** dish (rim, wall, base, complete)
 
-**Cited** p. 545 (PDF 547) · drawing located
+**Cited** p. 546 (PDF 548) · drawing located
 
 Hollow convex wall plate with a straight upper rim face inclined inwards and a rounded lip. Very low ring foot with a groove at the wall-floor junction. Hollow convex-walled plate with a straight upper rim face sloping inward, rounded lip, very low ring foot, and a groove at the wall-floor junction.
 
@@ -45159,7 +45160,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** R-POMP · **Origin** — · **Date** 250 BC–150 BC · **Shape** dish (rim, wall, base, complete)
 
-**Cited** p. 545 (PDF 547) · drawing located
+**Cited** p. 546 (PDF 548) · drawing located
 
 Plate with straight diverging wall, concave rim marked by a groove on the upper face. Rounded lip, horizontal or pendant. Plate with straight diverging walls, a concave rim marked by a groove on the upper face, and a rounded horizontal or hanging lip.
 
@@ -45171,7 +45172,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** R-POMP · **Origin** — · **Date** 120 BC–60 BC · **Shape** dish (rim, wall, base, complete)
 
-**Cited** p. 545 (PDF 547) · drawing located
+**Cited** p. 546 (PDF 548) · drawing located
 
 Plate with straight diverging wall, ending in a concave rim with a rounded pendant lip. Plate with straight diverging walls ending in a concave rim with a rounded, hanging lip.
 
@@ -45183,7 +45184,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** R-POMP · **Origin** — · **Date** 25 BC–AD 25 · **Shape** dish (rim, wall, base, complete)
 
-**Cited** p. 545 (PDF 547) · drawing located
+**Cited** p. 546 (PDF 548) · drawing located
 
 Convex wall plate with a slightly concave floor. Concave rim with a thickened protruding lip and sub-vertical external face. Convex-walled plate with a slightly concave floor; concave rim with a thickened, projecting lip and sub-vertical external face.
 
@@ -45195,7 +45196,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** R-POMP · **Origin** — · **Date** 25 BC–AD 25 · **Shape** lid (rim, wall, base, complete, lid)
 
-**Cited** p. 545 (PDF 547) · drawing located
+**Cited** p. 546 (PDF 548) · drawing located
 
 Very flat lid with a convex wall, rounded rim, and small ring foot. Very flat lid with a convex wall, rounded rim, and small ring foot.
 
@@ -45207,7 +45208,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** R-POMP · **Origin** — · **Date** 25 BC–AD 25 · **Shape** dish (rim, wall, base, complete)
 
-**Cited** p. 545 (PDF 547) · drawing located
+**Cited** p. 546 (PDF 548) · drawing located
 
 Convex wall plate with a slightly concave floor. Wall ends in a rim without a lip, rounded or flattened. Convex-walled plate with a slightly concave floor; wall ends in a rim without a lip, rounded or flattened.
 
@@ -45219,7 +45220,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** R-POMP · **Origin** — · **Date** 75 BC–AD 25 · **Shape** dish (rim, wall, base, complete)
 
-**Cited** p. 545 (PDF 547) · drawing located
+**Cited** p. 546 (PDF 548) · drawing located
 
 Convex or S-shaped wall plate with a flat floor. Rounded protruding lip. Convex or S-shaped wall plate with a flat floor; rounded, projecting lip.
 
@@ -45231,7 +45232,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** R-POMP · **Origin** — · **Date** 25 BC–AD 25 · **Shape** dish (rim, wall, base, complete)
 
-**Cited** p. 545 (PDF 547) · drawing located
+**Cited** p. 546 (PDF 548) · drawing located
 
 Convex wall plate ending in a barely thickened rim. Flat floor resting on a foot. Convex-walled plate ending in a barely thickened rim; flat floor resting on a very low ring foot.
 
@@ -45351,7 +45352,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** ROSES · **Origin** — · **Date** 300 BC–225 BC · **Shape** fish plate (rim, base, wall)
 
-**Cited** p. 542 (PDF 544) · drawing located
+**Cited** p. 543 (PDF 545) · drawing located
 
 Plate or dish with a drooping rim, high foot, and a small cupule on the internal floor. Plate or dish with a drooping rim and a high foot; features an internal cupule.
 
@@ -45363,7 +45364,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** ROSES · **Origin** — · **Date** 300 BC–225 BC · **Shape** small bowl (rim, base, wall)
 
-**Cited** p. 542 (PDF 544) · drawing located
+**Cited** p. 543 (PDF 545) · drawing located
 
 Small cup with a converging rim and a small vertical foot. Small cup with a converging rim and a small vertical foot.
 
@@ -45375,7 +45376,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** ROSES · **Origin** — · **Date** 300 BC–225 BC · **Shape** small bowl (rim, base, wall)
 
-**Cited** p. 542 (PDF 544) · drawing located
+**Cited** p. 543 (PDF 545) · drawing located
 
 Deep cup with a converging or parallel rim and a high foot that is vertical or slightly inclined. Deep cup with a converging or parallel rim and a high vertical or slightly inclined foot.
 
@@ -45387,7 +45388,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** ROSES · **Origin** — · **Date** 300 BC–225 BC · **Shape** small bowl (rim, base, wall)
 
-**Cited** p. 542 (PDF 544) · drawing located
+**Cited** p. 543 (PDF 545) · drawing located
 
 Cup with a converging rim, vertical foot, and decoration of false fluting on the shoulder. Cup with a converging rim and a vertical foot; decorated with false gadroons on the shoulder.
 
@@ -45399,7 +45400,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** ROSES · **Origin** — · **Date** 300 BC–225 BC · **Shape** cup (rim, base, wall)
 
-**Cited** p. 542 (PDF 544) · drawing located
+**Cited** p. 543 (PDF 545) · drawing located
 
 Deep bowl with a converging rim and vertical foot. Deep bowl with a converging rim and a vertical foot, decorated with three palmettes on guillochures.
 
@@ -45411,7 +45412,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** ROSES · **Origin** — · **Date** 300 BC–225 BC · **Shape** bowl (rim, base, wall)
 
-**Cited** p. 542 (PDF 544) · drawing located
+**Cited** p. 543 (PDF 545) · drawing located
 
 Bowl with a converging or vertical rim and an inclined foot that is quite high. Bowl with a converging or vertical rim and a high inclined foot.
 
@@ -45423,7 +45424,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** ROSES · **Origin** — · **Date** 300 BC–225 BC · **Shape** small bowl (rim, base, wall)
 
-**Cited** p. 542 (PDF 544) · drawing located
+**Cited** p. 543 (PDF 545) · drawing located
 
 Carinated cup with a diverging rim, slightly folded lip, and a foot with inclined walls. Carinated cup with a diverging rim and a slightly folded lip; the foot has inclined walls.
 
@@ -45435,7 +45436,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** ROSES · **Origin** — · **Date** 300 BC–225 BC · **Shape** bowl (rim, base, wall)
 
-**Cited** p. 542 (PDF 544) · drawing located
+**Cited** p. 543 (PDF 545) · drawing located
 
 Deep bowl with a rectilinear and diverging rim. Deep bowl with a straight and diverging rim.
 
@@ -45447,7 +45448,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** ROSES · **Origin** — · **Date** 300 BC–225 BC · **Shape** plate (rim, base, wall)
 
-**Cited** p. 542 (PDF 544) · drawing located
+**Cited** p. 543 (PDF 545) · drawing located
 
 Dish with a drooping rim and shallow profile. Shallow plate with a hanging rim.
 
@@ -45519,7 +45520,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** SABL-OR · **Origin** — · **Date** AD 250–350 · **Shape** jar (complete)
 
-**Cited** p. 548 (PDF 550) · SABL-OR A1 · drawing located
+**Cited** p. 549 (PDF 551) · SABL-OR A1 · drawing located
 
 Ovoid body with incurved neck, thin rim, and flat base. Ovoid body urn with incurved neck, thin rim, and flat base. Used for cooking and storage.
 
@@ -45531,7 +45532,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** SABL-OR · **Origin** — · **Date** AD 50–180 · **Shape** jar (rim, wall)
 
-**Cited** p. 548 (PDF 550) · SABL-OR A2 · drawing located
+**Cited** p. 549 (PDF 551) · SABL-OR A2 · drawing located
 
 Ovoid body, short neck, almond-shaped lip with internal groove (var. A) or external groove (var. B). Ovoid body urn with short neck and almond-shaped rim, sometimes with internal groove and external groove. Small size (15-20cm).
 
@@ -45543,7 +45544,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** SABL-OR · **Origin** — · **Date** AD 50–220 · **Shape** jar (complete)
 
-**Cited** p. 548 (PDF 550) · SABL-OR A3 · drawing located
+**Cited** p. 549 (PDF 551) · SABL-OR A3 · drawing located
 
 Ovoid body with everted rim and distinct shoulder. Ovoid body urn with short neck and almond-shaped rim, featuring a flat base.
 
@@ -45555,7 +45556,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** SABL-OR · **Origin** — · **Date** 20 BC–AD 120 · **Shape** jar (complete)
 
-**Cited** p. 548 (PDF 550) · SABL-OR A4 · drawing located
+**Cited** p. 549 (PDF 551) · SABL-OR A4 · drawing located
 
 Ovoid body, tall neck, and a pinched bead rim. Variable size, typically 20-30 cm high. Ovoid body urn with tall neck and pinched bead rim. Medium size (20-30cm) predominates, though large storage versions (40cm+) exist.
 
@@ -45567,7 +45568,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** SABL-OR · **Origin** — · **Date** 50 BC–AD 50 · **Shape** jar (rim, wall)
 
-**Cited** p. 548 (PDF 550) · SABL-OR A5 · drawing located
+**Cited** p. 549 (PDF 551) · SABL-OR A5 · drawing located
 
 Everted neck, flattened lip, with one or two handles. Urn with flared neck and flattened rim, sometimes with handles. Also found in common ware.
 
@@ -45579,7 +45580,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** SABL-OR · **Origin** — · **Date** AD 100–220 · **Shape** jar (complete)
 
-**Cited** p. 548 (PDF 550) · SABL-OR A6 · drawing located
+**Cited** p. 549 (PDF 551) · SABL-OR A6 · drawing located
 
 Ovoid body, tall neck with a distinct ledge rim (marli). Contact between body and neck often marked by a slight step. Ovoid body urn with tall neck and everted rim. The junction between neck and body is often marked by a slight ledge.
 
@@ -45591,7 +45592,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** SABL-OR · **Origin** — · **Date** AD 100–250 · **Shape** jar (complete)
 
-**Cited** p. 548 (PDF 550) · SABL-OR A7 · drawing located
+**Cited** p. 549 (PDF 551) · SABL-OR A7 · drawing located
 
 Ovoid body, tall neck, thick ledge rim (marli) with a groove (gorge). Often features a bead at the shoulder and polished bands. Ovoid body urn with tall neck and thickened rim with internal groove. Often features a bead at the neck-body junction and polished bands.
 
@@ -45603,7 +45604,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** SABL-OR · **Origin** — · **Date** AD 100–250 · **Shape** jar (complete)
 
-**Cited** p. 548 (PDF 550) · SABL-OR A8 · drawing located
+**Cited** p. 549 (PDF 551) · SABL-OR A8 · drawing located
 
 Ovoid body, tall neck, ledge rim with a groove. Features a bead at the shoulder. Ovoid body urn with short neck and thick rectangular rim. Variants include horizontal rim (A) or internal oblique facet (B).
 
@@ -45615,7 +45616,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** SABL-OR · **Origin** — · **Date** AD 150–230 · **Shape** jar (complete)
 
-**Cited** p. 549 (PDF 551) · drawing located
+**Cited** p. 550 (PDF 552) · drawing located
 
 Globular body urn with short neck and triangular section rim. Variants include horizontal rim (A) or grooved rim (B). Globular body urn with short neck and triangular section rim. Variant A has a horizontal lip; Variant B has a grooved lip.
 
@@ -45627,7 +45628,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** SABL-OR · **Origin** — · **Date** AD 220–350 · **Shape** jar (complete)
 
-**Cited** p. 549 (PDF 551) · drawing located
+**Cited** p. 550 (PDF 552) · drawing located
 
 Ovoid body urn with short neck and almond-shaped rim (oblique or vertical), with or without internal groove. Variants include horizontal rim (A) or internal oblique facet (B). Ovoid body urn with short neck and almond-shaped or vertical rim. Variant A has an internal groove; Variant B lacks it.
 
@@ -45639,7 +45640,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** SABL-OR · **Origin** — · **Date** 50 BC–AD 250 · **Shape** jar (rim)
 
-**Cited** p. 549 (PDF 551) · drawing located
+**Cited** p. 550 (PDF 552) · drawing located
 
 Urn without neck and with everted rim. Two variants: flattened rim (A) or horizontal rim (B). Urn with short neck and everted rim. Variant A has a flattened or beaded rim; Variant B has a horizontal ledge.
 
@@ -45651,7 +45652,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** SABL-OR · **Origin** — · **Date** AD 50–100 · **Shape** jar (rim)
 
-**Cited** p. 549 (PDF 551) · drawing located
+**Cited** p. 550 (PDF 552) · drawing located
 
 Urn with flared neck and thin everted rim with upper facet. Urn with flared neck and thin, everted rim featuring a distinct upper facet.
 
@@ -45663,7 +45664,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** SABL-OR · **Origin** — · **Date** AD 50–100 · **Shape** jar (rim)
 
-**Cited** p. 549 (PDF 551) · drawing located
+**Cited** p. 550 (PDF 552) · drawing located
 
 Urn with unmarked neck and everted rim (A) or everted rim with ledge (B). Close to form A6. Urn with unmarked neck and ledge rim, sometimes accentuated by a step.
 
@@ -45675,7 +45676,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** SABL-OR · **Origin** — · **Date** AD 1–180 · **Shape** cooking pot (complete, rim, base)
 
-**Cited** p. 549 (PDF 551) · drawing located
+**Cited** p. 550 (PDF 552) · drawing located
 
 Legless cooking pot with flattened base, low carination, bead rim, and tall (A) or short (B) neck. Used for cooking. Legless cooking pot with flattened base and low carination. Variant A has a high neck with a beaded rim; Variant B has a low neck.
 
@@ -45687,7 +45688,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** SABL-OR · **Origin** — · **Date** AD 25–400 · **Shape** cup (complete)
 
-**Cited** p. 549 (PDF 551) · drawing located
+**Cited** p. 550 (PDF 552) · drawing located
 
 Hemispherical cup. Used for drinking and serving. Hemispherical bowl.
 
@@ -45699,7 +45700,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** SABL-OR · **Origin** — · **Date** AD 180–250 · **Shape** cooking pot (complete)
 
-**Cited** p. 549 (PDF 551) · drawing located
+**Cited** p. 550 (PDF 552) · drawing located
 
 Carinated cooking pot with square rim. Used for cooking. Carinated cooking pot with square rim.
 
@@ -45711,7 +45712,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** SABL-OR · **Origin** — · **Date** AD 50–200 · **Shape** cooking pot (rim, base, wall)
 
-**Cited** p. 550 (PDF 552) · SABL-OR B7 · drawing located
+**Cited** p. 551 (PDF 553) · SABL-OR B7 · drawing located
 
 Cooking pot with rounded body and ledge rim. Variant A has a horizontal ledge; Variant B has an oblique ledge; Variant C has a curved ledge. Cauldron with rounded body and everted rim (marli). Variants include horizontal, oblique, or curved rim profiles.
 
@@ -45723,7 +45724,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** SABL-OR · **Origin** — · **Date** AD 100–200 · **Shape** cooking pot (complete, rim, wall, base)
 
-**Cited** p. 550 (PDF 552) · SABL-OR B8 · drawing located
+**Cited** p. 551 (PDF 553) · SABL-OR B8 · drawing located
 
 Carinated cooking pot with cylindro-conical body. Variant A has a horizontal ledge; Variant B has a horizontal ledge with internal groove; Variant C has a horizontal ledge with upper groove; Variant D has a deep cylindrical body. Carinated cauldron with a cylindro-conical body. Features include horizontal rims with internal or upper grooves, or deep cylindrical bodies.
 
@@ -45735,7 +45736,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** SABL-OR · **Origin** — · **Date** AD 350–375 · **Shape** cooking pot (rim, wall)
 
-**Cited** p. 550 (PDF 552) · SABL-OR B10 · drawing located
+**Cited** p. 551 (PDF 553) · SABL-OR B10 · drawing located
 
 Cooking pot or terrine with rounded body and grooved rim. Cauldron or terrine with a rounded body and a rim featuring a grooved band.
 
@@ -45747,7 +45748,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** SABL-OR · **Origin** — · **Date** AD 250–350 · **Shape** deep bowl (complete, rim, wall, base)
 
-**Cited** p. 550 (PDF 552) · SABL-OR B11 · drawing located
+**Cited** p. 551 (PDF 553) · SABL-OR B11 · drawing located
 
 Hemispherical carinated bowl with flat base and beaded rim. Hemispherical carinated bowl with a flat base and a rim formed by a rounded bead (bourrelet).
 
@@ -45759,7 +45760,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** SABL-OR · **Origin** — · **Date** AD 350–450 · **Shape** deep bowl (complete, rim, wall)
 
-**Cited** p. 550 (PDF 552) · SABL-OR B26 · drawing located
+**Cited** p. 551 (PDF 553) · SABL-OR B26 · drawing located
 
 Bowl with carination accentuated by a bead, cylindrical neck, and rounded beaded rim. Bowl with a carination emphasized by a bead, a cylindrical neck, and a rounded bead rim.
 
@@ -45771,7 +45772,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** SABL-OR · **Origin** — · **Date** AD 300–350 · **Shape** cooking pot (complete, rim, wall, base)
 
-**Cited** p. 550 (PDF 552) · SABL-OR B32 · drawing located
+**Cited** p. 551 (PDF 553) · SABL-OR B32 · drawing located
 
 Cooking pot with cylindrical body and grooved rim. Cauldron with a cylindrical body featuring fluting (cannelée), a grooved rim, and a rounded base.
 
@@ -45783,7 +45784,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** SABL-OR · **Origin** — · **Date** AD 300–350 · **Shape** deep bowl (complete, rim, wall, base)
 
-**Cited** p. 550 (PDF 552) · SABL-OR B36 · drawing located
+**Cited** p. 551 (PDF 553) · SABL-OR B36 · drawing located
 
 Cooking pot with cylindrical body and fluted panse. Grooved rim with convex base. Cauldron with a cylindrical body and fluting, a grooved rim, and a rounded base.
 
@@ -45795,7 +45796,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** SABL-OR · **Origin** — · **Date** AD 200–260 · **Shape** cooking pot (rim, wall)
 
-**Cited** p. 550 (PDF 552) · SABL-OR B37 · drawing located
+**Cited** p. 551 (PDF 553) · SABL-OR B37 · drawing located
 
 Carinated cooking pot with almond-shaped rim. Carinated cauldron with an almond-shaped rim profile.
 
@@ -45807,7 +45808,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** SABL-OR · **Origin** — · **Date** AD 200–260 · **Shape** bowl (rim, wall)
 
-**Cited** p. 550 (PDF 552) · SABL-OR B38 · drawing located
+**Cited** p. 551 (PDF 553) · SABL-OR B38 · drawing located
 
 Hemispherical bowl with round beaded rim. Hemispherical bowl with a rounded bead rim.
 
@@ -45819,7 +45820,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** SABL-OR · **Origin** — · **Date** AD 25–300 · **Shape** plate (complete, rim, wall, base)
 
-**Cited** p. 550 (PDF 552) · SABL-OR C1 · drawing located
+**Cited** p. 551 (PDF 553) · SABL-OR C1 · drawing located
 
 Plate with flaring walls and simple rim. Plate or shallow bowl with a low, truncated conical profile and a flat or slightly concave base. Variants include thin, thick, beaded, or flattened rims.
 
@@ -45831,7 +45832,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** SABL-OR · **Origin** — · **Date** AD 50–300 · **Shape** dish (rim, wall, base)
 
-**Cited** p. 551 (PDF 553) · drawing located
+**Cited** p. 552 (PDF 554) · drawing located
 
 Plate or shallow bowl with a convex rounded profile and a flat base. Variants include converging rims with rounded lips or flattened lips. Plate or shallow bowl with convex rounded profile and flat base. Rim converges with rounded lip or flattened lip.
 
@@ -45843,7 +45844,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** SABL-OR · **Origin** — · **Date** AD 1–200 · **Shape** dish (rim, wall, base)
 
-**Cited** p. 551 (PDF 553) · drawing located
+**Cited** p. 552 (PDF 554) · drawing located
 
 Plate or shallow bowl with a truncated conical profile and a beaded rim. Variants include rounded, faceted (square section), or triangular beads. Plate or shallow bowl with truncated conical profile and beaded rim. Variants include rounded, faceted (square section), or triangular beads.
 
@@ -45855,7 +45856,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** SABL-OR · **Origin** — · **Date** AD 50–100 · **Shape** flanged dish (rim, wall, base)
 
-**Cited** p. 551 (PDF 553) · drawing located
+**Cited** p. 552 (PDF 554) · drawing located
 
 Plate with a rounded-convex body and an everted rim (marli). Plate with convex rounded body and everted rim (marli).
 
@@ -45867,7 +45868,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** SABL-OR · **Origin** — · **Date** AD 100–250 · **Shape** dish (rim, wall, base)
 
-**Cited** p. 551 (PDF 553) · drawing located
+**Cited** p. 552 (PDF 554) · drawing located
 
 Plate or shallow bowl with a rounded-convex or truncated conical body and an almond-shaped rim. Variants include rounded or truncated conical bodies. Plate or shallow bowl with convex rounded or truncated conical body and almond-shaped rim. Variants include rounded or truncated conical body.
 
@@ -45879,7 +45880,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** SABL-OR · **Origin** — · **Date** AD 280–350 · **Shape** dish (rim, wall, base)
 
-**Cited** p. 551 (PDF 553) · drawing located
+**Cited** p. 552 (PDF 554) · drawing located
 
 Truncated conical plate with an everted rim (marli) and a grooved lip. Truncated conical plate with everted rim (marli) and grooved lip.
 
@@ -45891,7 +45892,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** SABL-OR · **Origin** — · **Date** AD 50–100 · **Shape** dish (rim, wall, base)
 
-**Cited** p. 551 (PDF 553) · drawing located
+**Cited** p. 552 (PDF 554) · drawing located
 
 Truncated conical plate with an out-turned beaded rim. Truncated conical plate with everted beaded rim.
 
@@ -45903,7 +45904,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** SABL-OR · **Origin** — · **Date** 20 BC–AD 100 · **Shape** dish (rim, wall, base)
 
-**Cited** p. 551 (PDF 553) · drawing located
+**Cited** p. 552 (PDF 554) · drawing located
 
 Truncated conical plate with an everted rim (marli) inclined towards the interior. Truncated conical plate with everted rim featuring an inclined marli towards the interior.
 
@@ -45915,7 +45916,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** SABL-OR · **Origin** — · **Date** AD 1–300 · **Shape** lid (rim, lid, base)
 
-**Cited** p. 551 (PDF 553) · drawing located
+**Cited** p. 552 (PDF 554) · drawing located
 
 Rounded-convex lid with an external beaded rim. Convex rounded lid with external beaded rim.
 
@@ -45927,7 +45928,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** SABL-OR · **Origin** — · **Date** AD 1–250 · **Shape** lid (lid)
 
-**Cited** p. 551 (PDF 553) · drawing located
+**Cited** p. 552 (PDF 554) · drawing located
 
 Conical lid with a simple rim. Conical lid with simple rim.
 
@@ -45939,7 +45940,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** SABL-OR · **Origin** — · **Date** AD 50–250 · **Shape** lid (rim, lid)
 
-**Cited** p. 551 (PDF 553) · drawing located
+**Cited** p. 552 (PDF 554) · drawing located
 
 Conical lid with an internal beaded rim. Conical lid with internal beaded rim.
 
@@ -45951,7 +45952,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** SABL-OR · **Origin** — · **Date** AD 100–250 · **Shape** lid (rim, lid)
 
-**Cited** p. 551 (PDF 553) · drawing located
+**Cited** p. 552 (PDF 554) · drawing located
 
 Conical lid with an internal rolled rim. Variants include simple rolling or pinched rolling. Conical lid with internal rolled rim. Variants include simple or pinched rolled lip.
 
@@ -46071,7 +46072,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** SIG-IT · **Origin** — · **Date** 40 BC–15 BC · **Shape** plate (rim, base, complete, wall)
 
-**Cited** p. 554 (PDF 556) · drawing located
+**Cited** p. 555 (PDF 557) · drawing located
 
 Plate with oblique wall, rounded or beveled rim, and ring foot. Internal floor may be flat or hollow, decorated with concentric circles or striated crowns. Oblique wall plate or dish with rounded or beveled lip. Annular foot. The internal floor may be flat or hollowed, decorated with concentric circles or striated crowns.
 
@@ -46083,7 +46084,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** SIG-IT · **Origin** — · **Date** 15 BC–1 BC · **Shape** plate (rim, base, complete, wall)
 
-**Cited** p. 554 (PDF 556) · drawing located
+**Cited** p. 555 (PDF 557) · drawing located
 
 Plate with oblique wall, shorter than 1.1, rounded rim, grooves on the internal wall, and a ring foot of larger diameter. Oblique wall plate or dish, shorter than 1.1. Rounded lip with grooves on the internal wall. Annular foot of larger diameter.
 
@@ -46095,7 +46096,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** SIG-IT · **Origin** — · **Date** 20 BC–10 BC · **Shape** plate (rim, base, complete, wall)
 
-**Cited** p. 554 (PDF 556) · drawing located
+**Cited** p. 555 (PDF 557) · drawing located
 
 Plate with oblique wall terminating in a projecting rounded rim and ring foot. Oblique wall plate or dish ending in a prominent rounded rim. Annular foot.
 
@@ -46107,7 +46108,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** SIG-IT · **Origin** — · **Date** 20 BC–10 BC · **Shape** plate (rim, base, complete, wall)
 
-**Cited** p. 554 (PDF 556) · drawing located
+**Cited** p. 555 (PDF 557) · drawing located
 
 Plate with oblique wall ending in a rounded rim or a rim drooping and detached by a groove. Ring foot. Oblique wall plate or dish ending in a rounded rim or drooping lip detached by a groove. Annular foot.
 
@@ -46119,7 +46120,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** SIG-IT · **Origin** — · **Date** 10 BC–AD 50 · **Shape** plate (rim, base, complete, wall)
 
-**Cited** p. 554 (PDF 556) · drawing located
+**Cited** p. 555 (PDF 557) · drawing located
 
 High plate with oblique wall and projecting rounded rim. High ring foot. Often bears an in planta pedis stamp, late form. High oblique wall plate or dish with prominent rounded rim. High annular foot. Often bears a 'in planta pedis' stamp, characteristic of late forms.
 
@@ -46131,7 +46132,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** SIG-IT · **Origin** — · **Date** 40 BC–10 BC · **Shape** plate (rim, base, complete, wall)
 
-**Cited** p. 554 (PDF 556) · drawing located
+**Cited** p. 555 (PDF 557) · drawing located
 
 Plate with convex wall and ring foot. Wall flares significantly without a ledge at the wall-floor junction. Convex wall plate or dish with annular foot. Highly flared wall without a ledge at the wall-floor junction.
 
@@ -46143,7 +46144,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** SIG-IT · **Origin** — · **Date** 40 BC–10 BC · **Shape** plate (rim, base, complete, wall)
 
-**Cited** p. 554 (PDF 556) · drawing located
+**Cited** p. 555 (PDF 557) · drawing located
 
 Plate with convex wall where the rim curves inwards. Concave internal floor, large ring foot. Convex wall plate or dish whose rim curves inward. Concave internal floor. Large annular foot.
 
@@ -46155,7 +46156,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** SIG-IT · **Origin** — · **Date** 15 BC–AD 15 · **Shape** plate (rim, base, complete, wall)
 
-**Cited** p. 554 (PDF 556) · drawing located
+**Cited** p. 555 (PDF 557) · drawing located
 
 Lower wall variant with an internal ledge at the wall-floor junction. Variant with lower wall and an internal ledge at the wall-floor junction.
 
@@ -46167,7 +46168,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** SIG-IT · **Origin** — · **Date** 15 BC–AD 15 · **Shape** plate (rim, base, complete, wall)
 
-**Cited** p. 554 (PDF 556) · drawing located
+**Cited** p. 555 (PDF 557) · drawing located
 
 More upright wall, may show grooves under the rim and a ledge at the wall-floor junction. More upright wall, possibly with grooves under the rim and a ledge at the wall-floor junction.
 
@@ -46477,7 +46478,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** SIG-IT · **Origin** — · **Date** 20 BC–1 BC · **Shape** small bowl (rim, wall, base, foot)
 
-**Cited** p. 557 (PDF 559) · drawing located
+**Cited** p. 558 (PDF 560) · drawing located
 
 Same form with a pendant, vertical or very divergent lip detached from the wall. Angular wall-floor junction. Similar form with a very detached, pendant or divergent vertical rim. The wall-floor junction is angular.
 
@@ -46491,7 +46492,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** SIG-IT · **Origin** — · **Date** 20 BC–1 BC · **Shape** small bowl (rim, wall, base, foot)
 
-**Cited** p. 557 (PDF 559) · drawing located
+**Cited** p. 558 (PDF 560) · drawing located
 
 Same form with a pendant, vertical or very divergent lip detached from the wall. Angular wall-floor junction. Similar form with a very detached, pendant or divergent vertical rim. The wall-floor junction is angular.
 
@@ -46505,7 +46506,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** SIG-IT · **Origin** — · **Date** 15 BC–AD 1 · **Shape** bowl (rim, wall, base, foot)
 
-**Cited** p. 557 (PDF 559) · drawing located
+**Cited** p. 558 (PDF 560) · drawing located
 
 Bowl with oblique wall ending in a vertical lip slightly detached or applied to the wall. Rounded wall-floor junction often with a ledge inside. Concave then convex internal wall. Grooves dividing the wall, often on both sides. Oblique-walled bowl with a vertical rim that is slightly detached or applied to the wall. The wall-floor junction is usually rounded with an internal ledge. The internal wall is concave then convex, divided by grooves.
 
@@ -46519,7 +46520,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** SIG-IT · **Origin** — · **Date** 15 BC–AD 15 · **Shape** bowl (rim, wall, base, foot)
 
-**Cited** p. 557 (PDF 559) · drawing located
+**Cited** p. 558 (PDF 560) · drawing located
 
 Same form but with concave, convex, then grooved internal wall. Oblique-walled bowl with a convex rim. The interior is divided into three parts: concave base, convex middle, then concave upper wall. The exterior wall-floor junction is rounded with an internal ledge. The outer rim face is generally striated.
 
@@ -46533,7 +46534,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** SIG-IT · **Origin** — · **Date** 15 BC–AD 15 · **Shape** bowl (rim, wall, base, foot)
 
-**Cited** p. 557 (PDF 559) · drawing located
+**Cited** p. 558 (PDF 560) · drawing located
 
 Same form but with wall without internal or external division, lip applied in the same axis as the wall. Similar to 14.2 but without internal or external divisions. The rim is applied in the same axis as the wall.
 
@@ -46547,7 +46548,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** SIG-IT · **Origin** — · **Date** 15 BC–AD 15 · **Shape** bowl (rim, wall, base, foot)
 
-**Cited** p. 557 (PDF 559) · drawing located
+**Cited** p. 558 (PDF 560) · drawing located
 
 Rim marked by a groove and a very narrow lip. Rounded wall-floor junction. Oblique-walled bowl with a marked rim groove and a very narrow rim. The wall-floor junction is rounded.
 
@@ -46561,7 +46562,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** SIG-IT · **Origin** — · **Date** 15 BC–AD 15 · **Shape** small bowl (rim, wall, base, foot)
 
-**Cited** p. 557 (PDF 559) · drawing located
+**Cited** p. 558 (PDF 560) · drawing located
 
 Bowl with oblique wall ending in a convex rim. Interior divided into three parts: concave at base, convex, then concave. Rounded exterior wall-floor junction marked by a ledge inside. Exterior face of the rim generally grooved. Oblique-walled bowl with a convex rim. The interior is divided into three parts: concave base, convex middle, then concave upper wall. The exterior wall-floor junction is rounded with an internal ledge. The outer rim face is generally striated.
 
@@ -46575,7 +46576,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** SIG-IT · **Origin** — · **Date** 15 BC–AD 15 · **Shape** bowl (rim, wall, base, foot)
 
-**Cited** p. 557 (PDF 559) · drawing located
+**Cited** p. 558 (PDF 560) · drawing located
 
 Thin wall divided into three concave parts. Rim ending in a rounded lip. Thin-walled bowl divided into three concave sections. The rim terminates in a rounded lip.
 
@@ -46589,7 +46590,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** SIG-IT · **Origin** — · **Date** 10 BC–AD 25 · **Shape** plate (rim, wall, base, foot)
 
-**Cited** p. 557 (PDF 559) · drawing located
+**Cited** p. 558 (PDF 560) · drawing located
 
 Plate or dish with oblique wall and molded applied lip. Interior presents three divisions: concave, convex, concave. Plate or shallow dish with an oblique wall and a molded applied rim. The interior has three divisions: concave, convex, concave.
 
@@ -46603,7 +46604,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** SIG-IT · **Origin** — · **Date** 15 BC–AD 15 · **Shape** bowl (rim, wall, base, foot)
 
-**Cited** p. 557 (PDF 559) · drawing located
+**Cited** p. 558 (PDF 560) · drawing located
 
 Bowl with convex then concave wall ending in a concave rim. Wall-floor junction marked by a ridge. Protruding parts of the rim are guilloched. Bowl with a convex wall followed by a concave section, terminating in a concave rim. The wall-floor junction is marked by an angle. The projecting parts of the rim are guilloched (patterned with intersecting lines).
 
@@ -47505,7 +47506,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** SIG-IT · **Origin** — · **Date** 10 BC–AD 15 · **Shape** chalice (complete, rim, wall, foot)
 
-**Cited** p. 565 (PDF 567) · drawing located
+**Cited** p. 566 (PDF 568) · drawing located
 
 Cup with vertical upright rim surmounted by a groove; sub-vertical rim. Vertical upright rim surmounted by a groove, with a sub-vertical edge. Hemispherical body on a high ring foot without a stem.
 
@@ -47519,7 +47520,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** SIG-IT · **Origin** — · **Date** 10 BC–AD 25 · **Shape** one-handled beaker (complete, handle, rim, wall, foot)
 
-**Cited** p. 565 (PDF 567) · drawing located
+**Cited** p. 566 (PDF 568) · drawing located
 
 Cup with conical body, low ring foot, ear-shaped handle attached to the wall. The rim is upright, thick, convex, and bears a groove. Conical body with a low ring foot and an ear-shaped handle attached to the wall. Rim is upright, thick, convex with a groove.
 
@@ -47533,7 +47534,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** SIG-IT · **Origin** — · **Date** 10 BC–AD 25 · **Shape** one-handled beaker (complete, rim, wall, handle)
 
-**Cited** p. 565 (PDF 567) · drawing located
+**Cited** p. 566 (PDF 568) · drawing located
 
 Cup with handle, same form with a vertical rim marked by a groove (close to R2.2). Similar form to R3.1 but with a vertical rim marked by a groove. Handle section visible.
 
@@ -47547,7 +47548,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** SIG-IT · **Origin** — · **Date** 10 BC–AD 25 · **Shape** one-handled beaker (complete, handle, rim, wall, foot)
 
-**Cited** p. 565 (PDF 567) · drawing located
+**Cited** p. 566 (PDF 568) · drawing located
 
 Cup with handle, simplified rim, smooth outer face; no groove on the inside. Simplified rim with a smooth external face and no internal groove. Conical body on a ring foot.
 
@@ -47561,7 +47562,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** SIG-IT · **Origin** — · **Date** AD 15–40 · **Shape** chalice (complete, rim, wall, base)
 
-**Cited** p. 565 (PDF 567) · drawing located
+**Cited** p. 566 (PDF 568) · drawing located
 
 Cup with rim slightly detached from the wall; the molded decorated zone is surmounted by a molding. Rim and molding are guilloche. Rim barely detached from the wall. Molded decoration zone surmounted by a molding. Rim and molding are guilloched.
 
@@ -47575,7 +47576,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** SIG-IT · **Origin** — · **Date** AD 15–40 · **Shape** chalice (complete, rim, wall, base)
 
-**Cited** p. 565 (PDF 567) · drawing located
+**Cited** p. 566 (PDF 568) · drawing located
 
 Cup with rim in two convex parts, bearing a groove on the inside and outside. The interior of the wall is molded at the height of the bead surmounting the exterior decor. Rim in two convex parts with a groove inside and out. Wall interior molded at the height of the external decoration's ridge.
 
@@ -47589,7 +47590,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** SIG-IT · **Origin** — · **Date** 10 BC–AD 15 · **Shape** chalice (complete, rim, wall, foot)
 
-**Cited** p. 565 (PDF 567) · drawing located
+**Cited** p. 566 (PDF 568) · drawing located
 
 Cup with convex molded rim. Hemispherical body and pedestal. The decorated zone can be unique (R5.1.1) or divided into two convex parts (R5.1.2). Convex molded rim. Hemispherical body on a pedestal. Decorated zone can be unique or divided into two convex parts.
 
@@ -47603,7 +47604,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** SIG-IT · **Origin** — · **Date** 10 BC–AD 15 · **Shape** chalice (rim, wall)
 
-**Cited** p. 565 (PDF 567) · drawing located
+**Cited** p. 566 (PDF 568) · drawing located
 
 Cup rim with a much more developed, protruding, and convex rim. Directly placed above the decor. Highly developed, projecting, and convex rim placed directly above the decoration.
 
@@ -47617,7 +47618,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** SIG-IT · **Origin** — · **Date** 1 BC–AD 25 · **Shape** chalice (complete, rim, wall, foot)
 
-**Cited** p. 565 (PDF 567) · drawing located
+**Cited** p. 566 (PDF 568) · drawing located
 
 Cup with hemispherical body, vertical molded rim separated from the wall by a concave rim. Low pedestal. Hemispherical body with a vertical molded rim separated from the wall by a concave edge. Low pedestal foot.
 
@@ -47797,7 +47798,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** SIG-SG · **Origin** — · **Date** AD 70–120 · **Shape** cup (rim, wall, base)
 
-**Cited** p. 569 (PDF 571) · drawing located
+**Cited** p. 570 (PDF 572) · drawing located
 
 Hemispherical bowl with a slightly raised rim. A very prominent, concave molding originates below the rim and supports barbotine decoration. Hemispherical bowl with a re-dressed rim and a very large, concave molding starting below the rim, featuring barbotine decoration.
 
@@ -47809,7 +47810,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** SIG-SG · **Origin** — · **Date** AD 120–160 · **Shape** cup (rim, wall, base)
 
-**Cited** p. 569 (PDF 571) · drawing located
+**Cited** p. 570 (PDF 572) · drawing located
 
 Bowl with a sub-vertical rim. The molding below the rim is smaller in size and has lost its barbotine decoration. Similar to Cu11a but with a more developed sub-vertical rim and a smaller, undecorated molding.
 
@@ -47821,7 +47822,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** SIG-SG · **Origin** — · **Date** AD 10–30 · **Shape** beaker (rim, wall, base)
 
-**Cited** p. 569 (PDF 571) · drawing located
+**Cited** p. 570 (PDF 572) · drawing located
 
 Cylindrical cup with a horizontal base and a very low foot featuring a concave inner face. Decoration is present on the lower three-quarters of the wall, bounded by two grooves. Cylindrical cup with a horizontal base and a very low foot with a concave internal face. Decorated on the lower three-quarters of the wall, delimited by two grooves.
 
@@ -47833,7 +47834,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** SIG-SG · **Origin** — · **Date** AD 30–150 · **Shape** flask (rim, wall, handle, base)
 
-**Cited** p. 569 (PDF 571) · drawing located
+**Cited** p. 570 (PDF 572) · drawing located
 
 Flask with a circular, flat-sided body and a cylindrical or bi-truncated neck with an external rounded rim, flanked by two handles. Decoration can occupy a large circular area or the entire face. Circular flask with flat faces, a cylindrical or bi-truncated neck with a rounded outer rim, flanked by two handles. Decorated with a large circular zone or covering the entire face.
 
@@ -47845,7 +47846,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** SIG-SG · **Origin** — · **Date** AD 60–100 · **Shape** beaker (rim, wall, base)
 
-**Cited** p. 569 (PDF 571) · drawing located
+**Cited** p. 570 (PDF 572) · drawing located
 
 Goblet with an ovoid body and a small, divergent straight rim. It has a low annular foot that overhangs slightly. Decoration is bounded at the top by two grooves. The interior is glazed. Ovoid cup with a small straight divergent rim and a low annular foot slightly overhanging. Decor delimited at the top by two grooves. Varnished inside.
 
@@ -47857,7 +47858,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** SIG-SG · **Origin** — · **Date** AD 10–80 · **Shape** chalice (rim, wall, foot, base)
 
-**Cited** p. 569 (PDF 571) · drawing located
+**Cited** p. 570 (PDF 572) · drawing located
 
 Hemispherical bowl flaring out in its upper part where the wall becomes concave. It has a pedestal foot and a rim formed by a vertical molded band. Hemispherical bowl flaring in the upper part where the wall becomes concave, with a pedestal foot. The rim is a vertical or convex molded band.
 
@@ -47869,7 +47870,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** SIG-SG · **Origin** — · **Date** AD 10–80 · **Shape** chalice (rim, base, wall, foot)
 
-**Cited** p. 570 (PDF 572) · drawing located
+**Cited** p. 571 (PDF 573) · drawing located
 
 Hemispherical bowl flaring in the upper part with a rim molded with a double swelling. The lower swelling is often guilloched. Pedestal foot. Hemispherical bowl flaring at the top; molded rim with double swelling; lower swelling often guilloched; pedestal foot; no internal stamp.
 
@@ -47883,7 +47884,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** SIG-SG · **Origin** — · **Date** AD 10–40 · **Shape** chalice (rim, base, wall, foot)
 
-**Cited** p. 570 (PDF 572) · drawing located
+**Cited** p. 571 (PDF 573) · drawing located
 
 Hemispherical bowl flaring in the upper part with a guilloched swelling at the junction of the rim and body. Strong external molding in the lower quarter dividing the decoration into two registers. Pedestal foot. Hemispherical bowl flaring at the top; guilloched swelling at the junction of rim and body; strong external molding in the lower quarter dividing the decoration into two registers; pedestal foot; no stamp.
 
@@ -47897,7 +47898,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** SIG-SG · **Origin** — · **Date** AD 10–40 · **Shape** chalice (rim, base, wall, foot)
 
-**Cited** p. 570 (PDF 572) · drawing located
+**Cited** p. 571 (PDF 573) · drawing located
 
 Very flaring cylindrical body with a vertical band rim. A molding on the carination corresponds to an internal step; this molding divides the decoration into two registers. Pedestal foot. Cylindrical body flaring strongly upwards; vertical band rim; bead on the carination corresponding to an internal ledge; this bead divides the decoration into two registers; pedestal.
 
@@ -47911,7 +47912,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** SIG-SG · **Origin** — · **Date** AD 10–40 · **Shape** chalice (rim, base, wall, foot)
 
-**Cited** p. 570 (PDF 572) · drawing located
+**Cited** p. 571 (PDF 573) · drawing located
 
 Bowl with a double swelling, decoration divided into two registers. Bowl with double swelling; decoration divided into two registers.
 
@@ -47925,7 +47926,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** SIG-SG · **Origin** — · **Date** AD 40–70 · **Shape** chalice (rim, base, wall, foot, handle)
 
-**Cited** p. 570 (PDF 572) · drawing located
+**Cited** p. 571 (PDF 573) · drawing located
 
 Globular body closed by a thickened rim with a rounded, prominent lip. High molded foot with a central torus. Bowl with high foot; handle attached to rim and shoulder; decorative band on the body.
 
@@ -47939,7 +47940,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** SIG-SG · **Origin** — · **Date** AD 1–60 · **Shape** plate (rim, base, wall, foot)
 
-**Cited** p. 570 (PDF 572) · drawing located
+**Cited** p. 571 (PDF 573) · drawing located
 
 Plate with a re-dressed, quasi-vertical rim joining the base via a quarter-round. Two grooves on the external face of the rim and one internal. Plate with straightened, almost vertical rim joining the base via a quarter-round; two grooves on the external face of the rim, one on the interior under the rim.
 
@@ -47953,7 +47954,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** SIG-SG · **Origin** — · **Date** AD 1–60 · **Shape** dish (rim, base, wall, foot)
 
-**Cited** p. 570 (PDF 572) · drawing located
+**Cited** p. 571 (PDF 573) · drawing located
 
 Plate with a re-dressed rim, slightly concave external face joining the base via a quarter-round. Plate with straightened rim, slightly concave external face joining the base by a quarter-round.
 
@@ -47967,7 +47968,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** SIG-SG · **Origin** — · **Date** AD 60–120 · **Shape** plate (rim, base, wall, foot)
 
-**Cited** p. 570 (PDF 572) · drawing located
+**Cited** p. 571 (PDF 573) · drawing located
 
 Plate with a re-dressed divergent rim joining the base via a quarter-round; heavier walls. Plate with divergent straightened rim joining the base by a quarter-round; thicker walls.
 
@@ -48349,7 +48350,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** SIG-SG · **Origin** — · **Date** AD 1–20 · **Shape** bowl (rim, wall, base, foot)
 
-**Cited** p. 574 (PDF 576) · SIG-SG Ha7 · drawing located
+**Cited** p. 575 (PDF 577) · SIG-SG Ha7 · drawing located
 
 Small cup and bowl with a convex then concave wall, ending in a vertical rim. Two grooves mark the rim-wall junction internally. A ledge or groove appears at mid-body and at the wall-floor junction. Cup and bowl with convex then concave wall, terminating in a vertical lip rim. Interior features two grooves marking the rim-wall junction. A ridge or groove appears at mid-body and at the wall-floor junction.
 
@@ -48361,7 +48362,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** SIG-SG · **Origin** — · **Date** AD 15–40 · **Shape** handled cup (rim, wall, base, foot, handle)
 
-**Cited** p. 574 (PDF 576) · SIG-SG Ha14 · drawing located
+**Cited** p. 575 (PDF 577) · SIG-SG Ha14 · drawing located
 
 Cup with a globular body and a distinctly inward-turning rim. Two handles, whose upper part extends beyond the opening plane, are flanked at their upper attachment by two protuberances. The body is generally guilloché (engine-turned). Globular cup with a distinctly inwardly turned rim. Two handles are present, with the upper part extending above the rim plane, flanked by two protuberances at the upper attachment. The body is generally guilloched with a groove under the rim.
 
@@ -48373,7 +48374,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** SIG-SG · **Origin** — · **Date** AD 20–40 · **Shape** beaker (rim, wall, base, foot)
 
-**Cited** p. 574 (PDF 576) · SIG-SG Ha16 · drawing located
+**Cited** p. 575 (PDF 577) · SIG-SG Ha16 · drawing located
 
 Cylindrical beaker with a concave floor and a low ring foot. The body is decorated or undecorated with zones of parallel guilloché lines. Cylindrical beaker with a concave base and a low ring foot. The body is decorated or undecorated with guilloched parallel zones.
 
@@ -48385,7 +48386,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** SIG-SG · **Origin** — · **Date** AD 1–130 · **Shape** plate (rim, wall, base)
 
-**Cited** p. 574 (PDF 576) · SIG-SG He2 · drawing located
+**Cited** p. 575 (PDF 577) · SIG-SG He2 · drawing located
 
 Plate with a convex wall and a flat floor. On the internal floor, there are one or several groups of concentric grooves. The exterior is unevenly covered with slip. Dish and plate with a convex wall and flat floor. The internal floor features one or more groups of concentric grooves. The exterior is unevenly covered with slip.
 
@@ -48397,7 +48398,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** SIG-SG · **Origin** — · **Date** AD 40–70 · **Shape** chalice (rim, wall, base, foot)
 
-**Cited** p. 574 (PDF 576) · SIG-SG He4 · drawing located
+**Cited** p. 575 (PDF 577) · SIG-SG He4 · drawing located
 
 Vase with a cylindrical body, flaring in its upper part and provided with a moulded straightened rim. The base of the body is carinated. It has a large moulded ring foot. Two grooves are present inside under the rim. Decoration is on the lower body and vertical part. Cylindrical vessel flaring in the upper part with a molded straight rim. The lower body is carinated with a wide, molded ring foot. Two grooves are present inside under the rim. Decoration is on the lower body and vertical part.
 
@@ -48409,7 +48410,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** SIG-SG · **Origin** — · **Date** AD 40–60 · **Shape** chalice (rim, wall, base, foot)
 
-**Cited** p. 574 (PDF 576) · SIG-SG He5 · drawing located
+**Cited** p. 575 (PDF 577) · SIG-SG He5 · drawing located
 
 Cup with a slightly divergent wall, ending in a straightened vertical rim featuring two guilloché thickenings. The floor is concave with a marked wall-floor junction. The foot is a ring foot with a bead. Cup with slightly diverging walls ending in a straight, vertical rim with two guilloched thickenings. The floor is concave with a marked wall-floor junction ridge. The foot is a ring foot with a torus bead.
 
@@ -48421,7 +48422,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** SIG-SG · **Origin** — · **Date** AD 50–70 · **Shape** two-handled jar (rim, wall, base, foot, handle)
 
-**Cited** p. 574 (PDF 576) · SIG-SG He7 · drawing located
+**Cited** p. 575 (PDF 577) · SIG-SG He7 · drawing located
 
 Ovoid body surmounted by a neck and a thickened divergent rim with a rounded lip. Two opposite handles are attached under the shoulder and under the rim. It has a divergent ring foot. Slip is applied on the exterior and interior only on the neck. Moulded decoration is on the lower part of the body. Ovoid body surmounted by a neck and a thickened, divergent rim with a rounded lip. Two opposing handles are attached under the shoulder and below the rim. Divergent ring foot. Slip on exterior and interior only on the neck. Molded decoration in the lower body part.
 
@@ -48433,7 +48434,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** SIG-SG · **Origin** — · **Date** AD 60–80 · **Shape** beaker (rim, wall, base, foot)
 
-**Cited** p. 574 (PDF 576) · SIG-SG He9 · drawing located
+**Cited** p. 575 (PDF 577) · SIG-SG He9 · drawing located
 
 Beaker with a sub-vertical wall and a carinated lower body. The floor is concave with a low foot. A smooth band is below the rim. The lower three-quarters of the body are mould-decorated. Sometimes has a lateral ring handle. Beaker with sub-vertical walls and a carinated lower body. Concave floor with a low foot. Smooth band under the rim. The lower three-quarters of the body are mold-decorated. Sometimes features a lateral ring handle.
 
@@ -49029,7 +49030,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** UNGUENT · **Origin** — · **Date** 450 BC–325 BC · **Shape** unguentarium (complete, base)
 
-**Cited** p. 581 (PDF 583) · drawing located
+**Cited** p. 582 (PDF 584) · drawing located
 
 Variation of the previous form with a more massive foot. Variant of the previous form with a more massive foot.
 
@@ -49041,7 +49042,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** UNGUENT · **Origin** — · **Date** 400 BC–300 BC · **Shape** unguentarium (complete, base)
 
-**Cited** p. 581 (PDF 583) · drawing located
+**Cited** p. 582 (PDF 584) · drawing located
 
 Variation of the previous form featuring a gutter rim. Variant of the previous form with a gutter rim.
 
@@ -49065,7 +49066,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** UNGUENT · **Origin** — · **Date** 450 BC–400 BC · **Shape** unguentarium (complete, base)
 
-**Cited** p. 581 (PDF 583) · drawing located
+**Cited** p. 582 (PDF 584) · drawing located
 
 Fusiform shape with a high neck and large foot. Illustrated as a photograph. Variant of the previous form with a high neck and everted rim.
 
@@ -49077,7 +49078,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** UNGUENT · **Origin** — · **Date** 325 BC–275 BC · **Shape** unguentarium (complete, base)
 
-**Cited** p. 581 (PDF 583) · drawing located
+**Cited** p. 582 (PDF 584) · drawing located
 
 Attic form similar to the previous one but without handles. Close to the previous form, but without handles.
 
@@ -49089,7 +49090,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** UNGUENT · **Origin** — · **Date** 325 BC–100 BC · **Shape** unguentarium (complete, base)
 
-**Cited** p. 581 (PDF 583) · drawing located
+**Cited** p. 582 (PDF 584) · drawing located
 
 High convex neck with a triangular lip and molded foot. High convex neck; triangular lip; molded foot.
 
@@ -49101,7 +49102,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** UNGUENT · **Origin** — · **Date** 300 BC–75 BC · **Shape** unguentarium (complete, base)
 
-**Cited** p. 581 (PDF 583) · drawing located
+**Cited** p. 582 (PDF 584) · drawing located
 
 Variation of the previous form with a flared high neck. Variant of the previous form with a high, everted neck.
 
@@ -49113,7 +49114,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Ware** UNGUENT · **Origin** — · **Date** 200 BC–125 BC · **Shape** unguentarium (complete, base)
 
-**Cited** p. 581 (PDF 583) · drawing located
+**Cited** p. 582 (PDF 584) · drawing located
 
 Variation with a more fusiform belly. Variant with a more fusiform body.
 

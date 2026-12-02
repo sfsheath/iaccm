@@ -183,3 +183,48 @@ def test_a_filled_top_wall_still_closes_the_interior() -> None:
     ex = extract(_jar_with_neck_line(top_wall=True))
     assert ex.ok, ex.reason
     assert "level_line_crossed" not in ex.flags
+
+
+@pytest.mark.parametrize("width", [2, 5])
+def test_a_line_across_the_mouth_is_not_wall(width: int) -> None:
+    """Hayes draws a line across the bowl at the rim's inner edge, thin or heavy: it is a
+    drawing convention, not clay, so the section must not carry a ledge along it. (Known limit:
+    a filled line much heavier than this, with the flood starting below it, is kept as wall —
+    the same rule keeps a flask's filled top as wall.)"""
+    from PIL import Image, ImageDraw
+
+    from iaccm.shape.extract import extract
+
+    im, _ = _bowl_drawing()
+    pic = Image.fromarray(np.asarray(im).copy())
+    d = ImageDraw.Draw(pic)
+    ax, y = 350, 125  # 25 px below the rim, across the interior to the axis
+    d.line([(ax - 192, y), (ax, y)], fill=0, width=width)
+    ex = extract(np.asarray(pic))
+    assert ex.ok, ex.reason
+    assert ex.section is not None
+    assert not ex.section[y - 3 : y + 4, ax - 120 : ax - 20].any()  # no ledge into the bowl
+    assert "interior_line_dropped" in ex.flags
+
+
+def test_snap_to_figure(tmp_path):
+    """A drawing box near an embedded figure snaps to it; plates and 1×1 masks never do."""
+    fitz = pytest.importorskip("fitz")
+    from iaccm.shape.pipeline import snap_to_figure
+
+    def png(w, h):
+        pix = fitz.Pixmap(fitz.csGRAY, fitz.IRect(0, 0, w, h), False)
+        pix.clear_with(255)
+        return pix.tobytes("png")
+
+    doc = fitz.open()
+    page = doc.new_page(width=600, height=800)
+    page.insert_image(fitz.Rect(60, 80, 120, 240), stream=png(110, 320), keep_proportion=False)  # a figure
+    page.insert_image(fitz.Rect(300, 300, 310, 310), stream=png(1, 1))  # a mask patch
+    page.insert_image(fitz.Rect(320, 400, 600, 800), stream=png(400, 500), keep_proportion=False)  # a plate
+    pdf = tmp_path / "t.pdf"
+    doc.save(pdf)
+    # catalogue box starting below the rim (as DICOCER's often do) → the figure's own extent
+    assert snap_to_figure(pdf, 1, [0.08, 0.15, 0.22, 0.35]) == [0.1, 0.1, 0.2, 0.3]
+    assert snap_to_figure(pdf, 1, [0.49, 0.37, 0.53, 0.4]) is None  # only the 1×1 patch
+    assert snap_to_figure(pdf, 1, [0.6, 0.55, 0.75, 0.7]) is None  # inside a plate image

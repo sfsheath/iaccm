@@ -24,7 +24,7 @@ def _form(id_, ware, *, sf="a.pdf", page=10, bbox=(0.1, 0.2, 0.3, 0.4)) -> FormR
 def test_render_candidate_crops(monkeypatch) -> None:
     calls: list[tuple] = []
 
-    def fake_render(pdf, page, bbox, dpi=200):
+    def fake_render(pdf, page, bbox, dpi=200, rotate=0):
         calls.append((pdf.name, page, bbox))
         return Path(f"/crop/{pdf.name}_{page}.png")
 
@@ -48,7 +48,7 @@ def test_render_candidate_crops(monkeypatch) -> None:
 def test_render_candidate_crops_caps(monkeypatch) -> None:
     monkeypatch.setattr(pdfmod, "find_source_pdf", lambda cs, sf: Path(f"/pdf/{sf}"))
     monkeypatch.setattr(pdfmod, "render_region",
-                        lambda pdf, page, bbox, dpi=200: Path(f"/c/{page}.png"))
+                        lambda pdf, page, bbox, dpi=200, rotate=0: Path(f"/c/{page}.png"))
     forms = [_form(str(i), "ARS", sf=f"{i}.pdf", page=i) for i in range(20)]
     assert len(pdfmod.render_candidate_crops(forms, n=5)) == 5
 

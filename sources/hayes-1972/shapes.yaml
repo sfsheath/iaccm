@@ -46,12 +46,11 @@ rejected:
   "African Red Slip Ware Form 192": "crop holds the bowl, not the lid (Form 192)"
   "African Red Slip Ware Form 60": "crop holds the wrong drawing (Form 59)"
   "African Red Slip Ware Form 61B": "drawing box covers only a strip of the plate"
-  "African Red Slip Ware Form 2": "rim line across the mouth traced as wall (closed top)"
+  # 2026-12-01: the tracer now treats a line across the mouth as a drawing convention, not wall;
+  # re-checked on the QA overlays, Forms 2, 10, 59B, 124 and 6A (restored line) trace correctly
+  # and are no longer rejected. Forms 25 and 53B still fail (their floors stop short of the
+  # axis, so the bowl below the rim line is not closed); 93B's crop holds a base fragment.
   "African Red Slip Ware Form 25": "rim line across the mouth traced as wall (closed top)"
-  "African Red Slip Ware Form 10": "rim line across the mouth traced as wall (closed top)"
   "African Red Slip Ware Form 53B": "rim line across the mouth traced as wall (closed top)"
-  "African Red Slip Ware Form 59B": "rim line across the mouth traced as wall (closed top)"
   "African Red Slip Ware Form 93B": "rim line across the mouth traced as wall (closed top)"
-  "African Red Slip Ware Form 124": "rim line across the mouth traced as wall (closed top)"
   "African Red Slip Ware Form 31": "floor stops short of the axis (hole in the model)"
-  "African Red Slip Ware Form 6A": "restored line traced as a second floor"

@@ -1,0 +1,9 @@
+# Review of the automatically generated 3D shapes for DICOCER (`iaccm shapes --source dicocer
+# --ware <WARE>`; docs/shapes.md). Forms listed under `rejected` are not modelled and never shown
+# in the browser. DICOCER's drawings are embedded images (~150 dpi); crops snap to them.
+# A-AFR reviewed 2026-12-01 against the QA overlays (.cache/shapes/dicocer/).
+rejected:
+  "A-AFR 3/5": "only a 1:10 rim fragment is drawn; crop lands on the caption"
+  "A-AFR 56": "only a 1:10 rim fragment is drawn; crop lands on the caption"
+  "A-AFR 8a": "body drawn dotted (restored); only the toe was traced"
+  "A-AFR 25/2": "tilted scan with two drawings; neck and body misread"

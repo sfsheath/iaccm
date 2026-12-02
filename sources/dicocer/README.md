@@ -37,9 +37,12 @@ Dicocer.
 - `profile.yaml`: `forms-per-page`, `next_page_context: true`, the prompt.
 - `textlayer.py` → `evidence/entries.yaml`: every entry's id, printed page, class word, Chrono.,
   `Class. ref.` citation and the Hayes form it names. Facts only. Re-run if the parser changes.
+- `drawings.py` → `evidence/drawings.yaml`: each entry's drawing box and page, from the PDF's
+  vector frames and embedded images (positions only). Entries printed with no drawing; frames
+  no heading claimed.
 - `rules.py` (applied at ingest, fetch and `apply-rules`): printed id, ware and class word;
-  printed Chrono.; `Hayes N` in cross_refs for entries citing Hayes; drops records that are not
-  printed entries.
+  printed Chrono.; `Hayes N` in cross_refs for entries citing Hayes; drawing box and page from
+  `drawings.yaml` (none for entries with no drawing); drops records that are not printed entries.
 - `concordance.py` → `evidence/hayes-concordance.yaml`: each DICOCER entry citing Hayes, the
   Hayes record it maps to, and both date ranges.
 - `run.yaml`: `African wares` (AF-CUI, CLAIR-A/C/D, LATE-C) and `Remaining` (everything else not
@@ -77,7 +80,11 @@ error in either; to be reviewed.
 
 - Not extracted (6): CL-REC 13 (p.237), CNT-ALP 2b (252), CNT-LOC A3 (275), CNT-LOR U3 (300),
   ETRU-PEINTE Sl1 (427), GREC-OR Pl4 (444).
-- Drawing boxes (`source.bbox`) not audited (see `corrections.yaml`); 8% of records have none.
+- Drawing boxes: from the PDF since 2026-12-01 (`drawings.py` → `evidence/drawings.yaml`: the
+  vector frame above each heading, the embedded images inside it). 3,813 located; 352 entries
+  print no drawing (series headings) and have no box; 18 frames unclaimed and 8 records still on
+  the model's box (see `corrections.yaml` → open). Before: half the model's boxes cut the drawing,
+  13% spilled into neighbours, and 761 records were a page early.
 - Descriptions are the model's paraphrase and have not been reviewed.
 - The class-word canonicalizer (`catalog/vessel_class.py`) leaves Greek shape names in French
   (oenochoé, pyxis, cratérisque, plémochoé, alabastre); add them to its vocabulary.

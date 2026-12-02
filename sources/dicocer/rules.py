@@ -11,7 +11,14 @@ The model's reading is corrected from that file.
 - the date range is the printed Chrono. (open models drop or flip the sign: "325/400" → -325);
   an id printed twice with two dates (CL-MAS 712, GREC-OR Am4) keeps the model's date;
 - an entry whose Class. ref. cites Hayes 1972 carries that form in cross_refs ("Hayes 3A"), so it
-  links to the Hayes record (evidence/hayes-concordance.yaml).
+  links to the Hayes record (evidence/hayes-concordance.yaml);
+- the drawing box (``source.bbox``) and its page are the drawing as located in the PDF
+  (evidence/drawings.yaml, from drawings.py: the vector frame above the entry's heading and the
+  embedded images inside it), not the model's estimate, which cut off about half the drawings;
+  an entry printed with no drawing (a series heading) has no box;
+- likewise an A-AFR entry whose Class. ref. is Keay 1984 with no type number ("Keay 1984",
+  "Keay 1984, var. A à E"): A-AFR is numbered after Keay, so the entry's own number is Keay's
+  type and it carries "Keay XXXV" (A-AFR 35a), linking to that type and its variants.
 
 ``group`` — a record whose id is not a printed entry of its ware is dropped: what the model read
 off an introduction chart or table ("CLAIR-D Hayes 58", "A-MAS forme 1", "A-BET Dressel 20"), not
@@ -31,6 +38,7 @@ from iaccm.catalog.models import FormRecord
 from iaccm.catalog.vessel_class import normalize_vessel_class
 
 EVIDENCE = Path(__file__).resolve().parent / "evidence" / "entries.yaml"
+DRAWINGS = Path(__file__).resolve().parent / "evidence" / "drawings.yaml"
 
 
 def _fold(text: str) -> str:
@@ -68,6 +76,21 @@ def entries() -> dict[str, dict]:
 
 
 @lru_cache
+def drawings() -> dict[str, dict]:
+    """key → the entry's drawing as located in the PDF (drawings.py): page and bbox. An id printed
+    twice keeps its first drawing."""
+    if not DRAWINGS.exists():
+        return {}
+    data = yaml.safe_load(DRAWINGS.read_text(encoding="utf-8")) or {}
+    out: dict[str, dict] = {}
+    for d in data.get("drawings", []):
+        out.setdefault(key(d["id"]), d)
+    for rid in data.get("no_drawing", []):
+        out.setdefault(key(rid), {"bbox": None})  # printed with no drawing: no box
+    return out
+
+
+@lru_cache
 def _codes() -> tuple[str, ...]:
     if not EVIDENCE.exists():
         return ()
@@ -99,6 +122,26 @@ def hayes_ref(e: dict) -> str | None:
     return "Hayes " + re.sub(r"[a-z]", lambda m: m.group(0).upper(), form)
 
 
+_KEAY_BARE = re.compile(r"^Keay 1984\s*(?:[,.;]\s*var\b.*)?\.?$", re.I)
+
+
+def _roman(n: int) -> str:
+    out = ""
+    for value, numeral in ((50, "L"), (40, "XL"), (10, "X"), (9, "IX"), (5, "V"), (4, "IV"),
+                           (1, "I")):
+        while n >= value:
+            out, n = out + numeral, n - value
+    return out
+
+
+def keay_ref(e: dict) -> str | None:
+    """'Keay XXXV' for an A-AFR entry classed by Keay 1984 without a type number."""
+    m = re.match(r"^A-AFR (\d+)", e["id"])
+    if e.get("ware") != "A-AFR" or not m or not _KEAY_BARE.match(e.get("class_ref") or ""):
+        return None
+    return f"Keay {_roman(int(m.group(1)))}"
+
+
 def record(rec: FormRecord) -> FormRecord:
     e = entries().get(key(rec.id))
     if e is None:
@@ -109,9 +152,18 @@ def record(rec: FormRecord) -> FormRecord:
     if e.get("chrono"):
         start, end = sorted(e["chrono"])  # one entry prints its range high-low ("-250/-350")
         update |= {"date_start": start, "date_end": end}
-    ref = hayes_ref(e)
-    if ref and key(ref) not in {key(x) for x in rec.cross_refs}:
-        update["cross_refs"] = [*rec.cross_refs, ref]
+    refs = list(rec.cross_refs)
+    for ref in (hayes_ref(e), keay_ref(e)):
+        if ref and key(ref) not in {key(x) for x in refs}:
+            refs.append(ref)
+    if refs != rec.cross_refs:
+        update["cross_refs"] = refs
+    d = drawings().get(key(rec.id))
+    if d and rec.source:  # the drawing as located in the PDF, not the model's estimate
+        located = {"bbox": d["bbox"]}
+        if d["bbox"]:
+            located |= {"page_pdf": d["page_pdf"], "page_printed": d["page"]}
+        update["source"] = rec.source.model_copy(update=located)
     return rec.model_copy(update=update)
 
 

@@ -794,6 +794,7 @@ shape = [
     { name = "matplotlib" },
     { name = "numpy" },
     { name = "scikit-image" },
+    { name = "scipy" },
 ]
 
 [package.metadata]
@@ -814,6 +815,7 @@ requires-dist = [
     { name = "pyyaml", specifier = ">=6.0" },
     { name = "ruff", marker = "extra == 'dev'", specifier = ">=0.6" },
     { name = "scikit-image", marker = "extra == 'shape'", specifier = ">=0.24" },
+    { name = "scipy", marker = "extra == 'shape'", specifier = ">=1.13" },
     { name = "sentence-transformers", marker = "extra == 'embed'", specifier = ">=3.0" },
     { name = "typer", specifier = ">=0.12" },
 ]

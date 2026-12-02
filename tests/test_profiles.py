@@ -229,6 +229,26 @@ def test_dicocer_rules_take_the_printed_entry() -> None:
     assert "Hayes 61A" in out["CLAIR-D 61A"].cross_refs
 
 
+def test_dicocer_drawing_boxes_come_from_the_pdf() -> None:
+    """DICOCER's drawing boxes are located in the PDF (evidence/drawings.yaml: frame above the
+    heading, images inside it), not taken from the model; the page comes with the box (the model
+    was a page early for 761 records); a series heading printed with no drawing gets no box."""
+    from iaccm.catalog.models import FormRecord, SourcePointer
+    from iaccm.ingest.source_rules import apply_source_rules
+
+    def rec(i: str, page: int) -> FormRecord:
+        return FormRecord(id=i, ware=i.split()[0], vessel_class="jar", source=SourcePointer(
+            short_title="DICOCER (Lattara 6)", page_printed=page - 2, page_pdf=page,
+            bbox=[0.3, 0.3, 0.6, 0.6]))
+
+    out = {r.id: r for r in apply_source_rules("dicocer", [
+        rec("CNT-LOR J2a", 300), rec("AT-FN Al1", 92), rec("A-GRE Cor0", 40)])}
+    j2a = out["CNT-LOR J2a"].source
+    assert j2a.page_pdf == 300 and j2a.bbox[0] > 0.36 and j2a.bbox[3] < 0.28  # above its heading
+    assert out["AT-FN Al1"].source.page_pdf == 93
+    assert out["A-GRE Cor0"].source.bbox is None
+
+
 def test_atlante_ids_keep_the_fields_citation() -> None:
     """Atlante II: ware from the page range, id as each field cites it, OCR digits repaired."""
     from iaccm.catalog.models import FormRecord, SourcePointer

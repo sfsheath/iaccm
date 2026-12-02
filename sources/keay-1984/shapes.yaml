@@ -1,0 +1,12 @@
+# Review of the automatically generated 3D shapes for Keay 1984 (docs/shapes.md). Forms listed
+# under `rejected` are not modelled and never shown in the browser. Keay's plates are scans with
+# many drawings each, often rim sections only. Reviewed 2026-12-01 (the types A-AFR links to).
+rejected:
+  "Keay XXV A": "rim fragment; crop holds several drawings"
+  "Keay XXVII A": "rim fragments only; crop holds a whole plate section"
+  "Keay XXXIV": "rim fragments; traced the space between drawings"
+  "Keay XXXVI A": "rim fragment; handle section traced as a handle loop"
+  "Keay XXXII": "crop cuts the rim"
+  "Keay LX": "crop cuts the rim; neighbour drawing above"
+  "Keay LV A": "crop cuts the toe; section partly traced"
+  "Keay LXII A": "crop headed TYPE LIX; drawing may belong to another type"

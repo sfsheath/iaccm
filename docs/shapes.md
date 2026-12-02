@@ -30,8 +30,12 @@ one.
      shoulder) is crossed to reach the neck and rim above it, unless it is filled ink (the
      closed top of a flask): flag `level_line_crossed`;
    - **wall** = ink within a thickness band of the interior; **handles** are cut away beside the
-     hole (eye) they enclose; filled **toes and feet** below the interior are kept however far
-     they reach;
+     hole (eye) they enclose; filled **toes and feet** below the interior, and a filled **rim**
+     in its top 15% (a broad flange), are kept however far they reach (flag `rim_extended`);
+   - **lines across the interior** are a drawing convention, not clay: ink with interior just
+     above and below it (a rim line, a level line), and in a filled section a thin pen line at
+     the top of the interior with interior below it (the line across the mouth at the rim's
+     inner edge), are dropped from the wall (flag `interior_line_dropped`);
    - the largest closed region is the section; its full pixel contour is the polygon;
    - **handles** (`extract._handle`): each eye (a hole in the closed drawing beside the wall)
      gives one handle. Its centreline is the longest path of the skeleton of the ink round the
@@ -164,6 +168,58 @@ and are turned upright by `source.rotate` in `corrections.yaml`.
 Handles appear in the OBJ, the preview and the live browser viewer. Limits: ring or "ear"
 handles (Brindisi, Dressel 20/23) come out as rings; handles drawn without a visible eye, or
 whose eye is open to the wall, are not modelled (the wall is still clean).
+
+### DICOCER, African amphorae A-AFR (2026-12-01)
+
+39 records: **30 modelled and accepted, 25 with handles**. DICOCER places each drawing on the
+page as its own embedded image of ~110 × 320 px (~150 dpi), so resolution is fixed by the book;
+rendering at 300 dpi only upsamples it. The catalogue's drawing boxes are estimates that often
+start below the rim or land on the caption; the crop now snaps to the embedded figure under the
+box (`pipeline.snap_to_figure`, flag `figure_snapped`). That took A-AFR from 19 to 30 good models.
+Rejected (`sources/dicocer/shapes.yaml`): entries drawing only a 1:10 rim fragment (3/5, 56; also
+61c, 61d, 64 fail to trace), a dotted (restored) body (8a), a tilted two-drawing scan (25/2).
+Snapping never fires on scanned plates (Keay, Hayes: one image holding many drawings) or on the
+1×1 mask patches Keay's pages carry.
+
+### Cross-references as a second drawing (2026-12-01)
+
+DICOCER's A-AFR numbers are Keay's types: an entry classed "Keay 1984" with no number now links
+to that Keay type (`sources/dicocer/rules.py`, `keay_ref`), so 31 of the 39 A-AFR forms link to
+Keay (8 before). Tracing both sides of a link and comparing the normalised outer profiles:
+- matched pairs agree to 5-11 % mean radius deviation (A-AFR 35b / Keay XXXV B 5.6 %);
+- a truncated crop on either side shows ≥ 30 % (A-AFR 60 / Keay LX, 55 / LV A) — a usable QA
+  signal;
+- but a different type scores the same as a match (A-AFR 35a / Keay LXI A 9.4 %): for cylindrical
+  amphorae the body silhouette does not discriminate. The types differ in rim, neck and toe —
+  where a 150 dpi drawing is weakest and Keay's variant drawings (often rim sections only) are
+  strongest.
+
+So a cross-reference is evidence about a model, not a replacement for it: each model stays traced
+from its own record's drawing.
+
+## What makes a good model
+
+From the pilot, Ettlinger, Hayes, Sciallano and A-AFR runs, in order of how often each decided
+the outcome:
+1. **The crop holds exactly one complete drawing** — rim to base, touching the axis. Most failures
+   are crops (cut rims, captions, a neighbour's drawing, whole plates), not tracing.
+2. **A filled section**, not an outline or stipple; restored (dashed, dotted) parts are not taken
+   as observed.
+3. **Upright, with an axis drawn** (or a symmetric silhouette to find one).
+4. **Enough pixels for the diagnostic zone**: the body survives 150 dpi, a rim profile does not.
+5. **Nothing drawn across the interior or wall** (rouletting, stamps, level lines) — handled with
+   flags, but each one is a chance to misfire.
+
+Candidate next steps for the capability (not built):
+- a per-model quality score from the flags plus cross-source agreement, shown in the browser and
+  used to choose which drawing of a type to model first;
+- snapping catalogue drawing boxes to embedded figures at ingest (DICOCER), so browser crops gain
+  too;
+- rim-detail models: the high-resolution rim section from a cross-referenced drawing (Keay)
+  scaled onto the body of a low-resolution complete profile, shown as a composite and labelled
+  with both sources;
+- an archetype per type: the median normalised profile across agreeing drawings, from all
+  sources.
 
 The browser honours a source's `rejected` list at once (no re-run needed).
 

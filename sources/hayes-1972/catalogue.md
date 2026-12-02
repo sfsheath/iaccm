@@ -1,13 +1,13 @@
 # Hayes 1972 Late Roman Pottery — corrected catalogue
 
-_Generated 2026-11-30 by `iaccm report hayes-1972` from `bundle/catalog.jsonl`. Do not edit by hand: corrections go in `sources/hayes-1972/corrections.yaml`; then `iaccm apply-rules hayes-1972` and re-run this report._
+_Generated 2026-12-02 by `iaccm report hayes-1972` from `bundle/catalog.jsonl`. Do not edit by hand: corrections go in `sources/hayes-1972/corrections.yaml`; then `iaccm apply-rules hayes-1972` and re-run this report._
 
 ## Summary
 
 - **Source file**: `Hayes_1972_Late Roman Pottery.pdf`
 - **Records**: 466
 - **Extracted by**: `anthropic:claude-opus-4-8` (466)
-- **Corrected after review**: 96 records, 96 field changes; reviewed by Claude (chat review, 2026-11-30), for Sebastian Heath
+- **Corrected after review**: 102 records, 104 field changes; reviewed by Claude (chat review, 2026-11-30), for Sebastian Heath
 - **Wares**: African Red Slip Ware (271), Late Roman C Ware (108), Egyptian Red Slip Ware (38), Cypriot Red Slip Ware (31), Tripolitanian Red Slip Ware (13), Çandarlı Ware (5)
 - **Dated**: 338 of 466 (73%)
 - **Drawing located**: 322 of 466 (69%)
@@ -1420,6 +1420,7 @@ _Extracted by anthropic:claude-opus-4-8_
 **Corrections**
 
 - date_start: 290 → 320; date_end: 375 → 400 — the extracted date (290-375) is Form 58's; Hayes: Type A: c. 320-380/400. [Hayes 1972, p.100 (PDF 126)]
+- source.rotate: 0 → 270 — plate printed sideways; turn the drawing 90 degrees clockwise (2026-12-01) [Hayes 1972, PDF p. 124]
 
 ### African Red Slip Ware Form 59B ✎
 
@@ -1436,8 +1437,9 @@ _Extracted by anthropic:claude-opus-4-8_
 **Corrections**
 
 - date_start: 290 → 320; date_end: 375 → 420 — the extracted date (290-375) is Form 58's; Hayes: Type B: c. 320-420. [Hayes 1972, p.100 (PDF 126)]
+- source.rotate: 0 → 270 — plate printed sideways; turn the drawing 90 degrees clockwise (2026-12-01) [Hayes 1972, PDF p. 124]
 
-### African Red Slip Ware Form 60
+### African Red Slip Ware Form 60 ✎
 
 **Ware** African Red Slip Ware · **Origin** — · **Date** AD 320–380 · **Shape** dish (rim, wall, base)
 
@@ -1448,6 +1450,10 @@ Shallow dish/plate with flaring wall and simple rim, low base. Large plate with 
 **Cross-references** Antioch 808
 
 _Extracted by anthropic:claude-opus-4-8_
+
+**Corrections**
+
+- source.rotate: 0 → 270 — plate printed sideways; turn the drawing 90 degrees clockwise (2026-12-01) [Hayes 1972, PDF p. 124]
 
 ### African Red Slip Ware Form 61 ✎
 
@@ -1465,7 +1471,7 @@ _Extracted by anthropic:claude-opus-4-8_
 
 - date_start: — → 325; date_end: — → 450 — Type A c. 325-400/420; Type B c. 400-450 (range of both). [Hayes 1972, p.107 (PDF 133)]
 
-### African Red Slip Ware Form 61A
+### African Red Slip Ware Form 61A ✎
 
 **Ware** African Red Slip Ware · **Origin** — · **Date** AD 325–400 · **Shape** dish (rim, wall, base)
 
@@ -1477,7 +1483,11 @@ Flat-based dish as Forms 58-59 but with incurved or vertical rim and external ch
 
 _Extracted by anthropic:claude-opus-4-8_
 
-### African Red Slip Ware Form 61B
+**Corrections**
+
+- source.rotate: 0 → 270 — plate printed sideways; turn the drawing 90 degrees clockwise (2026-12-01) [Hayes 1972, PDF p. 128]
+
+### African Red Slip Ware Form 61B ✎
 
 **Ware** African Red Slip Ware · **Origin** — · **Date** AD 400–450 · **Shape** dish (rim, wall, base)
 
@@ -1488,6 +1498,10 @@ Flat-based dish with vertical rim tending to overhang externally (sometimes hook
 **Cross-references** Lamboglia 1963 (form 53); Holwerda no. 633; Fletcher Valls 1954; Lamboglia 1963 form 53; Lamboglia 54; Lamboglia 53; Antioch 830-831
 
 _Extracted by anthropic:claude-opus-4-8_
+
+**Corrections**
+
+- source.rotate: 0 → 270 — plate printed sideways; turn the drawing 90 degrees clockwise (2026-12-01) [Hayes 1972, PDF p. 128]
 
 ### African Red Slip Ware Form 62 ✎
 
@@ -2583,7 +2597,7 @@ Intermediate classification uncertain between types A and B. Floor decorated wit
 
 _Extracted by anthropic:claude-opus-4-8_
 
-### African Red Slip Ware Form 104B
+### African Red Slip Ware Form 104B ✎
 
 **Ware** African Red Slip Ware · **Origin** — · **Date** AD 570–625 · **Shape** dishes (rim, foot, wall, base)
 
@@ -2595,7 +2609,11 @@ Slightly deeper dish with a more sloping floor; knobbed rim with less upward pro
 
 _Extracted by anthropic:claude-opus-4-8_
 
-### African Red Slip Ware Form 104C
+**Corrections**
+
+- source.rotate: 0 → 270 — plate printed sideways; turn the drawing 90 degrees clockwise (2026-12-01) [Hayes 1972, PDF p. 188]
+
+### African Red Slip Ware Form 104C ✎
 
 **Ware** African Red Slip Ware · **Origin** — · **Date** AD 550–625 · **Shape** bowls (rim, foot, wall, base)
 
@@ -2606,6 +2624,10 @@ Shallow bowl-shaped version with curved floor and rounded knobbed rim; body ofte
 **Cross-references** Hayes Form 103; Antioch 805p-u
 
 _Extracted by anthropic:claude-opus-4-8_
+
+**Corrections**
+
+- source.rotate: 0 → 270 — plate printed sideways; turn the drawing 90 degrees clockwise (2026-12-01) [Hayes 1972, PDF p. 188]
 
 ### African Red Slip Ware Form 104 var.
 
@@ -2631,7 +2653,7 @@ Shallow flaring dish with low foot, flat floor and gently rising wall to a simpl
 
 _Extracted by anthropic:claude-opus-4-8_
 
-### African Red Slip Ware Form 106
+### African Red Slip Ware Form 106 ✎
 
 **Ware** African Red Slip Ware · **Origin** Africa · **Date** AD 600–660 · **Shape** large plate (rim, wall, foot)
 
@@ -2642,6 +2664,10 @@ Large open dish with rounded or hooked rim, rouletted decoration near the edge o
 **Cross-references** Antioch 801
 
 _Extracted by anthropic:claude-opus-4-8_
+
+**Corrections**
+
+- source.rotate: 0 → 270 — plate printed sideways; turn the drawing 90 degrees clockwise (2026-12-01) [Hayes 1972, PDF p. 194]
 
 ### African Red Slip Ware Form 107
 

@@ -19,11 +19,9 @@ open:
   - "33 entries whose dates differ from Hayes 1972 for the form they cite (kept; see
     evidence/hayes-concordance.yaml). Extreme, for a look: CLAIR-D 58B1 (p.191) and CLAIR-D 95
     (p.194); see README.md."
-  - "Drawing boxes (source.bbox) were located by the model and have not been audited; some cut
-    off the drawing (A-AFR 2c was found from the browser)."
-corrections:
-  - id: A-AFR 2c
-    set: {source.bbox: [0.07, 0.48, 0.33, 0.86]}
-    source: "DICOCER p.17 (PDF 19), ink profile of the page"
-    note: >-
-      box started at 0.57, below the drawing's rim (drawing runs 0.485-0.75, caption to 0.86)
+  - "Drawing boxes now come from the PDF (drawings.py, 2026-12-01): 3,813 located exactly. The
+    model's boxes had cut off about half the drawings and put 761 records a page early. Still the
+    model's box (8 records, on pages where a frame went unclaimed): see evidence/drawings.yaml
+    unclaimed (18 frames, e.g. A-AFR 27a, AT-VN 434-561, DOLIUM 22, LUIS 80, PUN-VN 4242,
+    UNGUENT B3a: headings not matched; three drawings at a column foot)."
+corrections: []

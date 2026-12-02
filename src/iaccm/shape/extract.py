@@ -24,6 +24,7 @@ if TYPE_CHECKING:
     import numpy as np
 
 FLAGS = {
+    "figure_snapped": "crop snapped to the embedded figure image under the catalogue's drawing box",
     "mirrored": "section drawn right of the axis; mirrored before extraction",
     "outline": "wall drawn as a single line (no filled section); thickness is the line width",
     "mouth_lowered": "mouth line had to be lowered to stop a leak; rim tip may be clipped",
@@ -436,6 +437,17 @@ def extract(gray: np.ndarray, section_side: str | None = None) -> Extraction:
     if y_mouth - ytop > 6:
         flags.append("mouth_lowered")
     cavity, crossed = _join_above(cavity, barrier, y_mouth, xr, radius, solid[:, :xr])
+    # the mirror case: a line drawn across the mouth stopped the flood in the thin band above
+    # it, and the bowl itself, below the line, was left out. Only when the interior found is a
+    # sliver of the vessel's height (a footed bowl's foot-ring space is never joined: its floor
+    # is a real wall, and the interior above it is not a sliver)
+    cav_rows = np.nonzero(cavity.any(1))[0]
+    if cav_rows.max() - cav_rows.min() < 0.35 * (ybot - ytop):
+        flipped, joined_below = _join_above(cavity[::-1], barrier[::-1], -1, xr, radius,
+                                            solid[::-1, :xr])
+        if joined_below:
+            cavity = flipped[::-1].copy()
+            crossed = True
     if crossed:
         flags.append("level_line_crossed")
 
@@ -502,12 +514,17 @@ def extract(gray: np.ndarray, section_side: str | None = None) -> Extraction:
     cav_top = int(np.nonzero(cavity.any(1))[0].min())
     rim = comp.copy()
     rim[cav_top + int(0.15 * (cav_bottom - cav_top)) + 1 :] = False
+    if eyes:  # never a handle's arc: nothing near a handle or its eye is rim
+        near_handle = handle.copy()
+        for e in eyes:
+            near_handle |= e
+        rim &= ~ndi.binary_dilation(near_handle, iterations=band)
     if (rim & ~wall).sum() > 20:
         flags.append("rim_extended")
     wall |= rim
     # a line drawn across the interior (the rim's inner edge, a level line) has interior just
     # above and just below it: it is a drawing convention, not clay
-    k = radius + 4
+    k = radius + 10  # lines up to ~20 px thick; real wall never has interior on both sides
     up, down = np.zeros_like(cavity), np.zeros_like(cavity)
     for sh in range(1, k + 1):
         up[sh:] |= cavity[:-sh]

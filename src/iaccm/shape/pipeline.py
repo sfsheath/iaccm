@@ -130,6 +130,44 @@ def render_crop(
         return np.ascontiguousarray(np.rot90(arr, (rotate % 360) // 90))
 
 
+SNAP_SLACK = 0.03  # page fraction a catalogue drawing box is widened by when snapping
+SNAP_MAX_GROWTH = 2.0  # an image larger than this × the drawing box is a plate, not a figure
+
+
+def snap_to_figure(pdf: Path, page_pdf: int, bbox: list[float]) -> list[float] | None:
+    """The bbox of the embedded raster figure under a drawing box, normalised to the page, or
+    None. Sources whose plates are embedded drawings (DICOCER) place each drawing as its own
+    image: its bbox is the drawing's exact extent, where the catalogue box is an estimate that can
+    cut the rim or land on the caption. Whole-page scans (one image filling the page) never snap.
+    The box is widened by ``SNAP_SLACK`` (catalogue boxes are often a little low, starting below
+    the rim); the image must then lie partly under it (≥ 15 % of its area) and is the one with
+    most overlap.
+    """
+    import fitz
+
+    with fitz.open(pdf) as doc:
+        page = doc[page_pdf - 1]
+        r = page.rect
+        k = SNAP_SLACK
+        box0 = fitz.Rect(r.x0 + bbox[0] * r.width, r.y0 + bbox[1] * r.height,
+                         r.x0 + bbox[2] * r.width, r.y0 + bbox[3] * r.height)
+        box = fitz.Rect(r.x0 + (bbox[0] - k) * r.width, r.y0 + (bbox[1] - k) * r.height,
+                        r.x0 + (bbox[2] + k) * r.width, r.y0 + (bbox[3] + k) * r.height)
+        best, best_area = None, 0.0
+        for info in page.get_image_info():
+            im = fitz.Rect(info["bbox"]) & r
+            if (im.is_empty or im.get_area() > SNAP_MAX_GROWTH * box0.get_area()
+                    or min(info["width"], info["height"]) < 32):  # 1×1 patches: masks, not figures
+                continue
+            inter = (im & box).get_area()
+            if inter >= 0.15 * im.get_area() and inter > best_area:
+                best, best_area = im, inter
+        if best is None:
+            return None
+        return [round((best.x0 - r.x0) / r.width, 4), round((best.y0 - r.y0) / r.height, 4),
+                round((best.x1 - r.x0) / r.width, 4), round((best.y1 - r.y0) / r.height, 4)]
+
+
 def _slug(pdf: Path, short_title: str) -> str:
     sources = get_settings().sources_path.resolve()
     if pdf.resolve().parent.parent == sources:
@@ -196,9 +234,11 @@ def build(
         if rejected is not None:  # judged unusable in review: never modelled
             results.append(ShapeResult(fid, "rejected", f"review: {rejected}"))
             continue
-        gray = np.asarray(render_crop(pdf, rec.source.page_pdf, rec.source.bbox,
-                                      rotate=rec.source.rotate))
+        bbox = snap_to_figure(pdf, rec.source.page_pdf, rec.source.bbox) or rec.source.bbox
+        gray = np.asarray(render_crop(pdf, rec.source.page_pdf, bbox, rotate=rec.source.rotate))
         ex = extract(gray, section_side(slug))
+        if bbox is not rec.source.bbox:
+            ex.flags.insert(0, "figure_snapped")
         if qa and ex.cavity is not None:
             shown = ex.gray if ex.gray is not None else gray  # deskewed crop if rotated
             _qa_overlay(qa_dir / slug / f"{stem}.qa.png", shown, ex)
@@ -208,7 +248,7 @@ def build(
             continue
         prof = Profile(
             form_id=fid, source=rec.source.short_title, source_slug=slug,
-            page_pdf=rec.source.page_pdf, bbox=rec.source.bbox, method=ex.method,
+            page_pdf=rec.source.page_pdf, bbox=bbox, method=ex.method,
             mirrored=ex.mirrored, flags=ex.flags, **normalise(ex),  # type: ignore[arg-type]
         )
         d = out / slug
