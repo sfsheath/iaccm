@@ -1,0 +1,13 @@
+# Productions: wares that are one production under the names different sources give it, so share
+# one typological numbering. Used by the browser's cross-reference links (browse/index.py): when a
+# printed reference ('Hayes 34') names forms of several productions (ARS Form 34, ESA Hayes 34,
+# ESB Hayes 34), a citing record keeps only the forms of its own production — 'Hayes 34' on a
+# Claire A record is ARS Hayes 34, never the Eastern Sigillata forms Hayes numbered separately.
+# A ware not listed is a production of its own. Patterns: a trailing * matches any ending.
+African Red Slip Ware: [African Red Slip Ware, CLAIR-A, CLAIR-C, CLAIR-D]
+Late Roman C Ware: [Late Roman C Ware, LATE-C]
+Çandarlı Ware: [Çandarlı Ware, Çandarlı]
+Thin-walled: [Thin-walled, PAR-FIN]
+# Western sigillata: Dragendorff's and Ritterling's numbers are shared across the productions.
+Western terra sigillata: [Italian terra sigillata, SIG-IT, TSI, TSNI, TSH, SIG-SG, "Sigillata, Dragendorff 1895"]
+Amphorae: ["A-*", "Amphore *", Roman amphora, Roman amphorae]

@@ -28,6 +28,11 @@ _FILLER = frozenset(
     "form forme formes forma forms type types tipo typ class classe variant variante var no n"
     .split()
 )
+# Authors who numbered both fine-ware forms and amphora types: from a record that is not a
+# transport amphora, 'Lamboglia 2' is a form of his sigillata chiara numbering (1941, 1958,
+# 1963), not his amphora type 2 (1955).
+_TWO_NUMBERINGS = frozenset({"lamboglia"})
+_YEARS = re.compile(r"\b(1[5-9]\d\d|20\d\d)\b")
 _YEAR = re.compile(r"^(1[89]|20)\d\d$")
 # A trailing variant letter as its own token: "Keay XXV B" → family "Keay XXV".
 _VARIANT_TOKEN = re.compile(r" [A-Za-z](\.\d+)?$")
@@ -122,6 +127,26 @@ def marabini_forms(text: str, catalogue: Mapping[int, list[str]]) -> list[str] |
     return out
 
 
+def load_productions() -> list[tuple[str, list[str]]]:
+    """sources/ware-productions.yaml: production → the ware names (and 'X*' patterns) it covers."""
+    from ..config import get_settings
+    path = get_settings().root / "sources" / "ware-productions.yaml"
+    if not path.exists():
+        return []
+    import yaml
+    data = yaml.safe_load(path.read_text(encoding="utf-8")) or {}
+    return [(str(k), [str(w) for w in v or []]) for k, v in data.items()]
+
+
+def production_of(ware: str, productions: list[tuple[str, list[str]]]) -> str:
+    """The production a ware belongs to; a ware not listed is its own."""
+    for name, members in productions:
+        for m in members:
+            if ware == m or (m.endswith("*") and ware.startswith(m[:-1])):
+                return name
+    return ware
+
+
 def _load_marabini_catalogue() -> dict[int, list[str]]:
     from ..config import get_settings
     path = get_settings().root / "sources" / "marabini-1973" / "evidence" / "catalogue.yaml"
@@ -181,6 +206,8 @@ class SourceInfo:
     citation: str | None = None
     pdf: str | None = None
     cite_as: list[str] = field(default_factory=list)
+    refs_elsewhere: list[str] = field(default_factory=list)
+    cited_years: list[int] = field(default_factory=list)
     corrections: CorrectionsFile | None = None
     rights: Rights = field(default_factory=Rights)
     records: list[FormRecord] = field(default_factory=list)
@@ -220,6 +247,7 @@ class BrowseIndex:
         profiles: Mapping[str, SourceProfile],
         corrections: Mapping[str, CorrectionsFile | None] | None = None,
         shapes: Mapping[str, Profile] | None = None,
+        productions: list[tuple[str, list[str]]] | None = None,
     ) -> None:
         corrections = corrections or {}
         by_title = {p.short_title: p for p in profiles.values()}
@@ -227,7 +255,9 @@ class BrowseIndex:
         for p in sorted(profiles.values(), key=lambda p: p.short_title):
             self.sources[p.slug] = SourceInfo(
                 slug=p.slug, title=p.short_title, kind=p.kind, citation=p.citation, pdf=p.pdf,
-                cite_as=list(p.cite_as), corrections=corrections.get(p.slug), rights=p.rights,
+                cite_as=list(p.cite_as), refs_elsewhere=list(p.refs_elsewhere),
+                cited_years=list(p.cited_years),
+                corrections=corrections.get(p.slug), rights=p.rights,
             )
         self._slug: dict[str, str] = {}
         for r in records:
@@ -266,6 +296,7 @@ class BrowseIndex:
             for k in self._keys(family_key(r.id), r):
                 if r not in self._family[k]:
                     self._family[k].append(r)
+        self._productions = load_productions() if productions is None else productions
         self._marabini_cat = _load_marabini_catalogue() if any(
             i.startswith("Marabini ") for i in self.by_id) else {}
         self._cited_by: dict[str, list[tuple[FormRecord, str]]] = defaultdict(list)
@@ -305,6 +336,55 @@ class BrowseIndex:
         return {k for k in keys if k}
 
     def resolve(self, text: str, exclude: FormRecord | None = None) -> RefLink:
+        """Resolve a printed reference (``_resolve_all``), then, for a citing record, narrow a
+        reference that names forms of several productions: the citing record's own production
+        if any target is of it ('Hayes 34' on CLAIR-A → ARS Hayes 34, not ESA/ESB Hayes 34);
+        else the forms of the source that the reference names by its citation ('Hayes')."""
+        link = self._resolve_all(text, exclude)
+        head = (ref_key(text).split() or [""])[0]
+        if (link.targets and (years := set(_YEARS.findall(text)))
+                and any(head == ref_key(c) for src in self.sources.values() for c in src.cite_as)):
+            # 'Hayes 1983 type 2' (Knossos) is neither Hayes 1972 nor the Atlante's (1985) ESA
+            # Hayes forms: when IACCM holds a publication by the author a reference names, a
+            # reference with a year keeps only forms from sources of that year. ('Goudineau
+            # 1968, 1' still reaches the Atlante's TSNI Goud. 1: no Goudineau source is held.)
+            kept = [t for t in link.targets if years & self._years(t)]
+            link = RefLink(link.text, kept, link.match if kept else "none")
+        if exclude is not None and link.targets:
+            src = self.sources.get(self._slug.get(exclude.id, ""))
+            if src and any(ref_key(n) == head for n in src.refs_elsewhere):
+                return RefLink(link.text, [], "none")
+        prod = lambda r: production_of(r.ware, self._productions)  # noqa: E731
+        if (exclude is not None and link.targets and head in _TWO_NUMBERINGS
+                and not self._amphora(exclude)):
+            # 'Lamboglia 2' on a sigillata chiara record is Lamboglia's chiara form 2, never the
+            # amphora Lamboglia 2
+            kept = [t for t in link.targets if not self._amphora(t)]
+            link = RefLink(link.text, kept, link.match if kept else "none")
+        if exclude is None or len(link.targets) < 2:
+            return link
+        if len({prod(t) for t in link.targets}) < 2:
+            return link
+        own = [t for t in link.targets if prod(t) == prod(exclude)]
+        if not own:
+            head = (ref_key(text).split() or [""])[0]
+            own = [t for t in link.targets
+                   if head and any(ref_key(c) == head
+                                   for c in self.sources[self._slug[t.id]].cite_as)]
+        return RefLink(link.text, own, link.match) if own else link
+
+    def _amphora(self, rec: FormRecord) -> bool:
+        """A transport amphora (by its ware; a fine-ware 'amphora' such as CLAIR-B 88 is not)."""
+        return production_of(rec.ware, self._productions) == "Amphorae"
+
+    def _years(self, rec: FormRecord) -> set[str]:
+        """Years of the source a record comes from: its slug's and every year in its citation."""
+        slug = self._slug.get(rec.id, "")
+        src = self.sources.get(slug)
+        return set(_YEARS.findall(slug.replace("-", " "))) | (set(
+            _YEARS.findall(src.citation or "")) | {str(y) for y in src.cited_years} if src else set())
+
+    def _resolve_all(self, text: str, exclude: FormRecord | None = None) -> RefLink:
         """Resolve one printed reference to records: the whole key, else its longest leading
         part that still names a number ('Hayes 48 A et B' → Hayes 48A), else the type it names
         (its family). A bare in-book reference ('Form 73B' on a Hayes ARS record) is also tried

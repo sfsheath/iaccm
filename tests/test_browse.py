@@ -70,9 +70,9 @@ def test_cross_refs_resolve_between_sources(ix: BrowseIndex) -> None:
     links = {x.text: x for x in ix.links(ix.by_id["CLAIR-C 50B"])}
     assert [t.id for t in links["Hayes 50B"].targets] == [f"{ARS} Form 50B"]
     assert [t.id for t in links["Keay XXV.B"].targets] == ["Keay XXV B"]
-    # Hayes numbers per ware: 'Hayes 3' is LRC Form 3 AND ARS 3A/3B (breadth, never a subset)
-    assert {t.id for t in links["Hayes 3"].targets} == {f"{LRC} Form 3", f"{ARS} Form 3A",
-                                                        f"{ARS} Form 3B"}
+    # Hayes numbers per ware: 'Hayes 3' is LRC Form 3 and ARS 3A/3B; on a Claire C (ARS)
+    # record it is the ARS forms only (sources/ware-productions.yaml)
+    assert {t.id for t in links["Hayes 3"].targets} == {f"{ARS} Form 3A", f"{ARS} Form 3B"}
     assert links["Stamp M.X 12"].match == "none"  # a shortened key must keep its number
     assert links["Lamboglia 40 bis"].targets == []
     # a long printed reference matches on its leading part
@@ -288,3 +288,32 @@ def test_every_source_has_a_citation_shown_with_italics() -> None:
     assert all(p.citation for p in PROFILES.values()), [s for s, p in PROFILES.items() if not p.citation]
     assert citation_html("Hayes, J. W. *Late Roman Pottery*. 1972.") == (
         "Hayes, J. W. <em>Late Roman Pottery</em>. 1972.")
+
+
+def test_hayes_numbers_link_within_the_citing_production_and_year() -> None:
+    """'Hayes 34' on a Claire A record is ARS Hayes 34, not the Eastern Sigillata forms Hayes
+    numbered separately; an amphora citing it gets the Hayes 1972 form; 'Hayes 1983 type 2' is
+    another book; a source whose 'Hayes' is another publication is not linked."""
+    atl, con = "Atlante II 1985", "Ettlinger Conspectus 1990"
+    recs = [rec(f"{ARS} Form 34", ARS, HAYES), rec("ESA Hayes 34", "ESA", atl),
+            rec("ESB Hayes 34", "ESB", atl), rec(f"{ARS} Form 2", ARS, HAYES),
+            rec("ESA Hayes 2", "ESA", atl),
+            rec("CLAIR-A 34", "CLAIR-A", DICO, ["Hayes 34"]),
+            rec("ESA 99", "ESA", atl, ["Hayes 34"]),
+            rec("Keay LXII", "A-AFR", KEAY, ["Hayes 34"], vessel_class="amphora"),
+            rec("A-ORI Rb197", "A-ORI", DICO, ["Hayes 1983 type 2"], vessel_class="amphora"),
+            rec("Conspectus 11.1", "Italian terra sigillata", con, ["Hayes 34"]),
+            rec("Amphore italique Lamboglia 2", "Amphore italique", DICO, vessel_class="amphora"),
+            rec(f"{ARS} Form 9A", ARS, HAYES, ["Lamboglia 2"])]
+    profs = {**PROFILES, "atlante-ii-1985": prof("atlante-ii-1985", atl),
+             "ettlinger-1990": prof("ettlinger-1990", con).model_copy(
+                 update={"refs_elsewhere": ["Hayes"]})}
+    prods = [("African Red Slip Ware", [ARS, "CLAIR-A"]), ("Amphorae", ["A-*", "Amphore *"])]
+    x = BrowseIndex(recs, profs, productions=prods)
+    ids = lambda rid: [[t.id for t in l.targets] for l in x.links(x.by_id[rid])]  # noqa: E731
+    assert ids("CLAIR-A 34") == [[f"{ARS} Form 34"]]
+    assert ids("ESA 99") == [["ESA Hayes 34"]]
+    assert ids("Keay LXII") == [[f"{ARS} Form 34"]]
+    assert ids("A-ORI Rb197") == [[]]
+    assert ids("Conspectus 11.1") == [[]]
+    assert ids(f"{ARS} Form 9A") == [[]]  # Lamboglia's chiara form 2, not the amphora

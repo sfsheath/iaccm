@@ -98,6 +98,12 @@ class SourceProfile(BaseModel):
     # printed reference "Hayes 50B" resolve to "African Red Slip Ware Form 50B" (the browser's
     # cross-reference links). Empty when ids already carry the citation form (Keay).
     cite_as: list[str] = []
+    # Names this source uses for another publication than the one IACCM holds under that name
+    # (Conspectus "Hayes 1" is not Hayes 1972): its references by these names are not linked.
+    refs_elsewhere: list[str] = []
+    # Other years other books give this source ('Dressel 1895' in DICOCER): a reference with one
+    # of these years, or a year in `citation`, is to this source.
+    cited_years: list[int] = []
     # Ware for a form whose page states none (and no --ware override applies).
     default_ware: str | None = None
     # Descriptive, from profile.yaml: what kind of source it is (monograph, dictionary, …),
