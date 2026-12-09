@@ -1,0 +1,17 @@
+# Review of the automatically generated 3D shapes for Dragendorff Taf. I-III (docs/shapes.md).
+# Dragendorff draws the section (filled black) on the LEFT and the elevation on the right;
+# 9, 10 and 52-55 are drawn in elevation only (symmetric outline).
+section_side: left
+# Reviewed 2026-12-06 against the QA overlays (.cache/shapes/dragendorff-1895/). Form 13 fails
+# (interior leaks) and is not modelled.
+rejected:
+  "Dragendorff 9": "relief decoration in elevation traced as the wall"
+  "Dragendorff 10": "relief decoration in elevation traced as the wall"
+  "Dragendorff 11": "the snap to a figure took form 14's drawing below, not form 11"
+  "Dragendorff 12": "only the neck above the handles was traced"
+  "Dragendorff 39": "the plan view (from above) was traced, not the section"
+  "Dragendorff 41": "the cut decoration on the elevation was traced as part of the wall"
+  "Dragendorff 48": "drawn in elevation; the hatched decoration was traced as a ragged wall"
+  "Dragendorff 52": "only the band below the rim was traced"
+  "Dragendorff 53": "handles and relief decoration confused the trace; body not closed"
+  "Dragendorff 54": "relief decoration traced as the wall; neck and foot partly lost"

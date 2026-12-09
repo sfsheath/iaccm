@@ -40,4 +40,30 @@ drawings** for the project's own members, which he considers fair use. The excep
 
 Everything else above still holds: the repository, the bundle and anything public carry no
 plates. With `--no-drawings` the build is facts only and needs no exception. Do not widen this
-(public hosting, whole pages, PDFs) without the owner's explicit decision.
+(public hosting, whole pages, PDFs) without the owner's explicit decision — whole pages of a
+source marked shareable are the one decided case (below).
+
+## Sources marked shareable: `rights` in profile.yaml (2026-12-06)
+
+A source's profile can record that its pages may be shared — a book out of copyright, or one
+under an open licence. The owner sets this per source; IACCM records the status, never a legal
+argument for it (owner's decision: no `basis` field).
+
+```yaml
+rights:
+  status: public-domain-us   # in-copyright (default) | public-domain | public-domain-us | open-licence
+  share: pages               # crops (default) | pages
+  scan: https://…            # where the scan comes from
+  scan_licence: ""           # the scan provider's licence, as they state it
+  attribution: "…"           # credit line shown with every image of the source
+```
+
+- Without a `rights` block a source is `in-copyright`, `share: crops`: everything above applies.
+- `share: pages` (allowed only with a status other than `in-copyright`): the whole page is also
+  shown — in the local browser, and in the hosted build as one image per page — with the status
+  and the scan's credit next to every image of the source. Crops are made as for any source.
+- PDFs stay git-ignored even for shareable sources; the source folder has a script that fetches
+  the scan again (e.g. `sources/oelmann-1914/fetch.sh`).
+- `public-domain-us` means public domain in the United States only (e.g. published before 1931)
+  — not necessarily elsewhere. The hosted browser is still behind its login.
+- First use: Oelmann 1914, *Die Keramik des Kastells Niederbieber* (`sources/oelmann-1914/`).

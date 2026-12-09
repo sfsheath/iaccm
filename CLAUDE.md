@@ -79,8 +79,43 @@ resolved. Report that table and the diffstat. A running `iaccm browse --serve` r
 otherwise tell the owner to run `iaccm browse --serve --open` on his machine. Not a mandatory step
 after every change, and never commit or push for him.
 
+**File deletion (owner, 2026-12-06).** The owner wants deletion enabled for the whole `iaccm`
+folder in every session. The app grants it per session only, so at the start of any session that
+works in this folder through the desktop bridge, request delete permission for the `iaccm` root
+once, before other work (it also lets git remove its own lock files). Still delete only what a
+task needs; scratch goes in `tmp/`.
+
 The bar for "it works": index/prompt/model changes still pass `iaccm eval` (case format and pass
 bar: `src/iaccm/evals.py`).
+
+## Direction (future goal, owner 2026-12-02)
+
+IACCM is heading towards **one integrated tool** for real archaeological work, not a collection
+of separate tools. Laying the foundation for it should come sooner rather than later; new work
+should move towards it, not add another separate front end. The aim is a robust, well-built
+system with room for future development built in.
+
+- **One user tool, three ways in:** the typology browser, identification from a photo, and live
+  identification from the camera (`docs/plans/live-camera.md`). They share one catalogue,
+  shape profiles, copyright firewall and **one identification record format** (photo and camera
+  produce the same record), and the user moves freely between them (identify → open the record
+  → its variants and cross-references → back; from a form, "compare with this sherd").
+- **One local server and one web interface.** Today there are two (Gradio for identification,
+  the stdlib `browse` server). Consolidate on the browse server, which the camera mode's custom
+  JS needs anyway; identification moves into it, and Gradio is retired or kept only as a
+  developer test bench. Porting identification comes before the camera work.
+- **The split is by audience, not feature.** The user tool (browse, identify, records) reads
+  what the curator side produces: ingest on Torch, corrections, `rebuild-browser`, `shapes`,
+  `eval`, which stay CLI and chat-driven.
+- **One shell, separate modules.** `browse/`, `agent/`, `shape/`, `retrieve/` stay separate,
+  with clear interfaces; integration means a shared shell and shared data models, not one large
+  module.
+- **Degrade, don't split, offline:** browsing and local outline matching work offline;
+  model-backed identification needs the network (Claude) or a local model. The tool reports
+  which modes are available rather than becoming separate tools.
+- **Packaging later:** one app (Electron or Tauri) wrapping one server plus a bundled Python
+  runtime, when the tool goes to users outside the project. Keep the interface plain HTML/JS so
+  wrapping is a packaging job, not a rewrite.
 
 ## Status
 

@@ -13,12 +13,16 @@ model has compared it (that is the founding bug in a scaling costume). ``verify_
 from __future__ import annotations
 
 import re
+from pathlib import Path
+
+import yaml
 
 from ..catalog.models import Candidate, FormRecord, PartType
 from ..catalog.store import CatalogStore
+from ..config import get_settings
 
 # Boost weights (relative ordering only — never a threshold that drops anything).
-_W_ARCHETYPE = 1.0  # per shared gross-shape archetype
+_W_ARCHETYPE = 1.0  # the form carries ANY of the triage's gross-shape archetypes (hit or miss)
 _W_CROSS_REF = 2.0  # per shared cross-reference the conversation named (e.g. "Drag. 29")
 _W_WARE = 3.0  # the conversation named this exact ware/family
 
@@ -110,9 +114,49 @@ def _interleave_bands(scored: list[tuple[float, int, Candidate]]) -> list[Candid
     return out
 
 
+def load_ware_aliases(sources_dir: Path | None = None) -> dict[str, list[str]]:
+    """Ware → the names it is called by in words, merged from every ``sources/*/wares.yaml`` plus
+    the family names in ``sources/ware-families.yaml`` (each given to every member ware).
+
+    Coded wares (DICOCER ``SIG-SG``, Atlante ``TSH``) can't be matched from prose by their catalogue
+    name; this is what lets a triage read of "South Gaulish sigillata" boost ``SIG-SG``, and a
+    family-level read ("terra sigillata") boost all its members. A missing or unreadable file
+    contributes nothing (boosts are ordering only)."""
+    root = sources_dir if sources_dir is not None else get_settings().sources_path
+    out: dict[str, list[str]] = {}
+    fam = root / "ware-families.yaml"
+    try:
+        families = yaml.safe_load(fam.read_text(encoding="utf-8")) if fam.is_file() else {}
+    except (OSError, yaml.YAMLError):
+        families = {}
+    for spec in (families or {}).values() if isinstance(families, dict) else []:
+        if not isinstance(spec, dict):
+            continue
+        names = [str(a) for a in spec.get("aliases") or []]
+        for ware in spec.get("wares") or []:
+            out.setdefault(str(ware), []).extend(names)
+    for p in sorted(root.glob("*/wares.yaml")) if root.is_dir() else []:
+        try:
+            data = yaml.safe_load(p.read_text(encoding="utf-8")) or {}
+        except (OSError, yaml.YAMLError):
+            continue
+        if not isinstance(data, dict):
+            continue
+        for ware, names in data.items():
+            if isinstance(names, str):
+                names = [names]
+            out.setdefault(str(ware), []).extend(str(n) for n in names or [])
+    return out
+
+
 class Retriever:
-    def __init__(self, catalog: CatalogStore | None = None) -> None:
+    def __init__(
+        self,
+        catalog: CatalogStore | None = None,
+        ware_aliases: dict[str, list[str]] | None = None,
+    ) -> None:
         self.catalog = catalog or CatalogStore()
+        self.ware_aliases = load_ware_aliases() if ware_aliases is None else ware_aliases
 
     def candidates_for_part(
         self,
@@ -175,14 +219,19 @@ class Retriever:
         t = f" {t} "
         wares: set[str] = set()
         xrefs: set[str] = set()
+        checked: set[str] = set()
         for f in self.catalog:
-            nw = _norm(f.ware)
-            # Also match the ware name minus a generic trailing "ware" (most Hayes wares carry it,
-            # e.g. "African Red Slip Ware"), so a triage/family read of "African Red Slip" still
-            # lifts it. Ordering-only, so a loose match merely nudges rank — never filters (rule 2).
-            core = nw[:-5] if nw.endswith(" ware") else nw
-            if _matchable(core) and f" {core} " in t:
-                wares.add(f.ware)
+            if f.ware not in checked:
+                checked.add(f.ware)
+                nw = _norm(f.ware)
+                # Also match the ware name minus a generic trailing "ware" (most Hayes wares carry
+                # it, e.g. "African Red Slip Ware"), so a triage/family read of "African Red Slip"
+                # still lifts it. Ordering-only: a loose match nudges rank, never filters (rule 2).
+                core = nw[:-5] if nw.endswith(" ware") else nw
+                # Aliases (sources/*/wares.yaml) match as written, without that suffix trimming.
+                names = [core] + [_norm(a) for a in self.ware_aliases.get(f.ware, [])]
+                if any(_matchable(n) and f" {n} " in t for n in names):
+                    wares.add(f.ware)
             for x in f.cross_refs:
                 nx = _norm(x)
                 if _matchable(nx) and f" {nx} " in t:
@@ -214,7 +263,9 @@ class Retriever:
             ware_hit = _norm(f.ware) in pref if pref else False
             xref_hits = [x for x in f.cross_refs if _norm(x) in xref] if xref else []
             score = (
-                _W_ARCHETYPE * len(arch_hits)
+                # Hit or miss, not a count: counting rewarded forms tagged with many archetypes
+                # (a bowl also tagged plate/dish) over a form tagged precisely with one.
+                _W_ARCHETYPE * (1 if arch_hits else 0)
                 + _W_WARE * (1 if ware_hit else 0)
                 + _W_CROSS_REF * len(xref_hits)
             )

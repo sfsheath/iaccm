@@ -1,6 +1,6 @@
 # Atlante II 1985 — corrected catalogue
 
-_Generated 2026-12-02 by `iaccm report atlante-ii-1985` from `bundle/catalog.jsonl`. Do not edit by hand: corrections go in `sources/atlante-ii-1985/corrections.yaml`; then `iaccm apply-rules atlante-ii-1985` and re-run this report._
+_Generated 2026-12-07 by `iaccm report atlante-ii-1985` from `bundle/catalog.jsonl`. Do not edit by hand: corrections go in `sources/atlante-ii-1985/corrections.yaml`; then `iaccm apply-rules atlante-ii-1985` and re-run this report._
 
 ## Summary
 

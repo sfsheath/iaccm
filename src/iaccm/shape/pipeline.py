@@ -11,6 +11,10 @@ contain plate pixels, so they stay in the git-ignored cache (docs/copyright.md).
 Review: ``sources/<slug>/shapes.yaml`` lists forms whose extraction was judged unusable
 (``rejected: {form id: reason}``). They are recorded as "rejected" in the manifest, never modelled,
 and so never shown in the browser.
+
+A form with further drawings (``FormRecord.drawings``) is traced from each, and the best profile
+is modelled (``best_drawing``; the ranking is ``_score``). ``drawing: {form id: n}`` in shapes.yaml
+pins the choice in review (0 = the main drawing, n = the n-th further one).
 """
 
 from __future__ import annotations
@@ -23,12 +27,16 @@ from collections import defaultdict
 from collections.abc import Callable
 from dataclasses import dataclass, field
 from pathlib import Path
+from typing import TYPE_CHECKING
 
-from ..catalog.models import FormRecord
+from ..catalog.models import FormRecord, SourcePointer
 from ..catalog.store import CatalogStore
 from ..config import get_settings
 from ..ingest import pdf as pdfmod
 from .models import Profile
+
+if TYPE_CHECKING:
+    from .extract import Extraction
 
 CROP_DPI = 300
 
@@ -55,6 +63,19 @@ def load_review(slug: str) -> dict[str, str]:
     """form id → reason, from ``sources/<slug>/shapes.yaml`` (absent file → nothing rejected)."""
     rej = _shapes_yaml(slug).get("rejected") or {}
     return {str(k): str(v) for k, v in rej.items()} if isinstance(rej, dict) else {}
+
+
+def pinned_drawing(slug: str) -> dict[str, int]:
+    """form id → drawing index chosen in review (``drawing:`` in shapes.yaml)."""
+    pins = _shapes_yaml(slug).get("drawing") or {}
+    return {str(k): int(v) for k, v in pins.items()} if isinstance(pins, dict) else {}
+
+
+def no_handles(slug: str) -> dict[str, str]:
+    """form id → reason, for models kept but whose handles were judged false in review
+    (decoration, a rim flange or a knob taken for a handle): ``no_handles:`` in shapes.yaml."""
+    nh = _shapes_yaml(slug).get("no_handles") or {}
+    return {str(k): str(v) for k, v in nh.items()} if isinstance(nh, dict) else {}
 
 
 def section_side(slug: str) -> str | None:
@@ -99,8 +120,7 @@ def sample_from_grades(grades_csv: Path, n: int, grade: str = "A", seed: int = 1
     return picked + rest[: max(0, n - len(picked))]
 
 
-def _pdf_for(rec: FormRecord) -> Path | None:
-    src = rec.source
+def _pdf_for(src: SourcePointer | None) -> Path | None:
     if src is None:
         return None
     for p in pdfmod.local_pdfs():  # file name first: hashing every PDF is slow
@@ -205,9 +225,7 @@ def build(
     say: Callable[[str], object] = print,
 ) -> list[ShapeResult]:
     """Extract, normalise and revolve each form; write outputs and upsert the manifest."""
-    import numpy as np
-
-    from .extract import extract, normalise
+    from .extract import normalise
     from .revolve import vessel_mesh_smooth, write_obj, write_preview
 
     s = get_settings()
@@ -224,7 +242,7 @@ def build(
         if rec is None or rec.source is None or rec.source.bbox is None:
             results.append(ShapeResult(fid, "skipped", "no catalogue record with a drawing bbox"))
             continue
-        pdf = _pdf_for(rec)
+        pdf = _pdf_for(rec.source)
         if pdf is None or rec.source.page_pdf is None:
             results.append(ShapeResult(fid, "skipped", "source PDF not found locally"))
             continue
@@ -234,22 +252,43 @@ def build(
         if rejected is not None:  # judged unusable in review: never modelled
             results.append(ShapeResult(fid, "rejected", f"review: {rejected}"))
             continue
-        bbox = snap_to_figure(pdf, rec.source.page_pdf, rec.source.bbox) or rec.source.bbox
-        gray = np.asarray(render_crop(pdf, rec.source.page_pdf, bbox, rotate=rec.source.rotate))
-        ex = extract(gray, section_side(slug))
-        if bbox is not rec.source.bbox:
-            ex.flags.insert(0, "figure_snapped")
-        if qa and ex.cavity is not None:
-            shown = ex.gray if ex.gray is not None else gray  # deskewed crop if rotated
-            _qa_overlay(qa_dir / slug / f"{stem}.qa.png", shown, ex)
-        if not ex.ok:
+        drawings = [d for d in rec.all_drawings() if d.page_pdf is not None]
+        pin = pinned_drawing(slug).get(fid)
+        tried: list[tuple[int, SourcePointer, list[float], Extraction]] = []
+        for i, src in enumerate(drawings):
+            if pin is not None and i != pin:
+                continue
+            dpdf = pdf if src.source_file == rec.source.source_file else _pdf_for(src)
+            if dpdf is None:
+                continue
+            false_handles = fid in no_handles(slug)
+            bbox, gray, ex = _trace(dpdf, src, slug, handles=not false_handles)
+            if false_handles:  # handles judged false in review: none were looked for
+                ex.flags.append("handles_dropped")
+            if qa and ex.cavity is not None:
+                shown = ex.gray if ex.gray is not None else gray  # deskewed crop if rotated
+                name = stem if i == 0 else f"{stem}.d{i}"
+                _qa_overlay(qa_dir / slug / f"{name}.qa.png", shown, ex)
+            tried.append((i, src, bbox, ex))
+        if not tried:
+            results.append(ShapeResult(fid, "skipped", f"no drawing {pin} to trace"))
+            continue
+        ok = [t for t in tried if t[3].ok]
+        if not ok:
+            ex = tried[0][3]
             results.append(ShapeResult(fid, "failed", ex.reason, ex.flags))
             say(f"  ✗ {fid}: {ex.reason}")
             continue
+        scored = [(t, normalise(t[3])) for t in ok]
+        (idx, src, bbox, ex), norm = max(scored, key=lambda tn: _score(tn[1], tn[0][3]))
+        if len(tried) > 1:
+            ex.flags.append("best_drawing")
+        if pin is not None:
+            ex.flags.append("drawing_pinned")
         prof = Profile(
             form_id=fid, source=rec.source.short_title, source_slug=slug,
-            page_pdf=rec.source.page_pdf, bbox=bbox, method=ex.method,
-            mirrored=ex.mirrored, flags=ex.flags, **normalise(ex),  # type: ignore[arg-type]
+            page_pdf=src.page_pdf, bbox=bbox, drawing=idx, method=ex.method,
+            mirrored=ex.mirrored, flags=ex.flags, **norm,  # type: ignore[arg-type]
         )
         d = out / slug
         d.mkdir(parents=True, exist_ok=True)
@@ -264,9 +303,58 @@ def build(
                  for p in (pj, obj, png)]
         results.append(ShapeResult(fid, "ok", "", ex.flags, files))
         say(f"  ✓ {fid}: {prof.method}, aspect {prof.aspect:.2f}"
+            + (f", from drawing {idx} of {len(drawings)} (0 = main)" if len(drawings) > 1 else "")
             + (f"  [{', '.join(ex.flags)}]" if ex.flags else ""))
     _upsert_manifest(out / "manifest.jsonl", results)
     return results
+
+
+def _trace(
+    pdf: Path, src: SourcePointer, slug: str, handles: bool = True
+) -> tuple[list[float], object, Extraction]:
+    """Crop one drawing and trace its profile: (bbox used, grayscale crop, Extraction)."""
+    import numpy as np
+
+    from .extract import extract
+
+    assert src.bbox is not None and src.page_pdf is not None
+    bbox = snap_to_figure(pdf, src.page_pdf, src.bbox) or src.bbox
+    gray = np.asarray(render_crop(pdf, src.page_pdf, bbox, rotate=src.rotate))
+    side = section_side(slug)
+    ex = extract(gray, side, find_handles=handles)
+    # (not when review found this drawing's handles false: the other half would be chosen only
+    # for the false handle)
+    if handles and ex.ok and "outline" in ex.flags and not ex.handles and side is None:
+        # an outline drawing has two equal halves: if this one's handle could not be
+        # followed (its eye flooded, a faint line), the other half's may be
+        alt = extract(gray, "left" if ex.mirrored else "right")
+        if alt.ok and alt.handles:
+            alt.flags.append("other_half")
+            ex = alt
+    if bbox is not src.bbox:
+        ex.flags.insert(0, "figure_snapped")
+    return bbox, gray, ex
+
+
+# Flags that mark a doubtful trace: used to rank a form's drawings against each other.
+_DOUBTFUL = frozenset({"symmetry_axis", "weak_axis", "mouth_lowered", "extra_ink",
+                       "interior_line_dropped", "other_half"})
+
+
+def _score(norm: dict[str, object], ex: Extraction) -> tuple[bool, bool, bool, int, float]:
+    """Rank of a traced drawing among a form's drawings, best highest:
+    1. plausible: at most two handles (more are hatching or a neighbour read as handles) and a
+       drawn axis (not one guessed from the silhouette);
+    2. a section reaching the axis at its base (a whole profile; a broken fragment can pass this
+       too, which is why it does not come first);
+    3. traced handles;
+    4. fewer doubtful flags;
+    5. the taller section."""
+    plausible = len(ex.handles) <= 2 and "symmetry_axis" not in ex.flags
+    px = norm.get("px_height")
+    return (plausible, bool(norm.get("complete_to_axis")), bool(ex.handles),
+            -len(_DOUBTFUL.intersection(ex.flags)),
+            float(px) if isinstance(px, (int, float)) else 0.0)
 
 
 def _upsert_manifest(path: Path, results: list[ShapeResult]) -> None:

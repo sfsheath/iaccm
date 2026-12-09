@@ -3,8 +3,9 @@
 Writes ``build/browse/`` (git-ignored): one HTML file per record, source and ware, a home page, a
 search page that filters ``search.json`` in the browser, and — only with ``drawings=True`` — one
 cropped drawing per located drawing, as WebP, used both as the record's drawing and as its
-thumbnail (one file, not two: Cloudflare Pages' free plan allows 20,000 files per site). Never
-whole pages, never PDFs.
+thumbnail (one file, not two: Cloudflare Pages' free plan allows 20,000 files per site). Whole
+pages only for a source whose profile shares them (``rights: share: pages``, a public-domain or
+openly licensed book); never PDFs.
 
 Hosting the crops is an owner's exception to the copyright firewall, for project members behind
 an access login: see docs/copyright.md and docs/deploy-browser.md. Without ``drawings`` the build
@@ -22,7 +23,7 @@ from collections.abc import Callable
 from dataclasses import dataclass
 from pathlib import Path
 
-from ..catalog.models import FormRecord, resolve_drawing_form
+from ..catalog.models import FormRecord, SourcePointer, resolve_drawing_form
 from ..config import get_settings
 from ..ingest import pdf as pdfmod
 from ..report import _cite, _dates
@@ -32,6 +33,7 @@ from .server import PdfResolver
 
 CROP_DPI = 150
 CROP_MAX = (1000, 1000)  # px: sharp on the record page and as a 5x hover-enlarged thumbnail
+PAGE_MAX = (1600, 2200)  # px: a whole page of a shareable source, readable on screen
 MAX_FILES = 20_000  # Cloudflare Pages, free plan
 WEBP_QUALITY = 80
 _HTML_DIRS = ("record", "source", "ware")
@@ -59,14 +61,19 @@ def search_text(text: str) -> str:
 class Image:
     stem: str  # img/<stem>.webp
     form: FormRecord  # the record whose drawing it is (a sibling for an undrawn sub-form)
+    page: str | None = None  # img/<page>.webp: the whole page, for a source that shares pages
+    # the record's further drawings (FormRecord.drawings), in order: (crop stem, page stem); a
+    # drawing that could not be rendered is (None, None), so positions match drawings' indices
+    extras: tuple[tuple[str | None, str | None], ...] = ()
 
 
 class StaticLinks(pages.Links):
-    """File paths of the static build. No whole-page view: crops only."""
+    """File paths of the static build. Crops; whole pages only for sources that share them."""
 
     live = False
     home = "/"
     search_action = "/search.html"
+    timeline_path = "/timeline.html"
     drawing_note = "Crop from the source book, shared with project members only."
 
     def __init__(self, images: dict[str, Image]) -> None:
@@ -84,18 +91,22 @@ class StaticLinks(pages.Links):
     def search(self, **params: object) -> str:
         return pages.url(self.search_action, **params)
 
-    def crop(self, rec_id: str) -> str | None:
+    def crop(self, rec_id: str, n: int = 0) -> str | None:
         im = self.images.get(rec_id)
-        return f"/img/{im.stem}.webp" if im else None
+        if im is None:
+            return None
+        stem = im.stem if not n else (im.extras[n - 1][0] if n <= len(im.extras) else None)
+        return f"/img/{stem}.webp" if stem else None
 
     def thumb(self, rec_id: str) -> str | None:
         return self.crop(rec_id)  # the same file, shown small
 
-    def page(self, rec_id: str) -> str | None:
-        return None
-
-    def models(self) -> str:
-        return "/models.html"
+    def page(self, rec_id: str, n: int = 0) -> str | None:
+        im = self.images.get(rec_id)
+        if im is None:
+            return None
+        stem = im.page if not n else (im.extras[n - 1][1] if n <= len(im.extras) else None)
+        return f"/img/{stem}.webp" if stem else None
 
 
 def _render_crop(doc: object, page_pdf: int, bbox: list[float]) -> bytes:
@@ -135,6 +146,64 @@ def render_images(
     out: dict[str, Image] = {}
     made = reused = missing = 0
     bad: list[str] = []
+
+    def doc_for(src: SourcePointer) -> fitz.Document | None:
+        pdf = pdfs.find(src)
+        if pdf is None:
+            return None
+        if pdf not in docs:
+            docs[pdf] = fitz.open(pdf)
+        return docs[pdf]
+
+    def render_one(form_id: str, src: SourcePointer) -> str | None:
+        """The crop file of one drawing (rendered once; reused while its box is unchanged)."""
+        nonlocal made, reused, missing
+        assert src.bbox is not None and src.page_pdf is not None
+        turn = f"|r{src.rotate}" if src.rotate else ""  # a turned drawing is a new image
+        key = hashlib.sha1(
+            f"{src.source_file}|{src.page_pdf}|{src.bbox}{turn}".encode()
+        ).hexdigest()[:8]
+        stem = f"{file_slug(form_id)}-{key}"
+        crop = img_dir / f"{stem}.webp"
+        if crop.exists():
+            reused += 1
+            return stem
+        doc = doc_for(src)
+        if doc is None:
+            missing += 1
+            return None
+        try:
+            png = _render_crop(doc, src.page_pdf, src.bbox)
+        except Exception as e:  # a bad page number or box must not stop the build
+            bad.append(f"{form_id} ({e})")
+            return None
+        with PILImage.open(io.BytesIO(png)) as im:
+            img = im.convert("RGB")
+        if src.rotate % 360:  # a plate printed sideways: turn the drawing upright
+            img = img.rotate(src.rotate % 360, expand=True)
+        img.thumbnail(CROP_MAX)
+        img.save(crop, "WEBP", quality=WEBP_QUALITY, method=6)
+        made += 1
+        return stem
+
+    def render_page(src: SourcePointer) -> str | None:
+        """The whole-page file, for a public-domain / open source that shares pages."""
+        assert src.page_pdf is not None
+        where = f"{src.source_file}|{src.page_pdf}".encode()
+        page_stem = f"page-{hashlib.sha1(where).hexdigest()[:10]}"
+        page_file = img_dir / f"{page_stem}.webp"
+        if page_file.exists():
+            return page_stem
+        doc = doc_for(src)
+        if doc is None:
+            return None
+        whole = doc[src.page_pdf - 1].get_pixmap(dpi=CROP_DPI).tobytes("png")
+        with PILImage.open(io.BytesIO(whole)) as im:
+            img = im.convert("RGB")
+        img.thumbnail(PAGE_MAX)
+        img.save(page_file, "WEBP", quality=WEBP_QUALITY, method=6)
+        return page_stem
+
     for n, rec in enumerate(ix.records, 1):
         form = resolve_drawing_form(rec, ix.wares.get(rec.ware, []))
         src = form.source if form else None
@@ -143,37 +212,23 @@ def render_images(
         if not _valid_bbox(src.bbox):
             bad.append(form.id)
             continue
-        turn = f"|r{src.rotate}" if src.rotate else ""  # a turned drawing is a new image
-        key = hashlib.sha1(
-            f"{src.source_file}|{src.page_pdf}|{src.bbox}{turn}".encode()
-        ).hexdigest()[:8]
-        stem = f"{file_slug(form.id)}-{key}"
-        crop = img_dir / f"{stem}.webp"
-        if not crop.exists():
-            pdf = pdfs.find(src)
-            if pdf is None:
-                missing += 1
-                continue
-            if pdf not in docs:
-                docs[pdf] = fitz.open(pdf)
-            try:
-                png = _render_crop(docs[pdf], src.page_pdf, src.bbox)
-            except Exception as e:  # a bad page number or box must not stop the build
-                bad.append(f"{form.id} ({e})")
-                continue
-            with PILImage.open(io.BytesIO(png)) as im:
-                img = im.convert("RGB")
-            if src.rotate % 360:  # a plate printed sideways: turn the drawing upright
-                img = img.rotate(src.rotate % 360, expand=True)
-            img.thumbnail(CROP_MAX)
-            img.save(crop, "WEBP", quality=WEBP_QUALITY, method=6)
-            made += 1
-        else:
-            reused += 1
-        out[rec.id] = Image(stem, form)
+        stem = render_one(form.id, src)
+        if stem is None:
+            continue
+        share = ix.rights_of(form).share == "pages"
+        page_stem = render_page(src) if share else None
+        extras: list[tuple[str | None, str | None]] = []
+        if form.id == rec.id:  # a record's further drawings are its own, never a sibling's
+            for dr in rec.drawings:
+                ok = dr.bbox and dr.page_pdf is not None and _valid_bbox(dr.bbox)
+                st = render_one(rec.id, dr) if ok else None
+                extras.append((st, render_page(dr) if st and share else None))
+        out[rec.id] = Image(stem, form, page_stem, tuple(extras))
         if n % 200 == 0:
             say(f"  drawings: {n}/{len(ix.records)} records")
-    keep = {f"{im.stem}.webp" for im in out.values()}
+    keep = {f"{im.stem}.webp" for im in out.values()} | {
+        f"{im.page}.webp" for im in out.values() if im.page} | {
+        f"{st}.webp" for im in out.values() for pair in im.extras for st in pair if st}
     stale = [p for p in img_dir.iterdir() if p.name not in keep]
     for p in stale:
         p.unlink()
@@ -222,6 +277,7 @@ def build(
     for sub in _HTML_DIRS:  # pages are cheap: rewrite them all, so removed records disappear
         if (out / sub).exists():
             shutil.rmtree(out / sub)
+    (out / "models.html").unlink(missing_ok=True)  # the page of all models (removed: too heavy)
     if drawings:
         images = render_images(ix, out / "img", say)
     else:
@@ -240,12 +296,14 @@ def build(
             d = (pages.Drawing("ok", im.form) if im
                  else pages.Drawing("none" if drawings else "disabled"))
             _write(lk_path(out, lk.record(r.id)), pages.record_page(ix, r, d))
-        _write(out / "models.html", pages.models_page(ix))
         _write(out / "search.html", pages.search_page(ix, Query(), None, thumbs=drawings))
         _write(out / "404.html", pages.not_found("No such page in the catalogue."))
+        _write(out / "timeline.html", pages.timeline_page(ix))
+        _write(out / "timeline.json", json.dumps(pages.timeline_data(ix, thumbs=drawings),
+                                                 ensure_ascii=False, separators=(",", ":")))
     _write(out / "search.json",
            json.dumps(search_data(ix, lk), ensure_ascii=False, separators=(",", ":")))
-    for js in ("search.js", "shape3d.js"):
+    for js in ("search.js", "shape3d.js", "timeline.js"):
         shutil.copy(Path(__file__).with_name(js), out / js)
     # Cloudflare Pages headers: keep the site out of search engines
     _write(out / "_headers", "/*\n  X-Robots-Tag: noindex, nofollow\n")

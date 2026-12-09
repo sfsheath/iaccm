@@ -15,7 +15,7 @@ from pathlib import Path
 from typing import Literal
 
 import yaml
-from pydantic import BaseModel
+from pydantic import BaseModel, model_validator
 
 from ..catalog.archetypes import ARCHETYPES
 from ..catalog.models import PartType
@@ -31,6 +31,36 @@ class PlatePairs(BaseModel):
     first: int  # PDF page of the first caption page
     last: int  # last PDF page of the plates
     prompt: str  # replaces the profile's `prompt` on plate pairs
+
+
+class Rights(BaseModel):
+    """What may be shared of a source's pages (profile.yaml ``rights:``). The owner records the
+    status; IACCM does not decide it (no legal basis is stored). Facts are always shareable; this
+    governs page images only — see docs/copyright.md."""
+
+    # in-copyright (default) | public-domain | public-domain-us | open-licence
+    status: Literal["in-copyright", "public-domain", "public-domain-us", "open-licence"] = (
+        "in-copyright"
+    )
+    # crops (default): drawing crops, in the members-only hosted browser (the owner's exception);
+    # pages: also the whole page, in the local and the hosted browser. pages needs a status other
+    # than in-copyright.
+    share: Literal["crops", "pages"] = "crops"
+    scan: str | None = None  # where the scan comes from (URL), shown with the page
+    scan_licence: str | None = None  # the scan provider's licence, as they state it
+    attribution: str | None = None  # credit line shown with every image of the source
+
+    @model_validator(mode="after")
+    def _pages_need_a_free_status(self) -> Rights:
+        if self.share == "pages" and self.status == "in-copyright":
+            raise ValueError("rights.share: pages needs a status other than in-copyright")
+        return self
+
+    @property
+    def label(self) -> str:
+        return {"in-copyright": "In copyright", "public-domain": "Public domain",
+                "public-domain-us": "Public domain (US)", "open-licence": "Openly licensed"
+                }[self.status]
 
 
 class SourceProfile(BaseModel):
@@ -77,6 +107,7 @@ class SourceProfile(BaseModel):
     plates: PlatePairs | None = None
     pdf: str | None = None
     dir: Path | None = None
+    rights: Rights = Rights()
 
 
 def _archetype_menu() -> str:

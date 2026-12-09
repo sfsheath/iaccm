@@ -92,12 +92,22 @@ class FormRecord(BaseModel):
     archetype_ids: list[str] = Field(default_factory=list)
     cross_refs: list[str] = Field(default_factory=list)  # printed equivalences, e.g. ["Hayes 50B"]
     source: SourcePointer | None = None
+    # Further drawings of this same form, beyond ``source`` (its main drawing): a type a source
+    # defines from several fragments draws each one (Kapitän 1961: two necks of Typ II). Each is a
+    # full pointer (page, figure, box). Shown with the main drawing in the browser; ``shapes``
+    # models whichever drawing gives the best profile. Never specimens of other forms.
+    drawings: list[SourcePointer] = Field(default_factory=list)
     # Provenance: the backend(s) that read this record, as "provider:model" (e.g.
     # "anthropic:claude-opus-4-8", "vllm:Qwen/Qwen3.6-27B"). Union-merged; empty on legacy records.
     extracted_by: list[str] = Field(default_factory=list)
     # Review notes, one line per field a reviewed correction changed (catalog/corrections.py):
     # "field: old → new — reason [evidence]". Empty when uncorrected.
     corrections: list[str] = Field(default_factory=list)
+
+    def all_drawings(self) -> list[SourcePointer]:
+        """The main drawing (``source``, if it has a box) then the further ``drawings``."""
+        main = [self.source] if self.source and self.source.bbox else []
+        return main + [d for d in self.drawings if d.bbox]
 
     @property
     def base_id(self) -> str:
@@ -152,6 +162,12 @@ class FormRecord(BaseModel):
         source = self.source
         if other.source and other.source.bbox and not (self.source and self.source.bbox):
             source = other.source
+        drawings: list[SourcePointer] = []
+        seen = {_where(source)} if source and source.bbox else set()
+        for d in [*self.drawings, *other.drawings]:
+            if _where(d) not in seen:
+                seen.add(_where(d))
+                drawings.append(d)
         return self.model_copy(
             update={
                 "ware": _merged_ware(self, other),
@@ -167,10 +183,16 @@ class FormRecord(BaseModel):
                 "cross_refs": ulist(self.cross_refs, other.cross_refs),
                 "part_types": parts,
                 "source": source,
+                "drawings": drawings,
                 "extracted_by": ulist(self.extracted_by, other.extracted_by),
                 "corrections": ulist(self.corrections, other.corrections),
             }
         )
+
+
+def _where(p: SourcePointer) -> tuple[str | None, int | None, tuple[float, ...]]:
+    """A drawing's identity for de-duplication: file, page and box."""
+    return (p.source_file, p.page_pdf, tuple(p.bbox or ()))
 
 
 def _merged_ware(a: FormRecord, b: FormRecord) -> str:

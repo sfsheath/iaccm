@@ -1,0 +1,87 @@
+# Hand-encoded records (src/iaccm/ingest/hand_records.py): added to the catalogue by
+# `iaccm apply-rules kapitan-1961` / `iaccm rebuild-browser`. Facts and our own paraphrase only.
+# Drawings: Kapitän's own section drawings only (1:5), boxes measured from the page at 150 dpi
+# (ink of each drawing, handle sections included, figure numbers and scale bars left out).
+# `bbox` is the main drawing (a neck, owner 2026-12-07); `drawings` the further ones.
+records:
+  - id: Kapitän I
+    ware: A-ORI  # Kapitän: probably eastern Mediterranean; DICOCER's A-ORI Kap1
+    vessel_class: amphora
+    part_types: [rim, handle, toe]
+    archetype_ids: [C-AMPH-RIM, C-AMPH-TOE]
+    origin: eastern Mediterranean (probably)
+    date_start: 200  # Kapitän: about the 3rd century AD, with reservation (from the comparanda for II)
+    date_end: 300
+    description: >-
+      Slender amphora with a spike toe. Neck fluted on the inside only, barely narrowing towards
+      the shoulder; rounded lip with little profile. Handles rise from the neck with a slight
+      S-curve, bend sharply below lip height and come down almost straight onto the shoulder;
+      oval to round in section. Neck and handle lengths vary a little. The toe runs into the body
+      with no ridge or angle; the body, known from one large fragment, is slender and top-shaped.
+      Reddish-brown tempered fabric with small blue-grey quartz grains, a little finer and less
+      red than Typ II. The commonest amphora at the Marzamemi I marble wreck. Kapitän compares the
+      body with Dressel 17 and the neck and handles with "Rhodian" amphorae (Ilot de Bagau,
+      Bodrum), noting that the details differ. Dated with Typ II to about the 3rd century AD.
+    attributes:
+      rim: rounded, little profile
+      neck: fluted inside only, almost cylindrical
+      handle: slight S-curve, sharp bend below lip height; oval to round section
+      base: spike toe, no ridge where it meets the body
+      fabric: reddish brown, tempered, small blue-grey quartz grains
+    cross_refs: []
+    page_printed: 295
+    figure_label: Abb. 1
+    item_label: left neck
+    bbox: [0.1108, 0.1213, 0.3930, 0.3800]
+    drawings:
+      - page_printed: 295
+        figure_label: Abb. 1
+        item_label: middle neck
+        bbox: [0.3980, 0.1213, 0.7300, 0.2760]
+      - page_printed: 295
+        figure_label: Abb. 1
+        item_label: lower neck
+        bbox: [0.4697, 0.2941, 0.7120, 0.4800]
+      - page_printed: 295
+        figure_label: Abb. 1
+        item_label: handle
+        bbox: [0.7330, 0.1300, 0.8892, 0.4960]
+      - page_printed: 295
+        figure_label: Abb. 3
+        item_label: toe
+        bbox: [0.3174, 0.6336, 0.4379, 0.8130]
+  - id: Kapitän II
+    ware: A-ORI  # Kapitän: probably eastern Mediterranean; DICOCER's A-ORI Kap2
+    vessel_class: amphora
+    part_types: [rim, handle]
+    archetype_ids: [C-AMPH-RIM, A-FUSIFORM]
+    origin: eastern Mediterranean (probably)
+    date_start: 200  # Kapitän: about the 3rd century AD, with reservation, from the comparanda
+    date_end: 300
+    description: >-
+      Amphora with a conical neck fluted inside and out, narrowing towards the mouth; angular,
+      constricted lip. Handles long-oval in section with a hint of a ridge, rising above lip
+      height. Reddish-brown tempered fabric with small blue-grey quartz grains. Few pieces at
+      Marzamemi I (two necks with handles, a neck fragment, two handle fragments). Complete
+      examples elsewhere, cited by Kapitän (Athens Agora, Gerasa), have a slender top-shaped body
+      ending in a hollow foot. Dated to about the 3rd century AD from those comparanda.
+    attributes:
+      rim: angular, constricted
+      neck: conical, narrowing to the mouth; fluted inside and out
+      handle: long-oval section with a slight ridge; rises above the lip
+      base: hollow foot (on complete examples elsewhere, not at Marzamemi)
+      fabric: reddish brown, tempered, small blue-grey quartz grains
+    cross_refs:
+      - Athens Agora P 25674  # Kapitän S. 297 Abb. 3 (photo, not his drawing)
+      - Robinson 1959 K 113
+      - Kraeling 1938 (Gerasa) 567 fig. 45, 50; 565 fig. 43,1
+      - Zeest 1960, 114 Taf. XXXIII 79
+    page_printed: 297
+    figure_label: Abb. 1
+    item_label: a  # right-hand drawing: Kapitän says 1b keeps little of its lip, so 1b is the left
+    bbox: [0.5969, 0.1361, 0.8790, 0.4062]
+    drawings:
+      - page_printed: 297
+        figure_label: Abb. 1
+        item_label: b
+        bbox: [0.1313, 0.1389, 0.5856, 0.4990]

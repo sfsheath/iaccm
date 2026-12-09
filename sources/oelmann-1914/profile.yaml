@@ -1,0 +1,20 @@
+# Oelmann 1914 — source profile. Loaded by iaccm.ingest.profiles.
+# A single page so far (p. 65, Typus 77), encoded by hand in chat: records.yaml, not a Torch run.
+title: Oelmann 1914 Niederbieber
+kind: site monograph (coarse and fine wares of the fort)
+pdf: Oelmann_1914_Niederbieber_p065.pdf  # one page, from the scan below (fetch.sh)
+page_offset: -64  # printed p. 65 = page 1 of the one-page PDF
+layout: entry-per-page
+cite_as: ["Niederbieber"]  # other books cite Oelmann's types as "Niederbieber 77"
+id_with_ware: false
+rights:
+  status: public-domain-us
+  share: pages
+  scan: https://digi.ub.uni-heidelberg.de/diglit/oelmann1914
+  scan_licence: ""  # copy from the item page at UB Heidelberg
+  attribution: Universitätsbibliothek Heidelberg
+prompt: |
+  Not run on a model: records are written by hand in records.yaml. If more of the book is added
+  by a Torch run: Oelmann numbers types ("Typus 77") and describes each in prose, with figures
+  ("Abb. 47 Fig. 1") on the same or a nearby page; form_id is "Niederbieber <n>"; ware is not
+  stated (leave null, set in review).

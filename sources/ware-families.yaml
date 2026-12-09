@@ -1,0 +1,20 @@
+# Ware families: a family name in words boosts every member ware (retrieve/search.py:
+# load_ware_aliases). For a reading at family level ("terra sigillata") that hasn't settled on a
+# production; choosing among the members is left to the model's comparison with the drawings.
+# Ordering only, never a filter (CLAUDE.md rule 2). Aliases are whole-word, case- and
+# punctuation-insensitive. Use current terminology.
+terra sigillata:
+  aliases:
+    - terra sigillata
+    - sigillata
+    - sigillée
+  # Western (Italian, Gaulish, Hispanic) productions. Eastern Sigillata A/B, Cypriot and Pontic
+  # sigillata are matched by their own names only.
+  wares:
+    - SIG-IT
+    - SIG-SG
+    - TSI
+    - TSNI
+    - TSH
+    - Italian terra sigillata
+    - Sigillata, Dragendorff 1895

@@ -67,3 +67,55 @@ def test_triage_family_lifts_hayes_over_dicocer(tmp_path, monkeypatch) -> None:
     block = captured["prompt"]
     # The boosted Hayes ARS form is ranked above CLAIR-C in the candidate block sent to RANK.
     assert block.index("African Red Slip Ware Form 8") < block.index("CLAIR-C 1")
+
+
+def test_ware_alias_boosts_coded_ware(tmp_path) -> None:
+    """A coded ware (DICOCER 'SIG-SG') is boosted by its name in words, via sources/*/wares.yaml."""
+    store = CatalogStore(tmp_path / "c.jsonl")
+    store.save([_f("SIG-SG Dr29a", "SIG-SG"), _f("SIG-IT 1", "SIG-IT")])
+    aliases = {"SIG-SG": ["South Gaulish sigillata"], "SIG-IT": ["Italic sigillata"]}
+    wares, _ = Retriever(store, ware_aliases=aliases).boost_terms(
+        "Terra sigillata — perhaps South Gaulish sigillata"
+    )
+    assert wares == ["SIG-SG"]
+
+
+def test_load_ware_aliases_merges_sources(tmp_path) -> None:
+    from iaccm.retrieve.search import load_ware_aliases
+
+    (tmp_path / "a").mkdir()
+    (tmp_path / "a" / "wares.yaml").write_text("SIG-SG:\n  - South Gaulish sigillata\n")
+    (tmp_path / "b").mkdir()
+    (tmp_path / "b" / "wares.yaml").write_text("TSH: Hispanic sigillata\n")
+    assert load_ware_aliases(tmp_path) == {
+        "SIG-SG": ["South Gaulish sigillata"], "TSH": ["Hispanic sigillata"],
+    }
+
+
+def test_repo_ware_aliases_parse() -> None:
+    from iaccm.retrieve.search import load_ware_aliases
+
+    al = load_ware_aliases()
+    assert "South Gaulish sigillata" in al["SIG-SG"]
+    assert "Hispanic sigillata" in al["TSH"]
+
+
+def test_ware_family_alias_boosts_all_members(tmp_path) -> None:
+    from iaccm.retrieve.search import load_ware_aliases
+
+    (tmp_path / "ware-families.yaml").write_text(
+        "terra sigillata:\n  aliases: [terra sigillata, sigillata]\n  wares: [SIG-SG, TSH]\n"
+    )
+    al = load_ware_aliases(tmp_path)
+    store = CatalogStore(tmp_path / "c.jsonl")
+    store.save([_f("a", "SIG-SG"), _f("b", "TSH"), _f("c", "ESA")])
+    wares, _ = Retriever(store, ware_aliases=al).boost_terms("Italian or Gaulish sigillata")
+    assert wares == ["SIG-SG", "TSH"]
+
+
+def test_repo_family_aliases() -> None:
+    from iaccm.retrieve.search import load_ware_aliases
+
+    al = load_ware_aliases()
+    assert "terra sigillata" in al["SIG-SG"] and "terra sigillata" in al["TSH"]
+    assert "terra sigillata" not in al.get("ESA", [])

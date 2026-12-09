@@ -26,6 +26,14 @@ change. The owner commits; never push.
   archetype SVGs, cross-references, cited by, type siblings, corrections, prev/next, drawing),
   search (text or a reference such as "Hayes 50B"; source, ware, shape, part, archetype, origin,
   date overlap, corrected-only, undated-only).
+- Timeline (`/timeline`, `timeline.html` in a build; `timeline.js` + `timeline.json`): wares
+  listed with a strip of each one's spread of dates (sortable by median date, name, count;
+  filterable by source and vessel class). Nothing is drawn until a ware or a vessel class is
+  chosen. Up to 500 forms are placed by their date range with their drawings (cards centred on
+  the range's midpoint, packed into lanes, grouped by vessel class or ware); larger selections
+  are date bars only. Hover shows a larger drawing outside the scrolling box. Starts before
+  1000 BC are clamped to it and flagged (they are data errors so far). State is in the URL hash,
+  so a view can be linked; each ware page links to its timeline.
 - Cross-reference resolution: the full reference, else its longest leading part that keeps the
   number ("Hayes 48 A et B" → 48A), else the type's variants; a bare "Form 73B" is also tried
   under the citing record's ware. Both an exact name and the variants of a type of that name are

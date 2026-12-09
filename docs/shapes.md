@@ -83,7 +83,17 @@ bundle.
 section_side: left          # optional: the side the book always draws sections on
 rejected:                   # forms whose tracing was judged unusable: never modelled or shown
   "Italian terra sigillata Conspectus B 3.1": "foot/base type: partial profile, not a whole vessel"
+drawing:                    # optional: which drawing to model, for a form with several
+  "Kapitän II": 0           # 0 = the main drawing (source), n = the n-th of FormRecord.drawings
 ```
+
+**Forms with several drawings.** A record's `drawings` (further drawings of the same form, beside
+its main `source`) are each traced; the one ranked best by `pipeline._score` is modelled and the
+profile records which (`Profile.drawing`; flag `best_drawing`). Ranking: a plausible trace (at most
+two handles, a drawn axis), then a section reaching the axis, then traced handles, then fewer
+doubtful flags, then height. QA overlays: `<form>.qa.png` for the main drawing, `<form>.d<n>.qa.png`
+for the others. Kapitän 1961 (hatched sections with the inside fluting ruled across the interior)
+showed the extractor reading hatching as dozens of handles: such sources are a known gap.
 
 Workflow for a source: `iaccm shapes --source <slug>`, review the QA overlays in
 `.cache/shapes/<slug>/` (and the previews), list every bad tracing under `rejected`, run again.
@@ -100,8 +110,8 @@ static build, identification, and `iaccm shapes`.
 marked **3D · auto** / "Automatically generated" with the note that it was traced by computer and
 not checked by a specialist:
 
-- **3D models** (header link; `/models`, `models.html` in a build): all models, by source, with
-  their extraction notes;
+- home page: the number of models, in the catalogue's stats line (a page showing every model
+  at once was dropped: with hundreds of live models it hung the browser);
 - list views (source, ware, search): a **3D** column with a small turning model beside the
   record, and the badge in the row;
 - record page (`#model`): a large model under the drawing — drag to rotate freely (trackball), Reset view (or double-click) to reset, download as
@@ -118,7 +128,21 @@ itself.
 tool marks — dropped), `symmetry_axis`, `weak_axis`, `outline` (wall is a single line, no filled
 section), `mouth_lowered` (rim tip may be clipped), `handle_removed`, `handles_modelled`, `extra_ink` (much ink outside
 the wall discarded), `open_base` (section does not reach the axis at the bottom: fragment, open
-toe, or a toe the extractor missed). Definitions: `shape.extract.FLAGS`.
+toe, or a toe the extractor missed), `other_half` (outline drawing: the other half was traced
+because its handle could be followed). Definitions: `shape.extract.FLAGS`.
+
+Handles in outline drawings (2026-12-06, revised 2026-12-08): a handle drawn as a hollow band
+opens into the body, so the interior flood fills the band around the eye. An eye is now taken as
+outside the wall when it lies outside the interior's core (the interior without strips narrower
+than a handle band) on most of its rows; in an outline drawing (no filled section) the flooded
+band is also removed from the interior. An outline drawing whose traced half yields no handle is
+retried on its other half. Dressel's Tab. II went from 8 to 24 of 28 models with handles. The
+full DICOCER rerun (2026-12-08): no model lost or failed; 79 gained handles, 14 of them false
+(decoration, a flange, a knob), now dropped in review (below); LUIS 94's handle, lost in the
+first version, is back.
+
+Review can also keep a model but drop its handles: `no_handles: {form id: reason}` in
+`sources/<slug>/shapes.yaml` (flag `handles_dropped`).
 
 ## Run
 

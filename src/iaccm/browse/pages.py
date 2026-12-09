@@ -15,10 +15,11 @@ from collections.abc import Iterator, Mapping
 from contextvars import ContextVar
 from dataclasses import dataclass
 from typing import Literal
-from urllib.parse import urlencode
+from urllib.parse import quote, urlencode
 
 from ..catalog.archetypes import ARCHETYPES, ARCHETYPES_BY_ID
-from ..catalog.models import FormRecord, PartType
+from ..catalog.models import FormRecord, PartType, SourcePointer
+from ..ingest.profiles import Rights
 from ..report import _cite, _dates
 from ..shape.extract import FLAGS as SHAPE_FLAGS
 from ..shape.models import Profile
@@ -49,7 +50,12 @@ class Links:
     live = True  # pages are served from the user's machine, next to their PDFs
     home = "/"
     search_action = "/search"
+    timeline_path = "/timeline"
+    timeline_json = "/timeline.json"
     drawing_note = "Rendered from your own PDF; not stored or shared."
+
+    def timeline(self, ware: str = "") -> str:
+        return self.timeline_path + (f"#w={quote(ware, safe='')}" if ware else "")
 
     def record(self, rec_id: str) -> str:
         return url("/record", id=rec_id)
@@ -63,17 +69,15 @@ class Links:
     def search(self, **params: object) -> str:
         return url(self.search_action, **params)
 
-    def crop(self, rec_id: str) -> str | None:
-        return url("/crop", id=rec_id)
+    def crop(self, rec_id: str, n: int = 0) -> str | None:
+        """Drawing ``n`` of a record: 0 its main drawing, k its k-th further drawing."""
+        return url("/crop", id=rec_id, d=n or None)
 
     def thumb(self, rec_id: str) -> str | None:
         return url("/crop", id=rec_id, thumb=1)
 
-    def page(self, rec_id: str) -> str | None:
-        return url("/crop", id=rec_id, page=1)
-
-    def models(self) -> str:
-        return "/models"
+    def page(self, rec_id: str, n: int = 0) -> str | None:
+        return url("/crop", id=rec_id, page=1, d=n or None)
 
 
 _LINKS: ContextVar[Links] = ContextVar("browse_links", default=Links())  # noqa: B039
@@ -135,6 +139,9 @@ dl.facts dt{color:#666}dl.facts dd{margin:0}
 @media (max-width:800px){.cols{grid-template-columns:1fr}}
 .drawing{background:#fff;border:1px solid #ddd;padding:.5rem;text-align:center}
 .drawing img{max-width:100%;max-height:520px}
+.more-drawings{margin-top:.6rem;border-top:1px solid #eee;padding-top:.4rem}
+.more-drawings figure{margin:.4rem 0}
+.more-drawings img{max-height:320px}
 .arch{display:flex;gap:.6rem;align-items:center;margin:.3rem 0}
 .arch svg{width:56px;height:56px;background:#fff;border:1px solid #ddd}
 .badge{display:inline-block;font-size:.75rem;padding:0 .4rem;border-radius:3px;
@@ -153,14 +160,47 @@ td.m3{width:68px;padding:.1rem .3rem}
 canvas.m3d{display:block;background:#fff;border:1px solid #e3ded4;border-radius:4px;cursor:grab;
 touch-action:none}
 canvas.m3d:active{cursor:grabbing}
+.tlctl{display:flex;flex-wrap:wrap;gap:.4rem 1rem;align-items:center;background:#f1eee8;
+padding:.5rem .7rem;border-radius:6px;margin-bottom:.6rem;font-size:.85rem}
+.tlctl select,.tlctl input,.tlside input,.tlside select{font-size:.85rem;padding:.1rem}
+.tlgrid{display:grid;grid-template-columns:310px 1fr;gap:1rem;align-items:start}
+@media (max-width:900px){.tlgrid{grid-template-columns:1fr}}
+.tlside{display:flex;flex-direction:column;gap:.3rem}
+#tlwares{max-height:76vh;overflow:auto;border:1px solid #ddd;background:#fff;font-size:.8rem}
+.tlw{display:grid;grid-template-columns:auto 1fr auto 104px;gap:.35rem;align-items:center;
+padding:.1rem .4rem;cursor:pointer;border-bottom:1px solid #f0ede7}
+.tlw:hover{background:#faf7f1}.tlw.on{background:#fbe6d6}
+.tlw .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tlw .n{color:#888;font-variant-numeric:tabular-nums}
+#tlview{position:relative;height:76vh;overflow:auto;border:1px solid #ddd;background:#fcfbf8}
+.tlhint{padding:2rem;color:#777;max-width:36rem}
+.tlaxis{position:sticky;top:0;height:22px;background:#fcfbf8;border-bottom:1px solid #ccc;
+z-index:4}
+.tlaxis span{position:absolute;top:4px;font-size:.7rem;color:#555;transform:translateX(-50%);
+white-space:nowrap}
+.tlbody{position:relative}
+.tlgl{position:absolute;top:0;bottom:0;width:1px;background:#ebe7df}
+.tlg{position:absolute;left:4px;font-size:.78rem;font-weight:600;color:#5a4a3a;z-index:3;
+background:#fcfbf8e6;padding:0 .3rem;white-space:nowrap}
+a.tlc{position:absolute;width:72px;display:flex;flex-direction:column;align-items:center;
+text-decoration:none;z-index:1}
+a.tlc img,a.tlc .noimg{width:72px;height:56px;object-fit:contain;background:#fff;
+border:1px solid #ddd;border-radius:3px;box-sizing:border-box}
+a.tlc .noimg{display:flex;align-items:center;justify-content:center;font-size:.65rem;
+color:#999;border-style:dashed;overflow:hidden}
+a.tlc:hover img{border-color:#8a3b12}
+a.tlc .tll{font-size:.66rem;color:#444;white-space:nowrap;overflow:hidden;
+text-overflow:ellipsis;max-width:72px;line-height:13px}
+.tlb,a.tlbar{position:absolute;border-radius:2px;opacity:.8}
+.tlb{height:4px}a.tlbar{height:5px}
+.tlb:hover,a.tlbar:hover{opacity:1;outline:1px solid #222}
+.tlb.open,a.tlbar.open{background-image:repeating-linear-gradient(90deg,transparent 0 3px,
+#fff 3px 5px)}
+#tlpeek{position:fixed;z-index:50;pointer-events:none;background:#fff;border:1px solid #bbb;
+box-shadow:0 6px 24px rgba(0,0,0,.25);padding:.4rem;max-width:340px;font-size:.8rem;display:none}
+#tlpeek img{display:block;max-width:320px;max-height:300px;margin:0 auto .3rem}
 .model{background:#fff;border:1px solid #ddd;padding:.5rem;margin-top:1rem}
 .model canvas.m3d{margin:.3rem auto;border:0}
-.mgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:.8rem}
-.mcard{background:#fff;border:1px solid #ddd;border-radius:6px;padding:.5rem;font-size:.85rem}
-.mcard canvas.m3d{margin:0 auto .3rem;border:0}
-.mcard{position:relative}
-.mcard button.reset{position:absolute;top:.4rem;right:.4rem;font-size:.8rem;padding:0 .35rem;
-border:1px solid #ddd;border-radius:3px;background:#fff;cursor:pointer}
 """
 
 AUTO_NOTE = (
@@ -176,7 +216,7 @@ def auto_badge(href: str | None = None) -> str:
 
 def model_canvas(r: FormRecord, prof: Profile, size: str = "small", cid: str = "") -> str:
     """A live 3D model: shape3d.js spins the half-section in the page (no mesh files)."""
-    w = {"small": 64, "card": 190, "big": 330}[size]
+    w = {"small": 64, "big": 330}[size]
     poly = json.dumps([[round(a, 4), round(b, 4)] for a, b in prof.polygon],
                       separators=(",", ":"))
     ident = f" id='{esc(cid)}'" if cid else ""
@@ -210,7 +250,7 @@ def layout(title: str, body: str, q: str = "") -> str:
         '<meta name=robots content="noindex">'
         f"<title>{esc(title)} — IACCM catalogue</title><style>{_CSS}</style></head><body>"
         f'<header><a href="{home}">IACCM catalogue</a><a href="{home}#sources">Sources</a>'
-        f'<a href="{home}#wares">Wares</a><a href="{esc(lk.models())}">3D models</a>'
+        f'<a href="{home}#wares">Wares</a><a href="{esc(lk.timeline())}">Timeline</a>'
         f'<a href="{act}">Search</a>'
         f'<form action="{act}"><input name=q value="{esc(q)}" '
         'placeholder="id, reference (Hayes 50B), word…"></form></header>'
@@ -272,13 +312,11 @@ def home(ix: BrowseIndex, pdf_here: Mapping[str, bool], crops: bool) -> str:
     )
     body = (
         f"<h1>Catalogue of the ingested typologies</h1>"
-        f"<p>{len(ix.records)} records from {len(ix.sources)} sources, {len(ix.wares)} wares. "
-        f"<span class=muted>{note}</span></p>"
-        + (f"<p>{auto_badge(links().models())} <a href='{esc(links().models())}'>"
-           f"{len(ix.shapes)} automatically generated 3D model"
-           f"{'' if len(ix.shapes) == 1 else 's'}</a> "
-           "<span class='small muted'>traced from the drawings by computer; not checked by a "
-           "specialist.</span></p>" if ix.shapes else "")
+        f"<p>{len(ix.records)} records from {len(ix.sources)} sources, {len(ix.wares)} wares"
+        + (f", {len(ix.shapes)} automatically generated 3D model"
+           f"{'' if len(ix.shapes) == 1 else 's'} <span class='small muted'>(traced from the "
+           "drawings by computer; not checked by a specialist)</span>" if ix.shapes else "")
+        + f". <span class=muted>{note}</span></p>"
         + "<h2 id=sources>Sources</h2><table><tr><th>Source</th><th>Kind</th><th>Records</th>"
         "<th>Wares</th><th>Dated</th><th>Drawing located</th><th>Corrected</th><th>Open items"
         + ("</th><th>PDF here" if links().live else "")
@@ -374,6 +412,8 @@ def source_page(ix: BrowseIndex, s: SourceInfo, pdf_here: bool, thumbs: bool = F
         (f"<dt>PDF</dt><dd>{esc(s.pdf or '—')} "
          + ("<span class=badge>found here</span>" if pdf_here else
             "<span class=badge>not found here</span>") + "</dd>") if links().live else "",
+        f"<dt>Rights</dt><dd>{rights_note(s.rights) or esc(s.rights.label)}"
+        + (" Whole pages shared." if s.rights.share == "pages" else "") + "</dd>",
         f"<dt>Records</dt><dd>{st['records']} in {st['wares']} ware(s)</dd>",
         f"<dt>Dated</dt><dd>{st['dated']}</dd><dt>Drawing located</dt><dd>{st['drawn']}</dd>",
         "<dt>Extracted by</dt><dd>"
@@ -408,7 +448,8 @@ def source_page(ix: BrowseIndex, s: SourceInfo, pdf_here: bool, thumbs: bool = F
 
 def ware_page(ix: BrowseIndex, ware: str, thumbs: bool = False) -> str:
     recs = ix.wares.get(ware, [])
-    out = [f"<h1>{esc(ware)}</h1><p>{len(recs)} record{'' if len(recs) == 1 else 's'}.</p>"]
+    out = [f"<h1>{esc(ware)}</h1><p>{len(recs)} record{'' if len(recs) == 1 else 's'}. "
+           f"<a href='{esc(links().timeline(ware))}'>On the timeline</a></p>"]
     by_src: dict[str, list[FormRecord]] = {}
     for r in recs:
         by_src.setdefault(ix.slug_of(r), []).append(r)
@@ -416,6 +457,60 @@ def ware_page(ix: BrowseIndex, ware: str, thumbs: bool = False) -> str:
         out.append(f"<h2>{source_link(ix.sources[slug])} <span class='muted small'>"
                    f"({len(rs)})</span></h2>{records_table(ix, rs, thumbs=thumbs)}")
     return layout(ware, "".join(out))
+
+
+# --- timeline --------------------------------------------------------------------------------
+
+TIMELINE_DRAW_MAX = 500  # larger selections are shown as date bars only (timeline.js)
+
+
+def timeline_page(ix: BrowseIndex) -> str:
+    """The shell of the timeline; timeline.js fills it from ``timeline_data``."""
+    lk = links()
+    dated = sum(1 for r in ix.records if r.date_start is not None or r.date_end is not None)
+    body = (
+        "<h1>Timeline</h1>"
+        f"<p class='small muted'>{dated} of {len(ix.records)} forms carry a published date range "
+        "and are placed by it. Choose wares in the list (each with its spread of dates) or a "
+        f"vessel class. Up to {TIMELINE_DRAW_MAX} forms are shown with their drawings, larger "
+        "selections as date bars; hover for a larger drawing, click to open the form. "
+        "Dashed bars: only one end of the range is published.</p>"
+        "<div id=tl><div class=tlctl>"
+        "<label>Source <select id=tls><option value=''>all</option></select></label>"
+        "<label>Vessel class <select id=tlv><option value=''>any</option></select></label>"
+        "<span>Zoom <button id=tlzo title='Zoom out'>−</button>"
+        "<button id=tlzf title='Fit the width'>fit</button>"
+        "<button id=tlzi title='Zoom in'>+</button></span>"
+        "<button id=tlclr>Clear selection</button></div>"
+        "<div class=tlgrid><div class=tlside>"
+        "<div><input id=tlwf type=search placeholder='filter wares…'> "
+        "<select id=tlsort><option value=date>by date</option><option value=az>A–Z</option>"
+        "<option value=n>by count</option></select></div><div id=tlwares></div></div>"
+        "<div><div id=tlsum class=small>&nbsp;</div><div id=tlview></div></div></div>"
+        "<div id=tlpeek></div></div>"
+        f"<script src='{esc(lk.home)}timeline.js' data-json='{esc(lk.timeline_json)}' "
+        f"data-max='{TIMELINE_DRAW_MAX}' defer></script>"
+    )
+    return layout("Timeline", body)
+
+
+def timeline_data(ix: BrowseIndex, thumbs: bool) -> dict[str, object]:
+    """What timeline.js draws: one compact entry per form, in catalogue order; ``d0``/``d1`` only
+    when published, ``th`` only when a drawing can be shown."""
+    lk = links()
+    recs: list[dict[str, object]] = []
+    for r in ix.records:
+        e: dict[str, object] = {"i": r.id, "u": lk.record(r.id), "s": ix.slug_of(r), "w": r.ware,
+                                "v": r.vessel_class or ""}
+        if r.date_start is not None:
+            e["d0"] = r.date_start
+        if r.date_end is not None:
+            e["d1"] = r.date_end
+        th = lk.thumb(r.id) if thumbs else None
+        if th:
+            e["th"] = th
+        recs.append(e)
+    return {"sources": {k: s.title for k, s in ix.sources.items()}, "records": recs}
 
 
 # --- record ----------------------------------------------------------------------------------
@@ -436,7 +531,17 @@ def _ref_item(link: RefLink) -> str:
     return f"<li>{esc(link.text)} → {targets}{note}</li>"
 
 
-def _drawing_box(rec: FormRecord, d: Drawing) -> str:
+def rights_note(rights: Rights) -> str:
+    """The credit shown with a shareable source's images: status, scan provider, licence."""
+    if rights.status == "in-copyright":
+        return ""
+    scan = rights.attribution or "scan"
+    scan = f"<a href='{esc(rights.scan)}'>{esc(scan)}</a>" if rights.scan else esc(scan)
+    lic = f", {esc(rights.scan_licence)}" if rights.scan_licence else ""
+    return f"{esc(rights.label)}. Scan: {scan}{lic}."
+
+
+def _drawing_box(rec: FormRecord, d: Drawing, rights: Rights | None = None) -> str:
     if d.state == "disabled":
         why = "on a server reachable beyond this machine" if links().live else "in this build"
         return f"<div class='drawing muted small'>Drawings are off {why}.</div>"
@@ -460,10 +565,44 @@ def _drawing_box(rec: FormRecord, d: Drawing) -> str:
     if page:
         img = f"<a href='{esc(page)}' target=_blank>{img}</a>"
         where += f" · <a href='{esc(page)}' target=_blank>whole page</a>"
+    note = rights_note(rights) if rights else ""
+    label = _fig(src)
     return (
-        f"<div class=drawing>{img}<div class=small>{what}, {where}{sib}</div>"
-        f"<div class='small muted'>{esc(links().drawing_note)}</div></div>"
+        f"<div class=drawing>{img}<div class=small>{what}{label}, {where}{sib}</div>"
+        + _more_drawings(d.form if d.form.id == rec.id else None)
+        + f"<div class='small muted'>{note or esc(links().drawing_note)}</div></div>"
     )
+
+
+def _fig(p: SourcePointer) -> str:
+    """ ", Abb. 1a" — the printed figure and item label of a drawing, if recorded."""
+    lab = " ".join(x for x in (p.figure_label, p.item_label) if x)
+    return f", {esc(lab)}" if lab else ""
+
+
+def _more_drawings(rec: FormRecord | None) -> str:
+    """The record's further drawings (``FormRecord.drawings``), below its main one."""
+    extra = [p for p in rec.drawings if p.bbox] if rec else []
+    if not rec or not extra:
+        return ""
+    items = []
+    for n, p in enumerate(rec.drawings, 1):
+        if not p.bbox:
+            continue
+        crop, page = links().crop(rec.id, n), links().page(rec.id, n)
+        if crop is None:
+            continue
+        img = f"<img src='{esc(crop)}' alt='Further drawing of {esc(rec.id)}' loading=lazy>"
+        where = f"p. {p.page_printed} (PDF {p.page_pdf})"
+        if page:
+            img = f"<a href='{esc(page)}' target=_blank>{img}</a>"
+            where += f" · <a href='{esc(page)}' target=_blank>whole page</a>"
+        items.append(f"<figure>{img}<figcaption class=small>Drawing{_fig(p)}, {where}"
+                     "</figcaption></figure>")
+    if not items:
+        return ""
+    return ("<div class=more-drawings><div class='small muted'>Further drawings of this form"
+            "</div>" + "".join(items) + "</div>")
 
 
 def _model_box(r: FormRecord, prof: Profile) -> str:
@@ -473,8 +612,7 @@ def _model_box(r: FormRecord, prof: Profile) -> str:
         "</div>"
         + model_canvas(r, prof, "big", cid="m3d-main")
         + "<div class=small>Drag to rotate freely · <button data-reset=m3d-main>Reset view</button>"
-        " · <button data-obj=m3d-main>Download OBJ"
-        f"</button> · <a href='{esc(links().models())}'>all 3D models</a></div>"
+        " · <button data-obj=m3d-main>Download OBJ</button></div>"
         "<dl class='facts small' style='margin-top:.4rem'>"
         f"<dt>Traced as</dt><dd>{esc(_method(prof))}</dd>"
         f"<dt>Max diameter ÷ height</dt><dd>{prof.aspect:.2f}</dd>"
@@ -486,41 +624,6 @@ def _model_box(r: FormRecord, prof: Profile) -> str:
         f"<dt>From</dt><dd>{esc(prof.source)}, PDF p. {esc(prof.page_pdf or '?')}</dd>"
         "</dl></div>"
     )
-
-
-def models_page(ix: BrowseIndex) -> str:
-    """Every automatically generated 3D model, by source."""
-    out = [
-        "<h1>3D models <span class='badge auto'>automatically generated</span></h1>",
-        f"<div class=autonote>{esc(AUTO_NOTE)} Each was made by <code>iaccm shapes</code>: the "
-        "half-section is found beside the drawing's axis, normalised to height 1 and spun about "
-        "the axis. Extraction notes on each model say where the tracing may be off.</div>",
-    ]
-    if not ix.shapes:
-        out.append("<p class=muted>No models yet. Run <code>iaccm shapes</code>.</p>")
-        return layout("3D models", "".join(out))
-    out.append(f"<p>{len(ix.shapes)} model{'' if len(ix.shapes) == 1 else 's'}. "
-               "Drag a model to rotate it freely; ↺ or a double-click resets it.</p>")
-    by_src: dict[str, list[FormRecord]] = {}
-    for r in ix.records:  # catalogue order
-        if r.id in ix.shapes:
-            by_src.setdefault(ix.slug_of(r), []).append(r)
-    for slug, recs in by_src.items():
-        cards: list[str] = []
-        for r in recs:
-            cid = f"m3d-c{len(out)}-{len(cards)}"  # unique on the page, for its reset button
-            prof = ix.shapes[r.id]
-            notes = "".join(f"<span class=badge title='{esc(SHAPE_FLAGS.get(f, f))}'>{esc(f)}"
-                            "</span>" for f in prof.flags)
-            cards.append(
-                f"<div class=mcard>{model_canvas(r, prof, 'card', cid=cid)}"
-                f"<button class=reset data-reset='{cid}' title='Reset view'>↺</button>"
-                f"<div>{rec_link(r)}</div><div class=muted>{esc(r.ware)}</div>"
-                f"<div>{esc(_method(prof))} · ⌀/h {prof.aspect:.2f}</div><div>{notes}</div></div>"
-            )
-        out.append(f"<h2>{source_link(ix.sources[slug])} <span class='muted small'>"
-                   f"({len(recs)})</span></h2><div class=mgrid>{''.join(cards)}</div>")
-    return layout("3D models", "".join(out))
 
 
 def record_page(ix: BrowseIndex, r: FormRecord, d: Drawing) -> str:
@@ -568,7 +671,9 @@ def record_page(ix: BrowseIndex, r: FormRecord, d: Drawing) -> str:
         out.append("<h2>Attributes</h2><dl class=facts>" + "".join(
             f"<dt>{esc(k)}</dt><dd>{esc(v)}</dd>" for k, v in r.attributes.items()) + "</dl>")
     prof = ix.shapes.get(r.id)
-    out.append(f"</div><div>{_drawing_box(r, d)}{_model_box(r, prof) if prof else ''}</div></div>")
+    rights = ix.rights_of(d.form or r)
+    out.append(f"</div><div>{_drawing_box(r, d, rights)}"
+               f"{_model_box(r, prof) if prof else ''}</div></div>")
     if r.archetype_ids:
         out.append("<h2>Profile archetypes</h2>")
         for aid in r.archetype_ids:

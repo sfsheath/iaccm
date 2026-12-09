@@ -1,13 +1,13 @@
 # DICOCER (Lattara 6) — corrected catalogue
 
-_Generated 2026-12-02 by `iaccm report dicocer` from `bundle/catalog.jsonl`. Do not edit by hand: corrections go in `sources/dicocer/corrections.yaml`; then `iaccm apply-rules dicocer` and re-run this report._
+_Generated 2026-12-07 by `iaccm report dicocer` from `bundle/catalog.jsonl`. Do not edit by hand: corrections go in `sources/dicocer/corrections.yaml`; then `iaccm apply-rules dicocer` and re-run this report._
 
 ## Summary
 
 - **Source file**: `Lattara_6_Dicocer_dictionnaire_des_ceram.pdf`
 - **Records**: 4171
 - **Extracted by**: `vllm:Qwen/Qwen3.5-122B-A10B` (3807), `(not recorded)` (364)
-- **Corrected after review**: 1 records, 2 field changes; reviewed by Claude (chat review, 2026-11-30), for Sebastian Heath
+- **Corrected after review**: 3 records, 4 field changes; reviewed by Claude (chat review, 2026-11-30), for Sebastian Heath
 - **Wares**: CL-REC (191), CNT-LOC (169), CL-MAS (156), CNT-PRO (153), SIG-IT (134), CNT-LOR (130), AT-VN (124), AT-FR (109), IB-PEINTE (107), CNT-EMP (105), AT-FN (99), KAOL (98), SIG-SG (96), PAR-FIN (92), CORINT (91), A-GRE (84), CLAIR-B (83), GREC-OR (83), DOLIUM (79), D-S-P (75), CLAIR-D (74), GR-MONO (71), IB-LANG (70), COT-CAT (61), CNT-ALP (56), COM-IB (54), CL-ENG (53), COM-GRE (52), B-NERO (51), CELT (51), LUIS (51), SABL-OR (46), COM-IT (45), PISO (44), CLAIR-A (42), A-AFR (39), ETRU-COR (39), CLAIR-C (38), GLA-RO (37), COM-PUN (36), GR-PRO (35), CAMP-A (33), PRE-SIGGA (31), UNGUENT (30), A-IBE (29), COM-MEDIT (29), A-ORI (28), COM-PHE (28), CNT-MAS (25), A-BET (24), A-PUN (24), ETRU-PEINTE (23), CNT-ROP (21), COM-EB (21), A-GAUL (20), A-MAS (20), B-O-B (19), R-POMP (19), INDIK (18), PSEUDO-AT (18), A-ITA (17), A-PE (17), P-CHAUX (17), CL-ROS (16), PUN-VN (16), COM-E-M (15), AF-CUI (14), CAMP-B (14), COM-O-M (14), PET-EST (14), ROSES (14), A-MGR (13), LATE-C (13), CCT-LOC (12), CL-HERAULT (12), A-M-I (11), B-H-R (11), DER-A (11), A-GR-ITA (10), CAMP-C (10), DER-C (10), FUMIGEE (10), CAT-ENG (9), CNT-BER (9), GR-SAV (9), CCT-LOR (8), COM-ETR (8), A-ETR (7), A-ITI (7), A-LUS (7), A-ROM (7), A-TAR (7), CALES (7), LACON (7), CAMP-GR (6), CNT-ROL (6), CL-ULL (5), CNT-BI (4), GR-PEINTE (4)
 - **Dated**: 4115 of 4171 (99%)
 - **Drawing located**: 3817 of 4171 (92%)
@@ -9382,7 +9382,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Cited** p. 151 (PDF 153) · CAMP-B 1/8 · drawing located
 
-Cup with concave vessel and vertical rim featuring external incised grooves. Annular floor with an exterior bead. Two size modules (approx 12.6, 14, 17 cm). Decoration often in lozenge or concentric grooves with guilloche.
+Cup with concave vessel and vertical rim featuring external incised grooves. Annular floor with an exterior bead. Two size modules (approx 12.6, 14, 17 cm). Decoration often in lozenge or concentric grooves with rouletting.
 
 **Contents** boire
 
@@ -9480,7 +9480,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Cited** p. 152 (PDF 154) · drawing located
 
-Low cup with convex wall and no carination. Annular floor with a prominent outward bead. Decoration often in lozenge or guilloche, sometimes with palmettes. Low cup with convex walls and no carination; annular base with a projecting bead on the exterior; often decorated with guilloche or palmettes.
+Low cup with convex wall and no carination. Annular floor with a prominent outward bead. Decoration often in lozenge or rouletting, sometimes with palmettes. Low cup with convex walls and no carination; annular base with a projecting bead on the exterior; often decorated with rouletting or palmettes.
 
 **Contents** servir, manger
 
@@ -9564,7 +9564,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Cited** p. 153 (PDF 155) · CAMP-C 1 · drawing located
 
-Low bowl often featuring incised external grooves under the rim; rim is straight or slightly flared with a rounded lip; ring foot base. Three size modules exist. Decoration may include guilloche and concentric circles.
+Low bowl often featuring incised external grooves under the rim; rim is straight or slightly flared with a rounded lip; ring foot base. Three size modules exist. Decoration may include rouletting and concentric circles.
 
 **Cross-references** Lamboglia 1952, 157; Morel 1981, F2323; Morel 1981, F2351; Morel 1981, F2352
 
@@ -9600,7 +9600,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Cited** p. 154 (PDF 156) · 1:8 no. CAMP-C 5 · drawing located
 
-Plate with a flat, straight body; rim is vertical or slightly converging; ring foot base. Frequent decoration of guilloche and concentric circles. Plate with a flat, rectilinear bowl that is not carinated; vertical or slightly converging rim; low ring foot; frequent decoration of guilloche and concentric circles.
+Plate with a flat, straight body; rim is vertical or slightly converging; ring foot base. Frequent decoration of rouletting and concentric circles. Plate with a flat, rectilinear bowl that is not carinated; vertical or slightly converging rim; low ring foot; frequent decoration of rouletting and concentric circles.
 
 **Cross-references** Lamboglia 1952, 158
 
@@ -9612,7 +9612,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Cited** p. 154 (PDF 156) · 1:6 no. CAMP-C 6 · drawing located
 
-Plate with a rounded body; wide undulating rim; ring foot base. Decoration may include guilloche and concentric circles. Plate with a rounded bowl; wide undulating rim; low ring foot; occasional guilloche and concentric circle decoration.
+Plate with a rounded body; wide undulating rim; ring foot base. Decoration may include rouletting and concentric circles. Plate with a rounded bowl; wide undulating rim; low ring foot; occasional rouletting and concentric circle decoration.
 
 **Cross-references** Lamboglia 1952, 158-159; Morel 1981, F1442, 1632; Morel 1981, F1442; Morel 1981, F1632
 
@@ -9624,7 +9624,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Cited** p. 154 (PDF 156) · 1:4 no. CAMP-C 7 · drawing located
 
-Plate with a flat body forming a right angle with the rim; low ring foot base. Three size modules exist. Frequent decoration of concentric circles and guilloche. Plate with a flat bowl forming a right angle with the rim; low ring foot; frequent concentric circles and guilloche decoration.
+Plate with a flat body forming a right angle with the rim; low ring foot base. Three size modules exist. Frequent decoration of concentric circles and rouletting. Plate with a flat bowl forming a right angle with the rim; low ring foot; frequent concentric circles and rouletted decoration.
 
 **Cross-references** Lamboglia 1952, 159; Morel 1981, F2266, 2284, 2285; Morel 1981, F2266; Morel 1981, F2284; Morel 1981, F2285
 
@@ -9720,7 +9720,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Cited** p. 155 (PDF 157) · drawing located
 
-Plate or dish with a distinctly flared rim; body with soft carination; annular foot; possible guilloche decoration.
+Plate or dish with a distinctly flared rim; body with soft carination; annular foot; possible rouletted decoration.
 
 **Cross-references** Morel 1981; Lamboglia 1952A, fig.27; Bats 1988, n°841
 
@@ -9732,7 +9732,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Cited** p. 155 (PDF 157) · drawing located
 
-Bowl with thickened rim; hemispherical body of moderate depth; annular foot; possible guilloche decoration.
+Bowl with thickened rim; hemispherical body of moderate depth; annular foot; possible rouletted decoration.
 
 **Cross-references** Morel 1981; Tchernia 1978, pl.20, 5 et 6; Lamboglia 1952B, fig.28; Bats 1988, n°846-849
 
@@ -10880,7 +10880,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Cited** p. 200 (PDF 202) · drawing located
 
-Hemispherical bowl with a body decorated with guilloche; brownish-orange slip, slightly adherent. Hemispherical bowl with body decorated with guilloche; slightly adherent brown-orange slip.
+Hemispherical bowl with a body decorated with rouletting; brownish-orange slip, slightly adherent. Hemispherical bowl with body decorated with rouletting; slightly adherent brown-orange slip.
 
 **Cross-references** LUIS 98; CATHMA à paraître, fig.2 n°1
 
@@ -11242,7 +11242,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Cited** p. 203 (PDF 205) · drawing located
 
-Ovoid cup with conical foot and cylindrical neck. Body sometimes decorated with guilloche. Brown or orange slip. Used for drinking. Ovoid cup with a conical foot and cylindrical neck, sometimes decorated with guilloche patterns, brown or orange slip.
+Ovoid cup with conical foot and cylindrical neck. Body sometimes decorated with rouletting. Brown or orange slip. Used for drinking. Ovoid cup with a conical foot and cylindrical neck, sometimes decorated with rouletted patterns, brown or orange slip.
 
 **Cross-references** Girard 1982, 162 n° 12; Parodi 1987, 36 n°4
 
@@ -14856,7 +14856,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Cited** p. 238 (PDF 240) · CL-REC 13k · drawing located
 
-Carinated bowl with a flaring rim and a molded rim, beige fabric with guilloche decoration.
+Carinated bowl with a flaring rim and a molded rim, beige fabric with rouletted decoration.
 
 **Cross-references** Meffre 1988, 40, n°1-2
 
@@ -15892,7 +15892,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Cited** p. 171 (PDF 173) · drawing located
 
-Low carinated cup with a flared bowl and an internal guilloche circle.
+Low carinated cup with a flared bowl and an internal rouletted circle.
 
 **Cross-references** Hayes 1972; Lamboglia 1958, forme 18/31; Hayes 5A
 
@@ -15904,7 +15904,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Cited** p. 171 (PDF 173) · drawing located
 
-Plate with a flange (marli) and an internal guilloche circle.
+Plate with a flange (marli) and an internal rouletted circle.
 
 **Cross-references** Hayes 1972; Salomonson 1962, forme A9; Lamboglia 1958, forme 23; Hayes 6B
 
@@ -15928,7 +15928,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Cited** p. 171 (PDF 173) · drawing located
 
-Deep cup with a hemispherical bowl featuring guilloche decoration.
+Deep cup with a hemispherical bowl featuring rouletted decoration.
 
 **Cross-references** Hayes 1972; Lamboglia 1958, forme 7A; Hayes 7A
 
@@ -15940,7 +15940,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Cited** p. 171 (PDF 173) · drawing located
 
-Carinated cup with guilloche decoration and a triangular torus rim.
+Carinated cup with rouletted decoration and a triangular torus rim.
 
 **Cross-references** Hayes 1972; Waagé 1948, Antioch 843; Lamboglia 1958, forme 1a; Hayes 8A
 
@@ -15964,7 +15964,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Cited** p. 172 (PDF 174) · CLAIR-A 9a · drawing located
 
-Hemispherical bowl with a fluted and guilloche rim.
+Hemispherical bowl with a fluted and rouletted rim.
 
 **Cross-references** Hayes 1972; Waagé 1948, Antioch 847; Lamboglia 1958, forme 2a; Hayes 9A
 
@@ -16216,7 +16216,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Cited** p. 173 (PDF 175) · CLAIR-A 136 · drawing located
 
-An ovoid beaker with a flared rim and guilloché decoration on the body. Used for drinking.
+An ovoid beaker with a flared rim and rouletted decoration on the body. Used for drinking.
 
 **Cross-references** Pallarès 1960, forme 28; Hayes 136
 
@@ -16264,7 +16264,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Cited** p. 174 (PDF 176) · CLAIR-A 157 · drawing located
 
-Ovoid jug with a wide neck, guilloche decoration on the body, and a round mouth.
+Ovoid jug with a wide neck, rouletted decoration on the body, and a round mouth.
 
 **Cross-references** Hayes 1972; Pallarès 1960, forme 30C; Hayes 157
 
@@ -16276,7 +16276,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Cited** p. 174 (PDF 176) · CLAIR-A 158 · drawing located
 
-Globular jug with a wide neck, converging rim, and guilloche decoration.
+Globular jug with a wide neck, converging rim, and rouletted decoration.
 
 **Cross-references** Hayes 1972; Salomonson 1962, forme A13; Lamboglia 1958, forme 12; Hayes 158
 
@@ -16336,7 +16336,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Cited** p. 176 (PDF 178) · CLAIR-B 1a · drawing located
 
-Plate with guilloche decoration on the rim and an annular foot. Imitation of SIG-GA Dr36. Plate with a guilloche (spiral/wave) decorated rim and an annular foot ring.
+Plate with rouletted decoration on the rim and an annular foot. Imitation of SIG-GA Dr36. Plate with a rouletting (spiral/wave) decorated rim and an annular foot ring.
 
 **Cross-references** SIG-GA Dr36; LUIS 7; Desbat 1980
 
@@ -16440,7 +16440,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Cited** p. 177 (PDF 179) · CLAIR-B 7 · drawing located
 
-Carinated bowl with incurved rim; variant with internal lug and guilloche decoration.
+Carinated bowl with incurved rim; variant with internal lug and rouletted decoration.
 
 **Cross-references** Lamboglia 1958, type 34
 
@@ -16452,7 +16452,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Cited** p. 177 (PDF 179) · CLAIR-B 8 · drawing located
 
-Hemispherical bowl with guilloche decoration and almond-shaped rim.
+Hemispherical bowl with rouletted decoration and almond-shaped rim.
 
 **Cross-references** Lamboglia 1958; Darton 1972, type 2
 
@@ -16494,7 +16494,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Cited** p. 177 (PDF 179) · CLAIR-B 12 · drawing located
 
-Hemispherical bowl with guilloche decoration and semi-circular rim.
+Hemispherical bowl with rouletted decoration and semi-circular rim.
 
 **Cross-references** Lamboglia 1958, type 2
 
@@ -16564,7 +16564,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Cited** p. 178 (PDF 180) · CLAIR-B 20 · drawing located
 
-Carinated cup with body decorated with impressions. Carinated cup with a bowl decorated with vertical impressions or guilloche patterns.
+Carinated cup with body decorated with impressions. Carinated cup with a bowl decorated with vertical impressions or rouletted patterns.
 
 **Cross-references** Desbat 1980, types 20, 21, 22 et 23; LUIS 36
 
@@ -16576,7 +16576,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Cited** p. 178 (PDF 180) · CLAIR-B 24 · drawing located
 
-Truncated cup with guilloche rim; high and low variants. Truncated conical cup with a guilloche rim band; includes high and low variants.
+Truncated cup with rouletted rim; high and low variants. Truncated conical cup with a rouletted rim band; includes high and low variants.
 
 **Cross-references** Desbat 1980, types 24 et 25; Lamboglia 1958 type 4/46
 
@@ -16808,7 +16808,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Cited** p. 180 (PDF 182) · drawing located
 
-Globular urn with a cylindrical neck, decorated with guilloché or relief patterns.
+Globular urn with a cylindrical neck, decorated with rouletting or relief patterns.
 
 _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
@@ -16818,7 +16818,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Cited** p. 180 (PDF 182) · drawing located
 
-Globular urn with a cylindrical neck, often guilloché on the upper body.
+Globular urn with a cylindrical neck, often rouletted on the upper body.
 
 _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
@@ -17074,7 +17074,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Cited** p. 183 (PDF 185) · CLAIR-B 91 · drawing located
 
-Globular beaker with cylindrical neck, bead rim, and guilloché decoration. Globular beaker with a cylindrical neck and a collar rim, featuring guilloche decoration.
+Globular beaker with cylindrical neck, bead rim, and rouletted decoration. Globular beaker with a cylindrical neck and a collar rim, featuring rouletted decoration.
 
 **Cross-references** Desbat à paraître, type 32; Desbat à paraître type 32
 
@@ -17266,7 +17266,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Cited** p. 184 (PDF 186) · CLAIR-B G3 · drawing located
 
-Cylindrical bowl decorated with guilloché patterns.
+Cylindrical bowl decorated with rouletted patterns.
 
 **Cross-references** Vernhet 1977, fig. 1 n°14
 
@@ -17278,7 +17278,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Cited** p. 184 (PDF 186) · CLAIR-B G4 · drawing located
 
-Small two-handled urn with a carinated body, sometimes decorated with guilloché.
+Small two-handled urn with a carinated body, sometimes decorated with rouletting.
 
 **Cross-references** Vernhet 1977, fig. 1 n°16
 
@@ -17362,7 +17362,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Cited** p. 186 (PDF 188) · drawing located
 
-Deep plate with a wide oblique flange, often decorated with guilloche patterns, and occasionally featuring a molded tail. Deep plate with broad oblique marli often guilloche-decorated; occasionally with a moulded tail handle.
+Deep plate with a wide oblique flange, often decorated with rouletted patterns, and occasionally featuring a molded tail. Deep plate with broad oblique marli often rouletting-decorated; occasionally with a moulded tail handle.
 
 **Cross-references** Hayes 45A; Lamboglia 42; Atlante fig.XXVIII 1-7; Hayes 1972, forme 45A; Lamboglia 1963, forme 42; Atlante 1981, fig.XXVIII, 1-7
 
@@ -17422,7 +17422,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Cited** p. 186 (PDF 188) · drawing located
 
-Flared plate with a convex bottom and internal guilloche decoration. Flaring bowl with convex floor and internal guilloche decoration.
+Flared plate with a convex bottom and internal rouletted decoration. Flaring bowl with convex floor and internal rouletted decoration.
 
 **Cross-references** Hayes 53B; Atlante fig.XXIX 5-6; Hayes 1972 forme 53B; Atlante 1981, fig.XXIX, 5-6
 
@@ -17566,7 +17566,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Cited** p. 187 (PDF 189) · drawing located
 
-Hemispherical bowl with a thickened, flattened rim, external guilloche decoration, and a tall foot. Hemispherical cup with a flattened-thickened rim, external guilloche decoration and a tall foot.
+Hemispherical bowl with a thickened, flattened rim, external rouletted decoration, and a tall foot. Hemispherical cup with a flattened-thickened rim, external rouletted decoration and a tall foot.
 
 **Cross-references** Hayes 1972, forme 85A et B; Atlante 1981, fig.XXXI, 7-9; Atlante 1981, fig. XXXI, 7-9; Hayes 85A
 
@@ -17662,7 +17662,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Cited** p. 188 (PDF 190) · drawing located
 
-Low cup with a rim featuring guilloché or stamped decoration. Low cup with a marli rim decorated with rouletting or stamping.
+Low cup with a rim featuring rouletting or stamped decoration. Low cup with a marli rim decorated with rouletting or stamping.
 
 **Cross-references** Ostia I fig. 107; Ostia IV fig. 192; Atlante 1981 fig. XXVII, 2-4; Atlante 1981, fig. XXVII, 2-4
 
@@ -17722,7 +17722,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Cited** p. 189 (PDF 191) no. S9 · drawing located
 
-Cup featuring an external collar and a guilloche-decorated floor. Equated to Salomonson form C9. Open bowl with an external collar rim and a guilloche-decorated floor.
+Cup featuring an external collar and a rouletting-decorated floor. Equated to Salomonson form C9. Open bowl with an external collar rim and a rouletting-decorated floor.
 
 **Cross-references** Salomonson 1968, forme C9; Atlante 1981, fig.XXXI, 12
 
@@ -17806,7 +17806,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Cited** p. 191 (PDF 193) · drawing located
 
-Plate with a flared body and internal guilloche decoration.
+Plate with a flared body and internal rouletted decoration.
 
 **Cross-references** Hayes 53B; Atlante fig.XXXVII, 4
 
@@ -18010,7 +18010,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Cited** p. 193 (PDF 195) no. CLAIR-D 81A · drawing located
 
-Deep truncated conical bowl with a thin or slightly flattened rim. Features guilloche decoration on the exterior wall.
+Deep truncated conical bowl with a thin or slightly flattened rim. Features rouletted decoration on the exterior wall.
 
 **Cross-references** Hayes 1972, forme 81; Atlante fig.XLVIII, 5-7; Hayes 81
 
@@ -18022,7 +18022,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Cited** p. 193 (PDF 195) no. CLAIR-D 81B · drawing located
 
-Variant of the previous form with a lower body and lacking guilloche decoration.
+Variant of the previous form with a lower body and lacking rouletted decoration.
 
 **Cross-references** Hayes 1972, forme 81; Hayes 81
 
@@ -18118,7 +18118,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Cited** p. 193 (PDF 195) no. CLAIR-D 91 · drawing located
 
-Hemispherical mortar with a curved listel rim and internal guilloche decoration.
+Hemispherical mortar with a curved listel rim and internal rouletted decoration.
 
 **Cross-references** Atlante fig.XLVIII, 11; Hayes 1972, forme 91
 
@@ -18166,7 +18166,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Cited** p. 194 (PDF 196) · CLAIR-D 91D · drawing located
 
-Small variant featuring an atrophied (reduced) listel and simplified guilloche decoration.
+Small variant featuring an atrophied (reduced) listel and simplified rouletted decoration.
 
 **Cross-references** Hayes 1972, forme 91C; Lamboglia 1963, forme 38; Atlante fig. XLIX, 7-9; Hayes 91C
 
@@ -31764,7 +31764,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Cited** p. 394 (PDF 396) · COT-CAT Cr4 · drawing located
 
-High or low neck with handles of various shapes; decoration with guilloche patterns on the neck or body.
+High or low neck with handles of various shapes; decoration with rouletted patterns on the neck or body.
 
 **Cross-references** Casas 1990, n°218-219; PARFIN 10 ou 39
 
@@ -32134,7 +32134,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Cited** p. 411 (PDF 413) · D-S-P 1a · drawing located
 
-Plate with rounded body and horizontal shelf rim. The floor and shelf are frequently decorated with stamps and guilloche patterns, while the lip may feature grooves or regular undulations. Plate or dish with rounded body; horizontal rim. Floor and rim often decorated with punch and guilloche, while the lip sometimes features grooves or regular undulations.
+Plate with rounded body and horizontal shelf rim. The floor and shelf are frequently decorated with stamps and rouletted patterns, while the lip may feature grooves or regular undulations. Plate or dish with rounded body; horizontal rim. Floor and rim often decorated with punch and rouletting, while the lip sometimes features grooves or regular undulations.
 
 **Cross-references** Rigoir 1968, forme 1; CLAIR-D 59
 
@@ -32170,7 +32170,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Cited** p. 411 (PDF 413) · D-S-P 2 · drawing located
 
-Low cup with an annular foot and a shelf rim. The exterior is frequently decorated with guilloche or occasionally stamps. Low cup with annular foot and rim. Often decorated with guilloche or punch.
+Low cup with an annular foot and a shelf rim. The exterior is frequently decorated with rouletting or occasionally stamps. Low cup with annular foot and rim. Often decorated with rouletting or punch.
 
 **Cross-references** Rigoir 1968, forme 2
 
@@ -32182,7 +32182,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Cited** p. 411 (PDF 413) · D-S-P 3a · drawing located
 
-Cup form with a shelf rim and decorated wall. Hemispherical cup with horizontal rim, decorated with punch or guilloche, often bordered by grooves.
+Cup form with a shelf rim and decorated wall. Hemispherical cup with horizontal rim, decorated with punch or rouletting, often bordered by grooves.
 
 **Cross-references** Rigoir 1968, forme 3a
 
@@ -32218,7 +32218,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Cited** p. 412 (PDF 414) · D-S-P 4 · drawing located
 
-Plate or dish with rounded body; thin rim or rim with a bead. Floor frequently decorated with punches and guilloche. Plate or dish with a rounded body; rim is thin or forms a ridge; floor frequently decorated with stamps and guilloche patterns.
+Plate or dish with rounded body; thin rim or rim with a bead. Floor frequently decorated with punches and rouletting. Plate or dish with a rounded body; rim is thin or forms a ridge; floor frequently decorated with stamps and rouletted patterns.
 
 **Cross-references** Rigoir 1968, forme 4
 
@@ -32314,7 +32314,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Cited** p. 413 (PDF 415) · drawing located
 
-Hemispherical cup with listel (ridge) on the rim and neck, sometimes with internal guilloche decoration.
+Hemispherical cup with listel (ridge) on the rim and neck, sometimes with internal rouletted decoration.
 
 **Cross-references** Rigoir 1968, forme 9a; forme africaine CLAIR-D 91
 
@@ -32326,7 +32326,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Cited** p. 413 (PDF 415) · drawing located
 
-Languedocian variant of form 9a, with a lower listel and no internal guilloche.
+Languedocian variant of form 9a, with a lower listel and no internal rouletting.
 
 **Cross-references** Rigoir 1968, forme 9b; D-S-P 9a
 
@@ -33182,7 +33182,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Cited** p. 400 (PDF 402) · DER-C 5 · drawing located
 
-Plate with a flat, rectilinear bowl that is not carinated, vertical or slightly converging rim, and a ring foot. Often decorated with guilloché and concentric circles.
+Plate with a flat, rectilinear bowl that is not carinated, vertical or slightly converging rim, and a ring foot. Often decorated with rouletting and concentric circles.
 
 **Cross-references** Lamboglia 1952, forme C5; Morel 1981, F2253, 2258; Py 1990, doc.176, 20
 
@@ -33194,7 +33194,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Cited** p. 401 (PDF 403) · drawing located
 
-Plate with a rounded bowl and a large wavy rim. Plate or dish with a rounded body; large undulating rim; annular base; possible decoration of concentric circles and guilloche.
+Plate with a rounded bowl and a large wavy rim. Plate or dish with a rounded body; large undulating rim; annular base; possible decoration of concentric circles and rouletting.
 
 **Cross-references** Lamboglia 1952, forme C6; Morel 1981, F.1442; Py 1990, doc.176, 17-18
 
@@ -33206,7 +33206,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Cited** p. 401 (PDF 403) · drawing located
 
-Plate with a flat bowl forming a right angle with the rim. Plate or dish with a flat body making a right angle with the rim; low annular base; frequent decoration of concentric circles and guilloche.
+Plate with a flat bowl forming a right angle with the rim. Plate or dish with a flat body making a right angle with the rim; low annular base; frequent decoration of concentric circles and rouletting.
 
 **Cross-references** Lamboglia 1952, forme C7; Morel 1981, F2266, 2275, 2284, 2285, 2286; Arcelin 1973, n°48; Dumoulin 1965, fig.11,b; Py 1990, doc.176, 21-24
 
@@ -41502,7 +41502,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Cited** p. 502 (PDF 504) · LATE-C 3B-C · drawing located
 
-Plate with a rounded body and a projecting oblique band rim, resting on a small ring foot. The exterior of the rim and the interior of the base often feature guilloche decoration.
+Plate with a rounded body and a projecting oblique band rim, resting on a small ring foot. The exterior of the rim and the interior of the base often feature rouletted decoration.
 
 **Cross-references** Hayes 1972, types 3B and 3C
 
@@ -41562,7 +41562,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Cited** p. 503 (PDF 505) · LATE-C 5B · drawing located
 
-Variant of the previous type, featuring a molded ledge rim, sometimes guilloched.
+Variant of the previous type, featuring a molded ledge rim, sometimes rouletted.
 
 **Cross-references** Hayes 5B
 
@@ -41706,7 +41706,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Cited** p. 505 (PDF 507) · drawing located
 
-Conical cup with a guilloched rim. Truncated conical cup with a guilloched lip.
+Conical cup with a rouletted rim. Truncated conical cup with a rouletted lip.
 
 **Cross-references** Pernon 1990
 
@@ -41718,7 +41718,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Cited** p. 505 (PDF 507) · drawing located
 
-Perforated bowl (cheese mold) with a conical body, smooth (var.A) or decorated with guilloche and incisions (var.B). Perforated cheese pot (faisselle) with a truncated conical body, either plain or decorated with guilloche and incisions.
+Perforated bowl (cheese mold) with a conical body, smooth (var.A) or decorated with rouletting and incisions (var.B). Perforated cheese pot (faisselle) with a truncated conical body, either plain or decorated with rouletting and incisions.
 
 **Cross-references** Pernon 1990
 
@@ -41996,7 +41996,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Cited** p. 508 (PDF 510) · LUIS 41 · drawing located
 
-Carinated bowl with flaring body decorated with guilloché; truncated conical neck; almond-shaped rim.
+Carinated bowl with flaring body decorated with rouletting; truncated conical neck; almond-shaped rim.
 
 **Cross-references** Desbat 1986B, pl.7; D-S-P 18
 
@@ -42104,7 +42104,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Cited** p. 509 (PDF 511) · LUIS 74 · drawing located
 
-Carinated goblet with a globular body, conical neck, and narrow concave foot. Variants include smooth or guilloched body, depressed body, or single handle.
+Carinated goblet with a globular body, conical neck, and narrow concave foot. Variants include smooth or rouletted body, depressed body, or single handle.
 
 **Cross-references** Pernon 1990; Lamboglia 1963, type 28
 
@@ -42654,7 +42654,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Cited** p. 514 (PDF 516) · PAR-FIN 3B.1 · drawing located
 
-Goblet variant featuring guilloché decoration and a molding on the lower body.
+Goblet variant featuring rouletted decoration and a molding on the lower body.
 
 **Contents** boire
 
@@ -43050,7 +43050,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Cited** p. 517 (PDF 519) · drawing located
 
-Significantly truncated conical goblet with horizontal or convex bottom and a projecting foot. Smooth rim separated from body by grooves; small rounded divergent lip. Decorated with guilloché on the lower two-thirds of the body.
+Significantly truncated conical goblet with horizontal or convex bottom and a projecting foot. Smooth rim separated from body by grooves; small rounded divergent lip. Decorated with rouletting on the lower two-thirds of the body.
 
 **Contents** boire
 
@@ -43088,7 +43088,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Cited** p. 517 (PDF 519) · drawing located
 
-Bulbous vase with one or two vertical handles. Oblique divergent or convex rim. Projecting bottom. Smooth or guilloché decor. Variants: 20A (2 handles), 20B (1 handle, guilloché), 20C (2 handles, taller).
+Bulbous vase with one or two vertical handles. Oblique divergent or convex rim. Projecting bottom. Smooth or rouletted decor. Variants: 20A (2 handles), 20B (1 handle, rouletting), 20C (2 handles, taller).
 
 **Contents** boire
 
@@ -43102,7 +43102,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Cited** p. 517 (PDF 519) · drawing located
 
-Ovoid vessel with concave vertical neck and divergent rim. Decorated with barbotine, guilloché, or horizontal striations.
+Ovoid vessel with concave vertical neck and divergent rim. Decorated with barbotine, rouletting, or horizontal striations.
 
 **Contents** boire
 
@@ -43156,7 +43156,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Cited** p. 518 (PDF 520) · drawing located
 
-Vessel with very pronounced carination, concave upper part. Two vertical handles. Usually without a rim, sometimes with a molded rim. Decorated with guilloché or barbotine.
+Vessel with very pronounced carination, concave upper part. Two vertical handles. Usually without a rim, sometimes with a molded rim. Decorated with rouletting or barbotine.
 
 **Contents** boire
 
@@ -43198,7 +43198,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Cited** p. 518 (PDF 520) · drawing located
 
-Vessel with straight rim, no lip; slightly carinated body; upper profile is convex or vertical. Decorated with barbotine, sand, or guilloché.
+Vessel with straight rim, no lip; slightly carinated body; upper profile is convex or vertical. Decorated with barbotine, sand, or rouletting.
 
 **Contents** boire
 
@@ -43268,7 +43268,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Cited** p. 518 (PDF 520) · drawing located
 
-Vessel with two fluted handles, double molding under the rim. Flat or slightly concave base; depressed body; fine wall and handles. Incised, guilloché, or barbotine decoration.
+Vessel with two fluted handles, double molding under the rim. Flat or slightly concave base; depressed body; fine wall and handles. Incised, rouletting, or barbotine decoration.
 
 **Contents** boire
 
@@ -43422,7 +43422,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Cited** p. 520 (PDF 522) · drawing located
 
-Low hemispherical bowl with converging rim, with or without handles. Smooth band below rim. Surface may be sandblasted, guilloched, or barbotine decorated.
+Low hemispherical bowl with converging rim, with or without handles. Smooth band below rim. Surface may be sandblasted, rouletted, or barbotine decorated.
 
 **Contents** boire
 
@@ -43492,7 +43492,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Cited** p. 520 (PDF 522) · drawing located
 
-Higher carinated bowl, with or without handles. Guilloched or barbotine decoration.
+Higher carinated bowl, with or without handles. Rouletted or barbotine decoration.
 
 **Contents** boire
 
@@ -43506,7 +43506,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Cited** p. 520 (PDF 522) · drawing located
 
-Carinated bowl with high rim, with or without handles. Decorated with guilloche or barbotine.
+Carinated bowl with high rim, with or without handles. Decorated with rouletting or barbotine.
 
 **Contents** boire
 
@@ -43576,7 +43576,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Cited** p. 521 (PDF 523) · drawing located
 
-Carinated cup; upper body convex with more or less prominent rounded lip. Base marked by a groove. Grooves under the carination. Guilloched or barbotine decoration. Carinated cup with convex upper body, rounded rim, and groove at the base. Decoration includes guilloché or barbotine.
+Carinated cup; upper body convex with more or less prominent rounded lip. Base marked by a groove. Grooves under the carination. Rouletted or barbotine decoration. Carinated cup with convex upper body, rounded rim, and groove at the base. Decoration includes rouletted or barbotine.
 
 **Contents** boire
 
@@ -44602,7 +44602,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Cited** p. 534 (PDF 536) · drawing located
 
-Cup and bowl with straight, diverging walls, separated from the rim by a projecting and guilloched moulding. Concave or straight rim, vertical or diverging. Small cup or bowl with a straight, diverging wall, separated from the rim by a prominent, grooved molding. The rim can be concave, straight, vertical, or divergent.
+Cup and bowl with straight, diverging walls, separated from the rim by a projecting and rouletted moulding. Concave or straight rim, vertical or diverging. Small cup or bowl with a straight, diverging wall, separated from the rim by a prominent, grooved molding. The rim can be concave, straight, vertical, or divergent.
 
 **Cross-references** Desbat 1986, 4, 13 à 16
 
@@ -45402,7 +45402,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Cited** p. 543 (PDF 545) · drawing located
 
-Deep bowl with a converging rim and vertical foot. Deep bowl with a converging rim and a vertical foot, decorated with three palmettes on guillochures.
+Deep bowl with a converging rim and vertical foot. Deep bowl with a converging rim and a vertical foot, decorated with three palmettes on rouletting.
 
 **Cross-references** Sanmartí 1978, 677-679; Sanmartí 1978A
 
@@ -46278,7 +46278,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Cited** p. 556 (PDF 558) · SIG-IT 6.4 · drawing located
 
-Large horizontal guilloched ledge between the wall and base. Applied decoration on the rim.
+Large horizontal rouletted ledge between the wall and base. Applied decoration on the rim.
 
 **Cross-references** Ettlinger 1990
 
@@ -46290,7 +46290,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Cited** p. 556 (PDF 558) · SIG-IT 6.5 · drawing located
 
-Very similar to the previous form; grooves frame the wall on the interior and exterior. External face guilloched.
+Very similar to the previous form; grooves frame the wall on the interior and exterior. External face rouletted.
 
 **Cross-references** Ettlinger 1990
 
@@ -46326,7 +46326,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Cited** p. 557 (PDF 559) · drawing located
 
-Oblique, rectilinear or slightly concave wall bowl distinguished by a projecting rim. Rounded wall-floor junction. Features radial or central stamps and concentric circles on the floor, with or without guilloche.
+Oblique, rectilinear or slightly concave wall bowl distinguished by a projecting rim. Rounded wall-floor junction. Features radial or central stamps and concentric circles on the floor, with or without rouletting.
 
 **Contents** drink
 
@@ -46606,7 +46606,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Cited** p. 558 (PDF 560) · drawing located
 
-Bowl with convex then concave wall ending in a concave rim. Wall-floor junction marked by a ridge. Protruding parts of the rim are guilloched. Bowl with a convex wall followed by a concave section, terminating in a concave rim. The wall-floor junction is marked by an angle. The projecting parts of the rim are guilloched (patterned with intersecting lines).
+Bowl with convex then concave wall ending in a concave rim. Wall-floor junction marked by a ridge. Protruding parts of the rim are rouletted. Bowl with a convex wall followed by a concave section, terminating in a concave rim. The wall-floor junction is marked by an angle. The projecting parts of the rim are rouletted (patterned with intersecting lines).
 
 **Contents** drink
 
@@ -46656,7 +46656,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Cited** p. 559 (PDF 561) · SIG-IT 18.2 · drawing located
 
-Plate or shallow dish with an upright concave rim. The rim treatment is varied, featuring projecting or softened ridges or guilloching. The interior face is divided in two by a groove. Plate and dish with concave upright rim emphasized by two raised bands. Interior face divided into two by a groove. External rim treatment varies (raised bands, smoothed, or guilloché).
+Plate or shallow dish with an upright concave rim. The rim treatment is varied, featuring projecting or softened ridges or rouletting. The interior face is divided in two by a groove. Plate and dish with concave upright rim emphasized by two raised bands. Interior face divided into two by a groove. External rim treatment varies (raised bands, smoothed, or rouletting).
 
 **Cross-references** Ettlinger 1990; Goudineau 1968, 36a; Pucci 1985, 10, 3-8; Haltern 2; Haltern 2 (serv. 2)
 
@@ -46668,7 +46668,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Cited** p. 559 (PDF 561) · SIG-IT 18.3 · drawing located
 
-Plate or shallow dish with an upright concave rim. The rim treatment is varied, featuring projecting or softened ridges or guilloching. The interior face is divided in two by a groove. Plate and dish with concave upright rim emphasized by two raised bands. Interior face divided into two by a groove. External rim treatment varies (raised bands, smoothed, or guilloché).
+Plate or shallow dish with an upright concave rim. The rim treatment is varied, featuring projecting or softened ridges or rouletting. The interior face is divided in two by a groove. Plate and dish with concave upright rim emphasized by two raised bands. Interior face divided into two by a groove. External rim treatment varies (raised bands, smoothed, or rouletting).
 
 **Cross-references** Ettlinger 1990; Goudineau 1968, 26; Pucci 1985, 10,1; Pucci 1985, 10, 1
 
@@ -46716,7 +46716,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Cited** p. 559 (PDF 561) · SIG-IT 20.1 · drawing located
 
-Plate or shallow dish with an upright concave rim highlighted by two ridges. The wall-floor junction is a large horizontal guilloched or decorated ledge. Plate and dish with concave upright rim emphasized by two raised bands. Large horizontal guilloché or applied decoration at the wall-floor junction.
+Plate or shallow dish with an upright concave rim highlighted by two ridges. The wall-floor junction is a large horizontal rouletted or decorated ledge. Plate and dish with concave upright rim emphasized by two raised bands. Large horizontal rouletted or applied decoration at the wall-floor junction.
 
 **Cross-references** Ettlinger 1990; Goudineau 1968, 20a, 36b; Pucci 1985, 6,15; 10, 24; Haltern 5; Goudineau 1968, forme 28; Pucci 1985, 9, 5; Haltern 3
 
@@ -46740,7 +46740,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Cited** p. 559 (PDF 561) · SIG-IT 20.3 · drawing located
 
-Guilloched wall framed by two molded ridges. A groove is present on the internal face below the rim. Applied decoration is present. Guilloché wall framed by two molded bands. Groove on the internal face below the rim. Applied decorations.
+Rouletted wall framed by two molded ridges. A groove is present on the internal face below the rim. Applied decoration is present. Rouletted wall framed by two molded bands. Groove on the internal face below the rim. Applied decorations.
 
 **Cross-references** Ettlinger 1990; Goudineau 1968, 39 a. b.; Goudineau 1968, 39 a, b
 
@@ -46752,7 +46752,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Cited** p. 559 (PDF 561) · SIG-IT 20.4 · drawing located
 
-Plate or shallow dish with an upright concave rim highlighted by two ridges. The wall-floor junction is a large horizontal guilloched or decorated ledge. Wall framed by simple bands. Internal face smooth or with a groove below the rim. Applied decorations on the external face.
+Plate or shallow dish with an upright concave rim highlighted by two ridges. The wall-floor junction is a large horizontal rouletted or decorated ledge. Wall framed by simple bands. Internal face smooth or with a groove below the rim. Applied decorations on the external face.
 
 **Cross-references** Ettlinger 1990; Goudineau 1968, 39c; Pucci 1985, 10; Goudineau 1968, forme 28; Pucci 1985, 9, 5; Haltern 3
 
@@ -46788,7 +46788,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Cited** p. 560 (PDF 562) · SIG-IT 21.2 · drawing located
 
-Plate with framed moldings and guilloche decoration. Wall-to-floor junction is a quarter-round. Frequent applied decorations on the wall.
+Plate with framed moldings and rouletted decoration. Wall-to-floor junction is a quarter-round. Frequent applied decorations on the wall.
 
 **Cross-references** Ettlinger 1990
 
@@ -46836,7 +46836,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Cited** p. 560 (PDF 562) · SIG-IT 22.1 · drawing located
 
-Truncated cone cup with straightened rim, concave, framed by two guilloche moldings. The interior rim edge is also molded.
+Truncated cone cup with straightened rim, concave, framed by two rouletted moldings. The interior rim edge is also molded.
 
 **Cross-references** Ettlinger 1990; Goudineau 1968, 27; Haltern 8
 
@@ -46848,7 +46848,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Cited** p. 560 (PDF 562) · SIG-IT 22.2 · drawing located
 
-Convex wall cup with rim in its prolongation, slightly divergent. Sometimes features a guilloche band on the lower body. Manufactured in Pozzuoli.
+Convex wall cup with rim in its prolongation, slightly divergent. Sometimes features a rouletted band on the lower body. Manufactured in Pozzuoli.
 
 **Cross-references** Ettlinger 1990
 
@@ -46908,7 +46908,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Cited** p. 561 (PDF 563) · drawing located
 
-Truncated conical cup with a smooth, sub-vertical internal rim. Sometimes a groove under the rim. Exterior features two guilloched moldings, sometimes with applied decoration.
+Truncated conical cup with a smooth, sub-vertical internal rim. Sometimes a groove under the rim. Exterior features two rouletted moldings, sometimes with applied decoration.
 
 **Cross-references** Ettlinger 1990; Goudineau 1968, 40; Haltern 9
 
@@ -46920,7 +46920,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Cited** p. 561 (PDF 563) · drawing located
 
-Truncated conical bowl with an upright, convex rim separated from the wall by a guilloched rod or a groove. Groove inside the rim.
+Truncated conical bowl with an upright, convex rim separated from the wall by a rouletted rod or a groove. Groove inside the rim.
 
 **Cross-references** Ettlinger 1990
 
@@ -46944,7 +46944,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Cited** p. 561 (PDF 563) · drawing located
 
-Rim is slightly convex and strongly converging. A sharp angle is formed on the exterior, which is guilloched. Groove at the junction of wall and rim, and in the lower third of the bowl.
+Rim is slightly convex and strongly converging. A sharp angle is formed on the exterior, which is rouletted. Groove at the junction of wall and rim, and in the lower third of the bowl.
 
 **Cross-references** Ettlinger 1990
 
@@ -46968,7 +46968,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Cited** p. 561 (PDF 563) · drawing located
 
-Carinated bowl. Upper part is highly developed, vertical or divergent, smooth or divided by a molding. Carination and rim sometimes guilloched. Frequent applied relief decoration.
+Carinated bowl. Upper part is highly developed, vertical or divergent, smooth or divided by a molding. Carination and rim sometimes rouletted. Frequent applied relief decoration.
 
 **Cross-references** Ettlinger 1990; Goudineau 1968, 20b; Pucci 1985, 29,1; Haltern 15 (serv. 4)
 
@@ -46992,7 +46992,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Cited** p. 561 (PDF 563) · drawing located
 
-Upper part concave and divergent. Bowl wall convex. Carination molding prominent and, like the rim, guilloched.
+Upper part concave and divergent. Bowl wall convex. Carination molding prominent and, like the rim, rouletted.
 
 **Cross-references** Ettlinger 1990; Pucci 1985, 29, 5
 
@@ -47004,7 +47004,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Cited** p. 561 (PDF 563) · drawing located
 
-Upper part highly developed relative to the lower part. Two grooves on the interior face, guilloched moldings on the exterior face. Bowl wall convex.
+Upper part highly developed relative to the lower part. Two grooves on the interior face, rouletted moldings on the exterior face. Bowl wall convex.
 
 **Cross-references** Ettlinger 1990
 
@@ -47040,7 +47040,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Cited** p. 562 (PDF 564) · drawing located
 
-Carinated bowl with a diverging upper part ending in a straight, diverging, guilloched rim. The lower wall is convex.
+Carinated bowl with a diverging upper part ending in a straight, diverging, rouletted rim. The lower wall is convex.
 
 **Cross-references** Ettlinger 1990; Goudineau 1968, forme 41b; Pucci 1985, 29,7,10,13-14
 
@@ -47064,7 +47064,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Cited** p. 562 (PDF 564) · drawing located
 
-Carinated bowl with a convex, guilloched rim. The carination is also marked by a groove and is sometimes guilloched.
+Carinated bowl with a convex, rouletted rim. The carination is also marked by a groove and is sometimes rouletted.
 
 **Cross-references** Ettlinger 1990; Goudineau 1968, forme 33; Pucci 1985, 29, 6
 
@@ -47112,7 +47112,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Cited** p. 562 (PDF 564) · drawing located
 
-Bowl with a wall in two convex parts. The external face of the upper part is guilloched, and the rim is highlighted by one or two grooves. Inside, the profile break is generally framed by two grooves.
+Bowl with a wall in two convex parts. The external face of the upper part is rouletted, and the rim is highlighted by one or two grooves. Inside, the profile break is generally framed by two grooves.
 
 **Cross-references** Ettlinger 1990; Goudineau 1968, forme 32b; Haltern 11 (serv. 3); Drag. 27
 
@@ -47136,7 +47136,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Cited** p. 563 (PDF 565) · drawing located
 
-Bowl with a two-part convex wall. The upper section ends in a prominent rim. Profile break framed internally by two grooves. Decorated with guilloché and/or applied motifs on the upper face of the rim.
+Bowl with a two-part convex wall. The upper section ends in a prominent rim. Profile break framed internally by two grooves. Decorated with rouletting and/or applied motifs on the upper face of the rim.
 
 **Cross-references** Ettlinger 1990
 
@@ -47160,7 +47160,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Cited** p. 563 (PDF 565) · drawing located
 
-Hemispherical bowl. The wall is divided into two zones by a raised band (baguette) on the exterior. A groove runs below the rim, both inside and outside, and at the level of the band inside. The upper part features guilloché decoration and frequent applied motifs.
+Hemispherical bowl. The wall is divided into two zones by a raised band (baguette) on the exterior. A groove runs below the rim, both inside and outside, and at the level of the band inside. The upper part features rouletted decoration and frequent applied motifs.
 
 **Cross-references** Ettlinger 1990; Goudineau 1968, 38a; Pucci 1985, 37,1; Haltern 12 (serv. 3)
 
@@ -47172,7 +47172,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Cited** p. 563 (PDF 565) · drawing located
 
-Bowl with a more developed upper section featuring guilloché decoration on the wall.
+Bowl with a more developed upper section featuring rouletted decoration on the wall.
 
 **Cross-references** Ettlinger 1990; Pucci 1985, 37,12
 
@@ -47220,7 +47220,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Cited** p. 563 (PDF 565) · drawing located
 
-Carinated bowl with a molding on the carination and prominent rims. The upper section features guilloché decoration.
+Carinated bowl with a molding on the carination and prominent rims. The upper section features rouletted decoration.
 
 **Cross-references** Ettlinger 1990; Pucci 1985, 29, 15
 
@@ -47256,7 +47256,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Cited** p. 564 (PDF 566) · SIG-IT 36.3 · drawing located
 
-Hemispherical bowl with a deep body. The wall straightens, becoming vertical or slightly incurved, and is divided by a guilloché band framed by grooves. Deep hemispherical bowl with vertical or slightly inward wall, divided by a guilloché band framed by grooves.
+Hemispherical bowl with a deep body. The wall straightens, becoming vertical or slightly incurved, and is divided by a rouletted band framed by grooves. Deep hemispherical bowl with vertical or slightly inward wall, divided by a rouletted band framed by grooves.
 
 **Contents** boire
 
@@ -47270,7 +47270,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Cited** p. 564 (PDF 566) · SIG-IT 36.4 · drawing located
 
-Hemispherical bowl. The wall may be smooth or divided by grooves or a guilloché band. Sometimes features a groove below the rim on both the interior and exterior. Hemispherical bowl with smooth or grooved wall, sometimes with a groove under the rim inside and outside.
+Hemispherical bowl. The wall may be smooth or divided by grooves or a rouletted band. Sometimes features a groove below the rim on both the interior and exterior. Hemispherical bowl with smooth or grooved wall, sometimes with a groove under the rim inside and outside.
 
 **Contents** boire
 
@@ -47284,7 +47284,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Cited** p. 564 (PDF 566) · SIG-IT 37.1 · drawing located
 
-Hemispherical bowl with a prominent horizontal or inclined rim. A groove sometimes divides the internal wall. The rim is decorated with guilloché and applied motifs. Hemispherical bowl with horizontal or inclined projecting rim, sometimes with an internal groove. Decorated with guilloché and applied ornament on the rim.
+Hemispherical bowl with a prominent horizontal or inclined rim. A groove sometimes divides the internal wall. The rim is decorated with rouletting and applied motifs. Hemispherical bowl with horizontal or inclined projecting rim, sometimes with an internal groove. Decorated with rouletting and applied ornament on the rim.
 
 **Contents** servir
 
@@ -47298,7 +47298,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Cited** p. 564 (PDF 566) · SIG-IT 37.2 · drawing located
 
-Bowl with a straightened rim extending the wall. The rim forms a triangular-section listel, which may be guilloché. Rim extends the wall, edge forms a triangular-section listel, which may be guilloché.
+Bowl with a straightened rim extending the wall. The rim forms a triangular-section listel, which may be rouletted. Rim extends the wall, edge forms a triangular-section listel, which may be rouletted.
 
 **Contents** servir
 
@@ -47340,7 +47340,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Cited** p. 564 (PDF 566) · SIG-IT 38.1 · drawing located
 
-Hemispherical bowl with ring handles in the form of a loop. The wall is guilloché and concave below the rim. Hemispherical bowl with ring handles. Guilloché wall, concave under the rim.
+Hemispherical bowl with ring handles in the form of a loop. The wall is rouletted and concave below the rim. Hemispherical bowl with ring handles. Rouletted wall, concave under the rim.
 
 **Contents** boire
 
@@ -47382,7 +47382,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Cited** p. 564 (PDF 566) · SIG-IT 50.1 · drawing located
 
-Cylindrical goblet with a wall that is sensibly... Cylindrical goblet with nearly straight wall, concave wall, rounded wall-floor junction, low ring foot. Smooth or decorated with guilloché zones.
+Cylindrical goblet with a wall that is sensibly... Cylindrical goblet with nearly straight wall, concave wall, rounded wall-floor junction, low ring foot. Smooth or decorated with rouletted zones.
 
 **Contents** boire
 
@@ -47396,7 +47396,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Cited** p. 565 (PDF 567) · drawing located
 
-Low cup with convex wall, small rounded rim separated by a groove, and low protruding ring foot. Decorated with guilloche zones defined by grooves.
+Low cup with convex wall, small rounded rim separated by a groove, and low protruding ring foot. Decorated with rouletted zones defined by grooves.
 
 **Contents** boire
 
@@ -47410,7 +47410,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Cited** p. 565 (PDF 567) · drawing located
 
-Cylindrical cup with straight wall, angular junction between wall and base. Low ring foot. Smooth wall or decorated with guilloche zones defined by grooves.
+Cylindrical cup with straight wall, angular junction between wall and base. Low ring foot. Smooth wall or decorated with rouletted zones defined by grooves.
 
 **Contents** boire
 
@@ -47480,7 +47480,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Cited** p. 565 (PDF 567) · drawing located
 
-Cup with upright rim detached from the wall. Pedestal. The rim is vertical on the outside, marked by a groove, sometimes guilloche. Concave interior.
+Cup with upright rim detached from the wall. Pedestal. The rim is vertical on the outside, marked by a groove, sometimes rouletting. Concave interior.
 
 **Contents** boire
 
@@ -47564,7 +47564,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Cited** p. 566 (PDF 568) · drawing located
 
-Cup with rim slightly detached from the wall; the molded decorated zone is surmounted by a molding. Rim and molding are guilloche. Rim barely detached from the wall. Molded decoration zone surmounted by a molding. Rim and molding are guilloched.
+Cup with rim slightly detached from the wall; the molded decorated zone is surmounted by a molding. Rim and molding are rouletting. Rim barely detached from the wall. Molded decoration zone surmounted by a molding. Rim and molding are rouletted.
 
 **Contents** boire
 
@@ -47634,7 +47634,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Cited** p. 567 (PDF 569) no. SIG-IT R7.1 · drawing located
 
-Concave molded rim directly above the decorated zone. Decoration in two registers separated by a molding. Convex parts framing the rim are guilloched. Chalice with concave, molded rim directly above the decorated zone. The decoration consists of two registers separated by a molding. The two convex parts framing the rim are always guilloched.
+Concave molded rim directly above the decorated zone. Decoration in two registers separated by a molding. Convex parts framing the rim are rouletted. Chalice with concave, molded rim directly above the decorated zone. The decoration consists of two registers separated by a molding. The two convex parts framing the rim are always rouletted.
 
 **Contents** boire
 
@@ -47662,7 +47662,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Cited** p. 567 (PDF 569) no. SIG-IT R8.1 · drawing located
 
-Hemispherical calix with a rim featuring multiple moldings (succession of 3 concave and 3 convex guilloched parts). Pedestal foot. Hemispherical chalice with a rim featuring multiple moldings. Succession of 3 concave and 3 convex parts, guilloched. Pedestal foot.
+Hemispherical calix with a rim featuring multiple moldings (succession of 3 concave and 3 convex rouletted parts). Pedestal foot. Hemispherical chalice with a rim featuring multiple moldings. Succession of 3 concave and 3 convex parts, rouletted. Pedestal foot.
 
 **Contents** boire
 
@@ -47676,7 +47676,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Cited** p. 567 (PDF 569) no. SIG-IT R9.1 · drawing located
 
-Hemispherical calix with a high vertical rim. Pedestal foot. Guilloched molding above the decoration, moldings under the rim. Applied decoration on the smooth part. Hemispherical chalice with high, vertical rim. Pedestal. Guilloched molding above the decoration, moldings under the rim. Applied decoration on the smooth part.
+Hemispherical calix with a high vertical rim. Pedestal foot. Rouletted molding above the decoration, moldings under the rim. Applied decoration on the smooth part. Hemispherical chalice with high, vertical rim. Pedestal. Rouletted molding above the decoration, moldings under the rim. Applied decoration on the smooth part.
 
 **Contents** boire
 
@@ -47690,7 +47690,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Cited** p. 567 (PDF 569) no. SIG-IT R9.2 · drawing located
 
-Very developed smooth upper part surmounted by a molded rim with a guilloched convex edge. Very developed smooth upper part, surmounted by a molded rim whose last convex part is always guilloched.
+Very developed smooth upper part surmounted by a molded rim with a rouletted convex edge. Very developed smooth upper part, surmounted by a molded rim whose last convex part is always rouletted.
 
 **Contents** boire
 
@@ -47872,7 +47872,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Cited** p. 571 (PDF 573) · drawing located
 
-Hemispherical bowl flaring in the upper part with a rim molded with a double swelling. The lower swelling is often guilloched. Pedestal foot. Hemispherical bowl flaring at the top; molded rim with double swelling; lower swelling often guilloched; pedestal foot; no internal stamp.
+Hemispherical bowl flaring in the upper part with a rim molded with a double swelling. The lower swelling is often rouletted. Pedestal foot. Hemispherical bowl flaring at the top; molded rim with double swelling; lower swelling often rouletted; pedestal foot; no internal stamp.
 
 **Contents** boire
 
@@ -47886,7 +47886,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Cited** p. 571 (PDF 573) · drawing located
 
-Hemispherical bowl flaring in the upper part with a guilloched swelling at the junction of the rim and body. Strong external molding in the lower quarter dividing the decoration into two registers. Pedestal foot. Hemispherical bowl flaring at the top; guilloched swelling at the junction of rim and body; strong external molding in the lower quarter dividing the decoration into two registers; pedestal foot; no stamp.
+Hemispherical bowl flaring in the upper part with a rouletted swelling at the junction of the rim and body. Strong external molding in the lower quarter dividing the decoration into two registers. Pedestal foot. Hemispherical bowl flaring at the top; rouletted swelling at the junction of rim and body; strong external molding in the lower quarter dividing the decoration into two registers; pedestal foot; no stamp.
 
 **Contents** boire
 
@@ -48012,7 +48012,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Cited** p. 572 (PDF 574) · SIG-SG Dr17a · drawing located
 
-Plate and dish with horizontal base, concave then convex straightened wall; external molding at the wall-base junction; convex parts can be guilloched. Plate with horizontal floor, concave then convex wall; exterior molding at wall-floor junction; convex parts may be guilloched.
+Plate and dish with horizontal base, concave then convex straightened wall; external molding at the wall-base junction; convex parts can be rouletted. Plate with horizontal floor, concave then convex wall; exterior molding at wall-floor junction; convex parts may be rouletted.
 
 **Contents** manger, servir
 
@@ -48026,7 +48026,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Cited** p. 572 (PDF 574) · SIG-SG Dr17b · drawing located
 
-Plate and dish with horizontal base, concave then convex straightened wall; external molding at the wall-base junction. Plate with horizontal floor, concave then convex wall; exterior molding at wall-floor junction; convex parts may be guilloched.
+Plate and dish with horizontal base, concave then convex straightened wall; external molding at the wall-base junction. Plate with horizontal floor, concave then convex wall; exterior molding at wall-floor junction; convex parts may be rouletted.
 
 **Contents** manger, servir
 
@@ -48124,7 +48124,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Cited** p. 573 (PDF 575) · drawing located
 
-Hemispherical cup with a vertical rim separated from the lower body by a rounded raised bead; the vertical section features guilloche decoration; wide bowl with occasionally concave walls; frequent applied decoration.
+Hemispherical cup with a vertical rim separated from the lower body by a rounded raised bead; the vertical section features rouletted decoration; wide bowl with occasionally concave walls; frequent applied decoration.
 
 **Cross-references** Dragendorff 1895; Oswald 1920, pl. 40, no 16-17
 
@@ -48136,7 +48136,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Cited** p. 573 (PDF 575) · drawing located
 
-Deeper bowl variant compared to the previous type, featuring a vertical guilloche wall.
+Deeper bowl variant compared to the previous type, featuring a vertical rouletted wall.
 
 **Cross-references** Dragendorff 1895; Oswald 1920, pl. 40, no 3-12
 
@@ -48160,7 +48160,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Cited** p. 573 (PDF 575) · drawing located
 
-Cup with a wall divided into two convex sections; the upper part is developed with guilloche decoration; rim marked by a groove; internal and external moldings at the profile break; foot characterized by a groove on the external face.
+Cup with a wall divided into two convex sections; the upper part is developed with rouletted decoration; rim marked by a groove; internal and external moldings at the profile break; foot characterized by a groove on the external face.
 
 **Cross-references** Dragendorff 1895
 
@@ -48184,35 +48184,43 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Cited** p. 573 (PDF 575) · drawing located
 
-Bowl with a wall divided into two convex parts; thickened, rounded, and sometimes flattened lip protruding externally; groove around the foot; Pre-Flavian period; later examples have a more massive and rounded lip (Flavian to Trajan); oldest specimens may have a guilloche upper part.
+Bowl with a wall divided into two convex parts; thickened, rounded, and sometimes flattened lip protruding externally; groove around the foot; Pre-Flavian period; later examples have a more massive and rounded lip (Flavian to Trajan); oldest specimens may have a rouletting upper part.
 
 **Cross-references** Dragendorff 1895; Oswald 1920, pl. 49, no 11-17; Vernhet 1981, fig. 5, no 8
 
 _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
-### SIG-SG Dr29a
+### SIG-SG Dr29a ✎
 
 **Ware** SIG-SG · **Origin** — · **Date** AD 10–40 · **Shape** cup (rim, wall, base)
 
 **Cited** p. 573 (PDF 575) · drawing located
 
-Cup with a softened carination; the lower convex body is separated from the upper concave part by a bead flanked by two rows of beads; rim formed by a slight thickening of the wall, guilloche, low height, or divided into two equal parts; ring foot hollowed by a groove on its underside; ledge on the internal wall.
+Mould-decorated cup: relief decoration on the exterior wall. Softened carination; the lower convex body is separated from the upper concave part by a bead flanked by two rows of beads; rim formed by a slight thickening of the wall, rouletted, low, or divided into two equal parts; ring foot hollowed by a groove on its underside; ledge on the internal wall.
 
 **Cross-references** Dragendorff 1895; Oswald 1920, pl. 3, no 1-7; Vernhet 1971
 
 _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
-### SIG-SG Dr29b
+**Corrections**
+
+- description rewritten — the entry's paraphrase omitted that the form is mould-decorated (stated in the ware's introduction), so a sherd described by its decoration did not meet it (eval sig_sg_dr29a) [DICOCER p.568 (SIG-SG introduction): decorated ware 'types originaux (SIG-SG Dr29, Dr30, notamment, puis Dr37)'; entry p.573]
+
+### SIG-SG Dr29b ✎
 
 **Ware** SIG-SG · **Origin** — · **Date** AD 40–90 · **Shape** cup (rim, wall, base)
 
 **Cited** p. 573 (PDF 575) · drawing located
 
-Cup with a more marked carination; rim consists of two guilloche thickening sections, the upper one being significantly more developed; wall more divergent in the upper part.
+Mould-decorated cup: relief decoration on the exterior wall. More marked carination; rim of two rouletted thickenings, the upper one much more developed; wall more divergent in the upper part.
 
 **Cross-references** Dragendorff 1895; Oswald 1920, pl. 3, no 2, 3, and pl. 4, no 1-10
 
 _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
+
+**Corrections**
+
+- description rewritten — as for Dr29a [DICOCER p.568 (SIG-SG introduction), as for Dr29a; entry p.573]
 
 ### SIG-SG Dr30a
 
@@ -48220,7 +48228,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Cited** p. 573 (PDF 575) · drawing located
 
-Cylindrical bowl; vertical wall attached to a very concave base by a horizontal ledge; rim very slightly developed, molded and guilloche.
+Cylindrical bowl; vertical wall attached to a very concave base by a horizontal ledge; rim very slightly developed, molded and rouletting.
 
 **Cross-references** Dragendorff 1895; Hoffmann 1992, fig. 2, no 3
 
@@ -48364,7 +48372,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Cited** p. 575 (PDF 577) · SIG-SG Ha14 · drawing located
 
-Cup with a globular body and a distinctly inward-turning rim. Two handles, whose upper part extends beyond the opening plane, are flanked at their upper attachment by two protuberances. The body is generally guilloché (engine-turned). Globular cup with a distinctly inwardly turned rim. Two handles are present, with the upper part extending above the rim plane, flanked by two protuberances at the upper attachment. The body is generally guilloched with a groove under the rim.
+Cup with a globular body and a distinctly inward-turning rim. Two handles, whose upper part extends beyond the opening plane, are flanked at their upper attachment by two protuberances. The body is generally rouletted (engine-turned). Globular cup with a distinctly inwardly turned rim. Two handles are present, with the upper part extending above the rim plane, flanked by two protuberances at the upper attachment. The body is generally rouletted with a groove under the rim.
 
 **Cross-references** Loeschcke 1909
 
@@ -48376,7 +48384,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Cited** p. 575 (PDF 577) · SIG-SG Ha16 · drawing located
 
-Cylindrical beaker with a concave floor and a low ring foot. The body is decorated or undecorated with zones of parallel guilloché lines. Cylindrical beaker with a concave base and a low ring foot. The body is decorated or undecorated with guilloched parallel zones.
+Cylindrical beaker with a concave floor and a low ring foot. The body is decorated or undecorated with zones of parallel rouletted lines. Cylindrical beaker with a concave base and a low ring foot. The body is decorated or undecorated with rouletted parallel zones.
 
 **Cross-references** Loeschcke 1909
 
@@ -48412,7 +48420,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Cited** p. 575 (PDF 577) · SIG-SG He5 · drawing located
 
-Cup with a slightly divergent wall, ending in a straightened vertical rim featuring two guilloché thickenings. The floor is concave with a marked wall-floor junction. The foot is a ring foot with a bead. Cup with slightly diverging walls ending in a straight, vertical rim with two guilloched thickenings. The floor is concave with a marked wall-floor junction ridge. The foot is a ring foot with a torus bead.
+Cup with a slightly divergent wall, ending in a straightened vertical rim featuring two rouletted thickenings. The floor is concave with a marked wall-floor junction. The foot is a ring foot with a bead. Cup with slightly diverging walls ending in a straight, vertical rim with two rouletted thickenings. The floor is concave with a marked wall-floor junction ridge. The foot is a ring foot with a torus bead.
 
 **Cross-references** Hermet 1934; Vernhet 1972, pl. 2, A et B
 
@@ -48568,7 +48576,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Cited** p. 577 (PDF 579) · SIG-SG Ri5a · drawing located
 
-Conical cup/bowl with concave then convex rim separated from the body by a bead; groove around the ring foot; molding may be guilloched.
+Conical cup/bowl with concave then convex rim separated from the body by a bead; groove around the ring foot; molding may be rouletted.
 
 **Cross-references** Ritterling 1913; Loeschcke 1909, forme 8 (serv. 2); Oswald 1920, fig. 38, n°2-3
 
@@ -48580,7 +48588,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Cited** p. 577 (PDF 579) · SIG-SG Ri5b · drawing located
 
-Conical cup/bowl with straight guilloched rim framed by two beads; groove around the ring foot.
+Conical cup/bowl with straight rouletted rim framed by two beads; groove around the ring foot.
 
 **Cross-references** Ritterling 1913
 
@@ -48640,7 +48648,7 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
 **Cited** p. 577 (PDF 579) · SIG-SG Ri9a · drawing located
 
-Carinated cup/bowl with conical lower part and cylindrical or slightly diverging upper part; strong beaded ridge at the junction; rounded or flattened, projecting rim; molding or two grooves at mid-height of upper part separating two guilloched zones.
+Carinated cup/bowl with conical lower part and cylindrical or slightly diverging upper part; strong beaded ridge at the junction; rounded or flattened, projecting rim; molding or two grooves at mid-height of upper part separating two rouletted zones.
 
 **Cross-references** Ritterling 1913; Loeschcke 1909, forme 15
 

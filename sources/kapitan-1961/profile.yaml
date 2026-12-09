@@ -1,0 +1,16 @@
+# Kapitän 1961 (Klio 39) — source profile. Loaded by iaccm.ingest.profiles.
+# The original definition of Kapitän I and II, in a wreck report; two types on three pages,
+# encoded by hand in chat: records.yaml, not a Torch run.
+title: Kapitän 1961 Klio
+kind: article (amphora types defined in an underwater survey report)
+pdf: Kapitan_1961_Klio_39.pdf
+page_offset: -275  # printed p. 276 = PDF p. 1
+layout: entry-per-page
+cite_as: ["Kapitän", "Kapitan"]  # "Kapitän II", "Kapitan II" (Keay), "Kapitän 1961 type II" (DICOCER)
+id_with_ware: false
+# rights: in copyright (default): crops only, never whole pages
+prompt: |
+  Not run on a model: records are written by hand in records.yaml. Kapitän defines "Typ I" and
+  "Typ II" in prose (pp. 294-298) with section drawings at 1:5 (S. 295 Abb. 1, 3; S. 297 Abb. 1a-b);
+  the photographs and the comparanda (Dressel 17, Ilot de Bagau, Athens Agora P 25674) are not his
+  type drawings.

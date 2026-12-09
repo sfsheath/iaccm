@@ -112,6 +112,10 @@ Record the pilot, the run and the review in `README.md`. Worked example: `source
   drift between page kinds however the prompt is worded. Put them in the source's rules
   (`sources/<slug>/rules.py`): exact, testable, and re-applied at fetch, so earlier runs are
   corrected without re-running.
+- **One form, several drawings** (a type defined from fragments: Kapitän 1961 draws two necks of
+  Typ II, three necks, a handle and a toe of Typ I): the main drawing is the record's `source`
+  box, the others go in `drawings:` (full pointers, each with its figure/item label). Not for
+  specimens of other forms. The browser shows them all; `shapes` models the best-tracing one.
 - **Whole-vessel sources** (amphorae): tag every part shown plus `complete`, so a rim/toe/handle sherd
   still retrieves the type.
 

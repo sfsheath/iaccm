@@ -1,0 +1,38 @@
+# Real identification (Sebastian Heath, 2026-12-02): a South Gaulish terra sigillata decorated bowl
+# from Tharros (TARP), mended from joining sherds. Identified as Dragendorff 29a. Original photos:
+# IMG_2595 (exterior), IMG_2596 (profile / break edge).
+id: sig_sg_dr29a
+
+images:
+  - sig_sg_dr29a/01_exterior.jpg   # exterior: rim, rouletted ridge, moulded floral band below
+  - sig_sg_dr29a/02_profile.jpg    # profile at the break: rim and upper wall in section, fabric
+
+intake: >
+  It's a deep bowl. Deep red slip. Slightly darker red fabric. Ridge with rouletting on it under
+  exterior rim. Band of floral decoration under that ridge. Find spot is Tharros, Sardinia.
+
+parts: [rim, wall]
+
+expected:
+  form_id: "SIG-SG Dr29a"
+  family: "SIG-SG"   # South Gaulish terra sigillata
+
+# The decorated SG bowls a specialist would compare against 29a.
+must_include_candidates:
+  - "SIG-SG Dr29a"
+  - "SIG-SG Dr29b"
+  - "SIG-SG Dr30a"
+  - "SIG-SG Dr30b"
+  - "SIG-SG Dr37a"
+  - "SIG-SG Dr37b"
+  # The same forms on Dragendorff's own plates (sources/dragendorff-1895), added 2026-12-06:
+  # retrieval must surface the original typology beside DICOCER's subdivisions.
+  - "Dragendorff 29"
+  - "Dragendorff 30"
+  - "Dragendorff 37"
+
+notes: >
+  The rouletted ridge/bead under the rim and the carinated, two-zone decorated body mark Dr29;
+  29a vs 29b turns on the softer carination and the low, less developed rim (29b has a two-part
+  rim with a much larger upper section). Dr30 and Dr37 are hemispherical/cylindrical with no
+  carination.

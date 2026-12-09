@@ -24,4 +24,24 @@ open:
     model's box (8 records, on pages where a frame went unclaimed): see evidence/drawings.yaml
     unclaimed (18 frames, e.g. A-AFR 27a, AT-VN 434-561, DOLIUM 22, LUIS 80, PUN-VN 4242,
     UNGUENT B3a: headings not matched; three drawings at a column foot)."
-corrections: []
+corrections:
+  - id: SIG-SG Dr29a
+    set:
+      description: >-
+        Mould-decorated cup: relief decoration on the exterior wall. Softened carination; the lower
+        convex body is separated from the upper concave part by a bead flanked by two rows of
+        beads; rim formed by a slight thickening of the wall, rouletted, low, or divided into two
+        equal parts; ring foot hollowed by a groove on its underside; ledge on the internal wall.
+    source: "DICOCER p.568 (SIG-SG introduction): decorated ware 'types originaux (SIG-SG Dr29,
+      Dr30, notamment, puis Dr37)'; entry p.573"
+    note: >-
+      the entry's paraphrase omitted that the form is mould-decorated (stated in the ware's
+      introduction), so a sherd described by its decoration did not meet it (eval sig_sg_dr29a)
+  - id: SIG-SG Dr29b
+    set:
+      description: >-
+        Mould-decorated cup: relief decoration on the exterior wall. More marked carination; rim
+        of two rouletted thickenings, the upper one much more developed; wall more divergent in
+        the upper part.
+    source: "DICOCER p.568 (SIG-SG introduction), as for Dr29a; entry p.573"
+    note: as for Dr29a

@@ -1,0 +1,318 @@
+# DICOCER ware codes → the names a ware is called by in words (French, English).
+# Read by the retriever (retrieve/search.py: load_ware_aliases) so a ware read in prose —
+# "South Gaulish sigillata" — boosts the coded ware (SIG-SG). Ordering only, never a filter.
+# Each alias is matched as whole words, case- and punctuation-insensitive; keep them names,
+# not descriptions ("lustrous" alone would fire on any glossy slip).
+A-AFR:
+  - Amphores africaines
+  - African amphorae
+A-BET:
+  - Amphores de Bétique
+  - Baetican amphorae
+A-ETR:
+  - Amphores étrusques
+  - Etruscan amphorae
+A-GAUL:
+  - Amphores gauloises
+  - Gaulish amphorae
+A-GRE:
+  - Amphores grecques
+  - Greek amphorae
+A-GR-ITA:
+  - Amphores gréco-italiques
+  - Greco-Italic amphorae
+A-IBE:
+  - Amphores ibériques
+  - Iberian amphorae
+A-ITA:
+  - Amphores italiques
+  - Italic amphorae
+A-ITI:
+  - "Amphores italiques d'époque impériale"
+  - Imperial-period Italic amphorae
+A-LUS:
+  - Amphores de Lusitanie
+  - Lusitanian amphorae
+A-MAS:
+  - Amphores massaliètes
+  - Massaliote amphorae
+A-MGR:
+  - Amphores magno-grecques
+  - Magna Graecia amphorae
+A-M-I:
+  - Amphores massaliètes impériales
+  - Imperial Massaliote amphorae
+A-ORI:
+  - Amphores orientales
+  - Eastern Mediterranean amphorae
+A-PE:
+  - Amphores puniques ébusitaines
+  - Ebusitan amphorae
+  - Ebusitan Punic amphorae
+  - Ibiza Punic amphorae
+A-PUN:
+  - Amphores puniques
+  - Punic amphorae
+A-ROM:
+  - Amphores romaines
+  - Roman amphorae
+A-TAR:
+  - Amphores de Tarraconaise
+  - Tarraconensian amphorae
+AT-FN:
+  - Attique à figures noires
+  - Attic black-figure
+AT-FR:
+  - Attique à figures rouges
+  - Attic red-figure
+AT-VN:
+  - Céramique attique à vernis noir
+  - Attic black-gloss
+B-H-R:
+  - Bols hellénistiques à reliefs
+  - Hellenistic relief bowls
+B-NERO:
+  - Bucchero nero étrusque
+  - Etruscan bucchero nero
+CALES:
+  - "Céramique à reliefs d'applique de Calès"
+  - Cales appliqué-relief ware
+CAMP-A:
+  - Céramique campanienne A
+  - Campanian A black-gloss
+CAMP-B:
+  - Céramique campanienne B
+  - Campanian B black-gloss
+CAMP-C:
+  - Céramique campanienne C
+  - Campanian C black-gloss
+CAMP-GR:
+  - Campanienne à pâte grise
+  - grey-fabric Campanian
+  - Giens-wreck Campanian
+CAT-ENG:
+  - Céramique catalane engobée
+  - Catalan slipped ware
+CLAIR-A:
+  - Céramique africaine Claire A
+  - Claire A
+  - ARS A
+  - African Red Slip A
+CLAIR-B:
+  - Céramique Claire B
+  - Claire B
+  - Clear B ware
+CLAIR-C:
+  - Céramique africaine Claire C
+  - Claire C
+  - ARS C
+  - African Red Slip C
+CLAIR-D:
+  - Céramique africaine Claire D
+  - Claire D
+  - ARS D
+  - African Red Slip D
+CORINT:
+  - Céramique corinthienne
+  - Corinthian ware
+DER-A:
+  - Céramique dérivée de la campanienne A
+  - Campanian A derivative
+DER-C:
+  - Céramique dérivée de la campanienne C
+  - Campanian C derivative
+D-S-P:
+  - Dérivée de sigillée paléochrétienne
+  - Paleochristian sigillata derivative
+  - dérivées des sigillées paléochrétiennes
+  - DSP
+ETRU-COR:
+  - Céramique étrusco-corinthienne
+  - Etrusco-Corinthian
+ETRU-PEINTE:
+  - Céramique étrusque peinte et surpeinte
+  - Etruscan painted ware
+  - Etruscan overpainted ware
+GLA-RO:
+  - Céramique glaçurée romaine
+  - Roman glazed ware
+GREC-OR:
+  - Céramique grecque orientale
+  - East Greek ware
+GR-MONO:
+  - Céramique grise monochrome
+  - grey monochrome ware
+GR-PEINTE:
+  - Céramique grise peinte
+  - painted grey ware
+IB-LANG:
+  - Céramique peinte ibéro-languedocienne
+  - Ibero-Languedocian painted
+IB-PEINTE:
+  - Céramique ibérique peinte
+  - Iberian painted ware
+INDIK:
+  - Céramique indikète
+  - Indiketan ware
+LACON:
+  - Céramique laconienne
+  - Laconian ware
+LATE-C:
+  - Céramique Late Roman C
+  - Late Roman C
+  - Phocaean Red Slip
+  - Phocaean Red Slip Ware
+LUIS:
+  - Céramique Luisante
+  - Céramique luisante
+  - Lustrous ware
+PAR-FIN:
+  - Céramique à parois fines
+  - parois fines
+  - thin-walled ware
+PET-EST:
+  - Atelier des petites estampilles
+  - small-stamps workshop ware
+PRE-SIGGA:
+  - Céramique présigillée sud-gauloise
+  - présigillée sud-gauloise
+  - South Gaulish pre-sigillata
+  - South Gaulish presigillata
+PSEUDO-AT:
+  - Céramique pseudo-attique massaliète
+  - Massaliote pseudo-Attic
+PUN-VN:
+  - Céramique punique à vernis noir
+  - Punic black-gloss
+ROSES:
+  - Céramique à vernis noir de Roses
+  - Rhode black-gloss
+R-POMP:
+  - Céramique à vernis rouge pompéien
+  - Pompeian Red Slip
+  - Pompeian Red Ware
+  - Pompeian red slip ware
+SIG-IT:
+  - Céramique sigillée italique
+  - sigillée italique
+  - Italic terra sigillata
+  - Italic sigillata
+  - Italian sigillata
+  - Arretine
+SIG-SG:
+  - Céramique sigillée sud-gauloise
+  - sigillée sud-gauloise
+  - South Gaulish terra sigillata
+  - South Gaulish sigillata
+AF-CUI:
+  - Céramique africaine de cuisine
+  - African cooking ware
+B-O-B:
+  - Commune brune orangée bittéroise
+  - Béziers orange-brown common ware
+CCT-LOC:
+  - Commune tournée du Languedoc occidental
+  - western Languedoc wheelmade common ware
+CCT-LOR:
+  - Commune tournée du Languedoc oriental
+  - eastern Languedoc wheelmade common ware
+CELT:
+  - Céramique celtique
+  - Celtic ware
+CL-ENG:
+  - Pâte claire engobée
+  - slipped light-fabric ware
+CL-HERAULT:
+  - Pâte claire héraultaise
+  - Hérault light-fabric ware
+CL-MAS:
+  - Pâte claire massaliète et de tradition massaliète
+  - Massaliote light-fabric ware
+CL-REC:
+  - Pâte claire récente
+  - late light-fabric ware
+CL-ROS:
+  - Pâte claire peinte de Roses
+  - Rhode painted light-fabric ware
+CL-ULL:
+  - "Pâte claire peinte d'Ullastret"
+  - Ullastret painted light-fabric ware
+CNT-ALP:
+  - Non tournée des ateliers des Alpilles
+CNT-BER:
+  - "Non tournée des rives de l'Etang de Berre"
+CNT-BI:
+  - Non tournée bitumée de la vallée du Rhône
+  - Rhône valley bituminous handmade ware
+CNT-EMP:
+  - "Non tournée protohistorique de l'Empordà"
+CNT-LOC:
+  - Non tournée protohistorique du Languedoc occidental
+CNT-LOR:
+  - Non tournée protohistorique du Languedoc oriental
+CNT-MAS:
+  - Non tournée des ateliers de Marseille
+CNT-PRO:
+  - Non tournée protohistorique de Provence
+CNT-ROL:
+  - "Non tournée d'époque romaine en Languedoc"
+CNT-ROP:
+  - "Non tournée d'époque romaine en Provence"
+COM-EB:
+  - Commune ébusitaine
+  - Ebusitan common ware
+COM-E-M:
+  - Commune à engobe micacé
+  - micaceous-slip common ware
+COM-ETR:
+  - Commune étrusque
+  - Etruscan common ware
+COM-GRE:
+  - Commune grecque
+  - Greek common ware
+COM-IB:
+  - Commune ibérique
+  - Iberian common ware
+COM-IT:
+  - Commune italique
+  - Italic common ware
+COM-MEDIT:
+  - Commune méditerranéenne tardo-romaine
+  - late-Roman Mediterranean common ware
+COM-O-M:
+  - Commune oxydante micacée
+  - oxidized micaceous common ware
+COM-PHE:
+  - Commune phénicienne
+  - Phoenician common ware
+COM-PUN:
+  - Commune punique
+  - Punic common ware
+COT-CAT:
+  - Grise de la côte catalane
+  - Catalan-coast grey ware
+DOLIUM:
+  - Doliums
+  - dolia
+  - dolium
+  - storage jars
+FUMIGEE:
+  - Commune fumigée du Languedoc oriental
+GR-PRO:
+  - Commune grise tardive de Provence occidentale
+GR-SAV:
+  - Céramique grise savonneuse
+  - soapy grey ware
+KAOL:
+  - Commune kaolinitique
+  - kaolinitic common ware
+P-CHAUX:
+  - Commune à points de chaux du Languedoc oriental
+PISO:
+  - Commune à pisolithes du Languedoc oriental
+SABL-OR:
+  - Commune sableuse oxydante/réductrice du Languedoc oriental
+UNGUENT:
+  - Unguentariums
+  - unguentaria
+  - unguentarium

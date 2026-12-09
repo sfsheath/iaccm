@@ -1,0 +1,899 @@
+# Hand-encoded records (src/iaccm/ingest/hand_records.py): one per form of Dragendorff's
+# Taf. I-III (forms 1-55). Descriptions are our own, of the drawing, checked against his text;
+# attributes and the coarse dates come from Dragendorff's text, in our words (README). Boxes:
+# ink components of each drawing at 60 dpi, padded, extended upward to take in the number.
+records:
+- id: Dragendorff 1
+  ware: Sigillata, Dragendorff 1895
+  vessel_class: plate
+  part_types: [complete, rim, wall, base, foot]
+  description: 'Form 1 of Dragendorff''s plates of terra sigillata forms (BJb 96, Taf. I). Platter with
+    a low upright wall moulded on the outside, and a ring foot. Below it on the plate, 1a (not in the
+    box): a quarter of the floor seen from above, with a central stamp inside rouletted circles.'
+  attributes:
+    group (Dragendorff 1895): 'Arretine (Taf. I 1-14): forms he could confirm for the Arezzo potteries;
+      1-8 plain, 9-14 decorated (pp. 40-41)'
+    text (Dragendorff 1895): the old Arretine plate; varied versions common at Andernach and Xanten, also
+      at Pompeii; only one from the Limes forts (Saalburg), so going out of use by the end of the 1st
+      c. AD; floors often with a stamp and a rouletted ring (p. 85)
+    dating: coarse dates from Dragendorff 1895 (century statements), superseded by later work
+  date_end: 100
+  page_printed: 155
+  page_pdf: 1
+  figure_label: Taf. I (after p. 155)
+  item_label: '1'
+  bbox: [0.179, 0.059, 0.515, 0.134]
+- id: Dragendorff 2
+  ware: Sigillata, Dragendorff 1895
+  vessel_class: plate
+  part_types: [complete, rim, wall, base, foot]
+  description: Form 2 of Dragendorff's plates of terra sigillata forms (BJb 96, Taf. I). Platter with
+    a low upright wall grooved on the outside, and a ring foot.
+  attributes:
+    group (Dragendorff 1895): 'Arretine (Taf. I 1-14): forms he could confirm for the Arezzo potteries;
+      1-8 plain, 9-14 decorated (pp. 40-41)'
+    text (Dragendorff 1895): the old Arretine plate; varied versions common at Andernach and Xanten, also
+      at Pompeii; only one from the Limes forts (Saalburg), so going out of use by the end of the 1st
+      c. AD; floors often with a stamp and a rouletted ring (p. 85)
+    dating: coarse dates from Dragendorff 1895 (century statements), superseded by later work
+  date_end: 100
+  page_printed: 155
+  page_pdf: 1
+  figure_label: Taf. I (after p. 155)
+  item_label: '2'
+  bbox: [0.552, 0.059, 0.896, 0.1373]
+- id: Dragendorff 3
+  ware: Sigillata, Dragendorff 1895
+  vessel_class: dish
+  part_types: [complete, rim, wall, base, foot]
+  description: Form 3 of Dragendorff's plates of terra sigillata forms (BJb 96, Taf. I). Dish with a tall
+    upright wall, stepped on the outside, a thick floor and a ring foot.
+  attributes:
+    group (Dragendorff 1895): 'Arretine (Taf. I 1-14): forms he could confirm for the Arezzo potteries;
+      1-8 plain, 9-14 decorated (pp. 40-41)'
+    text (Dragendorff 1895): the old Arretine plate; varied versions common at Andernach and Xanten, also
+      at Pompeii; only one from the Limes forts (Saalburg), so going out of use by the end of the 1st
+      c. AD; floors often with a stamp and a rouletted ring (p. 85)
+    dating: coarse dates from Dragendorff 1895 (century statements), superseded by later work
+  date_end: 100
+  page_printed: 155
+  page_pdf: 1
+  figure_label: Taf. I (after p. 155)
+  item_label: '3'
+  bbox: [0.3707, 0.1197, 0.6933, 0.2274]
+- id: Dragendorff 4
+  ware: Sigillata, Dragendorff 1895
+  vessel_class: cup
+  part_types: [complete, rim, wall, base]
+  description: Form 4 of Dragendorff's plates of terra sigillata forms (BJb 96, Taf. I). Small cup with
+    a straight upright wall and flat floor; grooves on the outside.
+  attributes:
+    group (Dragendorff 1895): 'Arretine (Taf. I 1-14): forms he could confirm for the Arezzo potteries;
+      1-8 plain, 9-14 decorated (pp. 40-41)'
+  page_printed: 155
+  page_pdf: 1
+  figure_label: Taf. I (after p. 155)
+  item_label: '4'
+  bbox: [0.7413, 0.1214, 0.9013, 0.2121]
+- id: Dragendorff 5
+  ware: Sigillata, Dragendorff 1895
+  vessel_class: cup
+  part_types: [complete, rim, wall, base, foot]
+  description: 'Form 5 of Dragendorff''s plates of terra sigillata forms (BJb 96, Taf. I). Conical cup:
+    straight wall flaring from a narrow foot; decorated band below the rim.'
+  attributes:
+    group (Dragendorff 1895): 'Arretine (Taf. I 1-14): forms he could confirm for the Arezzo potteries;
+      1-8 plain, 9-14 decorated (pp. 40-41)'
+    text (Dragendorff 1895): rim decorated with rouletting (p. 41)
+  page_printed: 155
+  page_pdf: 1
+  figure_label: Taf. I (after p. 155)
+  item_label: '5'
+  bbox: [0.1467, 0.2625, 0.3653, 0.3958]
+- id: Dragendorff 6
+  ware: Sigillata, Dragendorff 1895
+  vessel_class: bowl
+  part_types: [complete, rim, wall, base, foot]
+  description: Form 6 of Dragendorff's plates of terra sigillata forms (BJb 96, Taf. I). Bowl with a rounded
+    lower body and a straight, slightly flaring upper wall; ring foot.
+  attributes:
+    group (Dragendorff 1895): 'Arretine (Taf. I 1-14): forms he could confirm for the Arezzo potteries;
+      1-8 plain, 9-14 decorated (pp. 40-41)'
+    text (Dragendorff 1895): the plates and cup 6 sometimes carry 2 or 4 small relief figures on the upright
+      wall (p. 41)
+  page_printed: 155
+  page_pdf: 1
+  figure_label: Taf. I (after p. 155)
+  item_label: '6'
+  bbox: [0.4053, 0.2387, 0.6373, 0.3566]
+- id: Dragendorff 7
+  ware: Sigillata, Dragendorff 1895
+  vessel_class: bowl
+  part_types: [complete, rim, wall, base, foot]
+  description: Form 7 of Dragendorff's plates of terra sigillata forms (BJb 96, Taf. I). Bowl with a curved
+    body flaring out to an everted lip; ring foot.
+  attributes:
+    group (Dragendorff 1895): 'Arretine (Taf. I 1-14): forms he could confirm for the Arezzo potteries;
+      1-8 plain, 9-14 decorated (pp. 40-41)'
+  page_printed: 155
+  page_pdf: 1
+  figure_label: Taf. I (after p. 155)
+  item_label: '7'
+  bbox: [0.6587, 0.2132, 0.896, 0.3413]
+- id: Dragendorff 8
+  ware: Sigillata, Dragendorff 1895
+  vessel_class: bowl
+  part_types: [complete, rim, wall, base, foot]
+  description: Form 8 of Dragendorff's plates of terra sigillata forms (BJb 96, Taf. I). Deep bowl with
+    a straight upright upper wall, an angular lower wall and a ring foot.
+  attributes:
+    group (Dragendorff 1895): 'Arretine (Taf. I 1-14): forms he could confirm for the Arezzo potteries;
+      1-8 plain, 9-14 decorated (pp. 40-41)'
+  page_printed: 155
+  page_pdf: 1
+  figure_label: Taf. I (after p. 155)
+  item_label: '8'
+  bbox: [0.144, 0.385, 0.4507, 0.5386]
+- id: Dragendorff 9
+  ware: Sigillata, Dragendorff 1895
+  vessel_class: cup
+  part_types: [complete, rim, wall, handle, base, foot]
+  description: Form 9 of Dragendorff's plates of terra sigillata forms (BJb 96, Taf. I). Small relief-decorated
+    cup with two handles, on a stemmed foot.
+  attributes:
+    group (Dragendorff 1895): 'Arretine (Taf. I 1-14): forms he could confirm for the Arezzo potteries;
+      1-8 plain, 9-14 decorated (pp. 40-41)'
+  page_printed: 155
+  page_pdf: 1
+  figure_label: Taf. I (after p. 155)
+  item_label: '9'
+  bbox: [0.4907, 0.4513, 0.6107, 0.5607]
+- id: Dragendorff 10
+  ware: Sigillata, Dragendorff 1895
+  vessel_class: beaker
+  part_types: [complete, rim, wall, base]
+  description: Form 10 of Dragendorff's plates of terra sigillata forms (BJb 96, Taf. I). Small relief-decorated
+    beaker with a rounded body and short rim; no handles.
+  attributes:
+    group (Dragendorff 1895): 'Arretine (Taf. I 1-14): forms he could confirm for the Arezzo potteries;
+      1-8 plain, 9-14 decorated (pp. 40-41)'
+  page_printed: 155
+  page_pdf: 1
+  figure_label: Taf. I (after p. 155)
+  item_label: '10'
+  bbox: [0.464, 0.6095, 0.5947, 0.7342]
+- id: Dragendorff 11
+  ware: Sigillata, Dragendorff 1895
+  vessel_class: krater
+  part_types: [complete, rim, wall, base, foot]
+  description: Form 11 of Dragendorff's plates of terra sigillata forms (BJb 96, Taf. I). Large deep relief
+    bowl with an overhanging rim and an ovolo frieze below it, on a tall stemmed foot.
+  attributes:
+    group (Dragendorff 1895): 'Arretine (Taf. I 1-14): forms he could confirm for the Arezzo potteries;
+      1-8 plain, 9-14 decorated (pp. 40-41)'
+  page_printed: 155
+  page_pdf: 1
+  figure_label: Taf. I (after p. 155)
+  item_label: '11'
+  bbox: [0.6, 0.3356, 0.92, 0.559]
+- id: Dragendorff 12
+  ware: Sigillata, Dragendorff 1895
+  vessel_class: krater
+  part_types: [complete, rim, wall, handle, base, foot]
+  description: 'Form 12 of Dragendorff''s plates of terra sigillata forms (BJb 96, Taf. I). Large krater:
+    flaring upper part, two handles with curled terminals at the shoulder, ovolo frieze, deep body on
+    a stemmed foot.'
+  attributes:
+    group (Dragendorff 1895): 'Arretine (Taf. I 1-14): forms he could confirm for the Arezzo potteries;
+      1-8 plain, 9-14 decorated (pp. 40-41)'
+  page_printed: 155
+  page_pdf: 1
+  figure_label: Taf. I (after p. 155)
+  item_label: '12'
+  bbox: [0.1413, 0.5346, 0.4267, 0.7563]
+- id: Dragendorff 13
+  ware: Sigillata, Dragendorff 1895
+  vessel_class: bowl
+  part_types: [complete, rim, wall, base, foot]
+  description: Form 13 of Dragendorff's plates of terra sigillata forms (BJb 96, Taf. I). Large deep bowl
+    with a projecting flat rim and a moulding below it, on a pedestal foot; undecorated.
+  attributes:
+    group (Dragendorff 1895): 'Arretine (Taf. I 1-14): forms he could confirm for the Arezzo potteries;
+      1-8 plain, 9-14 decorated (pp. 40-41)'
+  page_printed: 155
+  page_pdf: 1
+  figure_label: Taf. I (after p. 155)
+  item_label: '13'
+  bbox: [0.184, 0.7455, 0.4667, 0.9213]
+- id: Dragendorff 14
+  ware: Sigillata, Dragendorff 1895
+  vessel_class: bowl
+  part_types: [complete, rim, wall, handle, base, foot]
+  description: Form 14 of Dragendorff's plates of terra sigillata forms (BJb 96, Taf. I). Deep bowl with
+    a horizontal flange at the rim carrying two ring handles; ring foot.
+  attributes:
+    group (Dragendorff 1895): 'Arretine (Taf. I 1-14): forms he could confirm for the Arezzo potteries;
+      1-8 plain, 9-14 decorated (pp. 40-41)'
+    text (Dragendorff 1895): handle taken directly from metalwork (p. 41)
+  page_printed: 155
+  page_pdf: 1
+  figure_label: Taf. I (after p. 155)
+  item_label: '14'
+  bbox: [0.6053, 0.5533, 0.92, 0.7138]
+- id: Dragendorff 15
+  ware: Sigillata, Dragendorff 1895
+  vessel_class: plate
+  part_types: [complete, rim, wall, base, foot]
+  description: Form 15 of Dragendorff's plates of terra sigillata forms (BJb 96, Taf. I). Shallow plate
+    with a low wall bent at an angle, moulded on the outside; ring foot.
+  attributes:
+    group (Dragendorff 1895): 1st-century AD sigillata, Italian and early provincial (Nr. 15-30, p. 85)
+    text (Dragendorff 1895): the old Arretine plate; varied versions common at Andernach and Xanten, also
+      at Pompeii; only one from the Limes forts (Saalburg), so going out of use by the end of the 1st
+      c. AD; floors often with a stamp and a rouletted ring (p. 85); also made in the yellow ware marbled
+      with red (Trier, Paulin grave; p. 97)
+    dating: coarse dates from Dragendorff 1895 (century statements), superseded by later work
+  date_end: 100
+  page_printed: 155
+  page_pdf: 1
+  figure_label: Taf. I (after p. 155)
+  item_label: '15'
+  bbox: [0.5707, 0.7217, 0.8773, 0.826]
+- id: Dragendorff 16
+  ware: Sigillata, Dragendorff 1895
+  vessel_class: plate
+  part_types: [complete, rim, wall, base, foot]
+  description: Form 16 of Dragendorff's plates of terra sigillata forms (BJb 96, Taf. I). Shallow plate
+    with a low wall sloping inwards at an angle; ring foot.
+  attributes:
+    group (Dragendorff 1895): 1st-century AD sigillata, Italian and early provincial (Nr. 15-30, p. 85)
+    text (Dragendorff 1895): the old Arretine plate; varied versions common at Andernach and Xanten, also
+      at Pompeii; only one from the Limes forts (Saalburg), so going out of use by the end of the 1st
+      c. AD; floors often with a stamp and a rouletted ring (p. 85); also made in the yellow ware marbled
+      with red (Trier, Paulin grave; p. 97)
+    dating: coarse dates from Dragendorff 1895 (century statements), superseded by later work
+  date_end: 100
+  page_printed: 155
+  page_pdf: 1
+  figure_label: Taf. I (after p. 155)
+  item_label: '16'
+  bbox: [0.5547, 0.822, 0.896, 0.9162]
+- id: Dragendorff 17
+  ware: Sigillata, Dragendorff 1895
+  vessel_class: plate
+  part_types: [complete, rim, wall, base, foot]
+  description: Form 17 of Dragendorff's plates of terra sigillata forms (BJb 96, Taf. II). Platter with
+    an upright wall and a quarter-round moulding where wall meets floor; ring foot.
+  attributes:
+    group (Dragendorff 1895): 1st-century AD sigillata, Italian and early provincial (Nr. 15-30, p. 85)
+    text (Dragendorff 1895): the old Arretine plate; varied versions common at Andernach and Xanten, also
+      at Pompeii; only one from the Limes forts (Saalburg), so going out of use by the end of the 1st
+      c. AD; floors often with a stamp and a rouletted ring (p. 85)
+    dating: coarse dates from Dragendorff 1895 (century statements), superseded by later work
+  date_end: 100
+  page_printed: 155
+  page_pdf: 2
+  figure_label: Taf. II (after p. 155)
+  item_label: '17'
+  bbox: [0.1697, 0.0599, 0.4934, 0.1544]
+- id: Dragendorff 18
+  ware: Sigillata, Dragendorff 1895
+  vessel_class: plate
+  part_types: [complete, rim, wall, base, foot]
+  description: Form 18 of Dragendorff's plates of terra sigillata forms (BJb 96, Taf. II). Plate with
+    a plain, curved, flaring wall; ring foot.
+  attributes:
+    group (Dragendorff 1895): 1st-century AD sigillata, Italian and early provincial (Nr. 15-30, p. 85)
+    text (Dragendorff 1895): found at Andernach with a coin of Antonia Augusta and at Este in a grave
+      whose latest coin is of Augustus; made by the same potters as form 1; develops into plate 31 (pp.
+      85-86)
+  page_printed: 155
+  page_pdf: 2
+  figure_label: Taf. II (after p. 155)
+  item_label: '18'
+  bbox: [0.5756, 0.0665, 0.8966, 0.1544]
+- id: Dragendorff 19
+  ware: Sigillata, Dragendorff 1895
+  vessel_class: dish
+  part_types: [complete, rim, wall, base, foot]
+  description: Form 19 of Dragendorff's plates of terra sigillata forms (BJb 96, Taf. II). Dish with a
+    thick, low upright wall and a beaded rim; ring foot.
+  attributes:
+    group (Dragendorff 1895): 1st-century AD sigillata, Italian and early provincial (Nr. 15-30, p. 85)
+    text (Dragendorff 1895): '''Belgian'' light-red ware: the plates heavier, thick-walled, on a flat
+      ring foot; cup 28 footless; in the earliest Roman graves at Andernach, to about AD 60 (p. 87)'
+  page_printed: 155
+  page_pdf: 2
+  figure_label: Taf. II (after p. 155)
+  item_label: '19'
+  bbox: [0.1803, 0.148, 0.5226, 0.2393]
+- id: Dragendorff 20
+  ware: Sigillata, Dragendorff 1895
+  vessel_class: dish
+  part_types: [complete, rim, wall, base, foot]
+  description: Form 20 of Dragendorff's plates of terra sigillata forms (BJb 96, Taf. II). Shallow dish
+    with a short curved wall; ring foot.
+  attributes:
+    group (Dragendorff 1895): 1st-century AD sigillata, Italian and early provincial (Nr. 15-30, p. 85)
+    text (Dragendorff 1895): '''Belgian'' light-red ware: the plates heavier, thick-walled, on a flat
+      ring foot; cup 28 footless; in the earliest Roman graves at Andernach, to about AD 60 (p. 87)'
+  page_printed: 155
+  page_pdf: 2
+  figure_label: Taf. II (after p. 155)
+  item_label: '20'
+  bbox: [0.5835, 0.173, 0.8833, 0.2326]
+- id: Dragendorff 21
+  ware: Sigillata, Dragendorff 1895
+  vessel_class: dish
+  part_types: [complete, rim, wall, base, foot]
+  description: Form 21 of Dragendorff's plates of terra sigillata forms (BJb 96, Taf. II). Large flat
+    dish with a low, straight, slightly flaring wall; low foot.
+  attributes:
+    group (Dragendorff 1895): 1st-century AD sigillata, Italian and early provincial (Nr. 15-30, p. 85)
+  page_printed: 155
+  page_pdf: 2
+  figure_label: Taf. II (after p. 155)
+  item_label: '21'
+  bbox: [0.1697, 0.2662, 0.508, 0.3258]
+- id: Dragendorff 22
+  ware: Sigillata, Dragendorff 1895
+  vessel_class: cup
+  part_types: [complete, rim, wall, base]
+  description: Form 22 of Dragendorff's plates of terra sigillata forms (BJb 96, Taf. II). Small cylindrical
+    cup with a straight upright wall.
+  attributes:
+    group (Dragendorff 1895): 1st-century AD sigillata, Italian and early provincial (Nr. 15-30, p. 85)
+    text (Dragendorff 1895): always of very good fabric; apparently confined to the 1st c. AD; already
+      made at Arezzo (p. 86)
+    dating: coarse dates from Dragendorff 1895 (century statements), superseded by later work
+  date_start: 1
+  date_end: 100
+  page_printed: 155
+  page_pdf: 2
+  figure_label: Taf. II (after p. 155)
+  item_label: '22'
+  bbox: [0.5649, 0.2429, 0.6897, 0.3241]
+- id: Dragendorff 23
+  ware: Sigillata, Dragendorff 1895
+  vessel_class: cup
+  part_types: [complete, rim, wall, base]
+  description: Form 23 of Dragendorff's plates of terra sigillata forms (BJb 96, Taf. II). Small cup with
+    an upright wall, slightly flared at the rim.
+  attributes:
+    group (Dragendorff 1895): 1st-century AD sigillata, Italian and early provincial (Nr. 15-30, p. 85)
+    text (Dragendorff 1895): always of very good fabric; apparently confined to the 1st c. AD; already
+      made at Arezzo (p. 86)
+    dating: coarse dates from Dragendorff 1895 (century statements), superseded by later work
+  date_start: 1
+  date_end: 100
+  page_printed: 155
+  page_pdf: 2
+  figure_label: Taf. II (after p. 155)
+  item_label: '23'
+  bbox: [0.7745, 0.2312, 0.8807, 0.3308]
+- id: Dragendorff 24
+  ware: Sigillata, Dragendorff 1895
+  vessel_class: cup
+  part_types: [complete, rim, wall, base, foot]
+  description: Form 24 of Dragendorff's plates of terra sigillata forms (BJb 96, Taf. II). Small hemispherical
+    cup with an upright rim band set off by a moulding; the band rouletted; small foot.
+  attributes:
+    group (Dragendorff 1895): 1st-century AD sigillata, Italian and early provincial (Nr. 15-30, p. 85)
+    text (Dragendorff 1895): found at Vetera with coins of Caesar and Nero; probably lasting into the
+      2nd c. (Saalburg, Heddernheim); 25 is 24 with a small applied volute (p. 86)
+  page_printed: 155
+  page_pdf: 2
+  figure_label: Taf. II (after p. 155)
+  item_label: '24'
+  bbox: [0.1671, 0.346, 0.313, 0.4439]
+- id: Dragendorff 25
+  ware: Sigillata, Dragendorff 1895
+  vessel_class: cup
+  part_types: [complete, rim, wall, base, foot]
+  description: Form 25 of Dragendorff's plates of terra sigillata forms (BJb 96, Taf. II). As form 24,
+    with an applied ornament on the rim band.
+  attributes:
+    group (Dragendorff 1895): 1st-century AD sigillata, Italian and early provincial (Nr. 15-30, p. 85)
+    text (Dragendorff 1895): found at Vetera with coins of Caesar and Nero; probably lasting into the
+      2nd c. (Saalburg, Heddernheim); 25 is 24 with a small applied volute (p. 86)
+  page_printed: 155
+  page_pdf: 2
+  figure_label: Taf. II (after p. 155)
+  item_label: '25'
+  bbox: [0.3713, 0.346, 0.5199, 0.4439]
+- id: Dragendorff 26
+  ware: Sigillata, Dragendorff 1895
+  vessel_class: cup
+  part_types: [complete, rim, wall, base, foot]
+  description: Form 26 of Dragendorff's plates of terra sigillata forms (BJb 96, Taf. II). Conical cup
+    with a straight flaring wall and an applied ornament near the rim; small foot.
+  attributes:
+    group (Dragendorff 1895): 1st-century AD sigillata, Italian and early provincial (Nr. 15-30, p. 85)
+    text (Dragendorff 1895): 'early: a 1st-century grave at Este, Bibracte; rare in Germany (p. 86)'
+  page_printed: 155
+  page_pdf: 2
+  figure_label: Taf. II (after p. 155)
+  item_label: '26'
+  bbox: [0.5702, 0.3643, 0.6977, 0.4439]
+- id: Dragendorff 27
+  ware: Sigillata, Dragendorff 1895
+  vessel_class: cup
+  part_types: [complete, rim, wall, base, foot]
+  description: Form 27 of Dragendorff's plates of terra sigillata forms (BJb 96, Taf. II). Small cup whose
+    wall is made of two convex curves, pinched in between; ring foot.
+  attributes:
+    group (Dragendorff 1895): 1st-century AD sigillata, Italian and early provincial (Nr. 15-30, p. 85)
+    text (Dragendorff 1895): in Xanten graves with coins of Augustus and of Domitian (AD 88); very common
+      in the Limes forts, so still in use in the 2nd c.; also made in glass (pp. 86-87, 100)
+  page_printed: 155
+  page_pdf: 2
+  figure_label: Taf. II (after p. 155)
+  item_label: '27'
+  bbox: [0.7586, 0.341, 0.9046, 0.4439]
+- id: Dragendorff 28
+  ware: Sigillata, Dragendorff 1895
+  vessel_class: cup
+  part_types: [complete, rim, wall, base]
+  description: Form 28 of Dragendorff's plates of terra sigillata forms (BJb 96, Taf. II). Small conical
+    vessel with a flaring straight wall.
+  attributes:
+    group (Dragendorff 1895): 1st-century AD sigillata, Italian and early provincial (Nr. 15-30, p. 85)
+    text (Dragendorff 1895): '''Belgian'' light-red ware: the plates heavier, thick-walled, on a flat
+      ring foot; cup 28 footless; in the earliest Roman graves at Andernach, to about AD 60 (p. 87)'
+  page_printed: 155
+  page_pdf: 2
+  figure_label: Taf. II (after p. 155)
+  item_label: '28'
+  bbox: [0.4641, 0.584, 0.5969, 0.6902]
+- id: Dragendorff 29
+  ware: Sigillata, Dragendorff 1895
+  vessel_class: bowl
+  part_types: [complete, rim, wall, base, foot]
+  description: 'Form 29 of Dragendorff''s plates of terra sigillata forms (BJb 96, Taf. II). Large carinated
+    relief bowl: decorated zones above and below the carination, rouletted friezes, ring foot.'
+  attributes:
+    group (Dragendorff 1895): 1st-century AD sigillata, Italian and early provincial (Nr. 15-30, p. 85)
+    text (Dragendorff 1895): in use through the whole 1st c. AD and briefly after (still in the Limes
+      forts); 30 appears somewhat later (pp. 85, 110, 130)
+    dating: coarse dates from Dragendorff 1895 (century statements), superseded by later work
+  date_start: 1
+  date_end: 100
+  page_printed: 155
+  page_pdf: 2
+  figure_label: Taf. II (after p. 155)
+  item_label: '29'
+  bbox: [0.1618, 0.4559, 0.5703, 0.6253]
+- id: Dragendorff 30
+  ware: Sigillata, Dragendorff 1895
+  vessel_class: bowl
+  part_types: [complete, rim, wall, base, foot]
+  description: Form 30 of Dragendorff's plates of terra sigillata forms (BJb 96, Taf. II). Cylindrical
+    relief bowl with an upright wall, mouldings at rim and base, ring foot.
+  attributes:
+    group (Dragendorff 1895): 1st-century AD sigillata, Italian and early provincial (Nr. 15-30, p. 85)
+    text (Dragendorff 1895): in use through the whole 1st c. AD and briefly after (still in the Limes
+      forts); 30 appears somewhat later (pp. 85, 110, 130)
+    dating: coarse dates from Dragendorff 1895 (century statements), superseded by later work
+  date_start: 1
+  date_end: 100
+  page_printed: 155
+  page_pdf: 2
+  figure_label: Taf. II (after p. 155)
+  item_label: '30'
+  bbox: [0.6313, 0.4708, 0.9019, 0.637]
+- id: Dragendorff 31
+  ware: Sigillata, Dragendorff 1895
+  vessel_class: dish
+  part_types: [complete, rim, wall, base, foot]
+  description: Form 31 of Dragendorff's plates of terra sigillata forms (BJb 96, Taf. II). Shallow dish
+    with a straight sloping wall and a floor raised at the centre; ring foot.
+  attributes:
+    group (Dragendorff 1895): later, provincial sigillata (Taf. II 31 - III 55, p. 110)
+    text (Dragendorff 1895): the commonest later plate, developed from 18; later examples have a higher,
+      more sloping wall and a floor raised into a cone (pp. 86, 110)
+  page_printed: 155
+  page_pdf: 2
+  figure_label: Taf. II (after p. 155)
+  item_label: '31'
+  bbox: [0.1565, 0.6472, 0.4589, 0.7418]
+- id: Dragendorff 32
+  ware: Sigillata, Dragendorff 1895
+  vessel_class: dish
+  part_types: [complete, rim, wall, base, foot]
+  description: Form 32 of Dragendorff's plates of terra sigillata forms (BJb 96, Taf. II). Wide shallow
+    dish with a plain curved wall; small foot.
+  attributes:
+    group (Dragendorff 1895): later, provincial sigillata (Taf. II 31 - III 55, p. 110)
+    text (Dragendorff 1895): a new later plate, mostly of poor quality (p. 110); still a main form in
+      the 4th-century graves at Andernach (p. 139)
+  page_printed: 155
+  page_pdf: 2
+  figure_label: Taf. II (after p. 155)
+  item_label: '32'
+  bbox: [0.6047, 0.6672, 0.9178, 0.7651]
+- id: Dragendorff 33
+  ware: Sigillata, Dragendorff 1895
+  vessel_class: cup
+  part_types: [complete, rim, wall, base, foot]
+  description: Form 33 of Dragendorff's plates of terra sigillata forms (BJb 96, Taf. II). Conical cup
+    with straight flaring walls and a groove on the outside; ring foot.
+  attributes:
+    group (Dragendorff 1895): later, provincial sigillata (Taf. II 31 - III 55, p. 110)
+    text (Dragendorff 1895): the commonest cup of the later period; apparently absent in Italy, so to
+      be taken as Gaulish (p. 110); still a main form in the 4th-century graves at Andernach (p. 139)
+  page_printed: 155
+  page_pdf: 2
+  figure_label: Taf. II (after p. 155)
+  item_label: '33'
+  bbox: [0.4005, 0.7354, 0.5942, 0.8316]
+- id: Dragendorff 34
+  ware: Sigillata, Dragendorff 1895
+  vessel_class: bowl
+  part_types: [complete, rim, wall, handle, base, foot]
+  description: Form 34 of Dragendorff's plates of terra sigillata forms (BJb 96, Taf. II). Bowl with a
+    curved wall and two looped handles on a sloping, slightly upturned rim; ring foot.
+  attributes:
+    group (Dragendorff 1895): later, provincial sigillata (Taf. II 31 - III 55, p. 110)
+    text (Dragendorff 1895): two handles on a sloping, slightly upturned rim; known to him only from Banassac
+      (p. 110)
+  page_printed: 155
+  page_pdf: 2
+  figure_label: Taf. II (after p. 155)
+  item_label: '34'
+  bbox: [0.1485, 0.792, 0.3926, 0.8882]
+- id: Dragendorff 35
+  ware: Sigillata, Dragendorff 1895
+  vessel_class: cup
+  part_types: [complete, rim, wall, base, foot]
+  description: Form 35 of Dragendorff's plates of terra sigillata forms (BJb 96, Taf. II). Small cup with
+    a curved wall and a broad out-turned rim carrying barbotine leaves; ring foot.
+  attributes:
+    group (Dragendorff 1895): later, provincial sigillata (Taf. II 31 - III 55, p. 110)
+    text (Dragendorff 1895): barbotine occurs only on 35, 36, 39, 42-45, 50-55, all forms that begin in
+      the second half of the 1st c. AD (pp. 118-119)
+    dating: coarse dates from Dragendorff 1895 (century statements), superseded by later work
+  date_start: 50
+  page_printed: 155
+  page_pdf: 2
+  figure_label: Taf. II (after p. 155)
+  item_label: '35'
+  bbox: [0.4084, 0.8136, 0.5995, 0.9148]
+- id: Dragendorff 36
+  ware: Sigillata, Dragendorff 1895
+  vessel_class: plate
+  part_types: [complete, rim, wall, base, foot]
+  description: Form 36 of Dragendorff's plates of terra sigillata forms (BJb 96, Taf. II). Plate with
+    a curved, down-turned rim carrying barbotine leaves; ring foot.
+  attributes:
+    group (Dragendorff 1895): later, provincial sigillata (Taf. II 31 - III 55, p. 110)
+    text (Dragendorff 1895): barbotine occurs only on 35, 36, 39, 42-45, 50-55, all forms that begin in
+      the second half of the 1st c. AD (pp. 118-119)
+    dating: coarse dates from Dragendorff 1895 (century statements), superseded by later work
+  date_start: 50
+  page_printed: 155
+  page_pdf: 2
+  figure_label: Taf. II (after p. 155)
+  item_label: '36'
+  bbox: [0.5994, 0.8119, 0.9311, 0.8832]
+- id: Dragendorff 37
+  ware: Sigillata, Dragendorff 1895
+  vessel_class: bowl
+  part_types: [complete, rim, wall, base, foot]
+  description: Form 37 of Dragendorff's plates of terra sigillata forms (BJb 96, Taf. III). Hemispherical
+    relief bowl with a plain rim zone above an ovolo and decorated frieze; ring foot.
+  attributes:
+    group (Dragendorff 1895): later, provincial sigillata (Taf. II 31 - III 55, p. 110)
+    text (Dragendorff 1895): 'the decorated bowl that replaces 29 from the end of the 1st c. AD: absent
+      at Neuss (destroyed AD 70), beginning soon after (pp. 130-131)'
+    dating: coarse dates from Dragendorff 1895 (century statements), superseded by later work
+  date_start: 70
+  page_printed: 155
+  page_pdf: 3
+  figure_label: Taf. III (after p. 155)
+  item_label: '37'
+  bbox: [0.1653, 0.0483, 0.5067, 0.1997]
+- id: Dragendorff 38
+  ware: Sigillata, Dragendorff 1895
+  vessel_class: bowl
+  part_types: [complete, rim, wall, base, foot]
+  description: Form 38 of Dragendorff's plates of terra sigillata forms (BJb 96, Taf. III). Hemispherical
+    bowl with a thin overhanging flange on the outer wall below an upright rim; ring foot.
+  attributes:
+    group (Dragendorff 1895): later, provincial sigillata (Taf. II 31 - III 55, p. 110)
+    text (Dragendorff 1895): provincial only; a La Tène form, earlier in black ware; earliest sigillata
+      example at Xanten with a coin of Vitellius; the thin overhanging collar suggests a metal model (pp.
+      110-111)
+  page_printed: 155
+  page_pdf: 3
+  figure_label: Taf. III (after p. 155)
+  item_label: '38'
+  bbox: [0.1307, 0.19, 0.3627, 0.298]
+- id: Dragendorff 39
+  ware: Sigillata, Dragendorff 1895
+  vessel_class: dish
+  part_types: [complete, rim, wall, handle, base, foot]
+  description: Form 39 of Dragendorff's plates of terra sigillata forms (BJb 96, Taf. III). Shallow dish
+    with a horizontal lobed flange-handle; also drawn from above, with a stamp in the floor.
+  attributes:
+    group (Dragendorff 1895): later, provincial sigillata (Taf. II 31 - III 55, p. 110)
+    text (Dragendorff 1895): copies of metal plates with broad sheet rims; in the Limes forts (p. 111);
+      barbotine occurs only on 35, 36, 39, 42-45, 50-55, all forms that begin in the second half of the
+      1st c. AD (pp. 118-119)
+    dating: coarse dates from Dragendorff 1895 (century statements), superseded by later work
+  date_start: 50
+  page_printed: 155
+  page_pdf: 3
+  figure_label: Taf. III (after p. 155)
+  item_label: '39'
+  bbox: [0.5813, 0.04, 0.9013, 0.2697]
+- id: Dragendorff 40
+  ware: Sigillata, Dragendorff 1895
+  vessel_class: cup
+  part_types: [complete, rim, wall, base, foot]
+  description: Form 40 of Dragendorff's plates of terra sigillata forms (BJb 96, Taf. III). Small hemispherical
+    cup; ring foot.
+  attributes:
+    group (Dragendorff 1895): later, provincial sigillata (Taf. II 31 - III 55, p. 110)
+    text (Dragendorff 1895): already among the yellow-glazed vessels at Trier (p. 111)
+  page_printed: 155
+  page_pdf: 3
+  figure_label: Taf. III (after p. 155)
+  item_label: '40'
+  bbox: [0.392, 0.1933, 0.552, 0.2797]
+- id: Dragendorff 41
+  ware: Sigillata, Dragendorff 1895
+  vessel_class: cup
+  part_types: [complete, rim, wall, base]
+  description: Form 41 of Dragendorff's plates of terra sigillata forms (BJb 96, Taf. III). Small footless
+    cup with a rounded base and slightly flaring rim, decorated with cut plant motifs (imitating cut glass).
+  attributes:
+    group (Dragendorff 1895): later, provincial sigillata (Taf. II 31 - III 55, p. 110)
+    text (Dragendorff 1895): 'the commonest vessel with cut decoration imitating cut glass: a small footless
+      cup with a slightly flaring rim (p. 123); still a main form in the 4th-century graves at Andernach
+      (p. 139)'
+  page_printed: 155
+  page_pdf: 3
+  figure_label: Taf. III (after p. 155)
+  item_label: '41'
+  bbox: [0.128, 0.2933, 0.296, 0.3797]
+- id: Dragendorff 42
+  ware: Sigillata, Dragendorff 1895
+  vessel_class: dish
+  part_types: [complete, rim, wall, handle, base, foot]
+  description: Form 42 of Dragendorff's plates of terra sigillata forms (BJb 96, Taf. III). Shallow dish
+    with horizontal handles and barbotine ornament on the rim; ring foot.
+  attributes:
+    group (Dragendorff 1895): later, provincial sigillata (Taf. II 31 - III 55, p. 110)
+    text (Dragendorff 1895): copies of metal plates with broad sheet rims; in the Limes forts (p. 111);
+      barbotine occurs only on 35, 36, 39, 42-45, 50-55, all forms that begin in the second half of the
+      1st c. AD (pp. 118-119)
+    dating: coarse dates from Dragendorff 1895 (century statements), superseded by later work
+  date_start: 50
+  page_printed: 155
+  page_pdf: 3
+  figure_label: Taf. III (after p. 155)
+  item_label: '42'
+  bbox: [0.144, 0.3767, 0.4347, 0.4547]
+- id: Dragendorff 43
+  ware: Sigillata, Dragendorff 1895
+  vessel_class: mortar
+  part_types: [complete, rim, wall, base, foot]
+  description: 'Form 43 of Dragendorff''s plates of terra sigillata forms (BJb 96, Taf. III). Mortarium:
+    large heavy bowl with a broad upright collar at the rim and a thick wall; ring foot.'
+  attributes:
+    group (Dragendorff 1895): later, provincial sigillata (Taf. II 31 - III 55, p. 110)
+    text (Dragendorff 1895): related to 38; 43 and 45 are the usual mortaria, the inside roughened with
+      quartz grit, with a broad flat spout or a hole masked by a lion's head; very common in the forts
+      (p. 111); barbotine occurs only on 35, 36, 39, 42-45, 50-55, all forms that begin in the second
+      half of the 1st c. AD (pp. 118-119)
+    dating: coarse dates from Dragendorff 1895 (century statements), superseded by later work
+  date_start: 50
+  page_printed: 155
+  page_pdf: 3
+  figure_label: Taf. III (after p. 155)
+  item_label: '43'
+  bbox: [0.4933, 0.2617, 0.9493, 0.4163]
+- id: Dragendorff 44
+  ware: Sigillata, Dragendorff 1895
+  vessel_class: bowl
+  part_types: [complete, rim, wall, base, foot]
+  description: Form 44 of Dragendorff's plates of terra sigillata forms (BJb 96, Taf. III). Bowl with
+    a rounded body and a raised rib on the outside below the rim; ring foot.
+  attributes:
+    group (Dragendorff 1895): later, provincial sigillata (Taf. II 31 - III 55, p. 110)
+    text (Dragendorff 1895): related to 38; 43 and 45 are the usual mortaria, the inside roughened with
+      quartz grit, with a broad flat spout or a hole masked by a lion's head; very common in the forts
+      (p. 111); barbotine occurs only on 35, 36, 39, 42-45, 50-55, all forms that begin in the second
+      half of the 1st c. AD (pp. 118-119)
+    dating: coarse dates from Dragendorff 1895 (century statements), superseded by later work
+  date_start: 50
+  page_printed: 155
+  page_pdf: 3
+  figure_label: Taf. III (after p. 155)
+  item_label: '44'
+  bbox: [0.144, 0.4517, 0.3973, 0.5613]
+- id: Dragendorff 45
+  ware: Sigillata, Dragendorff 1895
+  vessel_class: mortar
+  part_types: [complete, rim, wall, base, foot, spout]
+  description: 'Form 45 of Dragendorff''s plates of terra sigillata forms (BJb 96, Taf. III). Mortarium:
+    large heavy bowl with a tall upright collar rim, pierced by a spout masked with a lion''s head; ring
+    foot.'
+  attributes:
+    group (Dragendorff 1895): later, provincial sigillata (Taf. II 31 - III 55, p. 110)
+    text (Dragendorff 1895): related to 38; 43 and 45 are the usual mortaria, the inside roughened with
+      quartz grit, with a broad flat spout or a hole masked by a lion's head; very common in the forts
+      (p. 111); barbotine occurs only on 35, 36, 39, 42-45, 50-55, all forms that begin in the second
+      half of the 1st c. AD (pp. 118-119)
+    dating: coarse dates from Dragendorff 1895 (century statements), superseded by later work
+  date_start: 50
+  page_printed: 155
+  page_pdf: 3
+  figure_label: Taf. III (after p. 155)
+  item_label: '45'
+  bbox: [0.456, 0.4133, 0.9227, 0.5847]
+- id: Dragendorff 46
+  ware: Sigillata, Dragendorff 1895
+  vessel_class: cup
+  part_types: [complete, rim, wall, base, foot]
+  description: Form 46 of Dragendorff's plates of terra sigillata forms (BJb 96, Taf. III). Small cup
+    with a curved body and a flaring rim; ring foot.
+  attributes:
+    group (Dragendorff 1895): later, provincial sigillata (Taf. II 31 - III 55, p. 110)
+  page_printed: 155
+  page_pdf: 3
+  figure_label: Taf. III (after p. 155)
+  item_label: '46'
+  bbox: [0.3013, 0.305, 0.4747, 0.3863]
+- id: Dragendorff 47
+  ware: Sigillata, Dragendorff 1895
+  vessel_class: dish
+  part_types: [complete, rim, wall, base, foot]
+  description: Form 47 of Dragendorff's plates of terra sigillata forms (BJb 96, Taf. III). Shallow dish
+    with a straight sloping wall and an upright rim band set off on the outside; foot.
+  attributes:
+    group (Dragendorff 1895): later, provincial sigillata (Taf. II 31 - III 55, p. 110)
+    text (Dragendorff 1895): later variants of plate 32 and cup 33 with a heavy rim bead or small lip,
+      often rouletted outside (p. 111); still a main form in the 4th-century graves at Andernach (p. 139)
+  page_printed: 155
+  page_pdf: 3
+  figure_label: Taf. III (after p. 155)
+  item_label: '47'
+  bbox: [0.144, 0.5567, 0.472, 0.638]
+- id: Dragendorff 48
+  ware: Sigillata, Dragendorff 1895
+  vessel_class: bowl
+  part_types: [complete, rim, wall, base, foot]
+  description: Form 48 of Dragendorff's plates of terra sigillata forms (BJb 96, Taf. III). Shallow flaring
+    bowl with a heavy rim bead; the wall rouletted outside; ring foot.
+  attributes:
+    group (Dragendorff 1895): later, provincial sigillata (Taf. II 31 - III 55, p. 110)
+    text (Dragendorff 1895): later variants of plate 32 and cup 33 with a heavy rim bead or small lip,
+      often rouletted outside (p. 111)
+  page_printed: 155
+  page_pdf: 3
+  figure_label: Taf. III (after p. 155)
+  item_label: '48'
+  bbox: [0.5013, 0.5833, 0.736, 0.663]
+- id: Dragendorff 49
+  ware: Sigillata, Dragendorff 1895
+  vessel_class: cup
+  part_types: [complete, rim, wall, base, foot]
+  description: Form 49 of Dragendorff's plates of terra sigillata forms (BJb 96, Taf. III). Conical cup
+    with a small lip; a rouletted band on the wall; ring foot.
+  attributes:
+    group (Dragendorff 1895): later, provincial sigillata (Taf. II 31 - III 55, p. 110)
+    text (Dragendorff 1895): later variants of plate 32 and cup 33 with a heavy rim bead or small lip,
+      often rouletted outside (p. 111)
+  page_printed: 155
+  page_pdf: 3
+  figure_label: Taf. III (after p. 155)
+  item_label: '49'
+  bbox: [0.1413, 0.6317, 0.328, 0.7247]
+- id: Dragendorff 50
+  ware: Sigillata, Dragendorff 1895
+  vessel_class: dish
+  part_types: [complete, rim, wall, base, foot]
+  description: Form 50 of Dragendorff's plates of terra sigillata forms (BJb 96, Taf. III). Small dish
+    on a tall stem.
+  attributes:
+    group (Dragendorff 1895): later, provincial sigillata (Taf. II 31 - III 55, p. 110)
+    text (Dragendorff 1895): known to him only from St-Germain; apparently made only in Gaulish potteries
+      (p. 111); barbotine occurs only on 35, 36, 39, 42-45, 50-55, all forms that begin in the second
+      half of the 1st c. AD (pp. 118-119)
+    dating: coarse dates from Dragendorff 1895 (century statements), superseded by later work
+  date_start: 50
+  page_printed: 155
+  page_pdf: 3
+  figure_label: Taf. III (after p. 155)
+  item_label: '50'
+  bbox: [0.3653, 0.6317, 0.5147, 0.7163]
+- id: Dragendorff 51
+  ware: Sigillata, Dragendorff 1895
+  vessel_class: plate
+  part_types: [complete, rim, wall, base, foot]
+  description: Form 51 of Dragendorff's plates of terra sigillata forms (BJb 96, Taf. III). Plate with
+    a flat horizontal rim; ring foot.
+  attributes:
+    group (Dragendorff 1895): later, provincial sigillata (Taf. II 31 - III 55, p. 110)
+    text (Dragendorff 1895): barbotine occurs only on 35, 36, 39, 42-45, 50-55, all forms that begin in
+      the second half of the 1st c. AD (pp. 118-119)
+    dating: coarse dates from Dragendorff 1895 (century statements), superseded by later work
+  date_start: 50
+  page_printed: 155
+  page_pdf: 3
+  figure_label: Taf. III (after p. 155)
+  item_label: '51'
+  bbox: [0.5067, 0.6633, 0.7547, 0.7263]
+- id: Dragendorff 52
+  ware: Sigillata, Dragendorff 1895
+  vessel_class: beaker
+  part_types: [complete, rim, wall, base, foot]
+  description: Form 52 of Dragendorff's plates of terra sigillata forms (BJb 96, Taf. III). Ovoid beaker
+    on a stemmed foot, with barbotine decoration.
+  attributes:
+    group (Dragendorff 1895): later, provincial sigillata (Taf. II 31 - III 55, p. 110)
+    text (Dragendorff 1895): barbotine occurs only on 35, 36, 39, 42-45, 50-55, all forms that begin in
+      the second half of the 1st c. AD (pp. 118-119); still a main form in the 4th-century graves at Andernach
+      (p. 139)
+    dating: coarse dates from Dragendorff 1895 (century statements), superseded by later work
+  date_start: 50
+  page_printed: 155
+  page_pdf: 3
+  figure_label: Taf. III (after p. 155)
+  item_label: '52'
+  bbox: [0.7893, 0.5683, 0.9227, 0.7363]
+- id: Dragendorff 53
+  ware: Sigillata, Dragendorff 1895
+  vessel_class: cup
+  part_types: [complete, rim, wall, handle, base, foot]
+  description: 'Form 53 of Dragendorff''s plates of terra sigillata forms (BJb 96, Taf. III). Two-handled
+    cup on a stemmed foot: decorated rounded body under a tall flaring neck.'
+  attributes:
+    group (Dragendorff 1895): later, provincial sigillata (Taf. II 31 - III 55, p. 110)
+    text (Dragendorff 1895): the same shape occurs with cut decoration (Speyer) and in glass (p. 123);
+      barbotine occurs only on 35, 36, 39, 42-45, 50-55, all forms that begin in the second half of the
+      1st c. AD (pp. 118-119)
+    dating: coarse dates from Dragendorff 1895 (century statements), superseded by later work
+  date_start: 50
+  page_printed: 155
+  page_pdf: 3
+  figure_label: Taf. III (after p. 155)
+  item_label: '53'
+  bbox: [0.1573, 0.7183, 0.4107, 0.9163]
+- id: Dragendorff 54
+  ware: Sigillata, Dragendorff 1895
+  vessel_class: flask
+  part_types: [complete, rim, wall, base, foot]
+  description: Form 54 of Dragendorff's plates of terra sigillata forms (BJb 96, Taf. III). Flask with
+    a rounded decorated body, narrow neck and foot.
+  attributes:
+    group (Dragendorff 1895): later, provincial sigillata (Taf. II 31 - III 55, p. 110)
+    text (Dragendorff 1895): barbotine occurs only on 35, 36, 39, 42-45, 50-55, all forms that begin in
+      the second half of the 1st c. AD (pp. 118-119); still a main form in the 4th-century graves at Andernach
+      (p. 139)
+    dating: coarse dates from Dragendorff 1895 (century statements), superseded by later work
+  date_start: 50
+  page_printed: 155
+  page_pdf: 3
+  figure_label: Taf. III (after p. 155)
+  item_label: '54'
+  bbox: [0.4427, 0.7233, 0.6587, 0.918]
+- id: Dragendorff 55
+  ware: Sigillata, Dragendorff 1895
+  vessel_class: beaker
+  part_types: [complete, rim, wall, base, foot]
+  description: Form 55 of Dragendorff's plates of terra sigillata forms (BJb 96, Taf. III). Tall plain
+    beaker with an ovoid body narrowing to a small foot.
+  attributes:
+    group (Dragendorff 1895): later, provincial sigillata (Taf. II 31 - III 55, p. 110)
+    text (Dragendorff 1895): barbotine occurs only on 35, 36, 39, 42-45, 50-55, all forms that begin in
+      the second half of the 1st c. AD (pp. 118-119); still a main form in the 4th-century graves at Andernach
+      (p. 139)
+    dating: coarse dates from Dragendorff 1895 (century statements), superseded by later work
+  date_start: 50
+  page_printed: 155
+  page_pdf: 3
+  figure_label: Taf. III (after p. 155)
+  item_label: '55'
+  bbox: [0.752, 0.7333, 0.8987, 0.9213]

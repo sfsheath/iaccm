@@ -1,0 +1,5 @@
+# Review of the automatically generated 3D shapes for Oelmann 1914 (docs/shapes.md). Forms listed
+# under `rejected` are not modelled and never shown in the browser.
+# Reviewed 2026-12-06 against the QA overlay (.cache/shapes/oelmann-1914/).
+rejected:
+  "Niederbieber 77": "exterior view of a neck fragment, no section or axis drawn; axis put on the right handle and a scrap of the break traced as the profile"

@@ -27,7 +27,7 @@ from pydantic import BaseModel, Field, model_validator
 from ..config import get_settings
 from .models import FormRecord, SourcePointer
 
-_RECORD_FIELDS = set(FormRecord.model_fields) - {"id", "source", "corrections"}
+_RECORD_FIELDS = set(FormRecord.model_fields) - {"id", "source", "drawings", "corrections"}
 _SOURCE_FIELDS = set(SourcePointer.model_fields)
 
 

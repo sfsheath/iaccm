@@ -110,3 +110,18 @@ Atlante 3%. Most misses cite works not in the catalogue (Mayet, Marabini, Lambog
 Arcelin, Py, Ostia, Atlante I 1981) or are bibliography (plate/figure refs), not type names.
 Next gains need new sources (Atlante I for DICOCER's African refs; Mayet/Marabini for
 thin-walled) or concordance rows (e.g. Conspectus 'Mazzeo N' ↔ TSNI).
+
+## Proposed rows: Kapitän I-II / Niederbieber 77 (2026-12-06, for the owner)
+
+Not applied; for the owner's decision when `bundle/concordance.yaml` is built. Name links already
+connect the records that print "Niederbieber 77" (DICOCER A-ORI Kap2, Peacock & Williams Class 47,
+Keay XII) to Oelmann's record.
+
+| From | Relation | To | Evidence |
+|---|---|---|---|
+| A-ORI Kap2 (DICOCER) | same | Niederbieber 77 | DICOCER Class. ref. cites Kapitän 1961 II, Niederbieber 77 |
+| Roman amphora Class 47 (Peacock & Williams) | same | A-ORI Kap2 | P&W cite Kapitän II and Niederbieber 77 |
+| Amphore orientale Kapitän 2 (Sciallano) | same | A-ORI Kap2 | the name; Sciallano cites Agora K 113, as DICOCER does |
+| Keay XII | related | A-ORI Kap2 | Keay cites "Neiderbieber 77" and Kapitan II for his type XII; check whether same |
+| Kapitän II (Kapitän 1961) | same | A-ORI Kap2 | the defining source (2026-12-07); DICOCER, Keay, P&W and Sciallano's name link to it |
+| Kapitän I (Kapitän 1961) | same | A-ORI Kap1 | the defining source; DICOCER cites "Kapitän 1961 type I" |

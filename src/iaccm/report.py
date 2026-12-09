@@ -146,6 +146,11 @@ def render(slug: str) -> str:
         out.append("")
         out.append(f"**Cited** {_cite(r)}")
         out.append("")
+        more = [d for d in r.drawings if d.bbox]
+        if more:
+            out += ["**Further drawings** " + "; ".join(
+                f"p. {d.page_printed}" + (f" {d.figure_label}" if d.figure_label else "")
+                + (f" ({d.item_label})" if d.item_label else "") for d in more), ""]
         if r.description:
             out += [r.description.strip(), ""]
         if r.contents:

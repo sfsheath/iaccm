@@ -1,0 +1,17 @@
+# Dressel 1899 — source profile. Loaded by iaccm.ingest.profiles.
+# One plate: CIL XV 2,1, Tab. II (the amphora forms), encoded by hand in records.yaml.
+title: Dressel 1899 CIL XV
+kind: typology plate (amphorae), in the Corpus Inscriptionum Latinarum
+pdf: Dressel_1899_CIL_XV_2_1_Tab_II.pdf  # one page, made from the image below (fetch.sh)
+page_offset: -995  # the plate follows printed p. 996; page 1 of the one-page PDF
+layout: entry-per-page
+cite_as: ["Dressel"]
+id_with_ware: false
+rights:
+  status: public-domain
+  share: pages
+  scan: https://kimross.home.blog/wp-content/uploads/2018/10/dressel_table.jpg
+  scan_licence: ""
+  attribution: "Image via kimross.home.blog (provisional; replace with a library scan)"
+prompt: |
+  Not run on a model: records are written by hand in records.yaml (one per numbered form).

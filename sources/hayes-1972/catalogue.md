@@ -1,6 +1,6 @@
 # Hayes 1972 Late Roman Pottery — corrected catalogue
 
-_Generated 2026-12-02 by `iaccm report hayes-1972` from `bundle/catalog.jsonl`. Do not edit by hand: corrections go in `sources/hayes-1972/corrections.yaml`; then `iaccm apply-rules hayes-1972` and re-run this report._
+_Generated 2026-12-07 by `iaccm report hayes-1972` from `bundle/catalog.jsonl`. Do not edit by hand: corrections go in `sources/hayes-1972/corrections.yaml`; then `iaccm apply-rules hayes-1972` and re-run this report._
 
 ## Summary
 

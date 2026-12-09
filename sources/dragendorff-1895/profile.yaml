@@ -1,0 +1,19 @@
+# Dragendorff 1895 — source profile. Loaded by iaccm.ingest.profiles.
+# The three form plates (Taf. I-III, forms 1-55), encoded by hand in records.yaml.
+title: Dragendorff 1895 Terra sigillata
+kind: typology plates (terra sigillata), in Bonner Jahrbücher 96
+pdf: Dragendorff_1895_BJb96_Taf_I-III.pdf  # three pages, Taf. I-III, made from the scan below (fetch.sh)
+page_offset: -154  # the plates follow printed p. 155 (BJb 96); each record sets its own page_pdf (1-3)
+layout: forms-per-page
+cite_as: ["Dragendorff", "Drag."]
+id_with_ware: false
+rights:
+  status: public-domain
+  share: pages
+  scan: https://tpsalomonreinach.mom.fr/files/original/ee0b95cf8a1b2b5cebc70809ba1ad98fd0c4f3b8.pdf
+  scan_licence: "libres de droits; librement téléchargeables et imprimables (site statement, no formal licence)"
+  attribution: "Bibliothèque de la Maison de l'Orient et de la Méditerranée (Lyon), 1001 TAP Salomon Reinach"
+prompt: |
+  Not run on a model: records are written by hand in records.yaml (one per numbered form of
+  Taf. I-III). If the text is ever run: Dragendorff numbers forms 1-55 on the plates ("Form 29")
+  and discusses them in prose by period; form_id is "Dragendorff <n>"; the plates state no ware.

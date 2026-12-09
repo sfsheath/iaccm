@@ -41,6 +41,10 @@ FLAGS = {
     "weak_axis": "axis stroke is short or faint; position may be off",
     "symmetry_axis": "no clear axis stroke; axis placed on the silhouette's mirror line",
     "deskewed": "crop rotated to make the axis vertical (skewed scan)",
+    "best_drawing": "the form has several drawings; each was traced and the best profile kept",
+    "drawing_pinned": "the drawing to model was chosen in review (shapes.yaml `drawing:`)",
+    "other_half": "outline drawing: the other half was traced, as its handle could be followed",
+    "handles_dropped": "handles judged false in review (shapes.yaml no_handles): none traced",
 }
 
 
@@ -327,11 +331,14 @@ def _join_above(
     return cavity, crossed
 
 
-def extract(gray: np.ndarray, section_side: str | None = None) -> Extraction:
+def extract(
+    gray: np.ndarray, section_side: str | None = None, find_handles: bool = True
+) -> Extraction:
     """Extract the half-section from a grayscale crop (float 0-1 or uint8, ink dark).
 
     ``section_side`` ("left"/"right") fixes the side when a source always draws it the same way
-    (sources/<slug>/shapes.yaml); None decides from the drawing."""
+    (sources/<slug>/shapes.yaml); None decides from the drawing. ``find_handles=False`` (review
+    found this drawing's handles false: shapes.yaml no_handles) leaves every hole as it is."""
     import numpy as np
     from scipy import ndimage as ndi
     from skimage import measure
@@ -464,12 +471,33 @@ def extract(gray: np.ndarray, section_side: str | None = None) -> Extraction:
     # the eye is enclosed by the handle and the wall, filled or drawn as a single line
     lines = ndi.binary_closing(wall_ink, structure=_disk(2))
     base = comp | lines | cavity | ((d_cav > 0) & (d_cav <= radius + 1.5))
-    base = ndi.binary_closing(base, structure=_disk(5))  # seal hairline gaps at the attachments
-    holes, nh = ndi.label(ndi.binary_fill_holes(base) & ~base)
+    # seal hairline gaps at the attachments; a strong closing also fills a slit eye (a narrow
+    # handle drawn close to the neck, at low resolution: DICOCER), so a light closing's holes are
+    # added where the strong one found none
+    strong = ndi.binary_closing(base, structure=_disk(5))
+    found = ndi.binary_fill_holes(strong) & ~strong
+    light = ndi.binary_closing(base, structure=_disk(1))
+    slits, ns = ndi.label(ndi.binary_fill_holes(light) & ~light)
+    for k in range(1, ns + 1):
+        slit = slits == k
+        sy, sx = np.nonzero(slit)
+        h_slit = sy.max() - sy.min() + 1
+        tall = h_slit >= 2 * (sx.max() - sx.min() + 1)  # a slit, not a gap
+        sized = h_slit >= 0.04 * (ybot - ytop)  # a handle's eye, not a hole in decoration
+        upper = sy.mean() < ytop + 0.4 * (ybot - ytop)  # beside the neck or upper body
+        if tall and sized and upper and not (slit & ndi.binary_dilation(found, iterations=3)).any():
+            found |= slit
+    holes, nh = ndi.label(found)
+    # the interior without narrow strips: in an outline drawing (no section) a handle is drawn as
+    # a hollow band that opens into the body, so the flood also fills the band around the eye
+    band_r = max(3, int(0.012 * (ybot - ytop)))
+    core = ndi.binary_opening(cavity, structure=_disk(band_r))
+    # drawn in outline (no filled section): the band the flood fills around an eye is not interior
+    lined = solid[:, :xr].sum() < 0.4 * max(1, int(wall_ink.sum()))
     handle = np.zeros_like(cavity)
     eyes: list[np.ndarray] = []  # each handle's eye (the hole between handle and wall)
     side_ink = wall_ink.copy()  # section-side ink before the handles are cut away
-    for k in range(1, nh + 1):
+    for k in range(1, nh + 1 if find_handles else 1):
         hole = holes == k
         if hole.sum() < 30:
             continue
@@ -477,9 +505,22 @@ def extract(gray: np.ndarray, section_side: str | None = None) -> Extraction:
         cy = float(hy.mean())
         if cy > ytop + 0.6 * (ybot - ytop) or cy > cav_bottom:
             continue  # handles sit on the upper body, beside the interior
-        cav_rows = cavity[int(hy.min()) : int(hy.max()) + 1]
-        cav_x = np.nonzero(cav_rows.any(0))[0]
-        if cav_x.size == 0 or np.median(hx) >= cav_x.min():
+        # outside the wall, row by row: an amphora's handle comes down onto the shoulder, which
+        # is wider than the neck, so over its lowest rows the interior reaches past the eye —
+        # the eye must lie outside the interior on most of its rows, not on all of them
+        outside = inside = 0
+        for y in range(int(hy.min()), int(hy.max()) + 1):
+            row_cav = np.nonzero(core[y])[0]
+            if row_cav.size == 0:  # a neck narrower than a handle band: the interior itself
+                row_cav = np.nonzero(cavity[y])[0]
+            row_eye = hx[hy == y]
+            if row_cav.size == 0 or row_eye.size == 0:
+                continue
+            if np.median(row_eye) < row_cav.min():
+                outside += 1
+            else:
+                inside += 1
+        if outside == 0 or outside < 2 * inside:
             continue  # not outside the wall
         # above and below the eye only the handle's own arcs: a quarter of the eye's height (a
         # handle often joins just under the rim and on the shoulder; a wider cut takes the lip
@@ -488,6 +529,11 @@ def extract(gray: np.ndarray, section_side: str | None = None) -> Extraction:
         rows_ = slice(max(0, hy.min() - m), hy.max() + m + 1)
         cut = np.zeros_like(cavity)
         cut[rows_] = True
+        if lined:
+            band = cavity & ~core & cut & (np.arange(cavity.shape[1])[None, :] < hx.max())
+            if band.any():  # the handle's hollow band, flooded from the body: not interior
+                cavity &= ~band
+                d_cav = ndi.distance_transform_edt(~cavity)
         handle |= cut & (d_cav > d_cav[hole].min()) & (comp | wall_ink)
         eyes.append(hole)
     if handle.any():

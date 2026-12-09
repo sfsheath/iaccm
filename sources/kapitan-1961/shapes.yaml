@@ -1,0 +1,7 @@
+# Review of the automatically generated 3D shapes for Kapitän 1961 (docs/shapes.md). Forms listed
+# under `rejected` are not modelled and never shown in the browser. Kapitän draws fragments only
+# (necks with handles, a toe, a handle), sections hatched, with the inside fluting ruled across the
+# interior half. Reviewed 2026-12-07 against the QA overlays (.cache/shapes/kapitan-1961/).
+rejected:
+  "Kapitän I": "fragments only (necks, toe, handle): best trace is the toe (Abb. 3), revolved as a closed vessel; the necks' hatching was read as handles"
+  "Kapitän II": "necks only (Abb. 1a-b): hatched section and handle hatching read as 23-43 handles; no usable profile"

@@ -15,7 +15,7 @@ from pydantic import BaseModel
 from ..catalog.corrections import CorrectionsFile, load_corrections
 from ..catalog.models import FormRecord, form_base_id
 from ..catalog.store import CatalogStore
-from ..ingest.profiles import PROFILES, SourceProfile
+from ..ingest.profiles import PROFILES, Rights, SourceProfile
 from ..report import natural_key
 from ..retrieve.search import _norm, _roman
 from ..shape.models import Profile
@@ -35,9 +35,11 @@ _VARIANT_TOKEN = re.compile(r" [A-Za-z](\.\d+)?$")
 
 # An author's name and its usual abbreviation are one key: the same author's numbering, not a
 # concordance between typologies ('Goudineau 7' = 'Goud. 7'). 'Dr.' is left alone: also Dressel.
-_AUTHOR = {"goudineau": "goud", "dragendorff": "drag", "ritterling": "ritt"}
-# Typologies numbered in Roman numerals that are also cited in Arabic ('Pucci 6' = 'Pucci VI').
-_ROMAN_AFTER = frozenset({"pucci"})
+_AUTHOR = {"goudineau": "goud", "dragendorff": "drag", "ritterling": "ritt",
+           "neiderbieber": "niederbieber"}  # Keay XII prints "Neiderbieber 77"
+# Typologies numbered in Roman numerals that are also cited in Arabic ('Pucci 6' = 'Pucci VI',
+# 'Kapitän 2' = 'Kapitän II').
+_ROMAN_AFTER = frozenset({"pucci", "kapitan"})
 
 
 # 'Pucci 6,2-3' / 'Pucci 10,3-8.10': a form and a list of its numbered varieties (Atlante II).
@@ -52,6 +54,26 @@ def _expand(spec: str) -> list[int]:
         lo, hi = int(a), int(b or a)
         out.extend(range(lo, min(hi, lo + 40) + 1))
     return out
+
+
+# Typologies whose ranges name every form in between: 'Dressel 2-4' and 'Dressel 2/4' are Dressel
+# 2, 3 and 4. (Elsewhere a slash joins two forms of its own: Hayes 14/17 is a record.)
+_RANGE_NAMES = frozenset({"dressel"})
+_RANGE = re.compile(r"^\s*([A-Za-z]+)\s*(\d+)\s*[-/–]\s*(\d+)\s*$")
+# Typologies whose slash names two forms, not a range: 'Dragendorff 15/17', 'Drag. 18/31' (a vessel
+# between the two forms) link to both forms, not to the forms in between.
+_PAIR_NAMES = frozenset({"dragendorff", "drag"})
+_PAIR = re.compile(r"^\s*([A-Za-z]+)\.?\s*(\d+)\s*/\s*(\d+)\s*$")
+# A sub-type letter on a number the typology itself does not letter: 'Dressel 1A' (Lamboglia's
+# subdivision) is a kind of Dressel 1.
+_LETTERED = re.compile(r"^\s*([A-Za-z]+)\.?\s*(\d+)\s*[A-Za-z]{1,2}\s*$")
+# 'Dragendorff 46B', 'Drag. 17 A': later sub-types of a form Dragendorff did not letter.
+_LETTERED_NAMES = _RANGE_NAMES | _PAIR_NAMES
+# Amphora records named after a Dressel form ('Amphore italique Dressel 2-4', DICOCER 'A-ITA
+# Dr1A', 'A-GAUL Dr7-13') link to it as if they cited it.
+_DRESSEL_IN_ID = re.compile(r"\b(?:Dressel|Dr\.?)\s?(\d+[A-Z]?(?:\s?[-/]\s?\d+[A-Z]?)?)(?![\w])")
+# ... and after a Kapitän type ('Amphore orientale Kapitän 2', DICOCER 'A-ORI Kap2').
+_KAPITAN_IN_ID = re.compile(r"\bKap(?:it[äa]n)?\s?(II|I|[12])(?![\w])")
 
 
 def _fold(text: str) -> str:
@@ -97,6 +119,7 @@ class SourceInfo:
     pdf: str | None = None
     cite_as: list[str] = field(default_factory=list)
     corrections: CorrectionsFile | None = None
+    rights: Rights = field(default_factory=Rights)
     records: list[FormRecord] = field(default_factory=list)
 
 
@@ -141,7 +164,7 @@ class BrowseIndex:
         for p in sorted(profiles.values(), key=lambda p: p.short_title):
             self.sources[p.slug] = SourceInfo(
                 slug=p.slug, title=p.short_title, kind=p.kind, pdf=p.pdf,
-                cite_as=list(p.cite_as), corrections=corrections.get(p.slug),
+                cite_as=list(p.cite_as), corrections=corrections.get(p.slug), rights=p.rights,
             )
         self._slug: dict[str, str] = {}
         for r in records:
@@ -184,6 +207,9 @@ class BrowseIndex:
         self._links: dict[str, list[RefLink]] = {}
         for r in self.records:
             links = [self.resolve(c, exclude=r) for c in r.cross_refs]
+            for c in self.implied_refs(r):  # named after a form: shown as such, not as printed
+                link = self.resolve(c, exclude=r)
+                links.append(RefLink(f"{c} (by its name)", link.targets, link.match))
             self._links[r.id] = links
             for link in links:
                 for t in link.targets:
@@ -229,7 +255,53 @@ class BrowseIndex:
         link = self._resolve(ref_key(text).split(), exclude)
         if link.match == "none" and exclude is not None and exclude.ware:
             link = self._resolve(ref_key(f"{exclude.ware} {text}").split(), exclude)
+        folded = _fold(text)
+        m = _RANGE.match(folded)
+        if m and m.group(1).lower() in _RANGE_NAMES:  # 'Dressel 2-4': each form in the range
+            a, b = int(m.group(2)), int(m.group(3))
+            found = list(link.targets)
+            for n in range(a, b + 1) if 0 < b - a <= 10 else []:
+                found += [r for r in self._exact.get(ref_key(f"{m.group(1)} {n}"), [])
+                          if r is not exclude and r not in found]
+            if len(found) > len(link.targets):
+                found.sort(key=lambda r: natural_key(r.id))
+                return RefLink(text, found, "exact")
+        m = _PAIR.match(folded)
+        if m and m.group(1).lower() in _PAIR_NAMES:  # 'Drag. 18/31': forms 18 and 31
+            found = list(link.targets)
+            for num in (m.group(2), m.group(3)):
+                found += [r for r in self._exact.get(ref_key(f"{m.group(1)} {num}"), [])
+                          if r is not exclude and r not in found]
+            if len(found) > len(link.targets):
+                found.sort(key=lambda r: natural_key(r.id))
+                return RefLink(text, found, "exact")
+        m = _LETTERED.match(folded)
+        if m and m.group(1).lower() in _LETTERED_NAMES:  # 'Dressel 1A': also Dressel's own form 1
+            base = [r for r in self._exact.get(ref_key(f"{m.group(1)} {m.group(2)}"), [])
+                    if r is not exclude and r not in link.targets]
+            if base:
+                found = sorted([*link.targets, *base], key=lambda r: natural_key(r.id))
+                return RefLink(text, found, link.match if link.targets else "partial")
         return RefLink(text, link.targets, link.match)
+
+    def implied_refs(self, rec: FormRecord) -> list[str]:
+        """References a record makes by its own name: an amphora record named after a Dressel
+        form ('A-ITA Dr1A' → 'Dressel 1A') or a Kapitän type ('Amphore orientale Kapitän 2'),
+        unless it already cites it."""
+        if not rec.vessel_class.startswith("amphora"):
+            return []
+        cited = {ref_key(c) for c in rec.cross_refs}
+        named = []
+        if not rec.id.startswith("Dressel "):
+            named += ["Dressel " + re.sub(r"\s+", "", m.group(1))
+                      for m in _DRESSEL_IN_ID.finditer(rec.id)]
+        if not rec.id.startswith("Kapitän "):
+            named += ["Kapitän " + m.group(1) for m in _KAPITAN_IN_ID.finditer(rec.id)]
+        out: list[str] = []
+        for ref in named:
+            if ref_key(ref) not in cited and ref not in out:
+                out.append(ref)
+        return out
 
     def _resolve(self, toks: list[str], exclude: FormRecord | None) -> RefLink:
         def hits(table: Mapping[str, list[FormRecord]], n: int) -> list[FormRecord]:
@@ -252,6 +324,11 @@ class BrowseIndex:
         return RefLink("", [], "none")
 
     # --- navigation --------------------------------------------------------------------------
+
+    def rights_of(self, rec: FormRecord) -> Rights:
+        """The page-sharing rights of the source a record comes from (profile.yaml)."""
+        s = self.sources.get(self._slug.get(rec.id, ""))
+        return s.rights if s else Rights()
 
     def slug_of(self, rec: FormRecord) -> str:
         return self._slug[rec.id]

@@ -133,8 +133,12 @@ def run_live(case: EvalCase, client: ModelClient | None = None) -> Outcome:
     seconds = time.monotonic() - t0
 
     want = case.expected.form_id
-    ranked = [c.form_id for c in result.candidates]
-    rank = ranked.index(want) + 1 if want in ranked else None
+    # Variants of one form family are folded under their best-ranked member (_collapse_variants),
+    # so the expected form counts at the position of the entry that carries it.
+    rank = next(
+        (i for i, c in enumerate(result.candidates, 1) if want == c.form_id or want in c.variants),
+        None,
+    )
     reasons: list[str] = []
     if rank is None:
         reasons.append("expected form was not ranked at all")

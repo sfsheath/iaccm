@@ -120,3 +120,18 @@ def test_keay_boost_matches_across_spellings(tmp_path) -> None:
     ])
     _, xrefs = Retriever(store).boost_terms("this rim looks like Keay 25B to me")
     assert xrefs == ["Keay XXV.B"]
+
+
+def test_archetype_boost_is_hit_or_miss(tmp_path) -> None:
+    """A form tagged with every archetype must not outrank one tagged precisely with the match."""
+    store = CatalogStore(tmp_path / "c.jsonl")
+    store.save([
+        FormRecord(id="broad", ware="W1", vessel_class="bowl", part_types=[PartType.RIM],
+                   archetype_ids=["O-BOWL-HEMI", "O-BOWL-CARIN", "O-PLATE-FLAT"]),
+        FormRecord(id="precise", ware="W2", vessel_class="bowl", part_types=[PartType.RIM],
+                   archetype_ids=["O-BOWL-CARIN"]),
+    ])
+    got = Retriever(store, ware_aliases={}).candidates_for_part(
+        PartType.RIM, archetype_ids=["O-BOWL-HEMI", "O-BOWL-CARIN"]
+    )
+    assert {c.form.id: c.score for c in got} == {"broad": 1.0, "precise": 1.0}

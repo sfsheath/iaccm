@@ -7,3 +7,25 @@ rejected:
   "A-AFR 56": "only a 1:10 rim fragment is drawn; crop lands on the caption"
   "A-AFR 8a": "body drawn dotted (restored); only the toe was traced"
   "A-AFR 25/2": "tilted scan with two drawings; neck and body misread"
+  "D-S-P 3c": "stamped/rouletted decoration traced as handles"
+  "ETRU-COR Am2": "painted decoration traced as handles and wall"
+  "CNT-LOC U10b2": "hatched decoration traced as wall and handle"
+  "IB-PEINTE 3832b": "painted bands; section mistraced, false handles"
+# Models kept, but their traced handles are false (decoration, a flange, a knob, a fragment's
+# edge): reviewed 2026-12-08 against the QA overlays of the 79 models that first gained handles
+# with the outline-handle fix (docs/shapes.md).
+no_handles:
+  "A-GRE Att2A": "painted decoration on the shoulder taken for a handle"
+  "AT-FN Ar1": "painted stripes on the body taken for a handle"
+  "AT-FN Oe1": "black-figure decoration taken for a handle"
+  "CLAIR-B 16": "the edge of a second drawing taken for a handle"
+  "CLAIR-B 30": "a rim moulding taken for a handle"
+  "CL-MAS 331": "painted decoration on a fragment taken for a handle"
+  "CL-MAS 542a": "the neck interior taken for a handle (the handle is on the other side)"
+  "CNT-ALP 4d1": "a lid's knob taken for a handle"
+  "CNT-EMP U7a": "the edge of a restored fragment taken for a handle"
+  "CORINT Hy1": "a neck moulding taken for a handle"
+  "CORINT Hy2": "figured decoration taken for a handle"
+  "CORINT Py4": "a lid's knob taken for a handle"
+  "GLA-RO 6b": "incised decoration taken for a handle"
+  "SIG-SG VeD1": "a rim flange taken for a handle"

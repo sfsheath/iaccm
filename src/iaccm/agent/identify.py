@@ -95,6 +95,9 @@ class RankedCandidate(BaseModel):
     match_kind: Literal["in_family", "cross_ref", "shape_analogue"] = "shape_analogue"
     score: float  # 0..1 plausibility given everything known so far
     why: str  # one line: what fits, what doesn't
+    # Other sub-forms/variants of the same form family (same ware + base id) that the model also
+    # ranked, folded under this entry — the best-ranked member of a family stands for it.
+    variants: list[str] = Field(default_factory=list)
 
 
 class TriageResult(BaseModel):
@@ -196,6 +199,26 @@ def _cap_by_ware(forms: list[FormRecord], cap: int) -> list[FormRecord]:
             break
         keep.add(i)
     return [forms[i] for i in sorted(keep)]
+
+
+def _collapse_variants(
+    cands: list[RankedCandidate], by_id: dict[str, FormRecord]
+) -> list[RankedCandidate]:
+    """Fold sub-forms/variants of one form family (same ware + ``base_id``, e.g. Hayes 59, 59A,
+    59B) into the best-ranked member, listing the rest in ``variants``. Without this one form
+    could fill the top places and push every rival down (ars_hayes_67). Order is kept."""
+    out: list[RankedCandidate] = []
+    head: dict[tuple[str, str], RankedCandidate] = {}
+    for c in cands:
+        f = by_id.get(c.form_id)
+        key = (f.ware, f.base_id) if f else ("", c.form_id)
+        if key in head:
+            head[key].variants.append(c.form_id)
+            continue
+        c = c.model_copy(update={"variants": list(c.variants)})
+        head[key] = c
+        out.append(c)
+    return out
 
 
 def _candidate_block(forms: list[FormRecord]) -> str:
@@ -307,19 +330,22 @@ class Identifier:
         # the archaeologist never typed the ware. (This is also how Hayes becomes the default for
         # ARS — Hayes records are ware "African Red Slip Ware"; DICOCER ARS is ware "CLAIR-C", which
         # won't match that string and so stays lower.)
-        boost_text = "\n".join(
-            [convo, user_text, triage.ware_family, triage.typological_hypothesis]
+        # The triage's FORM hypothesis is deliberately left out: it is recall (rule 3), and boosting
+        # it let one remembered form (e.g. "Hayes 59") steer ranking. Ware boosts may use the triage
+        # family read; cross-reference boosts come only from the archaeologist's own words.
+        own_words = "\n".join(
+            [t for who, t in self.history if who == "archaeologist"] + [user_text]
         )
-        prefer_wares, cross_ref_terms = self.retriever.boost_terms(boost_text)
+        prefer_wares, _ = self.retriever.boost_terms(
+            "\n".join([convo, user_text, triage.ware_family])
+        )
+        _, cross_ref_terms = self.retriever.boost_terms(own_words)
         # The gross shape read from the photo orders shape-matching forms (any ware) to the top, so
         # a drawing slot isn't wasted on an amphora when the sherd is a bowl (ordering only, never a
         # filter — rule 2). Filter to the real vocabulary in case the model invents an id.
         archetypes = [a for a in triage.archetype_ids if a in _ARCH_IDS]
-        # Tie-break text: the archaeologist's own words only — never the model's hypothesis, which
-        # would let a recalled ware/form decide what reaches the visible cap (rule 3).
-        own_words = "\n".join(
-            [t for who, t in self.history if who == "archaeologist"] + [user_text]
-        )
+        # Tie-break text (own_words above): the archaeologist's own words only — never the model's
+        # hypothesis, which would let a recalled ware/form decide what reaches the visible cap.
         ranked = (
             self.retriever.candidates_for_parts(
                 real, archetype_ids=archetypes, prefer_wares=prefer_wares,
@@ -396,9 +422,10 @@ class Identifier:
             f"- category: {self.category}\n"
             f"- observed part(s): {', '.join(p.value for p in self.part_types)}\n"
             f"- fabric reading: {triage.fabric_reading}\n"
-            f"- ware family (hypothesis): {triage.ware_family}\n"
-            f"- typological hypothesis: {triage.typological_hypothesis}"
+            f"- ware family (hypothesis): {triage.ware_family}"
         )
+        # The triage's form-level hypothesis is shown to the archaeologist but NOT passed to the
+        # shortlist or rank calls: it anchored them on the recalled form (rule 3).
 
         # --- Render candidate DRAWINGS for visual comparison (rule 3: ground in the plates) -------
         # The drawing slots go to the forms a text read of the candidates makes plausible (call 2a,
@@ -445,7 +472,7 @@ class Identifier:
         rank_prompt = (
             f"METHOD & PRINCIPLES (ware-neutral):\n{load_method()}\n\n"
             + (f"DIAGNOSTIC KEY — category '{self.category}':\n{cat_key}\n\n" if cat_key else "")
-            + f"YOUR TRIAGE (the hypothesis to test against the catalogue):\n{triage_summary}\n\n"
+            + f"TRIAGE READ (observations only; no form has been proposed):\n{triage_summary}\n\n"
             + (f"{note}\n" if note else "")
             + image_key
             + "CANDIDATE FORMS — retrieved for the observed part(s); the identification MUST be "
@@ -454,9 +481,9 @@ class Identifier:
             + f"THE ARCHAEOLOGIST SAYS:\n{user_text}\n\n"
             "Compare the SHERD's profile and decoration against the attached candidate DRAWINGS — "
             "a text description is no substitute for the drawing. A drawing may be printed "
-            "sideways on its plate, and its crop may include part of a neighbouring drawing. Test "
-            "your triage hypothesis against the drawings rather than defending it: a form you did "
-            "not name whose drawing matches the rim better outranks one you did. Rank the "
+            "sideways on its plate, and its crop may include part of a neighbouring drawing. Judge "
+            "each candidate on how its drawing matches the sherd's rim and profile, not on how "
+            "familiar or common the form is. Rank the "
             "candidates by fit, "
             "tagging "
             "each `match_kind` (in_family/cross_ref/shape_analogue); prefer a form whose DRAWING "
@@ -477,10 +504,13 @@ class Identifier:
         ):
             conclusion = ""
 
+        candidates = _collapse_variants(rank.candidates, {f.id: f for f in shown})
+
         # --- Trace: ranking outcome ---------------------------------------------------------------
         log.info('rank: conclusion="%s"  confidence=%s', conclusion or "(none)", rank.confidence)
-        for c in rank.candidates[:8]:
-            log.info("  %s   %.2f  %s   %s", c.form_id, c.score, c.match_kind, c.why)
+        for c in candidates[:8]:
+            v = f"  (+{', '.join(c.variants)})" if c.variants else ""
+            log.info("  %s%s   %.2f  %s   %s", c.form_id, v, c.score, c.match_kind, c.why)
         if rank.coverage_note:
             log.info("  coverage: %s", rank.coverage_note)
         if rank.question:
@@ -496,7 +526,7 @@ class Identifier:
                 ware_family=triage.ware_family,
                 typological_hypothesis=triage.typological_hypothesis,
                 coverage_note=rank.coverage_note,
-                candidates=rank.candidates,
+                candidates=candidates,
                 candidates_note=note,
                 question=rank.question,
                 conclusion=conclusion,
@@ -533,8 +563,8 @@ class Identifier:
             f"You will next compare the sherd against profile DRAWINGS, but only {n} drawings fit. "
             f"List in `form_ids` the up-to-{n} candidate ids whose drawings are most worth seeing: "
             "every form whose described rim/profile and decoration could match what you see in "
-            "the photo, INCLUDING close lookalikes of your hypothesis that you have not named. The "
-            "hypothesis is a guess to be tested, so do not shortlist only the forms it names. Read "
+            "the photo, INCLUDING close lookalikes of whatever form first comes to mind — do not "
+            "shortlist only the familiar forms. Read "
             "the rim in the photo carefully (plain, stepped/two-part, incurved, hooked, flanged…) "
             "and match it to the descriptions. Always include any form the archaeologist names. "
             "Copy ids exactly; most worth comparing first."

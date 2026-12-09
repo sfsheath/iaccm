@@ -41,11 +41,14 @@ class CatalogStore:
             for r in records:
                 # omit empty optional fields, so existing records serialize exactly as before
                 skip: dict[str, Any] = {
-                    f: True for f in ("description_by_page", "extracted_by", "corrections")
+                    f: True
+                    for f in ("description_by_page", "drawings", "extracted_by", "corrections")
                     if not getattr(r, f)
                 }
                 if r.source is not None and not r.source.rotate:
                     skip["source"] = {"rotate"}
+                if r.drawings and not any(d.rotate for d in r.drawings):
+                    skip["drawings"] = {"__all__": {"rotate"}}
                 fh.write(r.model_dump_json(exclude=skip or None) + "\n")
             fh.flush()
             os.fsync(fh.fileno())

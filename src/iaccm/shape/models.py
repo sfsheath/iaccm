@@ -32,6 +32,7 @@ class Profile(BaseModel):
     source_slug: str  # sources/<slug>/
     page_pdf: int | None = None
     bbox: list[float] | None = None  # the catalogue bbox the crop came from
+    drawing: int = 0  # which of the form's drawings: 0 its main one, n its n-th further one
     method: str  # "section" (filled section) | "outline" (single-line wall)
     mirrored: bool = False  # section was drawn right of the axis
     polygon: list[tuple[float, float]]  # closed (r, z), counter-clockwise, first != last

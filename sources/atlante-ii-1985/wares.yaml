@@ -1,0 +1,21 @@
+# Atlante II ware codes → the names a ware is called by in words (Italian, English).
+# Read by the retriever (retrieve/search.py: load_ware_aliases); see sources/dicocer/wares.yaml.
+ESA:
+  - Eastern Sigillata A
+  - sigillata orientale A
+ESB:
+  - Eastern Sigillata B
+  - sigillata orientale B
+TSH:
+  - terra sigillata hispanica
+  - Hispanic terra sigillata
+  - Hispanic sigillata
+  - Spanish sigillata
+TSI:
+  - terra sigillata italica
+  - sigillata italica
+TSNI:
+  - terra sigillata nord-italica
+  - North Italian sigillata
+  - North Italian terra sigillata
+  - Po Valley sigillata

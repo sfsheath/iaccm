@@ -1,0 +1,27 @@
+# Hand-encoded records (src/iaccm/ingest/hand_records.py): added to the catalogue by
+# `iaccm apply-rules oelmann-1914` / `iaccm rebuild-browser`. Facts and our own paraphrase only.
+records:
+  - id: Niederbieber 77
+    ware: A-ORI  # Oelmann gives no origin; DICOCER files the type (A-ORI Kap2) as eastern
+    vessel_class: amphora
+    part_types: [rim, handle, wall, complete]
+    archetype_ids: [C-AMPH-RIM, A-FUSIFORM]
+    description: >-
+      Slender amphora with no foot, ending in a hollow knob toe. Drawn from a neck fragment:
+      short neck with a thickened band rim; two handles of irregular oval section rise from the
+      shoulder to about the height of the mouth. Red, coarse sandy fabric with strongly marked
+      turning grooves on the neck. (Oelmann also illustrates the toe and a handle, Abb. 47 Figs.
+      2-3, not recorded here.)
+    attributes:
+      rim: thickened band
+      handle: oval section, rising to rim height
+      base: hollow knob toe (no foot)
+      fabric: red, coarse sandy; marked turning grooves
+    cross_refs:
+      - Pfünz ORL 73 Taf. XI A Fig. 25  # the complete example Oelmann cites
+      - Haltern 66  # Oelmann: the older type this one continues
+      - Hofheim 73
+    page_printed: 65
+    figure_label: Abb. 47
+    item_label: "1"
+    bbox: [0.0881, 0.4445, 0.2642, 0.5978]  # measured from the page image (ink of Fig. 1)

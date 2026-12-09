@@ -7,6 +7,7 @@ to anything else, the server serves facts and citations only and ``/crop`` answe
 from __future__ import annotations
 
 import io
+import json
 import re
 import threading
 import webbrowser
@@ -171,29 +172,44 @@ class BrowserApp:
             q = query_from(params)
             res = None if q.is_empty() else ix.search(q)
             return html(pages.search_page(ix, q, res, thumbs=self.crops_enabled))
-        if path == "/models":
-            return html(pages.models_page(ix))
-        if path == "/shape3d.js":
-            js = Path(__file__).with_name("shape3d.js").read_bytes()
+        if path in ("/shape3d.js", "/timeline.js"):
+            js = Path(__file__).with_name(path[1:]).read_bytes()
             return Response(200, js, "text/javascript; charset=utf-8")
+        if path == "/timeline":
+            return html(pages.timeline_page(ix))
+        if path == "/timeline.json":
+            data = pages.timeline_data(ix, thumbs=self.crops_enabled)
+            body = json.dumps(data, ensure_ascii=False, separators=(",", ":")).encode("utf-8")
+            return Response(200, body, "application/json; charset=utf-8")
         if path == "/crop":
-            return self.crop(ix, arg("id"), whole_page=bool(arg("page")), thumb=bool(arg("thumb")))
+            n = int(arg("d")) if arg("d").isdigit() else 0
+            return self.crop(ix, arg("id"), whole_page=bool(arg("page")), thumb=bool(arg("thumb")),
+                             n=n)
         if path == "/favicon.ico":
             return Response(204, b"", "image/x-icon")
         return html(pages.not_found(path), 404)
 
     def crop(
-        self, ix: BrowseIndex, rec_id: str, whole_page: bool = False, thumb: bool = False
+        self, ix: BrowseIndex, rec_id: str, whole_page: bool = False, thumb: bool = False,
+        n: int = 0,
     ) -> Response:
+        """Drawing ``n`` of a record: 0 its main drawing (or its type's), k its k-th further
+        drawing (``FormRecord.drawings``, the record's own only)."""
         if not self.crops_enabled:
             return Response(403, b"drawings are served on loopback only", "text/plain")
         r = ix.by_id.get(rec_id)
-        d = self.drawing(ix, r) if r else None
-        if d is None or d.state != "ok" or d.form is None or d.form.source is None:
-            return Response(404, b"no drawing", "text/plain")
-        src = d.form.source
+        if n:
+            if r is None or n > len(r.drawings) or r.drawings[n - 1].page_pdf is None or thumb:
+                return Response(404, b"no drawing", "text/plain")
+            src = r.drawings[n - 1]
+        else:
+            d = self.drawing(ix, r) if r else None
+            if d is None or d.state != "ok" or d.form is None or d.form.source is None:
+                return Response(404, b"no drawing", "text/plain")
+            src = d.form.source
         pdf = self.pdfs.find(src)
-        assert pdf is not None and src.page_pdf is not None
+        if pdf is None or src.page_pdf is None:
+            return Response(404, b"source PDF not found", "text/plain")
         nocache = {"Cache-Control": "no-store, private"}
         if thumb:
             if not src.bbox:  # no located drawing: a whole page is no use as a thumbnail

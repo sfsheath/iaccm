@@ -74,6 +74,9 @@ def test_build_with_drawings(root) -> None:
     by_id = {r["i"]: r for r in data["records"]}
     assert by_id["A-AFR 2b"]["th"] == f"/img/{imgs[0].name}" and by_id["A-AFR 9"]["th"] is None
     assert (out / "search.js").exists() and (out / "_headers").exists()
+    tl = {r["i"]: r for r in json.loads((out / "timeline.json").read_text())["records"]}
+    assert tl["A-AFR 2b"]["th"] == f"/img/{imgs[0].name}" and "th" not in tl["A-AFR 9"]
+    assert (out / "timeline.js").exists() and "timeline.js" in pages["timeline.html"]
     assert not list(out.rglob("*.pdf")) and not list(out.rglob("*.png"))
 
 
@@ -85,3 +88,21 @@ def test_facts_only_build_removes_earlier_drawings(root) -> None:
     for name, text in html_files(out).items():
         assert "/img/" not in text, name
     assert all(r["th"] is None for r in json.loads((out / "search.json").read_text())["records"])
+
+
+def test_build_shares_whole_pages_only_for_a_source_that_allows_it(root) -> None:
+    """profile.yaml ``rights: share: pages`` (a public-domain book): the build carries the whole
+    page too, with the scan's credit; an in-copyright source never does (test above)."""
+    prof = root / "sources" / "dicocer" / "profile.yaml"
+    prof.write_text(prof.read_text() + (
+        "rights:\n  status: public-domain-us\n  share: pages\n"
+        "  scan: https://example.org/scan\n  attribution: Example Library\n"))
+    from iaccm.ingest.profiles import load_profiles
+
+    load_profiles.cache_clear()
+    out = build(root / "build" / "browse", drawings=True, say=lambda _: None)
+    pages_ = sorted(p.name for p in (out / "img").iterdir() if p.name.startswith("page-"))
+    assert len(pages_) == 1
+    page = html_files(out)[f"record/{file_slug('A-AFR 2')}.html"]
+    assert f"/img/{pages_[0]}" in page and ">whole page</a>" in page
+    assert "Public domain (US)" in page and "Example Library" in page

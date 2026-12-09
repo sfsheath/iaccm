@@ -1,6 +1,6 @@
 # Ettlinger Conspectus 1990 — corrected catalogue
 
-_Generated 2026-12-02 by `iaccm report ettlinger-1990` from `bundle/catalog.jsonl`. Do not edit by hand: corrections go in `sources/ettlinger-1990/corrections.yaml`; then `iaccm apply-rules ettlinger-1990` and re-run this report._
+_Generated 2026-12-07 by `iaccm report ettlinger-1990` from `bundle/catalog.jsonl`. Do not edit by hand: corrections go in `sources/ettlinger-1990/corrections.yaml`; then `iaccm apply-rules ettlinger-1990` and re-run this report._
 
 ## Summary
 

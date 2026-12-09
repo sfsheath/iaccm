@@ -1,0 +1,25 @@
+# Real identification (Sebastian Heath, 2026-12-02): an African Red Slip lid fragment — broad rim
+# with a deep flange below, rouletting on the upper surface. Identified as Hayes 1972 Form 20 (the
+# lid for the Form 19 casserole). Original photos: IMG_2392 (upper surface), IMG_2393 (flange).
+id: ars_hayes_20_lid
+
+images:
+  - ars_hayes_20_lid/01_top.jpg      # upper surface: rim, fillets/grooves, rouletting
+  - ars_hayes_20_lid/02_flange.jpg   # edge-on view showing the deep flange in section
+
+intake: >
+  I think it's a lid. With deep 'flange' to fit in vessel? Rouletting on upper surface of lid
+  (if it is a lid).
+
+parts: [lid, rim]
+
+expected:
+  form_id: "African Red Slip Ware Form 20"   # also matches 20A/20B (variants fold under the family)
+  family: "African Red Slip Ware"
+
+must_include_candidates:
+  - "African Red Slip Ware Form 20"
+
+notes: >
+  The flange below the rim and the rouletted upper surface are the diagnostics; the fabric/slip is
+  ARS.

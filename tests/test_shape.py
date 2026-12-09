@@ -103,7 +103,7 @@ def test_rotate_is_stored_only_when_set(tmp_path) -> None:
     assert [r.source.rotate for r in store if r.source] == [0, 270]
 
 
-def _amphora_with_handle() -> object:
+def _amphora_with_handle(slit: bool = False) -> object:
     """A closed jar: filled half-section left of the axis, a filled handle loop from neck to
     shoulder (leaving an eye), its cross-section drawn beside it, an exterior outline right."""
     from PIL import Image, ImageDraw
@@ -116,7 +116,11 @@ def _amphora_with_handle() -> object:
     inner = [(ax, 626), (ax - 14, 626), (ax - 136, 515), (ax - 136, 335), (ax - 26, 205),
              (ax - 26, 60)]
     d.polygon(outer + inner, fill=0)
-    d.line([(ax - 40, 100), (ax - 110, 100), (ax - 110, 260)], fill=0, width=16, joint="curve")
+    if slit:  # a narrow handle hugging the neck: its eye is a slit ~6 px wide (DICOCER at 150 dpi)
+        d.line([(ax - 40, 100), (ax - 50, 100), (ax - 50, 225)], fill=0, width=8)
+    else:
+        d.line([(ax - 40, 100), (ax - 110, 100), (ax - 110, 260)], fill=0, width=16,
+               joint="curve")
     d.ellipse([(ax - 230, 150), (ax - 200, 165)], fill=0)  # the handle's cross-section
     d.line([(ax, 40), (ax, 660)], fill=0, width=2)
     d.line([(ax + 40, 60), (ax + 40, 200), (ax + 150, 330), (ax + 150, 520), (ax + 20, 640)],
@@ -219,12 +223,57 @@ def test_snap_to_figure(tmp_path):
 
     doc = fitz.open()
     page = doc.new_page(width=600, height=800)
-    page.insert_image(fitz.Rect(60, 80, 120, 240), stream=png(110, 320), keep_proportion=False)  # a figure
+    whole = {"keep_proportion": False}
+    page.insert_image(fitz.Rect(60, 80, 120, 240), stream=png(110, 320), **whole)  # a figure
     page.insert_image(fitz.Rect(300, 300, 310, 310), stream=png(1, 1))  # a mask patch
-    page.insert_image(fitz.Rect(320, 400, 600, 800), stream=png(400, 500), keep_proportion=False)  # a plate
+    page.insert_image(fitz.Rect(320, 400, 600, 800), stream=png(400, 500), **whole)  # a plate
     pdf = tmp_path / "t.pdf"
     doc.save(pdf)
     # catalogue box starting below the rim (as DICOCER's often do) → the figure's own extent
     assert snap_to_figure(pdf, 1, [0.08, 0.15, 0.22, 0.35]) == [0.1, 0.1, 0.2, 0.3]
     assert snap_to_figure(pdf, 1, [0.49, 0.37, 0.53, 0.4]) is None  # only the 1×1 patch
     assert snap_to_figure(pdf, 1, [0.6, 0.55, 0.75, 0.7]) is None  # inside a plate image
+
+
+def test_slit_eye_is_found() -> None:
+    """A handle whose eye is a narrow slit (filled by the strong closing) is still found."""
+    from iaccm.shape.extract import extract
+
+    ex = extract(_amphora_with_handle(slit=True))
+    assert ex.ok, ex.reason
+    assert len(ex.handles) == 1 and "handle_removed" in ex.flags
+
+
+def _outline_amphora_hollow_handles() -> object:
+    """An amphora drawn in outline only (Dressel's table): no section, no axis, each handle a
+    hollow band (outer and inner line) whose space opens into the body where it meets the
+    shoulder, so a flood from the interior fills the band around the eye."""
+    from PIL import Image, ImageDraw
+
+    w, h, ax = 600, 760, 300
+    im = Image.new("L", (w, h), 255)
+    d = ImageDraw.Draw(im)
+    for s in (-1, 1):
+        def x(dx: int, s: int = s) -> int:
+            return ax + s * dx
+        d.line([(x(40), 60), (x(40), 210)], fill=0, width=3)  # neck
+        d.line([(x(50), 60), (x(30), 60)], fill=0, width=3)  # lip
+        # shoulder and body, interrupted between the handle's two lines (the band opens here)
+        d.line([(x(40), 210), (x(88), 262)], fill=0, width=3)
+        d.line([(x(112), 288), (x(150), 330), (x(150), 560), (x(20), 690), (x(0), 700)],
+               fill=0, width=3)
+        # the handle arches up from the neck (slanted, not a level line) and down to the shoulder
+        d.line([(x(40), 100), (x(112), 70), (x(112), 288)], fill=0, width=3)  # outside
+        d.line([(x(40), 120), (x(92), 98), (x(92), 262)], fill=0, width=3)  # inside
+        d.line([(x(88), 262), (x(92), 262)], fill=0, width=3)
+    return np.asarray(im)
+
+
+def test_outline_handles_with_hollow_bands_are_found() -> None:
+    """The eye is outside the interior on most of its rows even when the flood fills the handle's
+    band (Dressel 2-4 at first lost every handle this way)."""
+    from iaccm.shape.extract import extract
+
+    ex = extract(_outline_amphora_hollow_handles())
+    assert ex.ok, ex.reason
+    assert "outline" in ex.flags and len(ex.handles) == 1, ex.flags

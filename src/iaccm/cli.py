@@ -209,6 +209,7 @@ def apply_rules(
     only that source's records (matched by short title). Atomic write."""
     from .catalog.corrections import apply_corrections, corrections_path
     from .catalog.store import CatalogStore
+    from .ingest.hand_records import load_hand_records, records_path
     from .ingest.profiles import get_profile
     from .ingest.source_rules import apply_source_rules, rules_path
 
@@ -217,21 +218,25 @@ def apply_rules(
     except KeyError as e:
         typer.echo(str(e))
         raise typer.Exit(1) from None
-    if not rules_path(profile.slug).exists() and not corrections_path(profile.slug).exists():
-        typer.echo(f"{source} has no source rules and no corrections file — nothing to apply.")
+    if not any(p(profile.slug).exists() for p in (rules_path, corrections_path, records_path)):
+        typer.echo(f"{source} has no source rules, corrections or hand records — nothing to apply.")
         return
     store = CatalogStore()
     records = list(store)
-    mine = [r for r in records if r.source and r.source.short_title == profile.short_title]
+    stored = [r for r in records if r.source and r.source.short_title == profile.short_title]
+    hand = {r.id: r for r in load_hand_records(profile)}  # records.yaml: added or replaced
+    mine = [r for r in stored if r.id not in hand] + list(hand.values())
     fixed = apply_corrections(profile.slug, apply_source_rules(profile.slug, mine))
 
-    before = {r.id: r.model_dump() for r in mine}
+    before = {r.id: r.model_dump() for r in stored}
     after = {r.id: r.model_dump() for r in fixed}
     changed = [i for i in after if i in before and after[i] != before[i]]
     renamed = sorted(set(before) - set(after))
+    added = sorted(set(after) - set(before))  # hand records new to the catalogue (or renamed)
     typer.echo(
-        f"{profile.short_title}: {len(mine)} record(s) → {len(fixed)}; "
-        f"{len(changed)} changed in place, {len(renamed)} id(s) renamed or merged."
+        f"{profile.short_title}: {len(stored)} record(s) → {len(fixed)}; "
+        f"{len(changed)} changed in place, {len(renamed)} id(s) renamed or merged"
+        + (f", {len(hand)} from records.yaml." if hand else ".")
     )
     fields: dict[str, int] = {}
     for i in changed:
@@ -257,7 +262,7 @@ def apply_rules(
     if dry_run:
         typer.echo("dry run — nothing written.")
         return
-    if not changed and not renamed:
+    if not changed and not renamed and not added:
         typer.echo("already up to date — nothing to write.")
         return
     # keep every record where it was, so a git diff shows only what changed
@@ -270,7 +275,7 @@ def apply_rules(
                 emitted.add(r.id)
         else:
             out.append(r)
-    out += [r for r in fixed if r.id not in emitted]  # ids new after renames
+    out += [r for r in fixed if r.id not in emitted]  # ids new after renames, hand records
     store.save(out)
     typer.echo(f"wrote {len(out)} record(s) → {store.path}")
 
@@ -460,12 +465,13 @@ def rebuild_browser(
     the new catalogue by itself; otherwise start it."""
     from .browse.index import BrowseIndex
     from .catalog.corrections import corrections_path
+    from .ingest.hand_records import records_path
     from .ingest.profiles import PROFILES
     from .ingest.source_rules import rules_path
     from .report import write_report
 
     for slug in sorted(PROFILES):
-        if rules_path(slug).exists() or corrections_path(slug).exists():
+        if any(p(slug).exists() for p in (rules_path, corrections_path, records_path)):
             typer.echo(f"── {slug}")
             apply_rules(slug, dry_run=dry_run)
             if not dry_run:

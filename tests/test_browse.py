@@ -173,3 +173,61 @@ def test_thumbnails_only_on_loopback(root) -> None:
     assert "thumb=1" not in remote.handle("/ware", {"w": ["A-AFR"]}).body.decode()
     assert remote.handle("/crop", {"id": ["Keay XXV B"], "thumb": ["1"]}).status == 403
     load_profiles.cache_clear()
+
+
+def test_timeline_page_and_data(root) -> None:
+    import json
+
+    from iaccm.ingest.profiles import load_profiles
+
+    load_profiles.cache_clear()
+    local, remote = BrowserApp(crops_enabled=True), BrowserApp(crops_enabled=False)
+    page = local.handle("/timeline", {}).body.decode()
+    assert "timeline.js" in page and "data-json='/timeline.json'" in page
+    assert local.handle("/timeline.js", {}).status == 200
+    data = json.loads(local.handle("/timeline.json", {}).body)
+    recs = {r["i"]: r for r in data["records"]}
+    keay = recs["Keay XXV B"]
+    assert keay["u"].startswith("/record") and "th" in keay  # loopback: thumbnails offered
+    far = json.loads(remote.handle("/timeline.json", {}).body)["records"]
+    assert all("th" not in r for r in far)  # off loopback: no drawings
+    assert any("d0" in r or "d1" in r for r in recs.values())
+    assert "/timeline#w=A-AFR" in local.handle("/ware", {"w": ["A-AFR"]}).body.decode()
+    load_profiles.cache_clear()
+
+
+def test_niederbieber_misspelling_resolves() -> None:
+    assert ref_key("Neiderbieber 77") == ref_key("Niederbieber 77")
+
+
+def test_dressel_ranges_letters_and_names_link_to_dressel_forms() -> None:
+    """'Dressel 2-4' and '2/4' are forms 2, 3 and 4; 'Dressel 1A' is also form 1; an amphora named
+    after a Dressel form ('A-ITA Dr1A') links to it by its name."""
+    dr, dic = "Dressel 1899 CIL XV", "DICOCER"
+    recs = [rec(f"Dressel {n}", "Roman amphora", dr, vessel_class="amphora") for n in (1, 2, 3, 4)]
+    recs += [rec("Class 10", "Roman amphora", "P&W", ["Dressel 2/4"], vessel_class="amphora"),
+             rec("A-ITA Dr1A", "A-ITA", dic, vessel_class="amphora"),
+             rec("CLAIR-A 1", "CLAIR-A", dic, ["Dressel 1A"])]
+    profs = {"dr": prof("dr", dr, ["Dressel"]), "dic": prof("dicocer", dic),
+             "pw": prof("pw", "P&W")}
+    x = BrowseIndex(recs, profs)
+    (pw,) = x.links(x.by_id["Class 10"])
+    assert [t.id for t in pw.targets] == ["Dressel 2", "Dressel 3", "Dressel 4"]
+    (named,) = x.links(x.by_id["A-ITA Dr1A"])
+    assert named.text == "Dressel 1A (by its name)"
+    assert [t.id for t in named.targets] == ["Dressel 1"]
+    assert {c.id for c, _ in x.cited_by(x.by_id["Dressel 1"])} == {"A-ITA Dr1A", "CLAIR-A 1"}
+
+
+def test_dragendorff_pairs_and_letters_link_to_both_forms() -> None:
+    """'Drag. 18/31' is forms 18 and 31 (not 18-31); 'Dragendorff 46B' and 'Drag. 17 A' are also
+    forms 46 and 17."""
+    dg = "Dragendorff 1895 Terra sigillata"
+    recs = [rec(f"Dragendorff {n}", "Terra sigillata", dg) for n in (17, 18, 19, 31, 46)]
+    recs += [rec("X 1", "X", "X", ["Drag. 18/31", "Dragendorff 46B", "Drag. 17 A"])]
+    x = BrowseIndex(recs, {"dg": prof("dragendorff-1895", dg, ["Dragendorff", "Drag."]),
+                           "x": prof("x", "X")})
+    pair, lettered, spaced = x.links(x.by_id["X 1"])
+    assert [t.id for t in pair.targets] == ["Dragendorff 18", "Dragendorff 31"]
+    assert [t.id for t in lettered.targets] == ["Dragendorff 46"]
+    assert [t.id for t in spaced.targets] == ["Dragendorff 17"]

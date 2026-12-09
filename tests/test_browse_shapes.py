@@ -26,11 +26,10 @@ def test_index_keeps_only_catalogued_shapes() -> None:
     assert set(_ix().shapes) == {MODELLED}
 
 
-def test_models_page_lists_every_model_marked_automatic() -> None:
-    html = pages.models_page(_ix())
-    assert html.count("canvas class=m3d") == 1
-    assert "automatically generated" in html.lower() and pages.AUTO_NOTE in html
-    assert "shape3d.js" in html
+def test_home_counts_the_models_without_a_page_of_them() -> None:
+    html = pages.home(_ix(), {}, crops=True)
+    assert "1 automatically generated 3D model " in html  # the count, in the stats line
+    assert "canvas class=m3d" not in html and "/models" not in html  # no page of all models
 
 
 def test_list_column_and_badge_beside_the_type() -> None:

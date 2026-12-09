@@ -332,3 +332,30 @@ def test_atlante_plate_ids_and_type_dates() -> None:
     out = {r.id: r for r in m.group(recs)}
     assert set(out) == {"TSI Pucci III", "TSI Pucci III var. 2"}  # rims, motifs: not forms
     assert out["TSI Pucci III var. 2"].date_start == 10  # a variety takes its form's date
+
+
+def test_rights_default_and_pages_need_a_free_status() -> None:
+    """A source is in copyright, crops only, unless its profile says otherwise; whole pages can be
+    shared only for a source marked public domain or openly licensed."""
+    import pytest
+
+    from iaccm.ingest.profiles import PROFILES, Rights
+
+    assert PROFILES["hayes-1972"].rights == Rights()
+    assert (PROFILES["oelmann-1914"].rights.status, PROFILES["oelmann-1914"].rights.share) == (
+        "public-domain-us", "pages")
+    with pytest.raises(ValueError):
+        Rights(share="pages")
+
+
+def test_hand_records_take_their_pointer_from_the_profile() -> None:
+    """records.yaml (a source encoded by hand): the source pointer is completed from profile.yaml
+    (title, file, PDF page = printed + offset)."""
+    from iaccm.ingest.hand_records import load_hand_records
+    from iaccm.ingest.profiles import PROFILES
+
+    (nb,) = load_hand_records(PROFILES["oelmann-1914"])
+    assert nb.id == "Niederbieber 77" and nb.ware == "A-ORI" and nb.extracted_by == ["hand:chat"]
+    src = nb.source
+    assert (src.short_title, src.page_printed, src.page_pdf) == ("Oelmann 1914 Niederbieber", 65, 1)
+    assert src.source_file == "Oelmann_1914_Niederbieber_p065.pdf" and src.figure_label == "Abb. 47"

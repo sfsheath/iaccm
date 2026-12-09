@@ -1,0 +1,19 @@
+# Review of the automatically generated 3D shapes for Dressel's Tab. II (docs/shapes.md). Forms
+# listed under `rejected` are not modelled and never shown in the browser. The plate draws
+# outlines only (no sections), from a low-resolution image (800 px wide).
+# Reviewed 2026-12-06 against the QA overlays (.cache/shapes/dressel-1899/).
+rejected:
+  "Dressel 1": "only the neck was traced; the body leaked"
+  "Dressel 16": "broken rim: only the handle was traced"
+  "Dressel 17": "axis put on the outline's edge: the whole body traced as a half"
+  "Dressel 18": "axis put on the outline's edge: the whole body traced as a half"
+  "Dressel 27": "axis put on the outline's edge: the whole body traced as a half"
+  "Dressel 31": "ribbing hatched across the body; only part of the shoulder traced"
+  "Dressel 32": "ribbing hatched across the body; only part of the shoulder traced"
+  "Dressel 33": "ribbed shoulder and broken rim; profile only partly traced"
+  "Dressel 37": "upper part only; nothing traced but a scrap of the break"
+  "Dressel 39": "upper part with a broken rim; neck and handle mistraced"
+  "Dressel 41": "upper part only; handle and break traced as the wall"
+  "Dressel 42": "upper part only; handle traced as the body"
+  "Dressel 43": "upper part only; handle traced as the body"
+  "Dressel 45": "upper part only; neck and handle traced as the body"

@@ -20,6 +20,10 @@ The model's reading is corrected from that file.
   "Keay 1984, var. A à E"): A-AFR is numbered after Keay, so the entry's own number is Keay's
   type and it carries "Keay XXXV" (A-AFR 35a), linking to that type and its variants.
 
+- "guilloche" (DICOCER's "guilloché", left untranslated in the model's English paraphrase) is
+  rendered "rouletting" / "rouletted" in the description, so an archaeologist's "rouletting" meets
+  it. Only here: in English, "guilloche" is a braided ornament (Hayes and others use it so).
+
 ``group`` — a record whose id is not a printed entry of its ware is dropped: what the model read
 off an introduction chart or table ("CLAIR-D Hayes 58", "A-MAS forme 1", "A-BET Dressel 20"), not
 a dictionary entry. Wares with no entries in the file are left alone.
@@ -142,11 +146,54 @@ def keay_ref(e: dict) -> str | None:
     return f"Keay {_roman(int(m.group(1)))}"
 
 
+# Order matters. "guilloched"/"guilloching" first; then guilloche/guilloché modifying a noun
+# ("guilloché decoration") → "rouletted"; then as a noun after "with", "and", a comma etc.
+# ("decorated with guilloché") → "rouletting"; a leftover accented guilloché is the French
+# participle ("may be guilloché") → "rouletted"; a leftover unaccented one is the noun.
+_G = r"guilloch[eé]e?s?"
+_NOUN = (r"(?:decoration|decor|pattern|zone|circle|rim|molding|moulding|thickening|wall|band"
+         r"|section|line|motif)s?")
+_GUILLOCHE = [
+    (re.compile(r"\bguilloched\b", re.I), "rouletted"),
+    (re.compile(r"\bguilloching\b", re.I), "rouletting"),
+    (re.compile(r"\bguillochures?\b", re.I), "rouletting"),
+    (re.compile(rf"\b{_G}(?= {_NOUN}\b)", re.I), "rouletted"),
+    (re.compile(rf"(?P<pre>\b(?:with|featuring|by|of|and|or) |, ){_G}\b", re.I), "rouletting"),
+    (re.compile(r"\bguillochée?s?(?!\w)", re.I), "rouletted"),
+    (re.compile(r"\bguilloches?\b", re.I), "rouletting"),
+]
+
+
+def rouletting(text: str) -> str:
+    """DICOCER's untranslated 'guilloche' → 'rouletting' / 'rouletted' (keeps a leading capital)."""
+
+    def sub(m: re.Match[str], repl: str) -> str:
+        pre = m.groupdict().get("pre") or ""
+        word = m.group(0)[len(pre):]
+        return pre + (repl.capitalize() if word[0].isupper() else repl)
+
+    for pat, repl in _GUILLOCHE:
+        text = pat.sub(lambda m, r=repl: sub(m, r), text)
+    return text
+
+
+def _translate(rec: FormRecord) -> dict:
+    out: dict = {}
+    if rec.description and (d := rouletting(rec.description)) != rec.description:
+        out["description"] = d
+    if rec.description_by_page:
+        by_page = {k: rouletting(v) for k, v in rec.description_by_page.items()}
+        if by_page != rec.description_by_page:
+            out["description_by_page"] = by_page
+    return out
+
+
 def record(rec: FormRecord) -> FormRecord:
     e = entries().get(key(rec.id))
     if e is None:
-        return rec
-    update: dict = {"id": e["id"], "ware": e["ware"]}
+        upd = _translate(rec)
+        return rec.model_copy(update=upd) if upd else rec
+    update: dict = {"id": e["id"], "ware": e["ware"], **_translate(rec)}
     if e.get("class"):  # the printed class word, canonicalized as every record's is
         update["vessel_class"] = normalize_vessel_class(e["class"])
     if e.get("chrono"):
