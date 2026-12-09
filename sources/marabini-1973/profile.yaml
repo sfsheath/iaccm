@@ -2,6 +2,7 @@
 # Forms I-LXXV encoded by hand in chat (records.yaml, from evidence/), not a Torch run.
 title: Marabini Moevs 1973 Cosa
 kind: site monograph (thin-walled pottery of Cosa)
+citation: 'Marabini Moevs, M. T. *The Roman Thin Walled Pottery from Cosa (1948–1954)*. Memoirs of the American Academy in Rome 32. Rome: American Academy in Rome, 1973.'
 pdf: Marabini_Moevs_1973_Roman_Thin_Walled_Pottery_Cosa.pdf
 page_offset: -30  # varies (+5 to +31 over the book): each record gives page_pdf
 layout: entry-per-page

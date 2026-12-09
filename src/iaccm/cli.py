@@ -487,7 +487,7 @@ def rebuild_browser(
         pct = lambda a, b: f"{100 * a // b}%" if b else "—"  # noqa: E731
         typer.echo(f"{slug:18} {n:7} {pct(dated, n):>6} {pct(drawn, n):>7} "
                    f"{ok:5}/{len(links):<5}")
-    typer.echo("\nBrowser: `iaccm browse --serve --open` (a running one reloads by itself).")
+    typer.echo("\nBrowser: `uv run iaccm browse --serve --open` (a running one reloads by itself).")
 
 
 @app.command(name="id")

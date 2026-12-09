@@ -6,7 +6,7 @@ _Generated 2026-12-09 by `iaccm report kapitan-1961` from `bundle/catalog.jsonl`
 
 - **Source file**: `Kapitan_1961_Klio_39.pdf`
 - **Records**: 2
-- **Extracted by**: `hand:chat` (2)
+- **Extracted by**: `claude-desktop-chat:claude-opus-5-5` (2)
 - **Corrected after review**: 0 records, 0 field changes
 - **Wares**: A-ORI (2)
 - **Dated**: 2 of 2 (100%)
@@ -27,7 +27,7 @@ Corrected fields are listed under each record as `field: old → new — reason 
 
 Slender amphora with a spike toe. Neck fluted on the inside only, barely narrowing towards the shoulder; rounded lip with little profile. Handles rise from the neck with a slight S-curve, bend sharply below lip height and come down almost straight onto the shoulder; oval to round in section. Neck and handle lengths vary a little. The toe runs into the body with no ridge or angle; the body, known from one large fragment, is slender and top-shaped. Reddish-brown tempered fabric with small blue-grey quartz grains, a little finer and less red than Typ II. The commonest amphora at the Marzamemi I marble wreck. Kapitän compares the body with Dressel 17 and the neck and handles with "Rhodian" amphorae (Ilot de Bagau, Bodrum), noting that the details differ. Dated with Typ II to about the 3rd century AD.
 
-_Extracted by hand:chat_
+_Extracted by claude-desktop-chat:claude-opus-5-5_
 
 ### Kapitän II
 
@@ -41,4 +41,4 @@ Amphora with a conical neck fluted inside and out, narrowing towards the mouth; 
 
 **Cross-references** Athens Agora P 25674; Robinson 1959 K 113; Kraeling 1938 (Gerasa) 567 fig. 45, 50; 565 fig. 43,1; Zeest 1960, 114 Taf. XXXIII 79
 
-_Extracted by hand:chat_
+_Extracted by claude-desktop-chat:claude-opus-5-5_

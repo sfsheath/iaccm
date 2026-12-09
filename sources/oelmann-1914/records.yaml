@@ -1,5 +1,6 @@
 # Hand-encoded records (src/iaccm/ingest/hand_records.py): added to the catalogue by
 # `iaccm apply-rules oelmann-1914` / `iaccm rebuild-browser`. Facts and our own paraphrase only.
+extracted_by: "claude-desktop-chat:claude-opus-5-5"  # who encoded these records
 records:
   - id: Niederbieber 77
     ware: A-ORI  # Oelmann gives no origin; DICOCER files the type (A-ORI Kap2) as eastern

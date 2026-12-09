@@ -3,6 +3,7 @@
 # Drawings: Kapitän's own section drawings only (1:5), boxes measured from the page at 150 dpi
 # (ink of each drawing, handle sections included, figure numbers and scale bars left out).
 # `bbox` is the main drawing (a neck, owner 2026-12-07); `drawings` the further ones.
+extracted_by: "claude-desktop-chat:claude-opus-5-5"  # who encoded these records
 records:
   - id: Kapitän I
     ware: A-ORI  # Kapitän: probably eastern Mediterranean; DICOCER's A-ORI Kap1

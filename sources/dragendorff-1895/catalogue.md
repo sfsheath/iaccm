@@ -6,7 +6,7 @@ _Generated 2026-12-09 by `iaccm report dragendorff-1895` from `bundle/catalog.js
 
 - **Source file**: `Dragendorff_1895_BJb96_Taf_I-III.pdf`
 - **Records**: 55
-- **Extracted by**: `hand:chat` (55)
+- **Extracted by**: `claude-desktop-chat:claude-opus-5-5` (55)
 - **Corrected after review**: 0 records, 0 field changes
 - **Wares**: Sigillata, Dragendorff 1895 (55)
 - **Dated**: 24 of 55 (44%)
@@ -25,7 +25,7 @@ Corrected fields are listed under each record as `field: old → new — reason 
 
 Form 1 of Dragendorff's plates of terra sigillata forms (BJb 96, Taf. I). Platter with a low upright wall moulded on the outside, and a ring foot. Below it on the plate, 1a (not in the box): a quarter of the floor seen from above, with a central stamp inside rouletted circles.
 
-_Extracted by hand:chat_
+_Extracted by claude-desktop-chat:claude-opus-5-5_
 
 ### Dragendorff 2
 
@@ -35,7 +35,7 @@ _Extracted by hand:chat_
 
 Form 2 of Dragendorff's plates of terra sigillata forms (BJb 96, Taf. I). Platter with a low upright wall grooved on the outside, and a ring foot.
 
-_Extracted by hand:chat_
+_Extracted by claude-desktop-chat:claude-opus-5-5_
 
 ### Dragendorff 3
 
@@ -45,7 +45,7 @@ _Extracted by hand:chat_
 
 Form 3 of Dragendorff's plates of terra sigillata forms (BJb 96, Taf. I). Dish with a tall upright wall, stepped on the outside, a thick floor and a ring foot.
 
-_Extracted by hand:chat_
+_Extracted by claude-desktop-chat:claude-opus-5-5_
 
 ### Dragendorff 4
 
@@ -55,7 +55,7 @@ _Extracted by hand:chat_
 
 Form 4 of Dragendorff's plates of terra sigillata forms (BJb 96, Taf. I). Small cup with a straight upright wall and flat floor; grooves on the outside.
 
-_Extracted by hand:chat_
+_Extracted by claude-desktop-chat:claude-opus-5-5_
 
 ### Dragendorff 5
 
@@ -65,7 +65,7 @@ _Extracted by hand:chat_
 
 Form 5 of Dragendorff's plates of terra sigillata forms (BJb 96, Taf. I). Conical cup: straight wall flaring from a narrow foot; decorated band below the rim.
 
-_Extracted by hand:chat_
+_Extracted by claude-desktop-chat:claude-opus-5-5_
 
 ### Dragendorff 6
 
@@ -75,7 +75,7 @@ _Extracted by hand:chat_
 
 Form 6 of Dragendorff's plates of terra sigillata forms (BJb 96, Taf. I). Bowl with a rounded lower body and a straight, slightly flaring upper wall; ring foot.
 
-_Extracted by hand:chat_
+_Extracted by claude-desktop-chat:claude-opus-5-5_
 
 ### Dragendorff 7
 
@@ -85,7 +85,7 @@ _Extracted by hand:chat_
 
 Form 7 of Dragendorff's plates of terra sigillata forms (BJb 96, Taf. I). Bowl with a curved body flaring out to an everted lip; ring foot.
 
-_Extracted by hand:chat_
+_Extracted by claude-desktop-chat:claude-opus-5-5_
 
 ### Dragendorff 8
 
@@ -95,7 +95,7 @@ _Extracted by hand:chat_
 
 Form 8 of Dragendorff's plates of terra sigillata forms (BJb 96, Taf. I). Deep bowl with a straight upright upper wall, an angular lower wall and a ring foot.
 
-_Extracted by hand:chat_
+_Extracted by claude-desktop-chat:claude-opus-5-5_
 
 ### Dragendorff 9
 
@@ -105,7 +105,7 @@ _Extracted by hand:chat_
 
 Form 9 of Dragendorff's plates of terra sigillata forms (BJb 96, Taf. I). Small relief-decorated cup with two handles, on a stemmed foot.
 
-_Extracted by hand:chat_
+_Extracted by claude-desktop-chat:claude-opus-5-5_
 
 ### Dragendorff 10
 
@@ -115,7 +115,7 @@ _Extracted by hand:chat_
 
 Form 10 of Dragendorff's plates of terra sigillata forms (BJb 96, Taf. I). Small relief-decorated beaker with a rounded body and short rim; no handles.
 
-_Extracted by hand:chat_
+_Extracted by claude-desktop-chat:claude-opus-5-5_
 
 ### Dragendorff 11
 
@@ -125,7 +125,7 @@ _Extracted by hand:chat_
 
 Form 11 of Dragendorff's plates of terra sigillata forms (BJb 96, Taf. I). Large deep relief bowl with an overhanging rim and an ovolo frieze below it, on a tall stemmed foot.
 
-_Extracted by hand:chat_
+_Extracted by claude-desktop-chat:claude-opus-5-5_
 
 ### Dragendorff 12
 
@@ -135,7 +135,7 @@ _Extracted by hand:chat_
 
 Form 12 of Dragendorff's plates of terra sigillata forms (BJb 96, Taf. I). Large krater: flaring upper part, two handles with curled terminals at the shoulder, ovolo frieze, deep body on a stemmed foot.
 
-_Extracted by hand:chat_
+_Extracted by claude-desktop-chat:claude-opus-5-5_
 
 ### Dragendorff 13
 
@@ -145,7 +145,7 @@ _Extracted by hand:chat_
 
 Form 13 of Dragendorff's plates of terra sigillata forms (BJb 96, Taf. I). Large deep bowl with a projecting flat rim and a moulding below it, on a pedestal foot; undecorated.
 
-_Extracted by hand:chat_
+_Extracted by claude-desktop-chat:claude-opus-5-5_
 
 ### Dragendorff 14
 
@@ -155,7 +155,7 @@ _Extracted by hand:chat_
 
 Form 14 of Dragendorff's plates of terra sigillata forms (BJb 96, Taf. I). Deep bowl with a horizontal flange at the rim carrying two ring handles; ring foot.
 
-_Extracted by hand:chat_
+_Extracted by claude-desktop-chat:claude-opus-5-5_
 
 ### Dragendorff 15
 
@@ -165,7 +165,7 @@ _Extracted by hand:chat_
 
 Form 15 of Dragendorff's plates of terra sigillata forms (BJb 96, Taf. I). Shallow plate with a low wall bent at an angle, moulded on the outside; ring foot.
 
-_Extracted by hand:chat_
+_Extracted by claude-desktop-chat:claude-opus-5-5_
 
 ### Dragendorff 16
 
@@ -175,7 +175,7 @@ _Extracted by hand:chat_
 
 Form 16 of Dragendorff's plates of terra sigillata forms (BJb 96, Taf. I). Shallow plate with a low wall sloping inwards at an angle; ring foot.
 
-_Extracted by hand:chat_
+_Extracted by claude-desktop-chat:claude-opus-5-5_
 
 ### Dragendorff 17
 
@@ -185,7 +185,7 @@ _Extracted by hand:chat_
 
 Form 17 of Dragendorff's plates of terra sigillata forms (BJb 96, Taf. II). Platter with an upright wall and a quarter-round moulding where wall meets floor; ring foot.
 
-_Extracted by hand:chat_
+_Extracted by claude-desktop-chat:claude-opus-5-5_
 
 ### Dragendorff 18
 
@@ -195,7 +195,7 @@ _Extracted by hand:chat_
 
 Form 18 of Dragendorff's plates of terra sigillata forms (BJb 96, Taf. II). Plate with a plain, curved, flaring wall; ring foot.
 
-_Extracted by hand:chat_
+_Extracted by claude-desktop-chat:claude-opus-5-5_
 
 ### Dragendorff 19
 
@@ -205,7 +205,7 @@ _Extracted by hand:chat_
 
 Form 19 of Dragendorff's plates of terra sigillata forms (BJb 96, Taf. II). Dish with a thick, low upright wall and a beaded rim; ring foot.
 
-_Extracted by hand:chat_
+_Extracted by claude-desktop-chat:claude-opus-5-5_
 
 ### Dragendorff 20
 
@@ -215,7 +215,7 @@ _Extracted by hand:chat_
 
 Form 20 of Dragendorff's plates of terra sigillata forms (BJb 96, Taf. II). Shallow dish with a short curved wall; ring foot.
 
-_Extracted by hand:chat_
+_Extracted by claude-desktop-chat:claude-opus-5-5_
 
 ### Dragendorff 21
 
@@ -225,7 +225,7 @@ _Extracted by hand:chat_
 
 Form 21 of Dragendorff's plates of terra sigillata forms (BJb 96, Taf. II). Large flat dish with a low, straight, slightly flaring wall; low foot.
 
-_Extracted by hand:chat_
+_Extracted by claude-desktop-chat:claude-opus-5-5_
 
 ### Dragendorff 22
 
@@ -235,7 +235,7 @@ _Extracted by hand:chat_
 
 Form 22 of Dragendorff's plates of terra sigillata forms (BJb 96, Taf. II). Small cylindrical cup with a straight upright wall.
 
-_Extracted by hand:chat_
+_Extracted by claude-desktop-chat:claude-opus-5-5_
 
 ### Dragendorff 23
 
@@ -245,7 +245,7 @@ _Extracted by hand:chat_
 
 Form 23 of Dragendorff's plates of terra sigillata forms (BJb 96, Taf. II). Small cup with an upright wall, slightly flared at the rim.
 
-_Extracted by hand:chat_
+_Extracted by claude-desktop-chat:claude-opus-5-5_
 
 ### Dragendorff 24
 
@@ -255,7 +255,7 @@ _Extracted by hand:chat_
 
 Form 24 of Dragendorff's plates of terra sigillata forms (BJb 96, Taf. II). Small hemispherical cup with an upright rim band set off by a moulding; the band rouletted; small foot.
 
-_Extracted by hand:chat_
+_Extracted by claude-desktop-chat:claude-opus-5-5_
 
 ### Dragendorff 25
 
@@ -265,7 +265,7 @@ _Extracted by hand:chat_
 
 Form 25 of Dragendorff's plates of terra sigillata forms (BJb 96, Taf. II). As form 24, with an applied ornament on the rim band.
 
-_Extracted by hand:chat_
+_Extracted by claude-desktop-chat:claude-opus-5-5_
 
 ### Dragendorff 26
 
@@ -275,7 +275,7 @@ _Extracted by hand:chat_
 
 Form 26 of Dragendorff's plates of terra sigillata forms (BJb 96, Taf. II). Conical cup with a straight flaring wall and an applied ornament near the rim; small foot.
 
-_Extracted by hand:chat_
+_Extracted by claude-desktop-chat:claude-opus-5-5_
 
 ### Dragendorff 27
 
@@ -285,7 +285,7 @@ _Extracted by hand:chat_
 
 Form 27 of Dragendorff's plates of terra sigillata forms (BJb 96, Taf. II). Small cup whose wall is made of two convex curves, pinched in between; ring foot.
 
-_Extracted by hand:chat_
+_Extracted by claude-desktop-chat:claude-opus-5-5_
 
 ### Dragendorff 28
 
@@ -295,7 +295,7 @@ _Extracted by hand:chat_
 
 Form 28 of Dragendorff's plates of terra sigillata forms (BJb 96, Taf. II). Small conical vessel with a flaring straight wall.
 
-_Extracted by hand:chat_
+_Extracted by claude-desktop-chat:claude-opus-5-5_
 
 ### Dragendorff 29
 
@@ -305,7 +305,7 @@ _Extracted by hand:chat_
 
 Form 29 of Dragendorff's plates of terra sigillata forms (BJb 96, Taf. II). Large carinated relief bowl: decorated zones above and below the carination, rouletted friezes, ring foot.
 
-_Extracted by hand:chat_
+_Extracted by claude-desktop-chat:claude-opus-5-5_
 
 ### Dragendorff 30
 
@@ -315,7 +315,7 @@ _Extracted by hand:chat_
 
 Form 30 of Dragendorff's plates of terra sigillata forms (BJb 96, Taf. II). Cylindrical relief bowl with an upright wall, mouldings at rim and base, ring foot.
 
-_Extracted by hand:chat_
+_Extracted by claude-desktop-chat:claude-opus-5-5_
 
 ### Dragendorff 31
 
@@ -325,7 +325,7 @@ _Extracted by hand:chat_
 
 Form 31 of Dragendorff's plates of terra sigillata forms (BJb 96, Taf. II). Shallow dish with a straight sloping wall and a floor raised at the centre; ring foot.
 
-_Extracted by hand:chat_
+_Extracted by claude-desktop-chat:claude-opus-5-5_
 
 ### Dragendorff 32
 
@@ -335,7 +335,7 @@ _Extracted by hand:chat_
 
 Form 32 of Dragendorff's plates of terra sigillata forms (BJb 96, Taf. II). Wide shallow dish with a plain curved wall; small foot.
 
-_Extracted by hand:chat_
+_Extracted by claude-desktop-chat:claude-opus-5-5_
 
 ### Dragendorff 33
 
@@ -345,7 +345,7 @@ _Extracted by hand:chat_
 
 Form 33 of Dragendorff's plates of terra sigillata forms (BJb 96, Taf. II). Conical cup with straight flaring walls and a groove on the outside; ring foot.
 
-_Extracted by hand:chat_
+_Extracted by claude-desktop-chat:claude-opus-5-5_
 
 ### Dragendorff 34
 
@@ -355,7 +355,7 @@ _Extracted by hand:chat_
 
 Form 34 of Dragendorff's plates of terra sigillata forms (BJb 96, Taf. II). Bowl with a curved wall and two looped handles on a sloping, slightly upturned rim; ring foot.
 
-_Extracted by hand:chat_
+_Extracted by claude-desktop-chat:claude-opus-5-5_
 
 ### Dragendorff 35
 
@@ -365,7 +365,7 @@ _Extracted by hand:chat_
 
 Form 35 of Dragendorff's plates of terra sigillata forms (BJb 96, Taf. II). Small cup with a curved wall and a broad out-turned rim carrying barbotine leaves; ring foot.
 
-_Extracted by hand:chat_
+_Extracted by claude-desktop-chat:claude-opus-5-5_
 
 ### Dragendorff 36
 
@@ -375,7 +375,7 @@ _Extracted by hand:chat_
 
 Form 36 of Dragendorff's plates of terra sigillata forms (BJb 96, Taf. II). Plate with a curved, down-turned rim carrying barbotine leaves; ring foot.
 
-_Extracted by hand:chat_
+_Extracted by claude-desktop-chat:claude-opus-5-5_
 
 ### Dragendorff 37
 
@@ -385,7 +385,7 @@ _Extracted by hand:chat_
 
 Form 37 of Dragendorff's plates of terra sigillata forms (BJb 96, Taf. III). Hemispherical relief bowl with a plain rim zone above an ovolo and decorated frieze; ring foot.
 
-_Extracted by hand:chat_
+_Extracted by claude-desktop-chat:claude-opus-5-5_
 
 ### Dragendorff 38
 
@@ -395,7 +395,7 @@ _Extracted by hand:chat_
 
 Form 38 of Dragendorff's plates of terra sigillata forms (BJb 96, Taf. III). Hemispherical bowl with a thin overhanging flange on the outer wall below an upright rim; ring foot.
 
-_Extracted by hand:chat_
+_Extracted by claude-desktop-chat:claude-opus-5-5_
 
 ### Dragendorff 39
 
@@ -405,7 +405,7 @@ _Extracted by hand:chat_
 
 Form 39 of Dragendorff's plates of terra sigillata forms (BJb 96, Taf. III). Shallow dish with a horizontal lobed flange-handle; also drawn from above, with a stamp in the floor.
 
-_Extracted by hand:chat_
+_Extracted by claude-desktop-chat:claude-opus-5-5_
 
 ### Dragendorff 40
 
@@ -415,7 +415,7 @@ _Extracted by hand:chat_
 
 Form 40 of Dragendorff's plates of terra sigillata forms (BJb 96, Taf. III). Small hemispherical cup; ring foot.
 
-_Extracted by hand:chat_
+_Extracted by claude-desktop-chat:claude-opus-5-5_
 
 ### Dragendorff 41
 
@@ -425,7 +425,7 @@ _Extracted by hand:chat_
 
 Form 41 of Dragendorff's plates of terra sigillata forms (BJb 96, Taf. III). Small footless cup with a rounded base and slightly flaring rim, decorated with cut plant motifs (imitating cut glass).
 
-_Extracted by hand:chat_
+_Extracted by claude-desktop-chat:claude-opus-5-5_
 
 ### Dragendorff 42
 
@@ -435,7 +435,7 @@ _Extracted by hand:chat_
 
 Form 42 of Dragendorff's plates of terra sigillata forms (BJb 96, Taf. III). Shallow dish with horizontal handles and barbotine ornament on the rim; ring foot.
 
-_Extracted by hand:chat_
+_Extracted by claude-desktop-chat:claude-opus-5-5_
 
 ### Dragendorff 43
 
@@ -445,7 +445,7 @@ _Extracted by hand:chat_
 
 Form 43 of Dragendorff's plates of terra sigillata forms (BJb 96, Taf. III). Mortarium: large heavy bowl with a broad upright collar at the rim and a thick wall; ring foot.
 
-_Extracted by hand:chat_
+_Extracted by claude-desktop-chat:claude-opus-5-5_
 
 ### Dragendorff 44
 
@@ -455,7 +455,7 @@ _Extracted by hand:chat_
 
 Form 44 of Dragendorff's plates of terra sigillata forms (BJb 96, Taf. III). Bowl with a rounded body and a raised rib on the outside below the rim; ring foot.
 
-_Extracted by hand:chat_
+_Extracted by claude-desktop-chat:claude-opus-5-5_
 
 ### Dragendorff 45
 
@@ -465,7 +465,7 @@ _Extracted by hand:chat_
 
 Form 45 of Dragendorff's plates of terra sigillata forms (BJb 96, Taf. III). Mortarium: large heavy bowl with a tall upright collar rim, pierced by a spout masked with a lion's head; ring foot.
 
-_Extracted by hand:chat_
+_Extracted by claude-desktop-chat:claude-opus-5-5_
 
 ### Dragendorff 46
 
@@ -475,7 +475,7 @@ _Extracted by hand:chat_
 
 Form 46 of Dragendorff's plates of terra sigillata forms (BJb 96, Taf. III). Small cup with a curved body and a flaring rim; ring foot.
 
-_Extracted by hand:chat_
+_Extracted by claude-desktop-chat:claude-opus-5-5_
 
 ### Dragendorff 47
 
@@ -485,7 +485,7 @@ _Extracted by hand:chat_
 
 Form 47 of Dragendorff's plates of terra sigillata forms (BJb 96, Taf. III). Shallow dish with a straight sloping wall and an upright rim band set off on the outside; foot.
 
-_Extracted by hand:chat_
+_Extracted by claude-desktop-chat:claude-opus-5-5_
 
 ### Dragendorff 48
 
@@ -495,7 +495,7 @@ _Extracted by hand:chat_
 
 Form 48 of Dragendorff's plates of terra sigillata forms (BJb 96, Taf. III). Shallow flaring bowl with a heavy rim bead; the wall rouletted outside; ring foot.
 
-_Extracted by hand:chat_
+_Extracted by claude-desktop-chat:claude-opus-5-5_
 
 ### Dragendorff 49
 
@@ -505,7 +505,7 @@ _Extracted by hand:chat_
 
 Form 49 of Dragendorff's plates of terra sigillata forms (BJb 96, Taf. III). Conical cup with a small lip; a rouletted band on the wall; ring foot.
 
-_Extracted by hand:chat_
+_Extracted by claude-desktop-chat:claude-opus-5-5_
 
 ### Dragendorff 50
 
@@ -515,7 +515,7 @@ _Extracted by hand:chat_
 
 Form 50 of Dragendorff's plates of terra sigillata forms (BJb 96, Taf. III). Small dish on a tall stem.
 
-_Extracted by hand:chat_
+_Extracted by claude-desktop-chat:claude-opus-5-5_
 
 ### Dragendorff 51
 
@@ -525,7 +525,7 @@ _Extracted by hand:chat_
 
 Form 51 of Dragendorff's plates of terra sigillata forms (BJb 96, Taf. III). Plate with a flat horizontal rim; ring foot.
 
-_Extracted by hand:chat_
+_Extracted by claude-desktop-chat:claude-opus-5-5_
 
 ### Dragendorff 52
 
@@ -535,7 +535,7 @@ _Extracted by hand:chat_
 
 Form 52 of Dragendorff's plates of terra sigillata forms (BJb 96, Taf. III). Ovoid beaker on a stemmed foot, with barbotine decoration.
 
-_Extracted by hand:chat_
+_Extracted by claude-desktop-chat:claude-opus-5-5_
 
 ### Dragendorff 53
 
@@ -545,7 +545,7 @@ _Extracted by hand:chat_
 
 Form 53 of Dragendorff's plates of terra sigillata forms (BJb 96, Taf. III). Two-handled cup on a stemmed foot: decorated rounded body under a tall flaring neck.
 
-_Extracted by hand:chat_
+_Extracted by claude-desktop-chat:claude-opus-5-5_
 
 ### Dragendorff 54
 
@@ -555,7 +555,7 @@ _Extracted by hand:chat_
 
 Form 54 of Dragendorff's plates of terra sigillata forms (BJb 96, Taf. III). Flask with a rounded decorated body, narrow neck and foot.
 
-_Extracted by hand:chat_
+_Extracted by claude-desktop-chat:claude-opus-5-5_
 
 ### Dragendorff 55
 
@@ -565,4 +565,4 @@ _Extracted by hand:chat_
 
 Form 55 of Dragendorff's plates of terra sigillata forms (BJb 96, Taf. III). Tall plain beaker with an ovoid body narrowing to a small foot.
 
-_Extracted by hand:chat_
+_Extracted by claude-desktop-chat:claude-opus-5-5_

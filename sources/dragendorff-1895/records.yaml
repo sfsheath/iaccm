@@ -2,6 +2,7 @@
 # Taf. I-III (forms 1-55). Descriptions are our own, of the drawing, checked against his text;
 # attributes and the coarse dates come from Dragendorff's text, in our words (README). Boxes:
 # ink components of each drawing at 60 dpi, padded, extended upward to take in the number.
+extracted_by: "claude-desktop-chat:claude-opus-5-5"  # who encoded these records
 records:
 - id: Dragendorff 1
   ware: Sigillata, Dragendorff 1895

@@ -4,6 +4,7 @@
 # Deterministic clean-up, if any: rules.py in this folder.
 title: DICOCER (Lattara 6)
 kind: 'dictionary (Lattara 6: DICOCER, typological dictionary of Mediterranean ceramics)'
+citation: 'Py, M. (ed.). *Lattara 6. Dicocer: Dictionnaire des céramiques antiques (VIIe s. av. n. è.–VIIe s. de n. è.) en Méditerranée nord-occidentale (Provence, Languedoc, Ampurdan)*. Lattes: Association pour la Recherche Archéologique en Languedoc Oriental, 1993.'
 pdf: Lattara_6_Dicocer_dictionnaire_des_ceram.pdf
 page_offset: 2  # printed page + 2 = PDF page
 layout: forms-per-page

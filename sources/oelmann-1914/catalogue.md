@@ -6,7 +6,7 @@ _Generated 2026-12-09 by `iaccm report oelmann-1914` from `bundle/catalog.jsonl`
 
 - **Source file**: `Oelmann_1914_Niederbieber_p065.pdf`
 - **Records**: 1
-- **Extracted by**: `hand:chat` (1)
+- **Extracted by**: `claude-desktop-chat:claude-opus-5-5` (1)
 - **Corrected after review**: 0 records, 0 field changes
 - **Wares**: A-ORI (1)
 - **Dated**: 0 of 1 (0%)
@@ -27,4 +27,4 @@ Slender amphora with no foot, ending in a hollow knob toe. Drawn from a neck fra
 
 **Cross-references** Pfünz ORL 73 Taf. XI A Fig. 25; Haltern 66; Hofheim 73
 
-_Extracted by hand:chat_
+_Extracted by claude-desktop-chat:claude-opus-5-5_

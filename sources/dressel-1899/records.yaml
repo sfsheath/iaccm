@@ -1,5 +1,6 @@
 # Hand-encoded records (src/iaccm/ingest/hand_records.py): one per form of Dressel's table.
 # Boxes measured from the plate image (ink of each outline, number inside it). Facts only.
+extracted_by: "claude-desktop-chat:claude-opus-5-5"  # who encoded these records
 records:
   - id: Dressel 1
     ware: Roman amphora

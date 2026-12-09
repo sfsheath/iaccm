@@ -103,6 +103,9 @@ class SourceProfile(BaseModel):
     # Descriptive, from profile.yaml: what kind of source it is (monograph, dictionary, …),
     # the PDF's file name inside the source folder, and the folder itself.
     kind: str | None = None
+    # Full bibliographic citation of the source, from profile.yaml (`citation:`); *asterisks*
+    # mark a title in italics.
+    citation: str | None = None
     # forms-per-page only: plates printed as caption page + facing drawing page (PlatePairs)
     plates: PlatePairs | None = None
     pdf: str | None = None

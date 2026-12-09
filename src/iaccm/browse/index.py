@@ -178,6 +178,7 @@ class SourceInfo:
     slug: str
     title: str
     kind: str | None = None
+    citation: str | None = None
     pdf: str | None = None
     cite_as: list[str] = field(default_factory=list)
     corrections: CorrectionsFile | None = None
@@ -225,7 +226,7 @@ class BrowseIndex:
         self.sources: dict[str, SourceInfo] = {}
         for p in sorted(profiles.values(), key=lambda p: p.short_title):
             self.sources[p.slug] = SourceInfo(
-                slug=p.slug, title=p.short_title, kind=p.kind, pdf=p.pdf,
+                slug=p.slug, title=p.short_title, kind=p.kind, citation=p.citation, pdf=p.pdf,
                 cite_as=list(p.cite_as), corrections=corrections.get(p.slug), rights=p.rights,
             )
         self._slug: dict[str, str] = {}

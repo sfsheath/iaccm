@@ -4,6 +4,7 @@
 # Deterministic clean-up: rules.py in this folder (ware by page range, ids, printed pages).
 title: Atlante II 1985
 kind: 'atlas (Atlante delle forme ceramiche II, EAA 1985: nine typologies by different authors)'
+citation: '*Atlante delle forme ceramiche II. Ceramica fine romana nel bacino mediterraneo (tardo ellenismo e primo impero)*. Enciclopedia dell''Arte Antica, Classica e Orientale. Roma: Istituto della Enciclopedia Italiana, 1985.'
 pdf: Atlante_II_1985_Ceramica_fine_romana.pdf
 page_offset: 0  # scanned, OCR text layer added; PDF page numbers (rules.py records the printed page)
 layout: forms-per-page  # two-column text pages, several form entries per page

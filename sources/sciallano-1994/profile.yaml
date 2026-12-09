@@ -4,6 +4,7 @@
 # Deterministic clean-up, if any: rules.py in this folder.
 title: Sciallano & Sibella 1994
 kind: identification guide (amphorae)
+citation: 'Sciallano, M., and P. Sibella. *Amphores: comment les identifier?* 2nd ed. Aix-en-Provence: Édisud, 1994 (1st ed. 1991).'
 pdf: SciallanoMSibellaP1994-AmphoresCommentIdentifier.pdf
 page_offset: 0  # PDF page numbers are passed directly; page_pdf is the locator of record
 layout: entry-per-page

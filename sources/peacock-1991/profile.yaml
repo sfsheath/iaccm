@@ -4,6 +4,7 @@
 # Deterministic clean-up, if any: rules.py in this folder.
 title: Peacock & Williams 1991
 kind: monograph (amphora classes)
+citation: 'Peacock, D. P. S., and D. F. Williams. *Amphorae and the Roman Economy: An Introductory Guide*. Longman Archaeology Series. London and New York: Longman, 1986 (paperback 1991).'
 pdf: PeacockDWilliamsD1991-AmphoraeRomanEconomy.pdf
 page_offset: 19  # printed 82 → PDF 101 (catalogue Classes 1–55, printed pp.82–211)
 layout: class-window

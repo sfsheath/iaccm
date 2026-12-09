@@ -4,6 +4,7 @@
 # Deterministic clean-up, if any: rules.py in this folder.
 title: Ettlinger Conspectus 1990
 kind: conspectus (terra sigillata forms; scanned two-page spreads)
+citation: 'Ettlinger, E., B. Hedinger, B. Hoffmann, P. M. Kenrick, G. Pucci, K. Roth-Rubi, G. Schneider, S. von Schnurbein, C. M. Wells and S. Zabehlicky-Scheffenegger. *Conspectus formarum terrae sigillatae italico modo confectae*. Materialien zur römisch-germanischen Keramik 10. Bonn: Habelt, 1990.'
 pdf: ettlinger-conspectus.pdf
 page_offset: 0  # scanned two-page spreads; PDF page numbers (no text layer)
 layout: entry-per-page  # one Form per spread, but many X.Y type records per spread

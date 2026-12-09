@@ -6,7 +6,7 @@ _Generated 2026-12-09 by `iaccm report marabini-1973` from `bundle/catalog.jsonl
 
 - **Source file**: `Marabini_Moevs_1973_Roman_Thin_Walled_Pottery_Cosa.pdf`
 - **Records**: 76
-- **Extracted by**: `hand:chat` (76)
+- **Extracted by**: `claude-desktop-chat:claude-opus-5-5` (76)
 - **Corrected after review**: 0 records, 0 field changes
 - **Wares**: Thin-walled (76)
 - **Dated**: 73 of 76 (96%)
@@ -25,7 +25,7 @@ Corrected fields are listed under each record as `field: old → new — reason 
 
 Small bucket-shaped beaker (situla) narrowing to a small base; everted, moulded rim.
 
-_Extracted by hand:chat_
+_Extracted by claude-desktop-chat:claude-opus-5-5_
 
 ### Marabini II
 
@@ -35,7 +35,7 @@ _Extracted by hand:chat_
 
 Situla like Form I, with an everted rim rolled over.
 
-_Extracted by hand:chat_
+_Extracted by claude-desktop-chat:claude-opus-5-5_
 
 ### Marabini III
 
@@ -45,7 +45,7 @@ _Extracted by hand:chat_
 
 Small jar with a tall body and an everted rim.
 
-_Extracted by hand:chat_
+_Extracted by claude-desktop-chat:claude-opus-5-5_
 
 ### Marabini IV
 
@@ -55,7 +55,7 @@ _Extracted by hand:chat_
 
 Ovoid jar with an upright rim that swells outward.
 
-_Extracted by hand:chat_
+_Extracted by claude-desktop-chat:claude-opus-5-5_
 
 ### Marabini V
 
@@ -65,7 +65,7 @@ _Extracted by hand:chat_
 
 Round-bodied jar with an outturned rim.
 
-_Extracted by hand:chat_
+_Extracted by claude-desktop-chat:claude-opus-5-5_
 
 ### Marabini VI
 
@@ -75,7 +75,7 @@ _Extracted by hand:chat_
 
 Round-bodied jar with an upright, swelling rim.
 
-_Extracted by hand:chat_
+_Extracted by claude-desktop-chat:claude-opus-5-5_
 
 ### Marabini VII
 
@@ -85,7 +85,7 @@ _Extracted by hand:chat_
 
 Ellipsoidal beaker with a tall, swelling rim.
 
-_Extracted by hand:chat_
+_Extracted by claude-desktop-chat:claude-opus-5-5_
 
 ### Marabini VIII
 
@@ -95,7 +95,7 @@ _Extracted by hand:chat_
 
 Ellipsoidal beaker with a small outturned rim.
 
-_Extracted by hand:chat_
+_Extracted by claude-desktop-chat:claude-opus-5-5_
 
 ### Marabini IX
 
@@ -105,7 +105,7 @@ _Extracted by hand:chat_
 
 Rounded beaker whose shoulder is set off and curves inward.
 
-_Extracted by hand:chat_
+_Extracted by claude-desktop-chat:claude-opus-5-5_
 
 ### Marabini X
 
@@ -115,7 +115,7 @@ _Extracted by hand:chat_
 
 Ovoid beaker with an upright rim set in from the body.
 
-_Extracted by hand:chat_
+_Extracted by claude-desktop-chat:claude-opus-5-5_
 
 ### Marabini XI
 
@@ -125,7 +125,7 @@ _Extracted by hand:chat_
 
 Ovoid beaker with a groove around the middle of the body.
 
-_Extracted by hand:chat_
+_Extracted by claude-desktop-chat:claude-opus-5-5_
 
 ### Marabini XII
 
@@ -135,7 +135,7 @@ _Extracted by hand:chat_
 
 Conical beaker with a groove around the middle of the body.
 
-_Extracted by hand:chat_
+_Extracted by claude-desktop-chat:claude-opus-5-5_
 
 ### Marabini XIII
 
@@ -145,7 +145,7 @@ _Extracted by hand:chat_
 
 Beaker with a small angular shoulder and a moulded, slightly outturned rim.
 
-_Extracted by hand:chat_
+_Extracted by claude-desktop-chat:claude-opus-5-5_
 
 ### Marabini XIV
 
@@ -155,7 +155,7 @@ _Extracted by hand:chat_
 
 Bag-shaped jug with an outturned rim and a flaring ring foot.
 
-_Extracted by hand:chat_
+_Extracted by claude-desktop-chat:claude-opus-5-5_
 
 ### Marabini XV
 
@@ -165,7 +165,7 @@ _Extracted by hand:chat_
 
 Tall one-handled jug with an outturned rim.
 
-_Extracted by hand:chat_
+_Extracted by claude-desktop-chat:claude-opus-5-5_
 
 ### Marabini XVI
 
@@ -175,7 +175,7 @@ _Extracted by hand:chat_
 
 Small ovoid pitcher with two handles and a tall, swelling rim.
 
-_Extracted by hand:chat_
+_Extracted by claude-desktop-chat:claude-opus-5-5_
 
 ### Marabini XVII
 
@@ -185,7 +185,7 @@ _Extracted by hand:chat_
 
 Ovoid pitcher with two handles and a wide neck.
 
-_Extracted by hand:chat_
+_Extracted by claude-desktop-chat:claude-opus-5-5_
 
 ### Marabini XVIII
 
@@ -195,7 +195,7 @@ _Extracted by hand:chat_
 
 Cylindrical bottle with an angular shoulder and a short upright neck.
 
-_Extracted by hand:chat_
+_Extracted by claude-desktop-chat:claude-opus-5-5_
 
 ### Marabini XIX
 
@@ -205,7 +205,7 @@ _Extracted by hand:chat_
 
 Shallow bowl with a carination.
 
-_Extracted by hand:chat_
+_Extracted by claude-desktop-chat:claude-opus-5-5_
 
 ### Marabini XX
 
@@ -215,7 +215,7 @@ _Extracted by hand:chat_
 
 Deep, straight-walled bowl with a bracket-shaped rim.
 
-_Extracted by hand:chat_
+_Extracted by claude-desktop-chat:claude-opus-5-5_
 
 ### Marabini XXI
 
@@ -225,7 +225,7 @@ _Extracted by hand:chat_
 
 Round-walled bowl with a bracket-shaped rim.
 
-_Extracted by hand:chat_
+_Extracted by claude-desktop-chat:claude-opus-5-5_
 
 ### Marabini XXII
 
@@ -235,7 +235,7 @@ _Extracted by hand:chat_
 
 Conical bowl with a rounded shoulder and an outturned rim.
 
-_Extracted by hand:chat_
+_Extracted by claude-desktop-chat:claude-opus-5-5_
 
 ### Marabini XXIII
 
@@ -245,7 +245,7 @@ _Extracted by hand:chat_
 
 Straight-walled conical bowl with an outturned rim.
 
-_Extracted by hand:chat_
+_Extracted by claude-desktop-chat:claude-opus-5-5_
 
 ### Marabini XXIV
 
@@ -255,7 +255,7 @@ _Extracted by hand:chat_
 
 Bowl with a low carination, standing on three feet.
 
-_Extracted by hand:chat_
+_Extracted by claude-desktop-chat:claude-opus-5-5_
 
 ### Marabini XXV
 
@@ -265,7 +265,7 @@ _Extracted by hand:chat_
 
 Shallow two-handled cup with a tall, swelling rim.
 
-_Extracted by hand:chat_
+_Extracted by claude-desktop-chat:claude-opus-5-5_
 
 ### Marabini XXVI
 
@@ -275,7 +275,7 @@ _Extracted by hand:chat_
 
 Two-handled cup with a projecting carination and a tall rim set off from the body.
 
-_Extracted by hand:chat_
+_Extracted by claude-desktop-chat:claude-opus-5-5_
 
 ### Marabini XXVII
 
@@ -285,7 +285,7 @@ _Extracted by hand:chat_
 
 Carinated cup whose body is pressed in with thumb-made dimples.
 
-_Extracted by hand:chat_
+_Extracted by claude-desktop-chat:claude-opus-5-5_
 
 ### Marabini XXVIII
 
@@ -295,7 +295,7 @@ _Extracted by hand:chat_
 
 Ovoid footed cup (ciborium); loop handles with thumb-rests decorated with volutes.
 
-_Extracted by hand:chat_
+_Extracted by claude-desktop-chat:claude-opus-5-5_
 
 ### Marabini XXIX
 
@@ -305,7 +305,7 @@ _Extracted by hand:chat_
 
 Hemispherical cup; loop handles with thumb-rests decorated with volutes.
 
-_Extracted by hand:chat_
+_Extracted by claude-desktop-chat:claude-opus-5-5_
 
 ### Marabini XXX
 
@@ -315,7 +315,7 @@ _Extracted by hand:chat_
 
 Cylindrical beaker with a rounded bottom.
 
-_Extracted by hand:chat_
+_Extracted by claude-desktop-chat:claude-opus-5-5_
 
 ### Marabini XXXI
 
@@ -325,7 +325,7 @@ _Extracted by hand:chat_
 
 Round-bodied jar with a short upright neck and an outturned rim.
 
-_Extracted by hand:chat_
+_Extracted by claude-desktop-chat:claude-opus-5-5_
 
 ### Marabini XXXII
 
@@ -335,7 +335,7 @@ _Extracted by hand:chat_
 
 Tall conical beaker with a curving wall.
 
-_Extracted by hand:chat_
+_Extracted by claude-desktop-chat:claude-opus-5-5_
 
 ### Marabini XXXIII
 
@@ -345,7 +345,7 @@ _Extracted by hand:chat_
 
 Cylindrical beaker with a low carination.
 
-_Extracted by hand:chat_
+_Extracted by claude-desktop-chat:claude-opus-5-5_
 
 ### Marabini XXXIV
 
@@ -355,7 +355,7 @@ _Extracted by hand:chat_
 
 Cylindrical beaker with a low carination, on a flaring ring foot.
 
-_Extracted by hand:chat_
+_Extracted by claude-desktop-chat:claude-opus-5-5_
 
 ### Marabini XXXV
 
@@ -365,7 +365,7 @@ _Extracted by hand:chat_
 
 Ovoid beaker with a thickened rim.
 
-_Extracted by hand:chat_
+_Extracted by claude-desktop-chat:claude-opus-5-5_
 
 ### Marabini XXXVI
 
@@ -375,7 +375,7 @@ _Extracted by hand:chat_
 
 Hemispherical bowl.
 
-_Extracted by hand:chat_
+_Extracted by claude-desktop-chat:claude-opus-5-5_
 
 ### Marabini XXXVII
 
@@ -385,7 +385,7 @@ _Extracted by hand:chat_
 
 Conical bowl with a plain rim.
 
-_Extracted by hand:chat_
+_Extracted by claude-desktop-chat:claude-opus-5-5_
 
 ### Marabini XXXVIII
 
@@ -395,7 +395,7 @@ _Extracted by hand:chat_
 
 Bell-shaped bowl with an outcurved rim.
 
-_Extracted by hand:chat_
+_Extracted by claude-desktop-chat:claude-opus-5-5_
 
 ### Marabini XXXIX
 
@@ -405,7 +405,7 @@ _Extracted by hand:chat_
 
 Two-handled cup with a rounded carination and an outturned rim.
 
-_Extracted by hand:chat_
+_Extracted by claude-desktop-chat:claude-opus-5-5_
 
 ### Marabini XL
 
@@ -415,7 +415,7 @@ _Extracted by hand:chat_
 
 Two-handled cup with a sharp carination and an outturned rim.
 
-_Extracted by hand:chat_
+_Extracted by claude-desktop-chat:claude-opus-5-5_
 
 ### Marabini XLI
 
@@ -425,7 +425,7 @@ _Extracted by hand:chat_
 
 Two-handled hemispherical cup with an outturned rim, on a flaring ring foot.
 
-_Extracted by hand:chat_
+_Extracted by claude-desktop-chat:claude-opus-5-5_
 
 ### Marabini XLII
 
@@ -435,7 +435,7 @@ _Extracted by hand:chat_
 
 Two-handled cup with a rounded carination, a wall curving inward, a flat base and a plain rim.
 
-_Extracted by hand:chat_
+_Extracted by claude-desktop-chat:claude-opus-5-5_
 
 ### Marabini XLII bis
 
@@ -445,7 +445,7 @@ _Extracted by hand:chat_
 
 One-handled version of Form XLII.
 
-_Extracted by hand:chat_
+_Extracted by claude-desktop-chat:claude-opus-5-5_
 
 ### Marabini XLIII
 
@@ -455,7 +455,7 @@ _Extracted by hand:chat_
 
 Cup with a rounded carination, on a flaring ring foot.
 
-_Extracted by hand:chat_
+_Extracted by claude-desktop-chat:claude-opus-5-5_
 
 ### Marabini XLIV
 
@@ -465,7 +465,7 @@ _Extracted by hand:chat_
 
 Two-handled carinated cup with a concave upper wall and a plain rim.
 
-_Extracted by hand:chat_
+_Extracted by claude-desktop-chat:claude-opus-5-5_
 
 ### Marabini XLV
 
@@ -475,7 +475,7 @@ _Extracted by hand:chat_
 
 Ellipsoidal jar with a thickened, flaring rim.
 
-_Extracted by hand:chat_
+_Extracted by claude-desktop-chat:claude-opus-5-5_
 
 ### Marabini XLVI
 
@@ -485,7 +485,7 @@ _Extracted by hand:chat_
 
 Round-bodied cup with an outturned rim, on a narrow foot that runs on from the body.
 
-_Extracted by hand:chat_
+_Extracted by claude-desktop-chat:claude-opus-5-5_
 
 ### Marabini XLVII
 
@@ -495,7 +495,7 @@ _Extracted by hand:chat_
 
 Bag-shaped mug with an outturned rim.
 
-_Extracted by hand:chat_
+_Extracted by claude-desktop-chat:claude-opus-5-5_
 
 ### Marabini XLVIII
 
@@ -505,7 +505,7 @@ _Extracted by hand:chat_
 
 Deep cup with a rounded carination and a straight upper wall.
 
-_Extracted by hand:chat_
+_Extracted by claude-desktop-chat:claude-opus-5-5_
 
 ### Marabini XLIX
 
@@ -515,7 +515,7 @@ _Extracted by hand:chat_
 
 Carinated bowl with a short shoulder and a wide outturned rim.
 
-_Extracted by hand:chat_
+_Extracted by claude-desktop-chat:claude-opus-5-5_
 
 ### Marabini L
 
@@ -525,7 +525,7 @@ _Extracted by hand:chat_
 
 Round-bodied one-handled jug with an outturned rim.
 
-_Extracted by hand:chat_
+_Extracted by claude-desktop-chat:claude-opus-5-5_
 
 ### Marabini LI
 
@@ -535,7 +535,7 @@ _Extracted by hand:chat_
 
 Round-bodied one-handled jug with an upright, swelling rim.
 
-_Extracted by hand:chat_
+_Extracted by claude-desktop-chat:claude-opus-5-5_
 
 ### Marabini LII
 
@@ -545,7 +545,7 @@ _Extracted by hand:chat_
 
 Hemispherical bowl with a tall wall.
 
-_Extracted by hand:chat_
+_Extracted by claude-desktop-chat:claude-opus-5-5_
 
 ### Marabini LIII
 
@@ -555,7 +555,7 @@ _Extracted by hand:chat_
 
 Shallow hemispherical bowl.
 
-_Extracted by hand:chat_
+_Extracted by claude-desktop-chat:claude-opus-5-5_
 
 ### Marabini LIV
 
@@ -565,7 +565,7 @@ _Extracted by hand:chat_
 
 Large bowl with a moulded, slightly outturned rim.
 
-_Extracted by hand:chat_
+_Extracted by claude-desktop-chat:claude-opus-5-5_
 
 ### Marabini LV
 
@@ -575,7 +575,7 @@ _Extracted by hand:chat_
 
 Squat, rounded bowl with a tall rim.
 
-_Extracted by hand:chat_
+_Extracted by claude-desktop-chat:claude-opus-5-5_
 
 ### Marabini LVI
 
@@ -585,7 +585,7 @@ _Extracted by hand:chat_
 
 Mug shaped as a truncated cone, standing on a carinated base.
 
-_Extracted by hand:chat_
+_Extracted by claude-desktop-chat:claude-opus-5-5_
 
 ### Marabini LVII
 
@@ -595,7 +595,7 @@ _Extracted by hand:chat_
 
 Shallow conical cup with two handles.
 
-_Extracted by hand:chat_
+_Extracted by claude-desktop-chat:claude-opus-5-5_
 
 ### Marabini LVIII
 
@@ -605,7 +605,7 @@ _Extracted by hand:chat_
 
 Round-bodied flask (ampulla) with a flaring mouth.
 
-_Extracted by hand:chat_
+_Extracted by claude-desktop-chat:claude-opus-5-5_
 
 ### Marabini LIX
 
@@ -615,7 +615,7 @@ _Extracted by hand:chat_
 
 Carinated one-handled mug with a wall curving inward and a plain rim.
 
-_Extracted by hand:chat_
+_Extracted by claude-desktop-chat:claude-opus-5-5_
 
 ### Marabini LX
 
@@ -625,7 +625,7 @@ _Extracted by hand:chat_
 
 Ovoid jar with a wide neck and an outturned rim.
 
-_Extracted by hand:chat_
+_Extracted by claude-desktop-chat:claude-opus-5-5_
 
 ### Marabini LXI
 
@@ -635,7 +635,7 @@ _Extracted by hand:chat_
 
 Two-handled cup with a rounded carination and a moulded, slightly outturned rim.
 
-_Extracted by hand:chat_
+_Extracted by claude-desktop-chat:claude-opus-5-5_
 
 ### Marabini LXII
 
@@ -645,7 +645,7 @@ _Extracted by hand:chat_
 
 Handled cup with a sloping shoulder and a moulded upright rim.
 
-_Extracted by hand:chat_
+_Extracted by claude-desktop-chat:claude-opus-5-5_
 
 ### Marabini LXIII
 
@@ -655,7 +655,7 @@ _Extracted by hand:chat_
 
 Two-handled cup with a sharp carination, on a ring foot.
 
-_Extracted by hand:chat_
+_Extracted by claude-desktop-chat:claude-opus-5-5_
 
 ### Marabini LXIV
 
@@ -665,7 +665,7 @@ _Extracted by hand:chat_
 
 Wide, shallow bowl with a low carination, an upright wall and a plain rim.
 
-_Extracted by hand:chat_
+_Extracted by claude-desktop-chat:claude-opus-5-5_
 
 ### Marabini LXV
 
@@ -675,7 +675,7 @@ _Extracted by hand:chat_
 
 Shallow carinated bowl with a wall curving inward and an outturned rim.
 
-_Extracted by hand:chat_
+_Extracted by claude-desktop-chat:claude-opus-5-5_
 
 ### Marabini LXVI
 
@@ -685,7 +685,7 @@ _Extracted by hand:chat_
 
 Round-bodied cup with two ring handles and a flat base.
 
-_Extracted by hand:chat_
+_Extracted by claude-desktop-chat:claude-opus-5-5_
 
 ### Marabini LXVII
 
@@ -695,7 +695,7 @@ _Extracted by hand:chat_
 
 Deep conical bowl with a tall upturned rim.
 
-_Extracted by hand:chat_
+_Extracted by claude-desktop-chat:claude-opus-5-5_
 
 ### Marabini LXVIII
 
@@ -705,7 +705,7 @@ _Extracted by hand:chat_
 
 Pear-shaped one-handled jug with an outturned rim; a ridge where the handle joins.
 
-_Extracted by hand:chat_
+_Extracted by claude-desktop-chat:claude-opus-5-5_
 
 ### Marabini LXIX
 
@@ -715,7 +715,7 @@ _Extracted by hand:chat_
 
 Beaker pressed in with thumb-made dimples, with a rounded shoulder and a small outturned rim.
 
-_Extracted by hand:chat_
+_Extracted by claude-desktop-chat:claude-opus-5-5_
 
 ### Marabini LXX
 
@@ -725,7 +725,7 @@ _Extracted by hand:chat_
 
 Biconical one-handled jug with an outturned rim and a ring foot.
 
-_Extracted by hand:chat_
+_Extracted by claude-desktop-chat:claude-opus-5-5_
 
 ### Marabini LXXI
 
@@ -735,7 +735,7 @@ _Extracted by hand:chat_
 
 Small ellipsoidal pitcher with an outturned rim.
 
-_Extracted by hand:chat_
+_Extracted by claude-desktop-chat:claude-opus-5-5_
 
 ### Marabini LXXII
 
@@ -745,7 +745,7 @@ _Extracted by hand:chat_
 
 Small biconical beaker on a narrow foot that runs on from the body.
 
-_Extracted by hand:chat_
+_Extracted by claude-desktop-chat:claude-opus-5-5_
 
 ### Marabini LXXIII
 
@@ -755,7 +755,7 @@ _Extracted by hand:chat_
 
 Shallow bowl with an upturned, moulded rim.
 
-_Extracted by hand:chat_
+_Extracted by claude-desktop-chat:claude-opus-5-5_
 
 ### Marabini LXXIV
 
@@ -765,7 +765,7 @@ _Extracted by hand:chat_
 
 Deep bag-shaped beaker with an outturned, moulded rim.
 
-_Extracted by hand:chat_
+_Extracted by claude-desktop-chat:claude-opus-5-5_
 
 ### Marabini LXXV
 
@@ -775,4 +775,4 @@ _Extracted by hand:chat_
 
 Two-handled pitcher with a bell-shaped mouth.
 
-_Extracted by hand:chat_
+_Extracted by claude-desktop-chat:claude-opus-5-5_

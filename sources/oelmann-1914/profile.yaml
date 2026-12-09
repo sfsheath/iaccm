@@ -2,6 +2,7 @@
 # A single page so far (p. 65, Typus 77), encoded by hand in chat: records.yaml, not a Torch run.
 title: Oelmann 1914 Niederbieber
 kind: site monograph (coarse and fine wares of the fort)
+citation: 'Oelmann, F. *Die Keramik des Kastells Niederbieber*. Materialien zur römisch-germanischen Keramik 1. Frankfurt am Main: Joseph Baer, 1914.'
 pdf: Oelmann_1914_Niederbieber_p065.pdf  # one page, from the scan below (fetch.sh)
 page_offset: -64  # printed p. 65 = page 1 of the one-page PDF
 layout: entry-per-page

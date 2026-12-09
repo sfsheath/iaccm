@@ -4,6 +4,7 @@
 # Deterministic clean-up, if any: rules.py in this folder.
 title: Hayes 1972 Late Roman Pottery
 kind: monograph (Late Roman fine wares; scanned, no text layer)
+citation: 'Hayes, J. W. *Late Roman Pottery*. London: The British School at Rome, 1972.'
 pdf: Hayes_1972_Late Roman Pottery.pdf
 page_offset: 0  # scanned, no text layer; PDF page numbers (rules.py records the printed page)
 layout: forms-per-page  # many FORM N per page; ware supplied per section (run.yaml)

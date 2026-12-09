@@ -6,7 +6,7 @@ _Generated 2026-12-09 by `iaccm report dressel-1899` from `bundle/catalog.jsonl`
 
 - **Source file**: `Dressel_1899_CIL_XV_2_1_Tab_II.pdf`
 - **Records**: 45
-- **Extracted by**: `hand:chat` (45)
+- **Extracted by**: `claude-desktop-chat:claude-opus-5-5` (45)
 - **Corrected after review**: 0 records, 0 field changes
 - **Wares**: Roman amphora (45)
 - **Dated**: 0 of 45 (0%)
@@ -25,7 +25,7 @@ Corrected fields are listed under each record as `field: old → new — reason 
 
 Form 1 of Dressel's table of amphora forms (CIL XV, Tab. II). Complete vessel, drawn in outline.
 
-_Extracted by hand:chat_
+_Extracted by claude-desktop-chat:claude-opus-5-5_
 
 ### Dressel 2
 
@@ -35,7 +35,7 @@ _Extracted by hand:chat_
 
 Form 2 of Dressel's table of amphora forms (CIL XV, Tab. II). Complete vessel, drawn in outline.
 
-_Extracted by hand:chat_
+_Extracted by claude-desktop-chat:claude-opus-5-5_
 
 ### Dressel 3
 
@@ -45,7 +45,7 @@ _Extracted by hand:chat_
 
 Form 3 of Dressel's table of amphora forms (CIL XV, Tab. II). Complete vessel, drawn in outline.
 
-_Extracted by hand:chat_
+_Extracted by claude-desktop-chat:claude-opus-5-5_
 
 ### Dressel 4
 
@@ -55,7 +55,7 @@ _Extracted by hand:chat_
 
 Form 4 of Dressel's table of amphora forms (CIL XV, Tab. II). Complete vessel, drawn in outline.
 
-_Extracted by hand:chat_
+_Extracted by claude-desktop-chat:claude-opus-5-5_
 
 ### Dressel 5
 
@@ -65,7 +65,7 @@ _Extracted by hand:chat_
 
 Form 5 of Dressel's table of amphora forms (CIL XV, Tab. II). Complete vessel, drawn in outline.
 
-_Extracted by hand:chat_
+_Extracted by claude-desktop-chat:claude-opus-5-5_
 
 ### Dressel 6
 
@@ -75,7 +75,7 @@ _Extracted by hand:chat_
 
 Form 6 of Dressel's table of amphora forms (CIL XV, Tab. II). Complete vessel, drawn in outline.
 
-_Extracted by hand:chat_
+_Extracted by claude-desktop-chat:claude-opus-5-5_
 
 ### Dressel 7
 
@@ -85,7 +85,7 @@ _Extracted by hand:chat_
 
 Form 7 of Dressel's table of amphora forms (CIL XV, Tab. II). Complete vessel, drawn in outline.
 
-_Extracted by hand:chat_
+_Extracted by claude-desktop-chat:claude-opus-5-5_
 
 ### Dressel 8
 
@@ -95,7 +95,7 @@ _Extracted by hand:chat_
 
 Form 8 of Dressel's table of amphora forms (CIL XV, Tab. II). Complete vessel, drawn in outline.
 
-_Extracted by hand:chat_
+_Extracted by claude-desktop-chat:claude-opus-5-5_
 
 ### Dressel 9
 
@@ -105,7 +105,7 @@ _Extracted by hand:chat_
 
 Form 9 of Dressel's table of amphora forms (CIL XV, Tab. II). Complete vessel, drawn in outline.
 
-_Extracted by hand:chat_
+_Extracted by claude-desktop-chat:claude-opus-5-5_
 
 ### Dressel 10
 
@@ -115,7 +115,7 @@ _Extracted by hand:chat_
 
 Form 10 of Dressel's table of amphora forms (CIL XV, Tab. II). Complete vessel, drawn in outline.
 
-_Extracted by hand:chat_
+_Extracted by claude-desktop-chat:claude-opus-5-5_
 
 ### Dressel 11
 
@@ -125,7 +125,7 @@ _Extracted by hand:chat_
 
 Form 11 of Dressel's table of amphora forms (CIL XV, Tab. II). Complete vessel, drawn in outline.
 
-_Extracted by hand:chat_
+_Extracted by claude-desktop-chat:claude-opus-5-5_
 
 ### Dressel 12
 
@@ -135,7 +135,7 @@ _Extracted by hand:chat_
 
 Form 12 of Dressel's table of amphora forms (CIL XV, Tab. II). Complete vessel, drawn in outline.
 
-_Extracted by hand:chat_
+_Extracted by claude-desktop-chat:claude-opus-5-5_
 
 ### Dressel 13
 
@@ -145,7 +145,7 @@ _Extracted by hand:chat_
 
 Form 13 of Dressel's table of amphora forms (CIL XV, Tab. II). Complete vessel, drawn in outline.
 
-_Extracted by hand:chat_
+_Extracted by claude-desktop-chat:claude-opus-5-5_
 
 ### Dressel 14
 
@@ -155,7 +155,7 @@ _Extracted by hand:chat_
 
 Form 14 of Dressel's table of amphora forms (CIL XV, Tab. II). Complete vessel, drawn in outline.
 
-_Extracted by hand:chat_
+_Extracted by claude-desktop-chat:claude-opus-5-5_
 
 ### Dressel 15
 
@@ -165,7 +165,7 @@ _Extracted by hand:chat_
 
 Form 15 of Dressel's table of amphora forms (CIL XV, Tab. II). Complete vessel, drawn in outline.
 
-_Extracted by hand:chat_
+_Extracted by claude-desktop-chat:claude-opus-5-5_
 
 ### Dressel 16
 
@@ -175,7 +175,7 @@ _Extracted by hand:chat_
 
 Form 16 of Dressel's table of amphora forms (CIL XV, Tab. II). Complete vessel, drawn in outline.
 
-_Extracted by hand:chat_
+_Extracted by claude-desktop-chat:claude-opus-5-5_
 
 ### Dressel 17
 
@@ -185,7 +185,7 @@ _Extracted by hand:chat_
 
 Form 17 of Dressel's table of amphora forms (CIL XV, Tab. II). Complete vessel, drawn in outline.
 
-_Extracted by hand:chat_
+_Extracted by claude-desktop-chat:claude-opus-5-5_
 
 ### Dressel 18
 
@@ -195,7 +195,7 @@ _Extracted by hand:chat_
 
 Form 18 of Dressel's table of amphora forms (CIL XV, Tab. II). Complete vessel, drawn in outline.
 
-_Extracted by hand:chat_
+_Extracted by claude-desktop-chat:claude-opus-5-5_
 
 ### Dressel 19
 
@@ -205,7 +205,7 @@ _Extracted by hand:chat_
 
 Form 19 of Dressel's table of amphora forms (CIL XV, Tab. II). Complete vessel, drawn in outline.
 
-_Extracted by hand:chat_
+_Extracted by claude-desktop-chat:claude-opus-5-5_
 
 ### Dressel 20
 
@@ -215,7 +215,7 @@ _Extracted by hand:chat_
 
 Form 20 of Dressel's table of amphora forms (CIL XV, Tab. II). Complete vessel, drawn in outline.
 
-_Extracted by hand:chat_
+_Extracted by claude-desktop-chat:claude-opus-5-5_
 
 ### Dressel 21
 
@@ -225,7 +225,7 @@ _Extracted by hand:chat_
 
 Form 21 of Dressel's table of amphora forms (CIL XV, Tab. II). Complete vessel, drawn in outline.
 
-_Extracted by hand:chat_
+_Extracted by claude-desktop-chat:claude-opus-5-5_
 
 ### Dressel 22
 
@@ -235,7 +235,7 @@ _Extracted by hand:chat_
 
 Form 22 of Dressel's table of amphora forms (CIL XV, Tab. II). Complete vessel, drawn in outline.
 
-_Extracted by hand:chat_
+_Extracted by claude-desktop-chat:claude-opus-5-5_
 
 ### Dressel 23
 
@@ -245,7 +245,7 @@ _Extracted by hand:chat_
 
 Form 23 of Dressel's table of amphora forms (CIL XV, Tab. II). Complete vessel, drawn in outline.
 
-_Extracted by hand:chat_
+_Extracted by claude-desktop-chat:claude-opus-5-5_
 
 ### Dressel 24
 
@@ -255,7 +255,7 @@ _Extracted by hand:chat_
 
 Form 24 of Dressel's table of amphora forms (CIL XV, Tab. II). Complete vessel, drawn in outline.
 
-_Extracted by hand:chat_
+_Extracted by claude-desktop-chat:claude-opus-5-5_
 
 ### Dressel 25
 
@@ -265,7 +265,7 @@ _Extracted by hand:chat_
 
 Form 25 of Dressel's table of amphora forms (CIL XV, Tab. II). Complete vessel, drawn in outline.
 
-_Extracted by hand:chat_
+_Extracted by claude-desktop-chat:claude-opus-5-5_
 
 ### Dressel 26
 
@@ -275,7 +275,7 @@ _Extracted by hand:chat_
 
 Form 26 of Dressel's table of amphora forms (CIL XV, Tab. II). Complete vessel, drawn in outline.
 
-_Extracted by hand:chat_
+_Extracted by claude-desktop-chat:claude-opus-5-5_
 
 ### Dressel 27
 
@@ -285,7 +285,7 @@ _Extracted by hand:chat_
 
 Form 27 of Dressel's table of amphora forms (CIL XV, Tab. II). Complete vessel, drawn in outline.
 
-_Extracted by hand:chat_
+_Extracted by claude-desktop-chat:claude-opus-5-5_
 
 ### Dressel 28
 
@@ -295,7 +295,7 @@ _Extracted by hand:chat_
 
 Form 28 of Dressel's table of amphora forms (CIL XV, Tab. II). Complete vessel, drawn in outline.
 
-_Extracted by hand:chat_
+_Extracted by claude-desktop-chat:claude-opus-5-5_
 
 ### Dressel 29
 
@@ -305,7 +305,7 @@ _Extracted by hand:chat_
 
 Form 29 of Dressel's table of amphora forms (CIL XV, Tab. II). Complete vessel, drawn in outline.
 
-_Extracted by hand:chat_
+_Extracted by claude-desktop-chat:claude-opus-5-5_
 
 ### Dressel 30
 
@@ -315,7 +315,7 @@ _Extracted by hand:chat_
 
 Form 30 of Dressel's table of amphora forms (CIL XV, Tab. II). Complete vessel, drawn in outline.
 
-_Extracted by hand:chat_
+_Extracted by claude-desktop-chat:claude-opus-5-5_
 
 ### Dressel 31
 
@@ -325,7 +325,7 @@ _Extracted by hand:chat_
 
 Form 31 of Dressel's table of amphora forms (CIL XV, Tab. II). Complete vessel, drawn in outline.
 
-_Extracted by hand:chat_
+_Extracted by claude-desktop-chat:claude-opus-5-5_
 
 ### Dressel 32
 
@@ -335,7 +335,7 @@ _Extracted by hand:chat_
 
 Form 32 of Dressel's table of amphora forms (CIL XV, Tab. II). Complete vessel, drawn in outline.
 
-_Extracted by hand:chat_
+_Extracted by claude-desktop-chat:claude-opus-5-5_
 
 ### Dressel 33
 
@@ -345,7 +345,7 @@ _Extracted by hand:chat_
 
 Form 33 of Dressel's table of amphora forms (CIL XV, Tab. II). Complete vessel, drawn in outline.
 
-_Extracted by hand:chat_
+_Extracted by claude-desktop-chat:claude-opus-5-5_
 
 ### Dressel 34
 
@@ -355,7 +355,7 @@ _Extracted by hand:chat_
 
 Form 34 of Dressel's table of amphora forms (CIL XV, Tab. II). Complete vessel, drawn in outline.
 
-_Extracted by hand:chat_
+_Extracted by claude-desktop-chat:claude-opus-5-5_
 
 ### Dressel 35
 
@@ -365,7 +365,7 @@ _Extracted by hand:chat_
 
 Form 35 of Dressel's table of amphora forms (CIL XV, Tab. II). Complete vessel, drawn in outline.
 
-_Extracted by hand:chat_
+_Extracted by claude-desktop-chat:claude-opus-5-5_
 
 ### Dressel 36
 
@@ -375,7 +375,7 @@ _Extracted by hand:chat_
 
 Form 36 of Dressel's table of amphora forms (CIL XV, Tab. II). Complete vessel, drawn in outline.
 
-_Extracted by hand:chat_
+_Extracted by claude-desktop-chat:claude-opus-5-5_
 
 ### Dressel 37
 
@@ -385,7 +385,7 @@ _Extracted by hand:chat_
 
 Form 37 of Dressel's table of amphora forms (CIL XV, Tab. II). Upper part only (neck, handles, shoulder), as drawn.
 
-_Extracted by hand:chat_
+_Extracted by claude-desktop-chat:claude-opus-5-5_
 
 ### Dressel 38
 
@@ -395,7 +395,7 @@ _Extracted by hand:chat_
 
 Form 38 of Dressel's table of amphora forms (CIL XV, Tab. II). Upper part only (neck, handles, shoulder), as drawn.
 
-_Extracted by hand:chat_
+_Extracted by claude-desktop-chat:claude-opus-5-5_
 
 ### Dressel 39
 
@@ -405,7 +405,7 @@ _Extracted by hand:chat_
 
 Form 39 of Dressel's table of amphora forms (CIL XV, Tab. II). Upper part only (neck, handles, shoulder), as drawn.
 
-_Extracted by hand:chat_
+_Extracted by claude-desktop-chat:claude-opus-5-5_
 
 ### Dressel 40
 
@@ -415,7 +415,7 @@ _Extracted by hand:chat_
 
 Form 40 of Dressel's table of amphora forms (CIL XV, Tab. II). Upper part only (neck, handles, shoulder), as drawn.
 
-_Extracted by hand:chat_
+_Extracted by claude-desktop-chat:claude-opus-5-5_
 
 ### Dressel 41
 
@@ -425,7 +425,7 @@ _Extracted by hand:chat_
 
 Form 41 of Dressel's table of amphora forms (CIL XV, Tab. II). Upper part only (neck, handles, shoulder), as drawn.
 
-_Extracted by hand:chat_
+_Extracted by claude-desktop-chat:claude-opus-5-5_
 
 ### Dressel 42
 
@@ -435,7 +435,7 @@ _Extracted by hand:chat_
 
 Form 42 of Dressel's table of amphora forms (CIL XV, Tab. II). Upper part only (neck, handles, shoulder), as drawn.
 
-_Extracted by hand:chat_
+_Extracted by claude-desktop-chat:claude-opus-5-5_
 
 ### Dressel 43
 
@@ -445,7 +445,7 @@ _Extracted by hand:chat_
 
 Form 43 of Dressel's table of amphora forms (CIL XV, Tab. II). Upper part only (neck, handles, shoulder), as drawn.
 
-_Extracted by hand:chat_
+_Extracted by claude-desktop-chat:claude-opus-5-5_
 
 ### Dressel 44
 
@@ -455,7 +455,7 @@ _Extracted by hand:chat_
 
 Form 44 of Dressel's table of amphora forms (CIL XV, Tab. II). Upper part only (neck, handles, shoulder), as drawn.
 
-_Extracted by hand:chat_
+_Extracted by claude-desktop-chat:claude-opus-5-5_
 
 ### Dressel 45
 
@@ -465,4 +465,4 @@ _Extracted by hand:chat_
 
 Form 45 of Dressel's table of amphora forms (CIL XV, Tab. II). Upper part only (neck, handles, shoulder), as drawn.
 
-_Extracted by hand:chat_
+_Extracted by claude-desktop-chat:claude-opus-5-5_

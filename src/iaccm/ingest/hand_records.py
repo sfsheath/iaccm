@@ -1,11 +1,12 @@
 """Hand-encoded records: ``sources/<slug>/records.yaml``.
 
-For a source too small to send to Torch (one page, one figure) the record is written by hand in
-chat and kept with the source package. ``iaccm apply-rules <slug>`` (and so ``rebuild-browser``)
+For a source encoded in a chat with Claude rather than by a Torch run, the records are written
+in chat by the model named in the file's ``extracted_by`` and kept with the source package. ``iaccm apply-rules <slug>`` (and so ``rebuild-browser``)
 adds these records to the catalogue, replacing any earlier copy of the same id, before the
 source's rules and corrections apply. The source pointer is completed from profile.yaml: short
 title, file name and the PDF page (printed page + offset). Facts and our own paraphrase only.
 
+    extracted_by: "claude-desktop-chat:claude-opus-5-5"   # who encoded the records (file-wide)
     records:
       - id: Niederbieber 77
         ware: A-ORI
@@ -53,7 +54,7 @@ def load_hand_records(profile: SourceProfile) -> list[FormRecord]:
     for raw in data.get("records", []):
         raw = dict(raw)
         ptr = {k: raw.pop(k) for k in _POINTER if k in raw}
-        raw.setdefault("extracted_by", ["hand:chat"])
+        raw.setdefault("extracted_by", [data.get("extracted_by") or "claude-desktop-chat"])
         raw["drawings"] = [_pointer(profile, dict(d)) for d in raw.get("drawings") or []]
         out.append(FormRecord(**raw, source=_pointer(profile, ptr)))
     return out

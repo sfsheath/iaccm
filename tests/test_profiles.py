@@ -355,7 +355,7 @@ def test_hand_records_take_their_pointer_from_the_profile() -> None:
     from iaccm.ingest.profiles import PROFILES
 
     (nb,) = load_hand_records(PROFILES["oelmann-1914"])
-    assert nb.id == "Niederbieber 77" and nb.ware == "A-ORI" and nb.extracted_by == ["hand:chat"]
+    assert nb.id == "Niederbieber 77" and nb.ware == "A-ORI" and nb.extracted_by == ["claude-desktop-chat:claude-opus-5-5"]
     src = nb.source
     assert (src.short_title, src.page_printed, src.page_pdf) == ("Oelmann 1914 Niederbieber", 65, 1)
     assert src.source_file == "Oelmann_1914_Niederbieber_p065.pdf" and src.figure_label == "Abb. 47"

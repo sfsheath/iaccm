@@ -280,3 +280,11 @@ def test_a_lone_numeral_letter_is_a_form_not_a_variant() -> None:
     assert family_key("Marabini V") == "Marabini V"
     assert family_key("Marabini X") == "Marabini X"
     assert family_key("Keay XXV B") == "Keay XXV"
+
+
+def test_every_source_has_a_citation_shown_with_italics() -> None:
+    from iaccm.browse.pages import citation_html
+    from iaccm.ingest.profiles import PROFILES
+    assert all(p.citation for p in PROFILES.values()), [s for s, p in PROFILES.items() if not p.citation]
+    assert citation_html("Hayes, J. W. *Late Roman Pottery*. 1972.") == (
+        "Hayes, J. W. <em>Late Roman Pottery</em>. 1972.")

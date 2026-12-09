@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import collections
 import contextlib
+import re
 import html
 import json
 from collections.abc import Iterator, Mapping
@@ -278,6 +279,11 @@ def _source_stats(s: SourceInfo) -> dict[str, str]:
     }
 
 
+def citation_html(text: str | None) -> str:
+    """A profile's citation as HTML: escaped, *title* in italics."""
+    return re.sub(r"\*([^*]+)\*", r"<em>\1</em>", esc(text or ""))
+
+
 # --- home ----------------------------------------------------------------------------------
 
 
@@ -288,7 +294,8 @@ def home(ix: BrowseIndex, pdf_here: Mapping[str, bool], crops: bool) -> str:
         here = "yes" if pdf_here.get(s.slug) else '<span class="muted">no</span>'
         here_td = f"<td>{here}</td>" if links().live else ""
         rows.append(
-            f"<tr><td>{source_link(s)}</td><td class='small muted'>{esc(s.kind or '')}</td>"
+            f"<tr><td>{source_link(s)}</td><td class=small>{citation_html(s.citation)}"
+            f"<div class=muted>{esc(s.kind or '')}</div></td>"
             f"<td class=num>{st['records']}</td><td class=num>{st['wares']}</td>"
             f"<td class=num>{st['dated']}</td><td class=num>{st['drawn']}</td>"
             f"<td class=num>{st['corrected']}</td><td class=num>{st['open']}</td>"
@@ -317,7 +324,7 @@ def home(ix: BrowseIndex, pdf_here: Mapping[str, bool], crops: bool) -> str:
            f"{'' if len(ix.shapes) == 1 else 's'} <span class='small muted'>(traced from the "
            "drawings by computer; not checked by a specialist)</span>" if ix.shapes else "")
         + f". <span class=muted>{note}</span></p>"
-        + "<h2 id=sources>Sources</h2><table><tr><th>Source</th><th>Kind</th><th>Records</th>"
+        + "<h2 id=sources>Sources</h2><table><tr><th>Source</th><th>Citation</th><th>Records</th>"
         "<th>Wares</th><th>Dated</th><th>Drawing located</th><th>Corrected</th><th>Open items"
         + ("</th><th>PDF here" if links().live else "")
         + f"</th></tr>{''.join(rows)}</table>"
@@ -409,6 +416,7 @@ def source_page(ix: BrowseIndex, s: SourceInfo, pdf_here: bool, thumbs: bool = F
         f"<h1>{esc(s.title)}</h1>",
         f"<p class=muted>{esc(s.kind or '')}</p>",
         "<dl class=facts>",
+        f"<dt>Citation</dt><dd>{citation_html(s.citation)}</dd>" if s.citation else "",
         (f"<dt>PDF</dt><dd>{esc(s.pdf or '—')} "
          + ("<span class=badge>found here</span>" if pdf_here else
             "<span class=badge>not found here</span>") + "</dd>") if links().live else "",

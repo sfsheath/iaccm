@@ -2,6 +2,7 @@
 # One plate: CIL XV 2,1, Tab. II (the amphora forms), encoded by hand in records.yaml.
 title: Dressel 1899 CIL XV
 kind: typology plate (amphorae), in the Corpus Inscriptionum Latinarum
+citation: 'Dressel, H. (ed.). *Corpus Inscriptionum Latinarum* XV: *Inscriptiones urbis Romae Latinae. Instrumentum domesticum*, pars II, fasc. 1. Berlin: Georg Reimer, 1899. Tab. II.'
 pdf: Dressel_1899_CIL_XV_2_1_Tab_II.pdf  # one page, made from the image below (fetch.sh)
 page_offset: -995  # the plate follows printed p. 996; page 1 of the one-page PDF
 layout: entry-per-page

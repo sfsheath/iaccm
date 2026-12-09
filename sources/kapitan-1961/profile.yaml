@@ -3,6 +3,7 @@
 # encoded by hand in chat: records.yaml, not a Torch run.
 title: Kapitän 1961 Klio
 kind: article (amphora types defined in an underwater survey report)
+citation: 'Kapitän, G. "Schiffsfrachten antiker Baugesteine und Architekturteile vor den Küsten Ostsiziliens. Ergebnisse der archäologischen Taucharbeiten bis 1960." *Klio* 39 (1961): 276–318.'
 pdf: Kapitan_1961_Klio_39.pdf
 page_offset: -275  # printed p. 276 = PDF p. 1
 layout: entry-per-page

@@ -4,6 +4,7 @@
 # Deterministic clean-up, if any: rules.py in this folder.
 title: Keay 1984 Late Roman Amphorae
 kind: monograph, BAR International Series 196 (Late Roman amphorae; scanned spreads)
+citation: 'Keay, S. J. *Late Roman Amphorae in the Western Mediterranean. A Typology and Economic Study: The Catalan Evidence*. BAR International Series 196. Oxford: British Archaeological Reports, 1984.'
 pdf: Keay_1984_Late Roman amphorae in the Western Mediterranean.pdf
 page_offset: 0  # scanned two-page spreads; PDF page numbers
 layout: forms-per-page  # a spread may carry several types/variants, text or figures
