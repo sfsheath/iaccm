@@ -1,6 +1,6 @@
 # Atlante II 1985 — corrected catalogue
 
-_Generated 2026-12-07 by `iaccm report atlante-ii-1985` from `bundle/catalog.jsonl`. Do not edit by hand: corrections go in `sources/atlante-ii-1985/corrections.yaml`; then `iaccm apply-rules atlante-ii-1985` and re-run this report._
+_Generated 2026-12-09 by `iaccm report atlante-ii-1985` from `bundle/catalog.jsonl`. Do not edit by hand: corrections go in `sources/atlante-ii-1985/corrections.yaml`; then `iaccm apply-rules atlante-ii-1985` and re-run this report._
 
 ## Summary
 
@@ -8864,54 +8864,6 @@ Cup on a ring foot characterized by two ring handles set vertically on the conca
 
 _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
-### TSI Pucci IX
-
-**Ware** TSI · **Origin** Campania · **Date** 12 BC–AD 45 · **Shape** piatto (rim, wall, base, foot)
-
-**Cited** PDF p. 652 · Tav. CXVIII no. 4 · drawing located
-
-A plate characterized by a band rim, typically tripartite on the exterior. Plate characterized by a rim with a band, generally tripartite on the exterior (often with applied barbotine decoration) and bipartite on the interior, with a step joining the rim to the floor. Variants include high feet and internal grooves. Piatto con fondo concavo e piede anulare.
-
-**Cross-references** Loeschcke 1909, tav. X, 3b; Barocelli, c. 116, fig. 38o; Loeschcke 1909, p. 143, fig. 2,7; Loeschcke 1909, p. 143, fig. 2,8; Luni I, p. 310, tav. 62,19; De Laet, p. 386, fig. 27,6; Schindler-Scheffenegger, tav. 53,14; Loeschcke 1942, pp. 18-19, tav. 22; Conimbriga IV, p. 28, tav. VII, 122; Vanderhoeven 1976, p. 235, tav. XLIX; Ettinger-Fellmann, pp. 366-7, tav. 35,2a; Da Pompei; Schindler-Scheffenegger, tav. 53,16; Haltern 3b; Ritterling 4; Goudineau 28; Dragendorff 15/17; Oberaden 4
-
-_Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
-
-### TSI Pucci IX var. 14
-
-**Ware** TSI · **Origin** — · **Date** 12 BC–AD 45 · **Shape** piatto (rim, base, foot, wall, complete)
-
-**Cited** PDF p. 654 · Tavola CXIX no. 1 · drawing located
-
-Flat plate with a ring foot and a rim featuring stamped decoration.
-
-**Cross-references** Schindler-Scheffenegger, tav. 58,4
-
-_Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
-
-### TSI Pucci IX var. 15
-
-**Ware** TSI · **Origin** — · **Date** 12 BC–AD 45 · **Shape** piatto (rim, base, foot, wall, complete)
-
-**Cited** PDF p. 654 · Tavola CXIX no. 2 · drawing located
-
-Flat plate with a ring foot and a rim showing stamped decoration.
-
-**Cross-references** Schindler-Scheffenegger, tav. 54,14
-
-_Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
-
-### TSI Pucci IX var. 16
-
-**Ware** TSI · **Origin** — · **Date** 12 BC–AD 45 · **Shape** piatto (rim, base, foot, wall, complete)
-
-**Cited** PDF p. 654 · Tavola CXIX no. 3 · drawing located
-
-Flat plate with a ring foot and a rim decorated with stamps.
-
-**Cross-references** Schindler-Scheffenegger, tav. 54,18A
-
-_Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
-
 ### TSI Pucci V
 
 **Ware** TSI · **Origin** Bolsena · **Date** from 30 BC · **Shape** piatto (rim, wall, base, foot)
@@ -9121,6 +9073,54 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 A plate on a ring foot with a distinct, articulated, and pendulous rim. Variants include grooves on the rim, tripartite walls, and bipartite walls. Plate on a ring foot, characterized by a distinct, variously articulated, and more or less pendant rim. The rim can be tripartite (groove, swelling, groove) or bipartite (groove and straight or concave section). Piatto con bordo arrotondato, parete concava e base piatta con anello di piede centrale. Piatto con bordo leggermente sporgente e piede anulare.
 
 **Cross-references** Schindler-Scheffenegger, tav. 21, 4; Schindler-Scheffenegger, tav. 22,6; Fellmann, tav. 1,6; Loeschcke 1942, tav. 21; Haltern 1a; Haltern Ib; Haltern Ic; Oberaden 1; Goudineau 15; Goudineau 17; Goudineau 23
+
+_Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
+
+### TSI Pucci IX
+
+**Ware** TSI · **Origin** Campania · **Date** 12 BC–AD 45 · **Shape** piatto (rim, wall, base, foot)
+
+**Cited** PDF p. 652 · Tav. CXVIII no. 4 · drawing located
+
+A plate characterized by a band rim, typically tripartite on the exterior. Plate characterized by a rim with a band, generally tripartite on the exterior (often with applied barbotine decoration) and bipartite on the interior, with a step joining the rim to the floor. Variants include high feet and internal grooves. Piatto con fondo concavo e piede anulare.
+
+**Cross-references** Loeschcke 1909, tav. X, 3b; Barocelli, c. 116, fig. 38o; Loeschcke 1909, p. 143, fig. 2,7; Loeschcke 1909, p. 143, fig. 2,8; Luni I, p. 310, tav. 62,19; De Laet, p. 386, fig. 27,6; Schindler-Scheffenegger, tav. 53,14; Loeschcke 1942, pp. 18-19, tav. 22; Conimbriga IV, p. 28, tav. VII, 122; Vanderhoeven 1976, p. 235, tav. XLIX; Ettinger-Fellmann, pp. 366-7, tav. 35,2a; Da Pompei; Schindler-Scheffenegger, tav. 53,16; Haltern 3b; Ritterling 4; Goudineau 28; Dragendorff 15/17; Oberaden 4
+
+_Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
+
+### TSI Pucci IX var. 14
+
+**Ware** TSI · **Origin** — · **Date** 12 BC–AD 45 · **Shape** piatto (rim, base, foot, wall, complete)
+
+**Cited** PDF p. 654 · Tavola CXIX no. 1 · drawing located
+
+Flat plate with a ring foot and a rim featuring stamped decoration.
+
+**Cross-references** Schindler-Scheffenegger, tav. 58,4
+
+_Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
+
+### TSI Pucci IX var. 15
+
+**Ware** TSI · **Origin** — · **Date** 12 BC–AD 45 · **Shape** piatto (rim, base, foot, wall, complete)
+
+**Cited** PDF p. 654 · Tavola CXIX no. 2 · drawing located
+
+Flat plate with a ring foot and a rim showing stamped decoration.
+
+**Cross-references** Schindler-Scheffenegger, tav. 54,14
+
+_Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
+
+### TSI Pucci IX var. 16
+
+**Ware** TSI · **Origin** — · **Date** 12 BC–AD 45 · **Shape** piatto (rim, base, foot, wall, complete)
+
+**Cited** PDF p. 654 · Tavola CXIX no. 3 · drawing located
+
+Flat plate with a ring foot and a rim decorated with stamps.
+
+**Cross-references** Schindler-Scheffenegger, tav. 54,18A
 
 _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
@@ -9460,124 +9460,6 @@ A bowl on a ring foot with a convex wall and a distinct rim. Variants include ri
 
 _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
-### TSI Pucci XIX
-
-**Ware** TSI · **Origin** Etruria, Campania · **Date** 20 BC–AD 100 · **Shape** scodella (rim, wall, base, complete, foot)
-
-**Cited** PDF p. 664 · Tav. CXXIV no. 8 · drawing located
-
-Carinated cup or small cup on a ring foot with a wall inclined outwards and a distinct rim. Variants include thin walls with rounded rims, thick walls with acute carination, soft carination, tall square-section feet, and grooved walls. A carinated cup or bowl on a ring foot. The wall slopes outward, and the rim is distinct. Varieties include those with thin walls and rounded rims, thicker walls with acute carination angles, and variants with higher square-section feet or grooves on the wall. Open bowl with everted rim and ring foot. Deep cup with a flaring rim, straight walls, and a ring foot.
-
-**Cross-references** Goudineau, p. 114, B-3-66; Ettlinger b, p. 83,2; Goudineau, p. 230, 66/33; Pallarés, p. 5, tav. XIII; Moracchini Mazel a, p. 48, fig. 104; Moracchini Mazel a, p. 52, fig. 117; Luni II, pp. 135, 139, tav. 96,20; Conimbriga IV, p. 38, tav. IX; Goudineau, p. 219, C-2A-2; Moracchini-Mazel a, p. 52, fig. 116; Pallarès, tav. XIV, 1; Andreau, p. 334, tav. 18, 69-159-22; Goudineau, p. 225, C-2A-33; Goudineau, p. 206, C-2B-60; Joncheray, p. 278, fig. 1,4; Vegas, p. 23, fig. 6,63; Goudineau 5; Goudineau 14a; Goudineau 43; Goudineau 14
-
-_Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
-
-### TSI Pucci XL
-
-**Ware** TSI · **Origin** Italy · **Date** — · **Shape** scodella (rim, wall, base, foot, handle)
-
-**Cited** PDF p. 680 · Tav. CXXXII no. 12 · drawing located
-
-Truncated conical cup on a ring foot with a flared rim. Features two ear handles attached to the lower part of the wall. External decoration à la barbotine. A frusto-conical cup on a ring foot with an everted rim. It features two small ear handles attached to the lower part of the wall and external barbotine decoration. Deep bowl with a flaring rim and a carinated wall.
-
-**Cross-references** Porten Palange, p. 84, tav. XXXII, 145; Porten Palange
-
-_Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
-
-### TSI Pucci XLI
-
-**Ware** TSI · **Origin** Italy · **Date** — · **Shape** scodella (rim, wall, base, foot)
-
-**Cited** PDF p. 680 · Tav. CXXXII no. 13 · drawing located
-
-Glass/cup on a ring foot with vertical walls and an indistinct rim. Includes Haltern 16 and Oberaden 12 types. Varieties include those with a concave median wall (Oberaden 12 A) or a marked carination angle (Haltern 16). A beaker on a ring foot with a vertical wall and indistinct rim. It includes variants with a continuous concave wall in the median zone and variants with a marked carination angle and straight wall. Deep bowl with a simple rim and a flat base. Cylindrical cup profile with a slightly everted rim and a ring foot base. The exterior wall features a panel of applied relief decoration.
-
-**Cross-references** Loeschcke 1942, tav. 24; Loeschcke 1909, tav. X, 16; Fellmann, tav. 4, 9; Haltern 16; Oberaden 12; Goudineau 22; Loeschcke 1942
-
-_Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
-
-### TSI Pucci XLII
-
-**Ware** TSI · **Origin** — · **Date** — · **Shape** coppa (rim, wall, base, foot, complete)
-
-**Cited** PDF p. 682 · Tavola CXXXIII no. 2 · drawing located
-
-A cylindrical cup with a vertical band rim. It features external barbotine decoration. Cylindrical cup with a vertical band rim. External decoration in barbotine technique. Deep bowl or cup with a flaring rim and a ring foot. The wall is decorated with stamped motifs, including a palmette design.
-
-_Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
-
-### TSI Pucci XLIII ✎
-
-**Ware** TSI · **Origin** — · **Date** AD 50–100 · **Shape** coppa (rim, wall, base, foot, complete)
-
-**Cited** PDF p. 682 · Tavola CXXXIII no. 3 · drawing located
-
-A beaker on a ring foot with a globular body. It has a collar rim that is convex, vertical, and slightly inclined outward. The external wall is decorated with pine scale motifs in barbotine. Glass (cup) with a ring foot. Globular body. Collared rim that is convex, vertical, and slightly inclined outwards. External wall decoration of pine scales in barbotine. Deep cup with a rounded, bulbous wall profile. The rim is slightly thickened and everted. It stands on a low ring foot.
-
-_Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
-
-**Corrections**
-
-- date_start: — → 50; date_end: — → 100 — È presente in contesti della metà o seconda metà del I sec., ma la sua apparizione può essere più antica. [Atlante II, p.398 (PDF 407)]
-
-### TSI Pucci XLIV
-
-**Ware** TSI · **Origin** — · **Date** — · **Shape** coppa (rim, wall, base, complete, handle)
-
-**Cited** PDF p. 682 · Tavola CXXXIII no. 4 · drawing located
-
-A bottle with a piriform (pear-shaped) body. It has a wide neck with a rim that is flattened and everted at the top. A handle is attached below the rim. Bottle. Body likely piriform. Wide neck with a rim that is flared and flattened on top. Handle attached below the rim. A simple, small cup with a slightly incurved rim and a ring foot. The wall profile is gently convex.
-
-_Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
-
-### TSI Pucci XLV
-
-**Ware** TSI · **Origin** — · **Date** 44 BC–15 BC · **Shape** anfora (rim, wall, base, handle, foot, complete)
-
-**Cited** PDF p. 682 · Tavola CXXXIII no. 5 · drawing located
-
-A bottle with a globular body and cylindrical neck. Variants include a flat base on a low ring foot with a neck widening towards the rim (which is everted and decorated with three parallel grooves) and a ribbon handle attached to the neck and shoulder. Another variant has a higher neck, a triangular rim section, and a handle with a goat-head applique. Bottle with globular body and cylindrical neck. Two varieties listed: 1) Flat bottom on a low ring foot. Neck widening towards the rim. Protruding band rim decorated with three parallel grooves. Ribbon handle attached to neck and shoulder. 2) Similar to the previous but with a taller, less widening neck. Triangular section rim slightly raised. Circular section handle with a goat-head applique at the attachment point with the wall. Incised ring foot. A variant of the amphora form, showing a similar ovoid body and constricted neck with an everted rim. It features a different handle attachment style.
-
-**Cross-references** Petrisberg 16
-
-_Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
-
-### TSI Pucci XLVI
-
-**Ware** TSI · **Origin** Neviodunum · **Date** — · **Shape** ciotola (rim, wall, base, foot, complete)
-
-**Cited** PDF p. 684 · Tav. CXXXIV no. 1 · drawing located
-
-An inkwell (calamaio) with a flat base and a low ring foot. It features a central umbilication inside and a convex wall that rises to a raised collar on the upper face, which has a central hole. Inkwell. Flat bottom with a low ring foot and central umbilication on the interior. Convex wall attaching to the upper face (provided with a central hole) via a raised collar. Bowl with rounded body, slightly everted rim, and flat base.
-
-**Cross-references** Petru-Petru, p. 76, tav. XLI,3
-
-_Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
-
-### TSI Pucci XLVII
-
-**Ware** TSI · **Origin** Napoli, Museo Nazionale · **Date** — · **Shape** ciotola (rim, wall, base, handle, foot, complete)
-
-**Cited** PDF p. 684 · Tav. CXXXIV no. 2 · drawing located
-
-An inkwell (calamaio) with a low ring foot and cylindrical body. It has a central funnel-shaped circular hole and a small off-center aeration hole. It features two vertical handles. Inkwell with low ring foot. Cylindrical body. Funnel-shaped circular hole in the center and a small off-center aeration hole. Two vertical handles. Bowl with two handles, slightly everted rim, and flat base.
-
-**Cross-references** Pucci, tav. III,15
-
-_Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
-
-### TSI Pucci XLVIII
-
-**Ware** TSI · **Origin** Haltern · **Date** — · **Shape** lid (lid, rim, wall, base, knob, complete)
-
-**Cited** PDF p. 684 · Tav. CXXXIV no. 3 · drawing located
-
-Lid. Corresponds to type 17 of Haltern. Varieties include: 1) Truncated-conical shape with a circular grip at the summit. 2) Flat rim. Convex summit. 3) Vertical band rim, more or less inclined. Lid corresponding to Haltern type 17. Varieties include a truncated-conical form with a circular handle at the summit, and variants with a flat rim and convex top, or a vertical band rim. Flat disc lid with a central knob.
-
-**Cross-references** Loeschcke 1909, tav. X,17; Luni I, p. 317, tav. 64,5; Haltern 17
-
-_Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
-
 ### TSI Pucci XV
 
 **Ware** TSI · **Origin** Roma · **Date** 40 BC–AD 100 · **Shape** piatto (rim, wall, base, foot, complete)
@@ -9623,6 +9505,18 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 A carinated cup or tazza with an inclined wall sloping outward and a pendant rim. Carinated cup or small cup with a wall inclined outwards and a pendulous rim. Open bowl with everted rim and ring foot.
 
 **Cross-references** Ramos Folqués, p. 22, fig. 26 a p. 29; Morel F 2654
+
+_Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
+
+### TSI Pucci XIX
+
+**Ware** TSI · **Origin** Etruria, Campania · **Date** 20 BC–AD 100 · **Shape** scodella (rim, wall, base, complete, foot)
+
+**Cited** PDF p. 664 · Tav. CXXIV no. 8 · drawing located
+
+Carinated cup or small cup on a ring foot with a wall inclined outwards and a distinct rim. Variants include thin walls with rounded rims, thick walls with acute carination, soft carination, tall square-section feet, and grooved walls. A carinated cup or bowl on a ring foot. The wall slopes outward, and the rim is distinct. Varieties include those with thin walls and rounded rims, thicker walls with acute carination angles, and variants with higher square-section feet or grooves on the wall. Open bowl with everted rim and ring foot. Deep cup with a flaring rim, straight walls, and a ring foot.
+
+**Cross-references** Goudineau, p. 114, B-3-66; Ettlinger b, p. 83,2; Goudineau, p. 230, 66/33; Pallarés, p. 5, tav. XIII; Moracchini Mazel a, p. 48, fig. 104; Moracchini Mazel a, p. 52, fig. 117; Luni II, pp. 135, 139, tav. 96,20; Conimbriga IV, p. 38, tav. IX; Goudineau, p. 219, C-2A-2; Moracchini-Mazel a, p. 52, fig. 116; Pallarès, tav. XIV, 1; Andreau, p. 334, tav. 18, 69-159-22; Goudineau, p. 225, C-2A-33; Goudineau, p. 206, C-2B-60; Joncheray, p. 278, fig. 1,4; Vegas, p. 23, fig. 6,63; Goudineau 5; Goudineau 14a; Goudineau 43; Goudineau 14
 
 _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
@@ -9960,18 +9854,6 @@ Bell-shaped cup on a ring foot with a vertical rim band. Features external decor
 
 _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
-### TSI Pucci XXIX
-
-**Ware** TSI · **Origin** — · **Date** AD 0–45 · **Shape** coppa (rim, wall, base, foot)
-
-**Cited** PDF p. 672 · Tavola CXXVIII no. 5 · drawing located
-
-Carinated cup on a ring foot with a tendency towards vertical walls, frequently using barbotine appliqués. A carinated cup on a ring foot with a generally vertical wall. It frequently features barbotine appliques. Varieties include concave walls with internal grooves and convex walls with triangular rims. Bowl with a slightly everted rim, a carination in the upper wall, and a slightly concave base.
-
-**Cross-references** Magdalensberg; Schindler-Scheffenegger, tav. 60,5; Schindler-Scheffenegger, tav. 60,10; Schindler-Scheffenegger, tav. 60,13; Bolsena; Goudineau, p. 83, A-2B-11; Goudineau, p. 152, B-2B-50; Haltern; Loeschcke 1909, tav. X,15 b; Ordona; Vanderhoeven 1976, p. 142, tav. LI,259; Roma; CVArr ad 502; Schindler-Scheffenegger, tav. 61,11; Schindler-Scheffenegger, tav. 61,16; Schindler-Scheffenegger, tav. 61,13; Goudineau, p. 195, C-2B-2; Napoli, Museo Nazionale, n. inv. 283879 (Da Pompei); Behrens, p. 93, fig. 14,8; Haltern 15; Ritterling 9; Goudineau 33; Goudineau 41 a-b
-
-_Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
-
 ### TSI Pucci XXV
 
 **Ware** TSI · **Origin** Magonza · **Date** AD 1–50 · **Shape** coppa (rim, wall, base, foot)
@@ -10017,6 +9899,18 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 Conical cup on a ring foot with an indistinct rim, showing affinities with Forms XXI-XXII and Gallic Dragendorff 33. A truncated-conical cup on a ring foot with an indistinct rim. It shares affinities with Formas XXI and XXII but is distinguished by less articulated rim details. Varieties include concave walls and bipartite walls. Shallow bowl with a slightly everted rim and gently sloping walls tapering to a flat base.
 
 **Cross-references** Magdalensberg; Schindler-Scheffenegger, tavv. 10 b, 16; Schindler-Scheffenegger, tav. 20,7; Glanum; Bémont, p. 219, fig. 24 a; Fishbourne; Dannell, p. 262, fig. 121,13; Dragendorff 33; Forma XXI; Forma XXII
+
+_Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
+
+### TSI Pucci XXIX
+
+**Ware** TSI · **Origin** — · **Date** AD 0–45 · **Shape** coppa (rim, wall, base, foot)
+
+**Cited** PDF p. 672 · Tavola CXXVIII no. 5 · drawing located
+
+Carinated cup on a ring foot with a tendency towards vertical walls, frequently using barbotine appliqués. A carinated cup on a ring foot with a generally vertical wall. It frequently features barbotine appliques. Varieties include concave walls with internal grooves and convex walls with triangular rims. Bowl with a slightly everted rim, a carination in the upper wall, and a slightly concave base.
+
+**Cross-references** Magdalensberg; Schindler-Scheffenegger, tav. 60,5; Schindler-Scheffenegger, tav. 60,10; Schindler-Scheffenegger, tav. 60,13; Bolsena; Goudineau, p. 83, A-2B-11; Goudineau, p. 152, B-2B-50; Haltern; Loeschcke 1909, tav. X,15 b; Ordona; Vanderhoeven 1976, p. 142, tav. LI,259; Roma; CVArr ad 502; Schindler-Scheffenegger, tav. 61,11; Schindler-Scheffenegger, tav. 61,16; Schindler-Scheffenegger, tav. 61,13; Goudineau, p. 195, C-2B-2; Napoli, Museo Nazionale, n. inv. 283879 (Da Pompei); Behrens, p. 93, fig. 14,8; Haltern 15; Ritterling 9; Goudineau 33; Goudineau 41 a-b
 
 _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
@@ -10258,18 +10152,6 @@ Deep bowl with a flat base and a rounded profile.
 
 _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 
-### TSI Pucci XXXIX
-
-**Ware** TSI · **Origin** Italy · **Date** 20 BC–AD 45 · **Shape** scodella (rim, wall, base, foot)
-
-**Cited** PDF p. 680 · Tav. CXXXII no. 7 · drawing located
-
-Cylindrical cup or bowl, either footless (apodal) or with a low ring foot. Corresponds to the Gallic Dragendorff 22 form. Varieties include those with a projecting rim creating a pseudo-ring or a foot of the same diameter as the bottom. A cylindrical cup or tazza, either without a foot (apoda) or with a low ring foot. It corresponds to the Gallic Dragendorff 22 form. Variants include a profiled rim with a swelling at the wall attachment (apoda) and a ring foot of the same diameter as the base. Shallow bowl with a simple rim and a flat base.
-
-**Cross-references** Schindler-Scheffenegger, tav. 61, 24; Schindler-Scheffenegger, tav. 61, 19; Schindler-Scheffenegger, tav. 61, 18; Carettoni b, p. 34, fig. 8 e; Dragendorff 22; Schindler-Scheffenegger; Dragendorff 4
-
-_Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
-
 ### TSI Pucci XXXV
 
 **Ware** TSI · **Origin** Campania (Pozzuoli?) · **Date** 20 BC–AD 75 · **Shape** piatto (rim, wall, base, foot)
@@ -10315,6 +10197,124 @@ _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 Pyxis with concave walls. Corresponds to Goudineau type 4. Varieties include those with a very low ring foot and flat bottom, or an inclined ring foot with a concave bottom. A pyxis (small box) with a concave wall. It corresponds to Goudineau type 4. Variants include a very low ring foot with a flat base and missing rim, an inclined ring foot with a slightly distinct rim and concave base, and a lower foot with a less convex wall. Cup with a simple everted rim and a low, splayed foot ring.
 
 **Cross-references** Lissi b, p. 396, fig. 17, n. 13; Goudineau, p. 230, 66-12-5; Schindler-Scheffenegger, tav. 1, 2; Goudineau 4; Morel F 7550; Lissi b; Schindler-Scheffenegger
+
+_Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
+
+### TSI Pucci XXXIX
+
+**Ware** TSI · **Origin** Italy · **Date** 20 BC–AD 45 · **Shape** scodella (rim, wall, base, foot)
+
+**Cited** PDF p. 680 · Tav. CXXXII no. 7 · drawing located
+
+Cylindrical cup or bowl, either footless (apodal) or with a low ring foot. Corresponds to the Gallic Dragendorff 22 form. Varieties include those with a projecting rim creating a pseudo-ring or a foot of the same diameter as the bottom. A cylindrical cup or tazza, either without a foot (apoda) or with a low ring foot. It corresponds to the Gallic Dragendorff 22 form. Variants include a profiled rim with a swelling at the wall attachment (apoda) and a ring foot of the same diameter as the base. Shallow bowl with a simple rim and a flat base.
+
+**Cross-references** Schindler-Scheffenegger, tav. 61, 24; Schindler-Scheffenegger, tav. 61, 19; Schindler-Scheffenegger, tav. 61, 18; Carettoni b, p. 34, fig. 8 e; Dragendorff 22; Schindler-Scheffenegger; Dragendorff 4
+
+_Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
+
+### TSI Pucci XL
+
+**Ware** TSI · **Origin** Italy · **Date** — · **Shape** scodella (rim, wall, base, foot, handle)
+
+**Cited** PDF p. 680 · Tav. CXXXII no. 12 · drawing located
+
+Truncated conical cup on a ring foot with a flared rim. Features two ear handles attached to the lower part of the wall. External decoration à la barbotine. A frusto-conical cup on a ring foot with an everted rim. It features two small ear handles attached to the lower part of the wall and external barbotine decoration. Deep bowl with a flaring rim and a carinated wall.
+
+**Cross-references** Porten Palange, p. 84, tav. XXXII, 145; Porten Palange
+
+_Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
+
+### TSI Pucci XLI
+
+**Ware** TSI · **Origin** Italy · **Date** — · **Shape** scodella (rim, wall, base, foot)
+
+**Cited** PDF p. 680 · Tav. CXXXII no. 13 · drawing located
+
+Glass/cup on a ring foot with vertical walls and an indistinct rim. Includes Haltern 16 and Oberaden 12 types. Varieties include those with a concave median wall (Oberaden 12 A) or a marked carination angle (Haltern 16). A beaker on a ring foot with a vertical wall and indistinct rim. It includes variants with a continuous concave wall in the median zone and variants with a marked carination angle and straight wall. Deep bowl with a simple rim and a flat base. Cylindrical cup profile with a slightly everted rim and a ring foot base. The exterior wall features a panel of applied relief decoration.
+
+**Cross-references** Loeschcke 1942, tav. 24; Loeschcke 1909, tav. X, 16; Fellmann, tav. 4, 9; Haltern 16; Oberaden 12; Goudineau 22; Loeschcke 1942
+
+_Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
+
+### TSI Pucci XLII
+
+**Ware** TSI · **Origin** — · **Date** — · **Shape** coppa (rim, wall, base, foot, complete)
+
+**Cited** PDF p. 682 · Tavola CXXXIII no. 2 · drawing located
+
+A cylindrical cup with a vertical band rim. It features external barbotine decoration. Cylindrical cup with a vertical band rim. External decoration in barbotine technique. Deep bowl or cup with a flaring rim and a ring foot. The wall is decorated with stamped motifs, including a palmette design.
+
+_Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
+
+### TSI Pucci XLIII ✎
+
+**Ware** TSI · **Origin** — · **Date** AD 50–100 · **Shape** coppa (rim, wall, base, foot, complete)
+
+**Cited** PDF p. 682 · Tavola CXXXIII no. 3 · drawing located
+
+A beaker on a ring foot with a globular body. It has a collar rim that is convex, vertical, and slightly inclined outward. The external wall is decorated with pine scale motifs in barbotine. Glass (cup) with a ring foot. Globular body. Collared rim that is convex, vertical, and slightly inclined outwards. External wall decoration of pine scales in barbotine. Deep cup with a rounded, bulbous wall profile. The rim is slightly thickened and everted. It stands on a low ring foot.
+
+_Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
+
+**Corrections**
+
+- date_start: — → 50; date_end: — → 100 — È presente in contesti della metà o seconda metà del I sec., ma la sua apparizione può essere più antica. [Atlante II, p.398 (PDF 407)]
+
+### TSI Pucci XLIV
+
+**Ware** TSI · **Origin** — · **Date** — · **Shape** coppa (rim, wall, base, complete, handle)
+
+**Cited** PDF p. 682 · Tavola CXXXIII no. 4 · drawing located
+
+A bottle with a piriform (pear-shaped) body. It has a wide neck with a rim that is flattened and everted at the top. A handle is attached below the rim. Bottle. Body likely piriform. Wide neck with a rim that is flared and flattened on top. Handle attached below the rim. A simple, small cup with a slightly incurved rim and a ring foot. The wall profile is gently convex.
+
+_Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
+
+### TSI Pucci XLV
+
+**Ware** TSI · **Origin** — · **Date** 44 BC–15 BC · **Shape** anfora (rim, wall, base, handle, foot, complete)
+
+**Cited** PDF p. 682 · Tavola CXXXIII no. 5 · drawing located
+
+A bottle with a globular body and cylindrical neck. Variants include a flat base on a low ring foot with a neck widening towards the rim (which is everted and decorated with three parallel grooves) and a ribbon handle attached to the neck and shoulder. Another variant has a higher neck, a triangular rim section, and a handle with a goat-head applique. Bottle with globular body and cylindrical neck. Two varieties listed: 1) Flat bottom on a low ring foot. Neck widening towards the rim. Protruding band rim decorated with three parallel grooves. Ribbon handle attached to neck and shoulder. 2) Similar to the previous but with a taller, less widening neck. Triangular section rim slightly raised. Circular section handle with a goat-head applique at the attachment point with the wall. Incised ring foot. A variant of the amphora form, showing a similar ovoid body and constricted neck with an everted rim. It features a different handle attachment style.
+
+**Cross-references** Petrisberg 16
+
+_Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
+
+### TSI Pucci XLVI
+
+**Ware** TSI · **Origin** Neviodunum · **Date** — · **Shape** ciotola (rim, wall, base, foot, complete)
+
+**Cited** PDF p. 684 · Tav. CXXXIV no. 1 · drawing located
+
+An inkwell (calamaio) with a flat base and a low ring foot. It features a central umbilication inside and a convex wall that rises to a raised collar on the upper face, which has a central hole. Inkwell. Flat bottom with a low ring foot and central umbilication on the interior. Convex wall attaching to the upper face (provided with a central hole) via a raised collar. Bowl with rounded body, slightly everted rim, and flat base.
+
+**Cross-references** Petru-Petru, p. 76, tav. XLI,3
+
+_Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
+
+### TSI Pucci XLVII
+
+**Ware** TSI · **Origin** Napoli, Museo Nazionale · **Date** — · **Shape** ciotola (rim, wall, base, handle, foot, complete)
+
+**Cited** PDF p. 684 · Tav. CXXXIV no. 2 · drawing located
+
+An inkwell (calamaio) with a low ring foot and cylindrical body. It has a central funnel-shaped circular hole and a small off-center aeration hole. It features two vertical handles. Inkwell with low ring foot. Cylindrical body. Funnel-shaped circular hole in the center and a small off-center aeration hole. Two vertical handles. Bowl with two handles, slightly everted rim, and flat base.
+
+**Cross-references** Pucci, tav. III,15
+
+_Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
+
+### TSI Pucci XLVIII
+
+**Ware** TSI · **Origin** Haltern · **Date** — · **Shape** lid (lid, rim, wall, base, knob, complete)
+
+**Cited** PDF p. 684 · Tav. CXXXIV no. 3 · drawing located
+
+Lid. Corresponds to type 17 of Haltern. Varieties include: 1) Truncated-conical shape with a circular grip at the summit. 2) Flat rim. Convex summit. 3) Vertical band rim, more or less inclined. Lid corresponding to Haltern type 17. Varieties include a truncated-conical form with a circular handle at the summit, and variants with a flat rim and convex top, or a vertical band rim. Flat disc lid with a central knob.
+
+**Cross-references** Loeschcke 1909, tav. X,17; Luni I, p. 317, tav. 64,5; Haltern 17
 
 _Extracted by vllm:Qwen/Qwen3.5-122B-A10B_
 

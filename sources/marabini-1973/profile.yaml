@@ -1,0 +1,14 @@
+# Marabini Moevs 1973 — source profile. Loaded by iaccm.ingest.profiles.
+# Forms I-LXXV encoded by hand in chat (records.yaml, from evidence/), not a Torch run.
+title: Marabini Moevs 1973 Cosa
+kind: site monograph (thin-walled pottery of Cosa)
+pdf: Marabini_Moevs_1973_Roman_Thin_Walled_Pottery_Cosa.pdf
+page_offset: -30  # varies (+5 to +31 over the book): each record gives page_pdf
+layout: entry-per-page
+cite_as: ["Marabini"]  # the Atlante cites "Marabini XV"; catalogue numbers "MARABINI 1973 ... n. 90"
+id_with_ware: false
+prompt: |
+  Not run on a model: records are written by hand in records.yaml. Forms are numbered in Roman
+  numerals ("FORM XV:") and discussed by period chapter; the drawings of all forms are on the
+  foldout at the end of the book (PDF pp. 400-405, overlapping strips). form_id is
+  "Marabini <numeral>"; ware is Thin-walled.

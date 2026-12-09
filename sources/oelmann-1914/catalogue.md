@@ -1,6 +1,6 @@
 # Oelmann 1914 Niederbieber — corrected catalogue
 
-_Generated 2026-12-07 by `iaccm report oelmann-1914` from `bundle/catalog.jsonl`. Do not edit by hand: corrections go in `sources/oelmann-1914/corrections.yaml`; then `iaccm apply-rules oelmann-1914` and re-run this report._
+_Generated 2026-12-09 by `iaccm report oelmann-1914` from `bundle/catalog.jsonl`. Do not edit by hand: corrections go in `sources/oelmann-1914/corrections.yaml`; then `iaccm apply-rules oelmann-1914` and re-run this report._
 
 ## Summary
 

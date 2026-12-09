@@ -1,6 +1,6 @@
 # Dragendorff 1895 Terra sigillata — corrected catalogue
 
-_Generated 2026-12-07 by `iaccm report dragendorff-1895` from `bundle/catalog.jsonl`. Do not edit by hand: corrections go in `sources/dragendorff-1895/corrections.yaml`; then `iaccm apply-rules dragendorff-1895` and re-run this report._
+_Generated 2026-12-09 by `iaccm report dragendorff-1895` from `bundle/catalog.jsonl`. Do not edit by hand: corrections go in `sources/dragendorff-1895/corrections.yaml`; then `iaccm apply-rules dragendorff-1895` and re-run this report._
 
 ## Summary
 

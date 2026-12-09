@@ -231,3 +231,46 @@ def test_dragendorff_pairs_and_letters_link_to_both_forms() -> None:
     assert [t.id for t in pair.targets] == ["Dragendorff 18", "Dragendorff 31"]
     assert [t.id for t in lettered.targets] == ["Dragendorff 46"]
     assert [t.id for t in spaced.targets] == ["Dragendorff 17"]
+
+
+def test_marabini_citations_by_form_and_catalogue_number() -> None:
+    """Marabini Moevs 1973 is cited by form (Roman or Arabic, lists, ranges) and by catalogue
+    number, resolved through evidence/catalogue.yaml; another year is another book."""
+    from iaccm.browse.index import marabini_forms
+    cat = {86: ["VIII"], 140: ["XXIX"], 407: []}
+    assert marabini_forms("Dressel 2-4", cat) is None
+    assert marabini_forms("MARABINI XV", cat) == ["Marabini XV"]
+    assert marabini_forms("MARABINI MOEVS 1973, forma VII", cat) == ["Marabini VII"]
+    assert marabini_forms("Marabini 1973, 36", cat) == ["Marabini XXXVI"]
+    assert marabini_forms("Marabini 73, 36", cat) == ["Marabini XXXVI"]
+    assert marabini_forms("Marabini 1973, 33 et 34", cat) == ["Marabini XXXIII", "Marabini XXXIV"]
+    assert marabini_forms("Marabini V/VI", cat) == ["Marabini V", "Marabini VI"]
+    assert marabini_forms("Marabini 1973, formes XXXIX à XLI", cat) == [
+        "Marabini XXXIX", "Marabini XL", "Marabini XLI"]
+    assert marabini_forms("Marabini 1973, tav. 8, n. 86", cat) == ["Marabini VIII"]
+    assert marabini_forms("Marabini 1973, tav. 44, n. 407", cat) == []
+    assert marabini_forms("MARABINI 1973, p. 87", cat) == []
+    assert marabini_forms("Marabini Moevs 1980, n. 15", cat) == []
+
+
+def test_marabini_records_file() -> None:
+    """The hand-encoded Marabini records: 76 forms, each drawn on the foldout but XLII bis."""
+    import yaml
+    path = config.get_settings().root / "sources" / "marabini-1973" / "records.yaml"
+    recs = yaml.safe_load(path.read_text(encoding="utf-8"))["records"]
+    assert len(recs) == 76 and len({r["id"] for r in recs}) == 76
+    drawn = [r for r in recs if r.get("figure_label") == "Foldout"]
+    assert {r["id"] for r in recs} - {r["id"] for r in drawn} == {"Marabini XLII bis"}
+    assert all(400 <= r["page_pdf"] <= 405 and len(r["bbox"]) == 4 for r in drawn)
+    by = {r["id"]: r for r in recs}
+    assert (by["Marabini I"]["date_start"], by["Marabini I"]["date_end"]) == (-175, -25)
+    assert (by["Marabini LXXV"]["date_start"], by["Marabini LXXV"]["date_end"]) == (41, 68)
+    assert "date_start" not in by["Marabini II"]
+
+
+def test_marabini_forms_sort_by_numeral() -> None:
+    from iaccm.report import natural_key
+    ids = ["Marabini X", "Marabini XLII bis", "Marabini IX", "Marabini XLIII", "Marabini XLII",
+           "Marabini I", "Marabini LXXV"]
+    assert sorted(ids, key=natural_key) == ["Marabini I", "Marabini IX", "Marabini X",
+        "Marabini XLII", "Marabini XLII bis", "Marabini XLIII", "Marabini LXXV"]

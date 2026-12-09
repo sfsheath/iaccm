@@ -76,6 +76,62 @@ _DRESSEL_IN_ID = re.compile(r"\b(?:Dressel|Dr\.?)\s?(\d+[A-Z]?(?:\s?[-/]\s?\d+[A
 _KAPITAN_IN_ID = re.compile(r"\bKap(?:it[äa]n)?\s?(II|I|[12])(?![\w])")
 
 
+# Marabini Moevs 1973 (Cosa thin-walled pottery) is cited by form ('Marabini XV', 'MARABINI 1973,
+# forma IX', 'Marabini 1973, 36', 'Marabini V/VI', 'formes XXXIX à XLI') and by catalogue number
+# ('Marabini 1973, tav. 8, n. 86'); a number is resolved to its form(s) through the source's
+# evidence/catalogue.yaml. Another year ('Marabini Moevs 1980') is another book: no link.
+_MARABINI = re.compile(r"(?i)\bmarabini\b")
+_MARABINI_NO = re.compile(r"(?i)\bn(?:o|r)?\.?\s*(\d+)")
+_MARABINI_NUM = re.compile(r"(?i)\b([ivxl]+|\d{1,2})\b(?:\s*(?:-|–|à|a|to)\s*\b([ivxl]+|\d{1,2})\b)?")
+MARABINI_MAX = 75
+
+
+def _arabic_to_roman(n: int) -> str:
+    out = ""
+    for v, r in ((50, "L"), (40, "XL"), (10, "X"), (9, "IX"), (5, "V"), (4, "IV"), (1, "I")):
+        while n >= v:
+            out, n = out + r, n - v
+    return out
+
+
+def marabini_forms(text: str, catalogue: Mapping[int, list[str]]) -> list[str] | None:
+    """Record ids ('Marabini XV') a Marabini Moevs 1973 citation names; None if the text is not a
+    Marabini citation; [] if it is but names no form (a page, another year)."""
+    if not _MARABINI.search(text):
+        return None
+    years = re.findall(r"\b(1[89]\d\d|20\d\d)\b", text)
+    if years and "1973" not in years:
+        return []
+    body = re.sub(r"\b(1973|73)\b", " ", _fold(text))
+    if m := _MARABINI_NO.search(body):  # catalogue number
+        return [f"Marabini {f}" for f in catalogue.get(int(m.group(1)), [])]
+    if re.search(r"(?i)\bp\.\s*\d", body):  # a page
+        return []
+    body = re.sub(r"(?i)\b(?:tav|pls?|fig)\.?\s*\d+", " ", body)
+    body = re.sub(r"(?i)\b(marabini|moevs|formes?|forma|form|et|and)\b", " ", body)
+    out: list[str] = []
+    for m in _MARABINI_NUM.finditer(body):
+        a = [_roman(m.group(i).lower()) if not m.group(i).isdigit() else int(m.group(i))
+             for i in (1, 2) if m.group(i)]
+        if not a or not all(a):
+            continue
+        lo, hi = a[0], a[-1]
+        for n in range(lo, hi + 1) if 0 <= hi - lo <= 10 else [lo]:
+            if 1 <= n <= MARABINI_MAX and (f := f"Marabini {_arabic_to_roman(n)}") not in out:
+                out.append(f)
+    return out
+
+
+def _load_marabini_catalogue() -> dict[int, list[str]]:
+    from ..config import get_settings
+    path = get_settings().root / "sources" / "marabini-1973" / "evidence" / "catalogue.yaml"
+    if not path.exists():
+        return {}
+    import yaml
+    data = yaml.safe_load(path.read_text(encoding="utf-8")) or {}
+    return {int(e["no"]): list(e.get("forms") or []) for e in data.get("catalogue", [])}
+
+
 def _fold(text: str) -> str:
     """Accents off, so 'Mezquíriz' and 'Çandarlı' keep their letters through ``_norm``."""
     text = text.replace("ı", "i")
@@ -203,6 +259,8 @@ class BrowseIndex:
             for k in self._keys(family_key(r.id), r):
                 if r not in self._family[k]:
                     self._family[k].append(r)
+        self._marabini_cat = _load_marabini_catalogue() if any(
+            i.startswith("Marabini ") for i in self.by_id) else {}
         self._cited_by: dict[str, list[tuple[FormRecord, str]]] = defaultdict(list)
         self._links: dict[str, list[RefLink]] = {}
         for r in self.records:
@@ -252,6 +310,10 @@ class BrowseIndex:
                         found.append(r)
             if found:
                 return RefLink(text, sorted(found, key=lambda r: natural_key(r.id)), "exact")
+        forms = marabini_forms(text, self._marabini_cat)
+        if forms is not None:
+            found = [self.by_id[f] for f in forms if f in self.by_id and self.by_id[f] is not exclude]
+            return RefLink(text, found, "exact" if found else "none")
         link = self._resolve(ref_key(text).split(), exclude)
         if link.match == "none" and exclude is not None and exclude.ware:
             link = self._resolve(ref_key(f"{exclude.ware} {text}").split(), exclude)

@@ -1,6 +1,6 @@
 # DICOCER (Lattara 6) — corrected catalogue
 
-_Generated 2026-12-07 by `iaccm report dicocer` from `bundle/catalog.jsonl`. Do not edit by hand: corrections go in `sources/dicocer/corrections.yaml`; then `iaccm apply-rules dicocer` and re-run this report._
+_Generated 2026-12-09 by `iaccm report dicocer` from `bundle/catalog.jsonl`. Do not edit by hand: corrections go in `sources/dicocer/corrections.yaml`; then `iaccm apply-rules dicocer` and re-run this report._
 
 ## Summary
 

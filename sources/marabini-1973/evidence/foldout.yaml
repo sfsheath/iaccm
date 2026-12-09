@@ -1,0 +1,82 @@
+# Marabini Moevs 1973, foldout (PDF pp. 400-405, scale 1:3): the drawing of each form.
+# Boxes: the ink of each drawing (with its label), found by whitespace gaps on the page at
+# 100 dpi; the form of each box read on the page images in review (2026-12-08) — the OCR of the
+# labels is unreliable. The six pages are overlapping strips of one sheet: a form drawn across a
+# join appears on both, cut. The copy kept is the one whose profile side (left of the axis) is
+# whole; cut_at_edge marks the 14 whose exterior half runs off the page.
+drawings:
+- {form: I, pdf: 400, bbox: [0.0843, 0.0566, 0.2357, 0.2604]}
+- {form: II, pdf: 400, bbox: [0.3457, 0.0576, 0.4943, 0.2572]}
+- {form: III, pdf: 400, bbox: [0.6271, 0.0566, 0.8057, 0.2284]}
+- {form: IV, pdf: 400, bbox: [0.8657, 0.0587, 1.0, 0.2284], cut_at_edge: true}
+- {form: V, pdf: 400, bbox: [0.0829, 0.3159, 0.2571, 0.4685]}
+- {form: VI, pdf: 400, bbox: [0.32, 0.3362, 0.4957, 0.4685]}
+- {form: VII, pdf: 400, bbox: [0.6214, 0.3074, 0.7714, 0.4674]}
+- {form: VIII, pdf: 400, bbox: [0.8543, 0.3202, 1.0, 0.4707], cut_at_edge: true}
+- {form: IX, pdf: 400, bbox: [0.0829, 0.5326, 0.27, 0.7108]}
+- {form: X, pdf: 400, bbox: [0.3543, 0.5646, 0.4986, 0.7118]}
+- {form: XI, pdf: 400, bbox: [0.5957, 0.5336, 0.78, 0.6958]}
+- {form: XII, pdf: 401, bbox: [0.0071, 0.5731, 0.1457, 0.7097]}
+- {form: XIII, pdf: 400, bbox: [0.0743, 0.7737, 0.2871, 0.937]}
+- {form: XIV, pdf: 400, bbox: [0.4343, 0.7609, 0.6686, 0.9381]}
+- {form: XV, pdf: 400, bbox: [0.7629, 0.7353, 1.0, 0.9413], cut_at_edge: true}
+- {form: XVI, pdf: 401, bbox: [0.2871, 0.0544, 0.5114, 0.2134]}
+- {form: XVII, pdf: 401, bbox: [0.6571, 0.0555, 0.8429, 0.2412]}
+- {form: XVIII, pdf: 402, bbox: [0.2043, 0.0587, 0.3443, 0.2465]}
+- {form: XIX, pdf: 401, bbox: [0.2786, 0.3052, 0.4786, 0.3789]}
+- {form: XX, pdf: 401, bbox: [0.5386, 0.2785, 0.9, 0.4173]}
+- {form: XXI, pdf: 402, bbox: [0.0586, 0.2956, 0.3386, 0.4109]}
+- {form: XXII, pdf: 401, bbox: [0.2743, 0.4472, 0.4986, 0.5592]}
+- {form: XXIII, pdf: 401, bbox: [0.6386, 0.4632, 0.8486, 0.5539]}
+- {form: XXIV, pdf: 402, bbox: [0.1657, 0.4525, 0.3371, 0.5582]}
+- {form: XXV, pdf: 401, bbox: [0.2786, 0.6019, 0.5714, 0.7172]}
+- {form: XXVI, pdf: 401, bbox: [0.6143, 0.5987, 0.88, 0.714]}
+- {form: XXVII, pdf: 402, bbox: [0.0814, 0.6094, 0.34, 0.7161]}
+- {form: XXVIII, pdf: 401, bbox: [0.2771, 0.7449, 0.6229, 0.9392]}
+- {form: XXIX, pdf: 401, bbox: [0.6529, 0.8164, 1.0, 0.9424], cut_at_edge: true}
+- {form: XXX, pdf: 402, bbox: [0.1814, 0.7898, 0.34, 0.9456]}
+- {form: XXXI, pdf: 402, bbox: [0.4729, 0.0566, 0.6686, 0.2081]}
+- {form: XXXII, pdf: 402, bbox: [0.85, 0.0576, 1.0, 0.2327], cut_at_edge: true}
+- {form: XXXIII, pdf: 403, bbox: [0.3557, 0.0555, 0.53, 0.1974]}
+- {form: XXXIV, pdf: 402, bbox: [0.4743, 0.2487, 0.6714, 0.4077]}
+- {form: XXXV, pdf: 402, bbox: [0.87, 0.2753, 1.0, 0.4077], cut_at_edge: true}
+- {form: XXXVI, pdf: 403, bbox: [0.28, 0.286, 0.5314, 0.4077]}
+- {form: XXXVII, pdf: 402, bbox: [0.4743, 0.4973, 0.7329, 0.5752]}
+- {form: XXXVIII, pdf: 402, bbox: [0.8143, 0.4653, 1.0, 0.5699], cut_at_edge: true}
+- {form: XXXIX, pdf: 403, bbox: [0.3286, 0.4845, 0.53, 0.5667]}
+- {form: XL, pdf: 402, bbox: [0.4743, 0.6724, 0.68, 0.7428]}
+- {form: XLI, pdf: 402, bbox: [0.8029, 0.6318, 1.0, 0.7449], cut_at_edge: true}
+- {form: XLII, pdf: 403, bbox: [0.2843, 0.6403, 0.5314, 0.746]}
+- {form: XLIII, pdf: 402, bbox: [0.4757, 0.8356, 0.7314, 0.9392]}
+- {form: XLIV, pdf: 402, bbox: [0.8143, 0.8303, 1.0, 0.9402], cut_at_edge: true}
+- {form: XLV, pdf: 403, bbox: [0.3671, 0.7748, 0.5329, 0.9424]}
+- {form: XLVI, pdf: 403, bbox: [0.6714, 0.0555, 0.8914, 0.19]}
+- {form: XLVII, pdf: 404, bbox: [0.1729, 0.0587, 0.3971, 0.2124]}
+- {form: XLVIII, pdf: 404, bbox: [0.5229, 0.0566, 0.7286, 0.1772]}
+- {form: XLIX, pdf: 403, bbox: [0.6714, 0.2487, 0.9957, 0.3447]}
+- {form: L, pdf: 404, bbox: [0.1657, 0.2412, 0.3814, 0.3927]}
+- {form: LI, pdf: 404, bbox: [0.5043, 0.2305, 0.7286, 0.3842]}
+- {form: LII, pdf: 403, bbox: [0.6714, 0.4301, 0.8729, 0.5827]}
+- {form: LIII, pdf: 404, bbox: [0.08, 0.4472, 0.3229, 0.5219]}
+- {form: LIV, pdf: 404, bbox: [0.4143, 0.4248, 0.7286, 0.5496]}
+- {form: LV, pdf: 403, bbox: [0.67, 0.619, 0.8786, 0.7268]}
+- {form: LVI, pdf: 404, bbox: [0.0871, 0.5688, 0.3557, 0.7247]}
+- {form: LVII, pdf: 404, bbox: [0.4443, 0.6222, 0.73, 0.7268]}
+- {form: LVIII, pdf: 403, bbox: [0.6686, 0.7791, 0.8343, 0.9338]}
+- {form: LIX, pdf: 404, bbox: [0.1729, 0.7652, 0.3857, 0.9381]}
+- {form: LX, pdf: 404, bbox: [0.5529, 0.7684, 0.7257, 0.9413]}
+- {form: LXI, pdf: 404, bbox: [0.8643, 0.0587, 1.0, 0.1537], cut_at_edge: true}
+- {form: LXII, pdf: 405, bbox: [0.3343, 0.064, 0.58, 0.1676]}
+- {form: LXIII, pdf: 405, bbox: [0.6886, 0.0555, 0.9257, 0.1686]}
+- {form: LXIV, pdf: 404, bbox: [0.8643, 0.2497, 1.0, 0.3629], cut_at_edge: true}
+- {form: LXV, pdf: 405, bbox: [0.3143, 0.2423, 0.6029, 0.3618]}
+- {form: LXVI, pdf: 405, bbox: [0.6757, 0.2551, 0.9257, 0.3607]}
+- {form: LXVII, pdf: 404, bbox: [0.8657, 0.4365, 1.0, 0.5475], cut_at_edge: true}
+- {form: LXVIII, pdf: 405, bbox: [0.3571, 0.3917, 0.5814, 0.5464]}
+- {form: LXIX, pdf: 405, bbox: [0.7814, 0.4088, 0.9257, 0.5422]}
+- {form: LXX, pdf: 404, bbox: [0.8657, 0.6201, 1.0, 0.7332], cut_at_edge: true}
+- {form: LXXI, pdf: 405, bbox: [0.3571, 0.5945, 0.5543, 0.7343]}
+- {form: LXXII, pdf: 405, bbox: [0.7671, 0.6105, 0.9243, 0.7332]}
+- {form: LXXIII, pdf: 404, bbox: [0.8643, 0.8581, 1.0, 0.9392], cut_at_edge: true}
+- {form: LXXIV, pdf: 405, bbox: [0.3457, 0.7801, 0.5686, 0.9381]}
+- {form: LXXV, pdf: 405, bbox: [0.68, 0.7652, 0.9257, 0.9381]}

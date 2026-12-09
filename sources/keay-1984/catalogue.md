@@ -1,6 +1,6 @@
 # Keay 1984 Late Roman Amphorae — corrected catalogue
 
-_Generated 2026-12-07 by `iaccm report keay-1984` from `bundle/catalog.jsonl`. Do not edit by hand: corrections go in `sources/keay-1984/corrections.yaml`; then `iaccm apply-rules keay-1984` and re-run this report._
+_Generated 2026-12-09 by `iaccm report keay-1984` from `bundle/catalog.jsonl`. Do not edit by hand: corrections go in `sources/keay-1984/corrections.yaml`; then `iaccm apply-rules keay-1984` and re-run this report._
 
 ## Summary
 

@@ -1,0 +1,11 @@
+# Review of the automatically generated 3D shapes for Marabini Moevs 1973 (`iaccm shapes --source
+# marabini-1973`; docs/shapes.md). Drawings: the foldout (evidence/foldout.yaml). Reviewed
+# 2026-12-08 against the QA images (index/shapes/marabini-1973/) and the foldout crops.
+# 12 forms failed to model (no axis found, or the interior leaks): III, IV, XX, XXI, XXIII,
+# XXVIII, XXXVI, XLVI, LVII, LXV, LXXII, LXXV. Handles drawn on the elevation (right) side only
+# are not modelled (one-handled jugs and mugs: XIV, XV, XLVII, XLVIII, L, LI, LVI, LVIII, LIX,
+# LXVIII, LXX).
+rejected:
+  "Marabini XL": "shallow cup with a handle; wall misread as a flat outline with a stray line"
+no_handles:
+  "Marabini LXIX": "the thumb-impressed dimple of the wall taken for a handle"

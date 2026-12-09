@@ -1,0 +1,912 @@
+# Marabini Moevs 1973 forms, from the OCR text layer (textlayer.py); do not edit by
+# hand. Every heading of a form: PDF page, printed page, chapter (period, ware), the
+# dated phrase of a Republican heading, the catalogue numbers it lists.
+forms:
+- form: I
+  headings:
+  - pdf: 39
+    page: 49
+    period: Republican
+    ware: unglazed
+    date: second quarter of the II century B.C. to the end of the third quarter of the I century B.C.
+    nos: 1-24
+  - pdf: 83
+    page: 94
+    period: Republican
+    ware: black lacquered
+    nos: 149-151
+- form: II
+  headings:
+  - pdf: 48
+    page: 58
+    period: Republican
+    ware: unglazed
+    nos: '25'
+- form: III
+  headings:
+  - pdf: 48
+    page: 58
+    period: Republican
+    ware: unglazed
+    date: middle of the II century B.C. to the middle of the I century B.C.
+    nos: 26-35
+- form: IV
+  headings:
+  - pdf: 49
+    page: 59
+    period: Republican
+    ware: unglazed
+    date: middle of the II century B.C. to the early Augustan period
+    nos: 36-54
+  - pdf: 84
+    page: 95
+    period: Republican
+    ware: black lacquered
+    nos: '152'
+- form: V
+  headings:
+  - pdf: 52
+    page: 62
+    period: Republican
+    ware: unglazed
+    date: from the beginning of the I century B.C.
+    nos: 55-59
+  - pdf: 88
+    page: 100
+    period: Augustan
+    ware: unglazed
+    nos: 157-158
+  - pdf: 211
+    page: 237
+    period: Claudian-Neronian
+    ware: unglazed
+    nos: '430'
+- form: VI
+  headings:
+  - pdf: 53
+    page: 63
+    period: Republican
+    ware: unglazed
+    date: from the beginning of the I century B.C.
+    nos: 60-63
+  - pdf: 88
+    page: 100
+    period: Augustan
+    ware: unglazed
+    nos: 159-160
+  - pdf: 221
+    page: 249
+    period: Claudian-Neronian
+    ware: glazed
+    nos: 443-448
+- form: VII
+  headings:
+  - pdf: 56
+    page: 66
+    period: Republican
+    ware: unglazed
+    date: end of the first quarter of the I century B.C. to the early Augustan period
+    nos: 69-78
+  - pdf: 78
+    page: 88
+    period: Republican
+    ware: unglazed
+  - pdf: 84
+    page: 95
+    period: Republican
+    ware: black lacquered
+    nos: 154-155
+- form: VIII
+  headings:
+  - pdf: 59
+    page: 69
+    period: Republican
+    ware: unglazed
+    date: probably third quarter of the I century B.C.
+    nos: '86'
+  - pdf: 128
+    page: 145
+    period: Augustan
+    ware: proto-orange glaze
+    nos: 233-234
+  - pdf: 141
+    page: 159
+    period: Tiberian-early Claudian
+    ware: unglazed
+    nos: '273'
+  - pdf: 185
+    page: 206
+    period: Tiberian-early Claudian
+    ware: orange glaze
+    nos: '397'
+  - pdf: 201
+    page: 223
+    period: Early Imperial
+    ware: gray ware
+    nos: '414'
+- form: IX
+  headings:
+  - pdf: 60
+    page: 70
+    period: Republican
+    ware: unglazed
+    date: I century B.C.
+    nos: 87-88
+- form: X
+  headings:
+  - pdf: 61
+    page: 71
+    period: Republican
+    ware: unglazed
+    date: second and third quarters of the I century B.C.
+    nos: 89-94
+- form: XI
+  headings:
+  - pdf: 63
+    page: 73
+    period: Republican
+    ware: unglazed
+    date: third quarter of the I century B.C.
+    nos: '95'
+- form: XII
+  headings:
+  - pdf: 64
+    page: 74
+    period: Republican
+    ware: unglazed
+    date: third quarter of the I century B.C.
+    nos: '96'
+- form: XIII
+  headings:
+  - pdf: 64
+    page: 74
+    period: Republican
+    ware: unglazed
+    date: second half of the I century B.C.
+    nos: 97-98
+- form: XIV
+  headings:
+  - pdf: 65
+    page: 75
+    period: Republican
+    ware: unglazed
+    date: I century B.C.
+    nos: 99-103
+- form: XV
+  headings:
+  - pdf: 66
+    page: 76
+    period: Republican
+    ware: unglazed
+    date: I century B.C.
+    nos: 104-106
+  - pdf: 88
+    page: 100
+    period: Augustan
+    ware: unglazed
+    nos: 157-158
+  - pdf: 138
+    page: 156
+    period: Tiberian-early Claudian
+    ware: unglazed
+    nos: 259-272
+  - pdf: 154
+    page: 174
+    period: Tiberian-early Claudian
+    ware: metallic glaze
+    nos: 304-306
+  - pdf: 154
+    page: 174
+    period: Tiberian-early Claudian
+    ware: metallic glaze
+    nos: 307-309
+- form: XVI
+  headings:
+  - pdf: 66
+    page: 76
+    period: Republican
+    ware: unglazed
+    date: I century B.C.
+- form: XVII
+  headings:
+  - pdf: 67
+    page: 77
+    period: Republican
+    ware: unglazed
+    date: second quarter of the II century B.C. to the Claudian period
+    nos: 109-113
+  - pdf: 68
+    page: 78
+    period: Republican
+    ware: unglazed
+    nos: '111'
+- form: XVIII
+  headings:
+  - pdf: 69
+    page: 79
+    period: Republican
+    ware: unglazed
+    date: 150-75 B.C.
+    nos: '114'
+- form: XIX
+  headings:
+  - pdf: 69
+    page: 79
+    period: Republican
+    ware: unglazed
+    date: third quarter of the I century B.C.
+    nos: '115'
+- form: XX
+  headings:
+  - pdf: 69
+    page: 79
+    period: Republican
+    ware: unglazed
+    date: first quarter of the I century B.C.
+    nos: 116-117
+- form: XXI
+  headings:
+  - pdf: 69
+    page: 79
+    period: Republican
+    ware: unglazed
+    date: first-second quarter, I century B.C.
+    nos: '118'
+- form: XXII
+  headings:
+  - pdf: 70
+    page: 80
+    period: Republican
+    ware: unglazed
+    date: 150-75 B.C.
+    nos: '119'
+  - pdf: 93
+    page: 105
+    period: Augustan
+    ware: unglazed
+    nos: 176-179
+- form: XXIII
+  headings:
+  - pdf: 70
+    page: 80
+    period: Republican
+    ware: unglazed
+    date: second and third quarters of the I century B.C.
+    nos: '120'
+- form: XXIV
+  headings:
+  - pdf: 70
+    page: 80
+    period: Republican
+    ware: unglazed
+    date: 150-75 B.C.
+    nos: '121'
+- form: XXV
+  headings:
+  - pdf: 71
+    page: 81
+    period: Republican
+    ware: unglazed
+    date: from the first quarter of the I century B.C.
+    nos: 122-129
+  - pdf: 73
+    page: 83
+    period: Republican
+    ware: unglazed
+  - pdf: 145
+    page: 163
+    period: Tiberian-early Claudian
+    ware: unglazed
+    nos: 287-288
+  - pdf: 200
+    page: 222
+    period: Early Imperial
+    ware: gray ware
+    nos: '413'
+  - pdf: 228
+    page: 256
+    period: Claudian-Neronian
+    ware: glazed
+    nos: 489-490
+- form: XXVI
+  headings:
+  - pdf: 75
+    page: 85
+    period: Republican
+    ware: unglazed
+    date: third quarter of the I century B. C.
+    nos: 130-131
+- form: XXVII
+  headings:
+  - pdf: 76
+    page: 86
+    period: Republican
+    ware: unglazed
+    date: second and third quarters of the I century B. C.
+    nos: 132-133
+  - pdf: 117
+    page: 132
+    period: Augustan
+    ware: metallic glaze
+    nos: '217'
+  - pdf: 145
+    page: 163
+    period: Tiberian-early Claudian
+    ware: unglazed
+    nos: '289'
+- form: XXVIII
+  headings:
+  - pdf: 77
+    page: 87
+    period: Republican
+    ware: unglazed
+    date: first quarter-third quarter of the I century B. C.
+    nos: 134-139
+- form: XXIX
+  headings:
+  - pdf: 78
+    page: 88
+    period: Republican
+    ware: unglazed
+    nos: '140'
+- form: XXX
+  headings:
+  - pdf: 84
+    page: 95
+    period: Republican
+    ware: black lacquered
+    nos: '156'
+- form: XXXI
+  headings:
+  - pdf: 88
+    page: 100
+    period: Augustan
+    ware: unglazed
+    nos: '161'
+- form: XXXII
+  headings:
+  - pdf: 89
+    page: 101
+    period: Augustan
+    ware: unglazed
+    nos: 162-168
+  - pdf: 141
+    page: 159
+    period: Tiberian-early Claudian
+    ware: unglazed
+    nos: '274'
+  - pdf: 202
+    page: 224
+    period: Early Imperial
+    ware: gray ware
+    nos: 415-416
+- form: XXXIII
+  headings:
+  - pdf: 90
+    page: 102
+    period: Augustan
+    ware: unglazed
+    nos: 169-171
+  - pdf: 156
+    page: 176
+    period: Tiberian-early Claudian
+    ware: metallic glaze
+    nos: 314-315
+  - pdf: 186
+    page: 207
+    period: Tiberian-early Claudian
+    ware: orange glaze
+    nos: '398'
+- form: XXXIV
+  headings:
+  - pdf: 92
+    page: 104
+    period: Augustan
+    ware: unglazed
+    nos: '172'
+- form: XXXV
+  headings:
+  - pdf: 92
+    page: 104
+    period: Augustan
+    ware: unglazed
+    nos: 173-175
+- form: XXXVI
+  headings:
+  - pdf: 91
+    page: 103
+    period: Augustan
+    ware: unglazed
+  - pdf: 94
+    page: 106
+    period: Augustan
+    ware: unglazed
+    nos: 180-194
+  - pdf: 117
+    page: 132
+    period: Augustan
+    ware: metallic glaze
+    nos: 218-232
+  - pdf: 130
+    page: 147
+    period: Augustan
+    ware: proto-orange glaze
+    nos: 238-239
+  - pdf: 141
+    page: 159
+    period: Tiberian-early Claudian
+    ware: unglazed
+    nos: 275-280
+  - pdf: 156
+    page: 176
+    period: Tiberian-early Claudian
+    ware: metallic glaze
+    nos: 316-332
+  - pdf: 173
+    page: 194
+    period: Tiberian-early Claudian
+    ware: orange glaze
+    nos: 376-379
+  - pdf: 198
+    page: 220
+    period: Early Imperial
+    ware: gray ware
+    nos: 408-412
+  - pdf: 203
+    page: 225
+    period: Early Imperial
+    ware: gray ware
+    nos: 418-419
+  - pdf: 204
+    page: 226
+    period: Early Imperial
+    ware: gray ware
+    nos: 424-426
+  - pdf: 213
+    page: 239
+    period: Claudian-Neronian
+    ware: unglazed
+    nos: '438'
+  - pdf: 226
+    page: 254
+    period: Claudian-Neronian
+    ware: glazed
+    nos: '479'
+- form: XXXVII
+  headings:
+  - pdf: 99
+    page: 111
+    period: Augustan
+    ware: unglazed
+    nos: 195-197
+- form: XXXVIII
+  headings:
+  - pdf: 100
+    page: 112
+    period: Augustan
+    ware: unglazed
+    nos: 198-199
+  - pdf: 144
+    page: 162
+    period: Tiberian-early Claudian
+    ware: unglazed
+    nos: '284'
+- form: XXXIX
+  headings:
+  - pdf: 100
+    page: 112
+    period: Augustan
+    ware: unglazed
+    nos: 200-201
+  - pdf: 112
+    page: 127
+    period: Augustan
+    ware: metallic glaze
+  - pdf: 183
+    page: 204
+    period: Tiberian-early Claudian
+    ware: orange glaze
+    nos: 391-393
+  - pdf: 225
+    page: 253
+    period: Claudian-Neronian
+    ware: glazed
+    nos: 470-474
+- form: XL
+  headings:
+  - pdf: 101
+    page: 113
+    period: Augustan
+    ware: unglazed
+    nos: 202-205
+- form: XLI
+  headings:
+  - pdf: 102
+    page: 114
+    period: Augustan
+    ware: unglazed
+    nos: 206-208
+  - pdf: 104
+    page: 116
+    period: Augustan
+    ware: unglazed
+  - pdf: 202
+    page: 224
+    period: Early Imperial
+    ware: gray ware
+    nos: '417'
+- form: XLII
+  headings:
+  - pdf: 112
+    page: 127
+    period: Augustan
+    ware: metallic glaze
+    nos: 209-213
+  - pdf: 160
+    page: 180
+    period: Tiberian-early Claudian
+    ware: metallic glaze
+    nos: 334-354
+  - pdf: 163
+    page: 183
+    period: Tiberian-early Claudian
+    ware: metallic glaze
+  - pdf: 177
+    page: 198
+    period: Tiberian-early Claudian
+    ware: orange glaze
+    nos: 381-384
+  - pdf: 203
+    page: 225
+    period: Early Imperial
+    ware: gray ware
+    nos: 420-423
+  - pdf: 226
+    page: 254
+    period: Claudian-Neronian
+    ware: glazed
+    nos: 475-478
+  - pdf: 228
+    page: 256
+    period: Claudian-Neronian
+    ware: glazed
+    nos: '488'
+- form: XLII bis
+  headings:
+  - pdf: 160
+    page: 180
+    period: Tiberian-early Claudian
+    ware: metallic glaze
+    nos: 334-354
+- form: XLIII
+  headings:
+  - pdf: 116
+    page: 131
+    period: Augustan
+    ware: metallic glaze
+    nos: '214'
+- form: XLIV
+  headings:
+  - pdf: 116
+    page: 131
+    period: Augustan
+    ware: metallic glaze
+    nos: 215-216
+  - pdf: 146
+    page: 164
+    period: Tiberian-early Claudian
+    ware: unglazed
+    nos: '290'
+  - pdf: 184
+    page: 205
+    period: Tiberian-early Claudian
+    ware: orange glaze
+    nos: '395'
+- form: XLV
+  headings:
+  - pdf: 129
+    page: 146
+    period: Augustan
+    ware: proto-orange glaze
+    nos: '235'
+- form: XLVI
+  headings:
+  - pdf: 172
+    page: 193
+    period: Tiberian-early Claudian
+    ware: orange glaze
+    nos: 372-375
+  - pdf: 222
+    page: 250
+    period: Claudian-Neronian
+    ware: glazed
+    nos: '449'
+- form: XLVII
+  headings:
+  - pdf: 130
+    page: 147
+    period: Augustan
+    ware: proto-orange glaze
+    nos: '237'
+  - pdf: 154
+    page: 174
+    period: Tiberian-early Claudian
+    ware: metallic glaze
+    nos: 307-309
+  - pdf: 170
+    page: 191
+    period: Tiberian-early Claudian
+    ware: orange glaze
+    nos: '368'
+  - pdf: 215
+    page: 241
+    period: Claudian-Neronian
+    ware: pale clay
+    nos: 439-440
+  - pdf: 222
+    page: 250
+    period: Claudian-Neronian
+    ware: glazed
+    nos: 452-453
+- form: XLVIII
+  headings:
+  - pdf: 131
+    page: 148
+    period: Augustan
+    ware: proto-orange glaze
+    nos: '242'
+- form: XLIX
+  headings:
+  - pdf: 132
+    page: 149
+    period: Augustan
+    ware: proto-orange glaze
+    nos: '243'
+- form: L
+  headings:
+  - pdf: 135
+    page: 153
+    period: Tiberian-early Claudian
+    ware: unglazed
+    nos: 245-248
+  - pdf: 136
+    page: 154
+    period: Tiberian-early Claudian
+    ware: unglazed
+    nos: 249-258
+- form: LI
+  headings:
+  - pdf: 137
+    page: 155
+    period: Tiberian-early Claudian
+    ware: unglazed
+  - pdf: 171
+    page: 192
+    period: Tiberian-early Claudian
+    ware: orange glaze
+    nos: 370-371
+  - pdf: 205
+    page: 227
+    period: Early Imperial
+    ware: gray ware
+    nos: 427-429
+- form: LII
+  headings:
+  - pdf: 142
+    page: 160
+    period: Tiberian-early Claudian
+    ware: unglazed
+    nos: 281-282
+- form: LIII
+  headings:
+  - pdf: 143
+    page: 161
+    period: Tiberian-early Claudian
+    ware: unglazed
+    nos: '283'
+  - pdf: 175
+    page: 196
+    period: Tiberian-early Claudian
+    ware: orange glaze
+    nos: '380'
+  - pdf: 175
+    page: 196
+    period: Tiberian-early Claudian
+    ware: orange glaze
+    nos: '380'
+- form: LIV
+  headings:
+  - pdf: 144
+    page: 162
+    period: Tiberian-early Claudian
+    ware: unglazed
+    nos: '285'
+  - pdf: 153
+    page: 173
+    period: Tiberian-early Claudian
+    ware: metallic glaze
+  - pdf: 159
+    page: 179
+    period: Tiberian-early Claudian
+    ware: metallic glaze
+    nos: '333'
+  - pdf: 159
+    page: 179
+    period: Tiberian-early Claudian
+    ware: metallic glaze
+- form: LV
+  headings:
+  - pdf: 144
+    page: 162
+    period: Tiberian-early Claudian
+    ware: unglazed
+    nos: '286'
+  - pdf: 145
+    page: 163
+    period: Tiberian-early Claudian
+    ware: unglazed
+    nos: 287-288
+- form: LVI
+  headings:
+  - pdf: 146
+    page: 164
+    period: Tiberian-early Claudian
+    ware: unglazed
+    nos: 291-299
+- form: LVII
+  headings:
+  - pdf: 149
+    page: 167
+    period: Tiberian-early Claudian
+    ware: unglazed
+- form: LVIII
+  headings:
+  - pdf: 150
+    page: 168
+    period: Tiberian-early Claudian
+    ware: unglazed
+    nos: 301-303
+- form: LIX
+  headings:
+  - pdf: 155
+    page: 175
+    period: Tiberian-early Claudian
+    ware: metallic glaze
+    nos: 310-311
+- form: LX
+  headings:
+  - pdf: 155
+    page: 175
+    period: Tiberian-early Claudian
+    ware: metallic glaze
+    nos: 312-313
+  - pdf: 222
+    page: 250
+    period: Claudian-Neronian
+    ware: glazed
+    nos: 450-451
+- form: LXI
+  headings:
+  - pdf: 162
+    page: 182
+    period: Tiberian-early Claudian
+    ware: metallic glaze
+    nos: '355'
+  - pdf: 182
+    page: 203
+    period: Tiberian-early Claudian
+    ware: orange glaze
+    nos: 388-390
+- form: LXII
+  headings:
+  - pdf: 163
+    page: 183
+    period: Tiberian-early Claudian
+    ware: metallic glaze
+    nos: '363'
+- form: LXIII
+  headings:
+  - pdf: 184
+    page: 205
+    period: Tiberian-early Claudian
+    ware: orange glaze
+    nos: '394'
+  - pdf: 213
+    page: 239
+    period: Claudian-Neronian
+    ware: unglazed
+    nos: 435-437
+  - pdf: 224
+    page: 252
+    period: Claudian-Neronian
+    ware: glazed
+    nos: 459-469
+- form: LXIV
+  headings:
+  - pdf: 164
+    page: 184
+    period: Tiberian-early Claudian
+    ware: metallic glaze
+    nos: '366'
+- form: LXV
+  headings:
+  - pdf: 165
+    page: 185
+    period: Tiberian-early Claudian
+    ware: metallic glaze
+    nos: '367'
+- form: LXVI
+  headings:
+  - pdf: 181
+    page: 202
+    period: Tiberian-early Claudian
+    ware: orange glaze
+    nos: 385-387
+- form: LXVII
+  headings:
+  - pdf: 184
+    page: 205
+    period: Tiberian-early Claudian
+    ware: orange glaze
+    nos: '396'
+  - pdf: 226
+    page: 254
+    period: Claudian-Neronian
+    ware: glazed
+    nos: 481-486
+- form: LXVIII
+  headings:
+  - pdf: 211
+    page: 237
+    period: Claudian-Neronian
+    ware: unglazed
+    nos: 431-433
+- form: LXIX
+  headings:
+  - pdf: 212
+    page: 238
+    period: Claudian-Neronian
+    ware: unglazed
+    nos: '434'
+- form: LXX
+  headings:
+  - pdf: 223
+    page: 251
+    period: Claudian-Neronian
+    ware: glazed
+    nos: '454'
+- form: LXXI
+  headings:
+  - pdf: 223
+    page: 251
+    period: Claudian-Neronian
+    ware: glazed
+    nos: 455-457
+- form: LXXII
+  headings:
+  - pdf: 223
+    page: 251
+    period: Claudian-Neronian
+    ware: glazed
+    nos: '458'
+- form: LXXIII
+  headings:
+  - pdf: 226
+    page: 254
+    period: Claudian-Neronian
+    ware: glazed
+    nos: '480'
+- form: LXXIV
+  headings:
+  - pdf: 227
+    page: 255
+    period: Claudian-Neronian
+    ware: glazed
+    nos: '487'
+- form: LXXV
+  headings:
+  - pdf: 229
+    page: 257
+    period: Claudian-Neronian
+    ware: glazed
+    nos: '491'

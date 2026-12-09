@@ -1,0 +1,494 @@
+# Marabini Moevs 1973 catalogue: vase number → form(s), plates, text page
+# (textlayer.py).
+catalogue:
+- {'no': 1, forms: [I], plates: [1, 55], page: 49, pdf: 231}
+- {'no': 2, forms: [I], plates: [1, 55], page: 49, pdf: 231}
+- {'no': 3, forms: [I], plates: [1, 55], page: 49, pdf: 231}
+- {'no': 4, forms: [I], plates: [1, 55], page: 49, pdf: 231}
+- {'no': 5, forms: [I], plates: [1], page: 49, pdf: 231}
+- {'no': 6, forms: [I], plates: [1, 55], page: 49, pdf: 231}
+- {'no': 7, forms: [I], plates: [55], page: 49, pdf: 231}
+- {'no': 8, forms: [I], plates: [1], page: 49, pdf: 231}
+- {'no': 9, forms: [I], plates: [1, 55], page: 49, pdf: 232}
+- {'no': 10, forms: [I], plates: [1, 55], page: 49, pdf: 232}
+- {'no': 11, forms: [I], plates: [2, 55], page: 49, pdf: 232}
+- {'no': 12, forms: [I], plates: [2, 55], page: 49, pdf: 232}
+- {'no': 13, forms: [I], plates: [2, 56], page: 49, pdf: 232}
+- {'no': 14, forms: [I], plates: [2, 56], page: 49, pdf: 232}
+- {'no': 15, forms: [I], plates: [2, 56], page: 49, pdf: 232}
+- {'no': 16, forms: [I], plates: [2, 56], page: 49, pdf: 232}
+- {'no': 17, forms: [I], plates: [2, 56], page: 49, pdf: 232}
+- {'no': 18, forms: [I], plates: [56], page: 49, pdf: 232}
+- {'no': 19, forms: [I], plates: [2, 56], page: 49, pdf: 233}
+- {'no': 20, forms: [I], plates: [2, 56], page: 49, pdf: 233}
+- {'no': 21, forms: [I], plates: [2, 56], page: 49, pdf: 233}
+- {'no': 22, forms: [I], plates: [2, 56], page: 49, pdf: 233}
+- {'no': 23, forms: [I], plates: [3], page: 49, pdf: 233}
+- {'no': 24, forms: [I], plates: [3, 56], page: 49, pdf: 233}
+- {'no': 25, forms: [II], plates: [3, 56], page: 58, pdf: 233}
+- {'no': 26, forms: [III], plates: [3, 57], page: 58, pdf: 233}
+- {'no': 27, forms: [III], plates: [3, 57], page: 58, pdf: 233}
+- {'no': 28, forms: [III], plates: [3, 57], page: 58, pdf: 233}
+- {'no': 29, forms: [III], plates: [3, 57], page: 58, pdf: 234}
+- {'no': 30, forms: [III], plates: [3, 57], page: 58, pdf: 234}
+- {'no': 31, forms: [III], plates: [3, 57], page: 58, pdf: 234}
+- {'no': 32, forms: [III], plates: [3, 57], page: 58, pdf: 234}
+- {'no': 33, forms: [III], plates: [3, 57], page: 58, pdf: 234}
+- {'no': 34, forms: [III], plates: [4], page: 58, pdf: 234}
+- {'no': 35, forms: [III], plates: [4, 57], page: 58, pdf: 234}
+- {'no': 36, forms: [IV], plates: [4, 57], page: 59, pdf: 234}
+- {'no': 37, forms: [IV], plates: [4, 57], page: 59, pdf: 234}
+- {'no': 38, forms: [IV], plates: [4], page: 59, pdf: 234}
+- {'no': 39, forms: [IV], plates: [4, 57], page: 59, pdf: 235}
+- {'no': 40, forms: [IV], plates: [4, 57], page: 59, pdf: 235}
+- {'no': 41, forms: [IV], plates: [4, 57], page: 59, pdf: 235}
+- {'no': 42, forms: [IV], plates: [4, 57], page: 59, pdf: 235}
+- {'no': 43, forms: [IV], plates: [4], page: 59, pdf: 235}
+- {'no': 44, forms: [IV], plates: [4, 58], page: 59, pdf: 235}
+- {'no': 45, forms: [IV], plates: [5, 58], page: 59, pdf: 235}
+- {'no': 46, forms: [IV], plates: [5, 58], page: 59, pdf: 235}
+- {'no': 47, forms: [IV], plates: [5, 58], page: 59, pdf: 235}
+- {'no': 48, forms: [IV], plates: [5, 58], page: 59, pdf: 235}
+- {'no': 49, forms: [IV], plates: [5, 58], page: 59, pdf: 235}
+- {'no': 50, forms: [IV], plates: [5, 58], page: 59, pdf: 235}
+- {'no': 51, forms: [IV], plates: [5, 58], page: 59, pdf: 236}
+- {'no': 52, forms: [IV], plates: [5, 58], page: 59, pdf: 236}
+- {'no': 53, forms: [IV], plates: [5, 58], page: 59, pdf: 236}
+- {'no': 54, forms: [IV], plates: [5, 58], page: 59, pdf: 236}
+- {'no': 55, forms: [V], plates: [5, 58], page: 62, pdf: 236}
+- {'no': 56, forms: [V], plates: [5, 58], page: 62, pdf: 236}
+- {'no': 57, forms: [V], plates: [6, 58], page: 62, pdf: 236}
+- {'no': 58, forms: [V], plates: [6, 58], page: 62, pdf: 236}
+- {'no': 59, forms: [V], plates: [6, 58], page: 62, pdf: 236}
+- {'no': 60, forms: [VI], plates: [6, 59], page: 63, pdf: 236}
+- {'no': 61, forms: [VI], plates: [6], page: 63, pdf: 236}
+- {'no': 62, forms: [VI], plates: [6], page: 63, pdf: 237}
+- {'no': 63, forms: [VI], plates: [6], page: 63, pdf: 237}
+- {'no': 64, forms: [V, VI], plates: [6, 59], page: 64, pdf: 237}
+- {'no': 65, forms: [V, VI], plates: [6, 59], page: 64, pdf: 237}
+- {'no': 66, forms: [V, VI], plates: [6, 59], page: 64, pdf: 237}
+- {'no': 67, forms: [V, VI], plates: [6, 59], page: 64, pdf: 237}
+- {'no': 68, forms: [V, VI], plates: [6, 59], page: 64, pdf: 237}
+- {'no': 69, forms: [VII], plates: [7, 59], page: 66, pdf: 237}
+- {'no': 70, forms: [VII], plates: [7, 59], page: 66, pdf: 237}
+- {'no': 71, forms: [VII], plates: [7, 59], page: 66, pdf: 237}
+- {'no': 72, forms: [VII], plates: [7, 59], page: 66, pdf: 238}
+- {'no': 73, forms: [VII], plates: [7], page: 66, pdf: 238}
+- {'no': 74, forms: [VII], plates: [7], page: 66, pdf: 238}
+- {'no': 75, forms: [VII], plates: [7, 59], page: 66, pdf: 238}
+- {'no': 76, forms: [VII], plates: [7], page: 66, pdf: 238}
+- {'no': 77, forms: [VII], plates: [7, 59], page: 66, pdf: 238}
+- {'no': 78, forms: [VII], plates: [7, 59], page: 66, pdf: 238}
+- {'no': 79, forms: [IV, VII], plates: [7, 59], page: 68, pdf: 238}
+- {'no': 80, forms: [IV, VII], plates: [7, 59], page: 68, pdf: 238}
+- {'no': 81, forms: [IV, VII], plates: [7, 59], page: 68, pdf: 238}
+- {'no': 82, forms: [IV, VII], plates: [7, 59], page: 68, pdf: 238}
+- {'no': 83, forms: [IV, VII], plates: [8, 59], page: 68, pdf: 238}
+- {'no': 84, forms: [IV, VII], plates: [8, 59], page: 68, pdf: 239}
+- {'no': 85, forms: [IV, VII], plates: [8, 59], page: 68, pdf: 239}
+- {'no': 86, forms: [VIII], plates: [8, 60], page: 69, pdf: 239}
+- {'no': 87, forms: [IX], plates: [8, 60], page: 70, pdf: 239}
+- {'no': 88, forms: [IX], plates: [8, 60], page: 70, pdf: 239}
+- {'no': 89, forms: [X], plates: [8, 60], page: 71, pdf: 239}
+- {'no': 90, forms: [X], plates: [8, 60], page: 71, pdf: 239}
+- {'no': 91, forms: [X], plates: [8, 60], page: 71, pdf: 239}
+- {'no': 92, forms: [X], plates: [8, 60], page: 71, pdf: 239}
+- {'no': 93, forms: [X], plates: [8, 60], page: 71, pdf: 239}
+- {'no': 94, forms: [X], plates: [60], page: 71, pdf: 239}
+- {'no': 95, forms: [XI], plates: [8, 60], page: 73, pdf: 240}
+- {'no': 96, forms: [XII], plates: [9, 60], page: 74, pdf: 240}
+- {'no': 97, forms: [XIII], plates: [9, 60], page: 74, pdf: 240}
+- {'no': 98, forms: [XIII], plates: [9, 60], page: 74, pdf: 240}
+- {'no': 99, forms: [XIV], plates: [9, 60], page: 74, pdf: 240}
+- {'no': 100, forms: [XIV], plates: [9, 60], page: 75, pdf: 240}
+- {'no': 101, forms: [XIV], plates: [9], page: 75, pdf: 240}
+- {'no': 102, forms: [XIV], plates: [9], page: 75, pdf: 240}
+- {'no': 103, forms: [XIV], plates: [9], page: 75, pdf: 240}
+- {'no': 104, forms: [XV], plates: [10, 61], page: 76, pdf: 240}
+- {'no': 105, forms: [XV], plates: [10, 61], page: 76, pdf: 241}
+- {'no': 106, forms: [XV], plates: [10, 61], page: 76, pdf: 241}
+- {'no': 107, forms: [XVI], plates: [10, 61], page: 76, pdf: 241}
+- {'no': 108, forms: [XVI], plates: [10, 61], page: 76, pdf: 241}
+- {'no': 109, forms: [XVII], plates: [10, 61], page: 77, pdf: 241}
+- {'no': 110, forms: [XVII], plates: [10, 61], page: 77, pdf: 241}
+- {'no': 111, forms: [XVII], plates: [10, 61], page: 77, pdf: 241}
+- {'no': 112, forms: [XVII], plates: [10, 61], page: 77, pdf: 241}
+- {'no': 113, forms: [XVII], plates: [10, 61], page: 77, pdf: 241}
+- {'no': 114, forms: [XVIII], plates: [10, 61], page: 79, pdf: 241}
+- {'no': 115, forms: [XIX], plates: [11, 61], page: 79, pdf: 242}
+- {'no': 116, forms: [XX], plates: [11, 61], page: 79, pdf: 242}
+- {'no': 117, forms: [XX], plates: [11, 61], page: 79, pdf: 242}
+- {'no': 118, forms: [XXI], plates: [11, 61], page: 79, pdf: 242}
+- {'no': 119, forms: [XXII], plates: [11, 61], page: 80, pdf: 242}
+- {'no': 120, forms: [XXIII], plates: [11, 61], page: 80, pdf: 242}
+- {'no': 121, forms: [XXIV], plates: [11, 62], page: 80, pdf: 242}
+- {'no': 122, forms: [XXV], plates: [12, 62], page: 81, pdf: 242}
+- {'no': 123, forms: [XXV], plates: [12, 62], page: 81, pdf: 242}
+- {'no': 124, forms: [XXV], plates: [12, 62], page: 81, pdf: 242}
+- {'no': 125, forms: [XXV], plates: [12, 62], page: 81, pdf: 242}
+- {'no': 126, forms: [XXV], plates: [62], page: 81, pdf: 243}
+- {'no': 127, forms: [XXV], plates: [12, 62], page: 81, pdf: 243}
+- {'no': 128, forms: [XXV], plates: [12, 62], page: 81, pdf: 243}
+- {'no': 129, forms: [XXV], plates: [12, 62], page: 81, pdf: 243}
+- {'no': 130, forms: [XXVI], plates: [12, 62], page: 85, pdf: 243}
+- {'no': 131, forms: [XXVI], plates: [12, 62], page: 85, pdf: 243}
+- {'no': 132, forms: [XXVII], plates: [12, 62], page: 86, pdf: 243}
+- {'no': 133, forms: [XXVII], plates: [12, 62], page: 86, pdf: 243}
+- {'no': 134, forms: [XXVIII], plates: [13, 62], page: 87, pdf: 243}
+- {'no': 135, forms: [XXVIII], plates: [62], page: 87, pdf: 243}
+- {'no': 136, forms: [XXVIII], plates: [62], page: 87, pdf: 244}
+- {'no': 137, forms: [XXVIII], plates: [62], page: 87, pdf: 244}
+- {'no': 138, forms: [XXVIII], plates: [62], page: 87, pdf: 244}
+- {'no': 139, forms: [XXVIII], plates: [62], page: 87, pdf: 244}
+- {'no': 140, forms: [XXIX], plates: [13, 63], page: 88, pdf: 244}
+- {'no': 141, forms: [], plates: [13, 63], page: 89, pdf: 244}
+- {'no': 142, forms: [], plates: [13, 63], page: 89, pdf: 244}
+- {'no': 143, forms: [], plates: [13, 63], page: 89, pdf: 244}
+- {'no': 144, forms: [], plates: [63], page: 89, pdf: 244}
+- {'no': 145, forms: [], plates: [13, 63], page: 90, pdf: 245}
+- {'no': 146, forms: [], plates: [13, 63], page: 90, pdf: 245}
+- {'no': 147, forms: [], plates: [13, 63], page: 90, pdf: 245}
+- {'no': 148, forms: [], plates: [13, 63], page: 90, pdf: 245}
+- {'no': 149, forms: [I], plates: [14, 63], page: 94, pdf: 245}
+- {'no': 150, forms: [I], plates: [14, 63], page: 94, pdf: 245}
+- {'no': 151, forms: [I], plates: [14, 63], page: 94, pdf: 245}
+- {'no': 152, forms: [IV], plates: [14, 63], page: 95, pdf: 245}
+- {'no': 153, forms: [V, VI], plates: [14, 63], page: 95, pdf: 245}
+- {'no': 154, forms: [VII], plates: [14, 63], page: 95, pdf: 245}
+- {'no': 155, forms: [VII], plates: [14, 63], page: 95, pdf: 245}
+- {'no': 156, forms: [XXX], plates: [14, 63], page: 95, pdf: 246}
+- {'no': 157, forms: [V], plates: [15, 64], page: 100, pdf: 246}
+- {'no': 158, forms: [V], plates: [15, 64], page: 100, pdf: 246}
+- {'no': 159, forms: [VI], plates: [15, 64], page: 100, pdf: 246}
+- {'no': 160, forms: [VI], plates: [15], page: 100, pdf: 246}
+- {'no': 161, forms: [XXXI], plates: [15, 64], page: 100, pdf: 246}
+- {'no': 162, forms: [XXXII], plates: [15, 64], page: 101, pdf: 246}
+- {'no': 163, forms: [XXXII], plates: [15, 64], page: 101, pdf: 246}
+- {'no': 165, forms: [XXXII], plates: [15, 64], page: 101, pdf: 246}
+- {'no': 166, forms: [XXXII], plates: [16, 64], page: 101, pdf: 247}
+- {'no': 167, forms: [XXXII], plates: [16, 64], page: 101, pdf: 247}
+- {'no': 168, forms: [XXXII], plates: [16, 64], page: 101, pdf: 247}
+- {'no': 169, forms: [XXXIII], plates: [16, 64], page: 102, pdf: 247}
+- {'no': 170, forms: [XXXIII], plates: [16, 64], page: 102, pdf: 247}
+- {'no': 171, forms: [XXXIII], plates: [16, 64], page: 102, pdf: 247}
+- {'no': 172, forms: [XXXIV], plates: [16, 65], page: 104, pdf: 247}
+- {'no': 173, forms: [XXXV], plates: [17, 65], page: 104, pdf: 247}
+- {'no': 174, forms: [XXXV], plates: [17, 65], page: 104, pdf: 247}
+- {'no': 175, forms: [XXXV], plates: [17, 65], page: 104, pdf: 247}
+- {'no': 176, forms: [XXII], plates: [17, 65], page: 105, pdf: 248}
+- {'no': 177, forms: [XXII], plates: [17, 65], page: 105, pdf: 248}
+- {'no': 178, forms: [XXII], plates: [17, 65], page: 105, pdf: 248}
+- {'no': 179, forms: [XXII], plates: [17, 65], page: 105, pdf: 248}
+- {'no': 180, forms: [XXXVI], plates: [18, 65], page: 106, pdf: 248}
+- {'no': 181, forms: [XXXVI], plates: [18, 65], page: 106, pdf: 248}
+- {'no': 182, forms: [XXXVI], plates: [18, 65], page: 106, pdf: 248}
+- {'no': 183, forms: [XXXVI], plates: [18, 65], page: 106, pdf: 248}
+- {'no': 184, forms: [XXXVI], plates: [18, 65], page: 106, pdf: 248}
+- {'no': 185, forms: [XXXVI], plates: [18, 65], page: 106, pdf: 248}
+- {'no': 186, forms: [XXXVI], plates: [66], page: 106, pdf: 248}
+- {'no': 187, forms: [XXXVI], plates: [18, 66], page: 106, pdf: 249}
+- {'no': 188, forms: [XXXVI], plates: [18, 66], page: 106, pdf: 249}
+- {'no': 189, forms: [XXXVI], plates: [19, 66], page: 106, pdf: 249}
+- {'no': 190, forms: [XXXVI], plates: [19, 66], page: 106, pdf: 249}
+- {'no': 191, forms: [XXXVI], plates: [19, 66], page: 106, pdf: 249}
+- {'no': 192, forms: [XXXVI], plates: [19, 66], page: 106, pdf: 249}
+- {'no': 193, forms: [XXXVI], plates: [19, 66], page: 106, pdf: 249}
+- {'no': 194, forms: [XXXVI], plates: [19, 66], page: 106, pdf: 249}
+- {'no': 195, forms: [XXXVII], plates: [19, 66], page: 111, pdf: 249}
+- {'no': 196, forms: [XXXVII], plates: [19, 66], page: 111, pdf: 250}
+- {'no': 197, forms: [XXXVII], plates: [19, 66], page: 111, pdf: 250}
+- {'no': 198, forms: [XXXVIII], plates: [20, 66], page: 112, pdf: 250}
+- {'no': 199, forms: [XXXVIII], plates: [20, 66], page: 112, pdf: 250}
+- {'no': 200, forms: [XXXIX], plates: [20, 67], page: 112, pdf: 250}
+- {'no': 201, forms: [XXXIX], plates: [20, 67], page: 112, pdf: 250}
+- {'no': 202, forms: [XL], plates: [20, 67], page: 113, pdf: 250}
+- {'no': 203, forms: [XL], plates: [20, 67], page: 113, pdf: 250}
+- {'no': 204, forms: [XL], plates: [20, 67], page: 113, pdf: 250}
+- {'no': 205, forms: [XL], plates: [20, 67], page: 113, pdf: 250}
+- {'no': 206, forms: [XLI], plates: [21, 67], page: 114, pdf: 250}
+- {'no': 207, forms: [XLI], plates: [21, 67], page: 114, pdf: 251}
+- {'no': 208, forms: [XLI], plates: [21, 67], page: 114, pdf: 251}
+- {'no': 209, forms: [XLII], plates: [21, 67], page: 127, pdf: 251}
+- {'no': 210, forms: [XLII], plates: [21, 67], page: 127, pdf: 251}
+- {'no': 211, forms: [XLII], plates: [21, 67], page: 127, pdf: 251}
+- {'no': 212, forms: [XLII], plates: [21, 67], page: 127, pdf: 251}
+- {'no': 213, forms: [XLII], plates: [21, 67], page: 127, pdf: 251}
+- {'no': 214, forms: [XLIII], plates: [21, 67], page: 131, pdf: 251}
+- {'no': 215, forms: [XLIV], plates: [22, 68], page: 131, pdf: 252}
+- {'no': 216, forms: [XLIV], plates: [22, 68], page: 131, pdf: 252}
+- {'no': 217, forms: [XXVII], plates: [22, 68], page: 132, pdf: 252}
+- {'no': 218, forms: [XXXVI], plates: [22, 68], page: 132, pdf: 252}
+- {'no': 219, forms: [XXXVI], plates: [22, 68], page: 132, pdf: 252}
+- {'no': 220, forms: [XXXVI], plates: [22, 68], page: 132, pdf: 252}
+- {'no': 221, forms: [XXXVI], plates: [22, 68], page: 132, pdf: 252}
+- {'no': 222, forms: [XXXVI], plates: [22, 68], page: 132, pdf: 252}
+- {'no': 223, forms: [XXXVI], plates: [23, 68], page: 132, pdf: 253}
+- {'no': 224, forms: [XXXVI], plates: [23, 68], page: 132, pdf: 253}
+- {'no': 225, forms: [XXXVI], plates: [23, 68], page: 132, pdf: 253}
+- {'no': 226, forms: [XXXVI], plates: [23, 68], page: 132, pdf: 253}
+- {'no': 227, forms: [XXXVI], plates: [23, 69], page: 132, pdf: 253}
+- {'no': 228, forms: [XXXVI], plates: [23, 69], page: 132, pdf: 253}
+- {'no': 229, forms: [XXXVI], plates: [23, 69], page: 132, pdf: 253}
+- {'no': 230, forms: [XXXVI], plates: [23, 69], page: 132, pdf: 254}
+- {'no': 231, forms: [XXXVI], plates: [24, 69], page: 132, pdf: 254}
+- {'no': 232, forms: [XXXVI], plates: [24, 69], page: 132, pdf: 254}
+- {'no': 233, forms: [VIII], plates: [24, 69], page: 145, pdf: 254}
+- {'no': 234, forms: [VIII], plates: [24, 69], page: 145, pdf: 254}
+- {'no': 235, forms: [XLV], plates: [24, 69], page: 146, pdf: 254}
+- {'no': 236, forms: [XLVI], plates: [24, 69], page: 146, pdf: 254}
+- {'no': 237, forms: [XLVII], plates: [24, 69], page: 147, pdf: 254}
+- {'no': 238, forms: [XXXVI], plates: [25, 69], page: 147, pdf: 255}
+- {'no': 239, forms: [XXXVI], plates: [25, 69], page: 147, pdf: 255}
+- {'no': 240, forms: [XLII], plates: [25, 69], page: 148, pdf: 255}
+- {'no': 241, forms: [XLII], plates: [25, 69], page: 148, pdf: 255}
+- {'no': 242, forms: [XLVIII], plates: [25, 69], page: 148, pdf: 255}
+- {'no': 243, forms: [XLIX], plates: [25, 69], page: 149, pdf: 255}
+- {'no': 244, forms: [], plates: [25, 59], page: 150, pdf: 255}
+- {'no': 245, forms: [L], plates: [26, 70], page: 153, pdf: 255}
+- {'no': 246, forms: [L], plates: [26, 70], page: 153, pdf: 256}
+- {'no': 247, forms: [L], plates: [26, 70], page: 153, pdf: 256}
+- {'no': 248, forms: [L], plates: [26, 70], page: 153, pdf: 256}
+- {'no': 249, forms: [LI], plates: [26, 70], page: 154, pdf: 256}
+- {'no': 250, forms: [LI], plates: [26, 70], page: 154, pdf: 256}
+- {'no': 251, forms: [LI], plates: [27, 70], page: 154, pdf: 256}
+- {'no': 252, forms: [LI], plates: [27, 70], page: 154, pdf: 256}
+- {'no': 253, forms: [LI], plates: [27, 70], page: 154, pdf: 256}
+- {'no': 254, forms: [LI], plates: [27, 71], page: 154, pdf: 256}
+- {'no': 255, forms: [LI], plates: [27, 71], page: 154, pdf: 256}
+- {'no': 256, forms: [LI], plates: [27, 71], page: 154, pdf: 257}
+- {'no': 257, forms: [LI], plates: [27, 71], page: 154, pdf: 257}
+- {'no': 258, forms: [LI], plates: [27, 71], page: 154, pdf: 257}
+- {'no': 259, forms: [XV], plates: [28, 71], page: 156, pdf: 257}
+- {'no': 260, forms: [XV], plates: [28, 71], page: 156, pdf: 257}
+- {'no': 261, forms: [XV], plates: [28, 71], page: 156, pdf: 257}
+- {'no': 262, forms: [XV], plates: [28, 71], page: 156, pdf: 257}
+- {'no': 263, forms: [XV], plates: [28, 71], page: 156, pdf: 257}
+- {'no': 264, forms: [XV], plates: [28, 71], page: 156, pdf: 257}
+- {'no': 265, forms: [XV], plates: [28, 72], page: 156, pdf: 257}
+- {'no': 266, forms: [XV], plates: [29, 72], page: 156, pdf: 257}
+- {'no': 267, forms: [XV], plates: [29, 72], page: 156, pdf: 258}
+- {'no': 268, forms: [XV], plates: [29, 72], page: 156, pdf: 258}
+- {'no': 269, forms: [XV], plates: [29, 72], page: 156, pdf: 258}
+- {'no': 270, forms: [XV], plates: [29, 72], page: 156, pdf: 258}
+- {'no': 271, forms: [XV], plates: [29, 72], page: 156, pdf: 258}
+- {'no': 272, forms: [XV], plates: [29, 72], page: 156, pdf: 258}
+- {'no': 273, forms: [VIII], plates: [30, 73], page: 159, pdf: 258}
+- {'no': 274, forms: [XXXII], plates: [30, 73], page: 159, pdf: 258}
+- {'no': 275, forms: [XXXVI], plates: [30, 73], page: 159, pdf: 258}
+- {'no': 276, forms: [XXXVI], plates: [30, 73], page: 159, pdf: 258}
+- {'no': 277, forms: [XXXVI], plates: [30, 73], page: 159, pdf: 259}
+- {'no': 278, forms: [XXXVI], plates: [30, 73], page: 159, pdf: 259}
+- {'no': 279, forms: [XXXVI], plates: [30, 73], page: 159, pdf: 259}
+- {'no': 280, forms: [XXXVI], plates: [30, 73], page: 159, pdf: 259}
+- {'no': 281, forms: [LII], plates: [31, 73], page: 160, pdf: 259}
+- {'no': 282, forms: [LII], plates: [31, 73], page: 160, pdf: 259}
+- {'no': 283, forms: [LIII], plates: [31, 73], page: 161, pdf: 259}
+- {'no': 284, forms: [XXXVIII], plates: [31, 74], page: 162, pdf: 259}
+- {'no': 285, forms: [LIV], plates: [31, 74], page: 162, pdf: 259}
+- {'no': 286, forms: [LV], plates: [31, 74], page: 162, pdf: 259}
+- {'no': 287, forms: [XXV], plates: [31, 74], page: 163, pdf: 260}
+- {'no': 288, forms: [XXV], plates: [31, 74], page: 163, pdf: 260}
+- {'no': 289, forms: [XXVII], plates: [31, 74], page: 163, pdf: 260}
+- {'no': 290, forms: [XLIV], plates: [31, 74], page: 164, pdf: 260}
+- {'no': 291, forms: [LVI], plates: [32, 74], page: 164, pdf: 260}
+- {'no': 292, forms: [LVI], plates: [32, 74], page: 164, pdf: 260}
+- {'no': 293, forms: [LVI], plates: [32, 74], page: 164, pdf: 260}
+- {'no': 294, forms: [LVI], plates: [32, 74], page: 164, pdf: 260}
+- {'no': 295, forms: [LVI], plates: [32, 74], page: 164, pdf: 260}
+- {'no': 296, forms: [LVI], plates: [32, 74], page: 164, pdf: 261}
+- {'no': 297, forms: [LVI], plates: [32, 75], page: 164, pdf: 261}
+- {'no': 298, forms: [LVI], plates: [32, 75], page: 164, pdf: 261}
+- {'no': 299, forms: [LVI], plates: [32, 75], page: 164, pdf: 261}
+- {'no': 300, forms: [LVII], plates: [33, 75], page: 167, pdf: 261}
+- {'no': 301, forms: [LVIII], plates: [33, 75], page: 168, pdf: 261}
+- {'no': 302, forms: [LVIII], plates: [33, 75], page: 168, pdf: 261}
+- {'no': 303, forms: [LVIII], plates: [33, 75], page: 168, pdf: 261}
+- {'no': 304, forms: [XV], plates: [33, 75], page: 174, pdf: 261}
+- {'no': 305, forms: [XV], plates: [33, 75], page: 174, pdf: 262}
+- {'no': 306, forms: [XV], plates: [33, 75], page: 174, pdf: 262}
+- {'no': 307, forms: [XLVII], plates: [34, 75], page: 174, pdf: 262}
+- {'no': 308, forms: [XLVII], plates: [34, 76], page: 174, pdf: 262}
+- {'no': 309, forms: [XLVII], plates: [34, 76], page: 174, pdf: 262}
+- {'no': 310, forms: [LIX], plates: [34, 76], page: 175, pdf: 262}
+- {'no': 311, forms: [LIX], plates: [34, 76], page: 175, pdf: 262}
+- {'no': 312, forms: [LX], plates: [34, 76], page: 175, pdf: 262}
+- {'no': 313, forms: [LX], plates: [34, 76], page: 175, pdf: 263}
+- {'no': 314, forms: [XXXIII], plates: [35, 76], page: 176, pdf: 263}
+- {'no': 315, forms: [XXXIII], plates: [35, 76], page: 176, pdf: 263}
+- {'no': 316, forms: [XXXVI], plates: [35, 76], page: 176, pdf: 263}
+- {'no': 317, forms: [XXXVI], plates: [35, 76], page: 176, pdf: 263}
+- {'no': 318, forms: [XXXVI], plates: [35, 77], page: 176, pdf: 263}
+- {'no': 319, forms: [XXXVI], plates: [35, 77], page: 176, pdf: 263}
+- {'no': 320, forms: [XXXVI], plates: [35, 77], page: 176, pdf: 263}
+- {'no': 321, forms: [XXXVI], plates: [35, 77], page: 176, pdf: 264}
+- {'no': 322, forms: [XXXVI], plates: [35, 77], page: 176, pdf: 264}
+- {'no': 323, forms: [XXXVI], plates: [36, 77], page: 176, pdf: 264}
+- {'no': 324, forms: [XXXVI], plates: [36, 77], page: 176, pdf: 264}
+- {'no': 325, forms: [XXXVI], plates: [36, 77], page: 176, pdf: 264}
+- {'no': 326, forms: [XXXVI], plates: [36, 77], page: 176, pdf: 264}
+- {'no': 327, forms: [XXXVI], plates: [36, 78], page: 176, pdf: 264}
+- {'no': 328, forms: [XXXVI], plates: [36, 78], page: 176, pdf: 264}
+- {'no': 329, forms: [XXXVI], plates: [36, 78], page: 176, pdf: 264}
+- {'no': 330, forms: [XXXVI], plates: [36, 78], page: 176, pdf: 265}
+- {'no': 331, forms: [XXXVI], plates: [36, 78], page: 176, pdf: 265}
+- {'no': 332, forms: [XXXVI], plates: [36, 78], page: 176, pdf: 265}
+- {'no': 333, forms: [LIV], plates: [37, 78], page: 179, pdf: 265}
+- {'no': 334, forms: [XLII], plates: [37, 78], page: 180, pdf: 265}
+- {'no': 335, forms: [XLII], plates: [37, 78], page: 180, pdf: 265}
+- {'no': 336, forms: [XLII], plates: [37, 78], page: 180, pdf: 265}
+- {'no': 337, forms: [XLII], plates: [37, 78], page: 180, pdf: 265}
+- {'no': 338, forms: [XLII], plates: [37, 78], page: 180, pdf: 266}
+- {'no': 339, forms: [XLII], plates: [37, 79], page: 180, pdf: 266}
+- {'no': 340, forms: [XLII], plates: [37, 79], page: 180, pdf: 266}
+- {'no': 341, forms: [XLII], plates: [37, 79], page: 180, pdf: 266}
+- {'no': 342, forms: [XLII], plates: [37, 79], page: 180, pdf: 266}
+- {'no': 343, forms: [XLII], plates: [37, 79], page: 180, pdf: 266}
+- {'no': 344, forms: [XLII], plates: [37, 79], page: 180, pdf: 266}
+- {'no': 345, forms: [XLII], plates: [38, 79], page: 180, pdf: 266}
+- {'no': 346, forms: [XLII], plates: [38, 79], page: 180, pdf: 267}
+- {'no': 347, forms: [XLII], plates: [38, 79], page: 180, pdf: 267}
+- {'no': 348, forms: [XLII], plates: [38, 79], page: 180, pdf: 267}
+- {'no': 349, forms: [XLII], plates: [38, 79], page: 180, pdf: 267}
+- {'no': 350, forms: [XLII], plates: [38, 79], page: 180, pdf: 267}
+- {'no': 351, forms: [XLII], plates: [38, 79], page: 180, pdf: 267}
+- {'no': 352, forms: [XLII], plates: [38, 79], page: 180, pdf: 267}
+- {'no': 353, forms: [XLII], plates: [38, 79], page: 180, pdf: 267}
+- {'no': 354, forms: [XLII], plates: [38, 79], page: 180, pdf: 267}
+- {'no': 355, forms: [LXI], plates: [39, 80], page: 182, pdf: 268}
+- {'no': 356, forms: [LXI], plates: [39, 80], page: 182, pdf: 268}
+- {'no': 357, forms: [LXI], plates: [39, 80], page: 182, pdf: 268}
+- {'no': 358, forms: [LXI], plates: [39, 80], page: 182, pdf: 268}
+- {'no': 359, forms: [LXI], plates: [39, 80], page: 182, pdf: 268}
+- {'no': 360, forms: [LXI], plates: [39, 80], page: 182, pdf: 268}
+- {'no': 361, forms: [LXI], plates: [39, 80], page: 182, pdf: 268}
+- {'no': 362, forms: [LXI], plates: [39, 80], page: 182, pdf: 268}
+- {'no': 363, forms: [LXII], plates: [39, 80], page: 183, pdf: 268}
+- {'no': 364, forms: [LXIII], plates: [39, 80], page: 184, pdf: 269}
+- {'no': 365, forms: [LXIII], plates: [39, 80], page: 184, pdf: 269}
+- {'no': 366, forms: [LXIV], plates: [40, 80], page: 184, pdf: 269}
+- {'no': 367, forms: [LXV], plates: [40, 80], page: 185, pdf: 269}
+- {'no': 368, forms: [XLVII], plates: [40, 80], page: 191, pdf: 269}
+- {'no': 369, forms: [XV], plates: [40, 80], page: 192, pdf: 269}
+- {'no': 370, forms: [LI], plates: [40, 80], page: 192, pdf: 269}
+- {'no': 371, forms: [LI], plates: [40, 80], page: 192, pdf: 269}
+- {'no': 372, forms: [XLVI], plates: [40, 81], page: 193, pdf: 270}
+- {'no': 373, forms: [XLVI], plates: [40, 81], page: 193, pdf: 270}
+- {'no': 374, forms: [XLVI], plates: [40, 81], page: 193, pdf: 270}
+- {'no': 375, forms: [XLVI], plates: [40, 81], page: 193, pdf: 270}
+- {'no': 376, forms: [XXXVI], plates: [41, 81], page: 194, pdf: 270}
+- {'no': 377, forms: [XXXVI], plates: [41, 81], page: 194, pdf: 270}
+- {'no': 378, forms: [XXXVI], plates: [41, 81], page: 194, pdf: 270}
+- {'no': 379, forms: [XXXVI], plates: [41, 81], page: 194, pdf: 270}
+- {'no': 380, forms: [LIII], plates: [41, 81], page: 196, pdf: 270}
+- {'no': 381, forms: [XLII], plates: [41, 82], page: 198, pdf: 271}
+- {'no': 382, forms: [XLII], plates: [41, 82], page: 198, pdf: 271}
+- {'no': 383, forms: [XLII], plates: [41, 82], page: 198, pdf: 271}
+- {'no': 384, forms: [XLII], plates: [41, 82], page: 198, pdf: 271}
+- {'no': 385, forms: [LXVI], plates: [42, 82], page: 202, pdf: 271}
+- {'no': 386, forms: [LXVI], plates: [42, 82], page: 202, pdf: 271}
+- {'no': 387, forms: [LXVI], plates: [42, 82], page: 202, pdf: 271}
+- {'no': 388, forms: [LXI], plates: [42, 82], page: 203, pdf: 272}
+- {'no': 389, forms: [LXI], plates: [42, 82], page: 203, pdf: 272}
+- {'no': 390, forms: [LXI], plates: [42, 83], page: 203, pdf: 272}
+- {'no': 391, forms: [XXXIX], plates: [42, 83], page: 204, pdf: 272}
+- {'no': 392, forms: [XXXIX], plates: [42, 83], page: 204, pdf: 272}
+- {'no': 393, forms: [XXXIX], plates: [42, 83], page: 204, pdf: 272}
+- {'no': 394, forms: [LXIII], plates: [43, 83], page: 205, pdf: 272}
+- {'no': 395, forms: [XLIV], plates: [43, 83], page: 205, pdf: 272}
+- {'no': 396, forms: [LXVII], plates: [43, 83], page: 205, pdf: 273}
+- {'no': 397, forms: [VIII], plates: [43, 83], page: 206, pdf: 273}
+- {'no': 398, forms: [XXXIII], plates: [43, 83], page: 207, pdf: 273}
+- {'no': 399, forms: [], plates: [43, 83], page: 215, pdf: 273}
+- {'no': 400, forms: [], plates: [83], page: 215, pdf: 273}
+- {'no': 401, forms: [], plates: [43, 83], page: 215, pdf: 273}
+- {'no': 402, forms: [], plates: [43, 83], page: 217, pdf: 273}
+- {'no': 403, forms: [], plates: [43, 83], page: 217, pdf: 273}
+- {'no': 404, forms: [], plates: [44, 83], page: 218, pdf: 273}
+- {'no': 405, forms: [], plates: [44, 83], page: 218, pdf: 274}
+- {'no': 406, forms: [], plates: [44, 83], page: 218, pdf: 274}
+- {'no': 407, forms: [], plates: [44, 84], page: 218, pdf: 274}
+- {'no': 408, forms: [XXXVI], plates: [44, 84], page: 220, pdf: 274}
+- {'no': 409, forms: [XXXVI], plates: [44, 84], page: 220, pdf: 274}
+- {'no': 410, forms: [XXXVII], plates: [44, 84], page: 220, pdf: 274}
+- {'no': 411, forms: [XXXVI], plates: [44, 84], page: 220, pdf: 274}
+- {'no': 412, forms: [XXXVI], plates: [44, 84], page: 220, pdf: 274}
+- {'no': 413, forms: [XXV], plates: [44, 84], page: 222, pdf: 275}
+- {'no': 414, forms: [VIII], plates: [44, 84], page: 223, pdf: 275}
+- {'no': 415, forms: [XXXII], plates: [45, 84], page: 224, pdf: 275}
+- {'no': 416, forms: [XXXII], plates: [45, 84], page: 224, pdf: 275}
+- {'no': 417, forms: [XLI], plates: [45, 84], page: 224, pdf: 275}
+- {'no': 418, forms: [XXXVI], plates: [45, 84], page: 225, pdf: 275}
+- {'no': 419, forms: [XXXVI], plates: [45, 84], page: 225, pdf: 275}
+- {'no': 420, forms: [XLII], plates: [45, 85], page: 225, pdf: 275}
+- {'no': 421, forms: [XLII], plates: [45, 85], page: 225, pdf: 275}
+- {'no': 422, forms: [XLII], plates: [45, 85], page: 225, pdf: 275}
+- {'no': 423, forms: [XLII], plates: [45, 85], page: 225, pdf: 276}
+- {'no': 424, forms: [XXXVI], plates: [45, 85], page: 226, pdf: 276}
+- {'no': 425, forms: [XXXVI], plates: [45, 85], page: 226, pdf: 276}
+- {'no': 426, forms: [XXXVI], plates: [45, 85], page: 226, pdf: 276}
+- {'no': 427, forms: [LI], plates: [45, 85], page: 227, pdf: 276}
+- {'no': 428, forms: [LI], plates: [], page: 227, pdf: 276}
+- {'no': 429, forms: [LI], plates: [], page: 227, pdf: 276}
+- {'no': 430, forms: [V], plates: [46, 85], page: 237, pdf: 276}
+- {'no': 431, forms: [LXVIII], plates: [46, 85], page: 237, pdf: 277}
+- {'no': 432, forms: [LXVIII], plates: [46, 85], page: 237, pdf: 277}
+- {'no': 433, forms: [LXVIII], plates: [46, 85], page: 237, pdf: 277}
+- {'no': 434, forms: [LXIX], plates: [46, 86], page: 238, pdf: 277}
+- {'no': 435, forms: [LXIII], plates: [46, 86], page: 239, pdf: 277}
+- {'no': 436, forms: [LXIII], plates: [46, 86], page: 239, pdf: 277}
+- {'no': 437, forms: [LXIII], plates: [46, 86], page: 239, pdf: 277}
+- {'no': 438, forms: [XXXVI], plates: [46, 86], page: 239, pdf: 277}
+- {'no': 439, forms: [XLVII], plates: [47, 86], page: 241, pdf: 277}
+- {'no': 440, forms: [XLVII], plates: [47], page: 241, pdf: 277}
+- {'no': 441, forms: [XIX], plates: [47, 86], page: 240, pdf: 277}
+- {'no': 442, forms: [], plates: [47, 86], page: 240, pdf: 278}
+- {'no': 443, forms: [VI], plates: [47, 86], page: 249, pdf: 278}
+- {'no': 444, forms: [VI], plates: [47, 86], page: 249, pdf: 278}
+- {'no': 445, forms: [VI], plates: [47, 86], page: 249, pdf: 278}
+- {'no': 446, forms: [VI], plates: [47, 86], page: 249, pdf: 278}
+- {'no': 447, forms: [VI], plates: [47, 87], page: 249, pdf: 278}
+- {'no': 448, forms: [VI], plates: [47, 87], page: 249, pdf: 278}
+- {'no': 449, forms: [XLVI], plates: [48, 87], page: 250, pdf: 278}
+- {'no': 450, forms: [LX], plates: [48, 87], page: 250, pdf: 278}
+- {'no': 451, forms: [LX], plates: [48, 87], page: 250, pdf: 279}
+- {'no': 452, forms: [XLVII], plates: [48, 87], page: 250, pdf: 279}
+- {'no': 453, forms: [XLVII], plates: [48, 87], page: 250, pdf: 279}
+- {'no': 454, forms: [LXX], plates: [48, 87], page: 251, pdf: 279}
+- {'no': 455, forms: [LXXI], plates: [48, 87], page: 251, pdf: 279}
+- {'no': 456, forms: [LXXI], plates: [48, 87], page: 251, pdf: 279}
+- {'no': 457, forms: [LXXI], plates: [48, 87], page: 251, pdf: 279}
+- {'no': 458, forms: [LXXII], plates: [49, 87], page: 251, pdf: 279}
+- {'no': 459, forms: [LXIII], plates: [49, 87], page: 252, pdf: 280}
+- {'no': 460, forms: [LXIII], plates: [49, 88], page: 252, pdf: 280}
+- {'no': 461, forms: [LXIII], plates: [49, 88], page: 252, pdf: 280}
+- {'no': 462, forms: [LXIII], plates: [49, 88], page: 252, pdf: 280}
+- {'no': 463, forms: [LXIII], plates: [49, 88], page: 252, pdf: 280}
+- {'no': 464, forms: [LXIII], plates: [49, 88], page: 252, pdf: 280}
+- {'no': 465, forms: [LXIII], plates: [49, 88], page: 252, pdf: 280}
+- {'no': 466, forms: [LXIII], plates: [50, 88], page: 252, pdf: 281}
+- {'no': 467, forms: [LXIII], plates: [50, 88], page: 252, pdf: 281}
+- {'no': 468, forms: [LXIII], plates: [50, 88], page: 252, pdf: 281}
+- {'no': 469, forms: [LXIII], plates: [50, 88], page: 252, pdf: 281}
+- {'no': 470, forms: [XXXIX], plates: [50, 88], page: 253, pdf: 281}
+- {'no': 471, forms: [XXXIX], plates: [50, 89], page: 253, pdf: 281}
+- {'no': 472, forms: [XXXIX], plates: [50, 89], page: 253, pdf: 281}
+- {'no': 473, forms: [XXXIX], plates: [50, 89], page: 253, pdf: 282}
+- {'no': 474, forms: [XXXIX], plates: [50, 89], page: 253, pdf: 282}
+- {'no': 475, forms: [XLII], plates: [51, 89], page: 254, pdf: 282}
+- {'no': 476, forms: [XLII], plates: [51, 89], page: 254, pdf: 282}
+- {'no': 477, forms: [XLII], plates: [51, 89], page: 254, pdf: 282}
+- {'no': 478, forms: [XLII], plates: [51], page: 254, pdf: 282}
+- {'no': 479, forms: [XXXVI], plates: [51, 89], page: 254, pdf: 282}
+- {'no': 480, forms: [LXXIII], plates: [51, 89], page: 254, pdf: 282}
+- {'no': 481, forms: [LXVII], plates: [51, 90], page: 254, pdf: 283}
+- {'no': 482, forms: [LXVII], plates: [51, 90], page: 254, pdf: 283}
+- {'no': 483, forms: [LXVII], plates: [52, 90], page: 254, pdf: 283}
+- {'no': 484, forms: [LXVII], plates: [52, 90], page: 254, pdf: 283}
+- {'no': 485, forms: [LXVII], plates: [52, 90], page: 254, pdf: 283}
+- {'no': 486, forms: [LXVII], plates: [52, 90], page: 254, pdf: 283}
+- {'no': 487, forms: [LXXIV], plates: [52, 90], page: 255, pdf: 283}
+- {'no': 488, forms: [XLII], plates: [52, 90], page: 256, pdf: 283}
+- {'no': 489, forms: [XXV], plates: [52, 90], page: 256, pdf: 284}
+- {'no': 490, forms: [XXV], plates: [52, 90], page: 256, pdf: 284}
+- {'no': 491, forms: [LXXV], plates: [52, 90], page: 257, pdf: 284}
+- {'no': 492, forms: [V, VI], plates: [52, 90], page: 257, pdf: 284, uncertain: true}

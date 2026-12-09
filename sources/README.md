@@ -16,6 +16,7 @@ Layout and process: `../docs/adding-a-typology.md`.
 | `atlante-ii-1985/` | *Atlante delle forme ceramiche II* (1985): ESA, ESB, Çandarlı, Cypriot, Pontic, TSH, TSNI, thin-walled, TSI | atlas | yes | — | under review |
 | `oelmann-1914/` | Oelmann 1914, *Die Keramik des Kastells Niederbieber* — p. 65 only (Typus 77) | site monograph | — | — | hand-encoded (`records.yaml`); public domain (US), whole pages shared |
 | `dressel-1899/` | Dressel 1899, CIL XV 2,1, Tab. II — amphora forms 1-45 | typology plate | — | — | hand-encoded (`records.yaml`); public domain, whole page shared; image provisional |
+| `marabini-1973/` | Marabini Moevs 1973, *The Roman Thin Walled Pottery from Cosa* — forms I-LXXV (+ XLII bis), drawings from the foldout | site monograph | — | — | hand-encoded (`records.yaml`) from `evidence/`; in copyright, crops |
 | `kapitan-1961/` | Kapitän 1961, *Klio* 39 — the definition of Kapitän I and II (pp. 294-298) | article | — | — | hand-encoded (`records.yaml`); several drawings per type (`drawings:`); shapes rejected |
 | `dragendorff-1895/` | Dragendorff 1895, *Terra sigillata* (BJb 96), Taf. I-III — forms 1-55 | typology plates | — | — | hand-encoded (`records.yaml`); public domain, whole pages shared |
 

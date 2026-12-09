@@ -1,6 +1,6 @@
 # Kapitän 1961 Klio — corrected catalogue
 
-_Generated 2026-12-07 by `iaccm report kapitan-1961` from `bundle/catalog.jsonl`. Do not edit by hand: corrections go in `sources/kapitan-1961/corrections.yaml`; then `iaccm apply-rules kapitan-1961` and re-run this report._
+_Generated 2026-12-09 by `iaccm report kapitan-1961` from `bundle/catalog.jsonl`. Do not edit by hand: corrections go in `sources/kapitan-1961/corrections.yaml`; then `iaccm apply-rules kapitan-1961` and re-run this report._
 
 ## Summary
 

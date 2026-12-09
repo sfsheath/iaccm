@@ -29,7 +29,7 @@ def _roman(tok: str) -> int | None:
     return total
 
 
-_NUMERAL_AFTER = {"keay", "type", "tipo", "class"}  # words followed by a Roman type numeral
+_NUMERAL_AFTER = {"keay", "type", "tipo", "class", "marabini", "pucci"}  # words followed by a Roman type numeral
 
 
 def natural_key(form_id: str) -> list[tuple[int, int | str]]:
