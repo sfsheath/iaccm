@@ -156,7 +156,13 @@ def family_key(rec_id: str) -> str:
     """The type a variant belongs to: sub-form suffix stripped ('Form 8A' → 'Form 8',
     'CLAIR-C 42.1' → 'CLAIR-C 42') and a spaced variant letter too ('Keay XXV B' → 'Keay XXV')."""
     base = form_base_id(rec_id)
-    return _VARIANT_TOKEN.sub("", base) if base == rec_id else base
+    if base != rec_id:
+        return base
+    stripped = _VARIANT_TOKEN.sub("", base)
+    # only a letter after a number is a variant: 'Marabini V' and 'Marabini X' are forms
+    has_number = any(c.isdigit() for c in stripped) or any(
+        _roman(t.lower()) for t in stripped.split()[1:])
+    return stripped if has_number else base
 
 
 def designation(rec: FormRecord) -> str | None:

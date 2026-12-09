@@ -274,3 +274,9 @@ def test_marabini_forms_sort_by_numeral() -> None:
            "Marabini I", "Marabini LXXV"]
     assert sorted(ids, key=natural_key) == ["Marabini I", "Marabini IX", "Marabini X",
         "Marabini XLII", "Marabini XLII bis", "Marabini XLIII", "Marabini LXXV"]
+
+
+def test_a_lone_numeral_letter_is_a_form_not_a_variant() -> None:
+    assert family_key("Marabini V") == "Marabini V"
+    assert family_key("Marabini X") == "Marabini X"
+    assert family_key("Keay XXV B") == "Keay XXV"
